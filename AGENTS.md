@@ -1,0 +1,20 @@
+# Vesuvius Challenge Research Workspace
+
+## Mission & Architecture
+- Outer control-plane workspace (`c:\projectVesuvius`) orchestrating reproducible Vesuvius Challenge research: **Monthly Progress Prizes** first (Dec 31, 2026 tooling/diagnostic release; Jan 31, 2027 multi-scroll ML ablation), then **First Letters** / **`PHerc. Paris. 4` Title** milestones (Jun 25, 2027).
+- Upstream `ScrollPrize/villa` (MIT) lives in `external/villa/` (gitignored here). Never commit personal files, datasets, or `.agents/` configs into `external/villa/`. Log `git -C external/villa rev-parse HEAD` in every experiment manifest.
+- Before proposing surface, fiber, or ink hypotheses—or editing upstream code—consult `external/villa/SCROLL_ANATOMY.md` and `external/villa/AGENTS.md`.
+
+## Environment & Execution Tiers
+- **Tier 1 — Local Control Plane & Zero-CU CUDA Gate (Windows, Python `3.12` via `uv`, `NVIDIA GeForce RTX 3080` 10 GB VRAM):** Runs `uv run pytest`, PyTorch CUDA (`cu128`) smoke gates (`patch_size: [64, 128, 128]`, `batch_size: 1`, `fp16`), Zarr v3 anonymous S3 streaming, radiometric diagnostics, and `tools/colab_api.py`. Never mutate system Python.
+- **Tier 2 — Headless Cloud GPU (Ubuntu Linux Colab Pro+, Python `3.14` via `uv`, Zero GCP):** Upstream `vesuvius --extra models` requires Python `3.14` and 23 Ubuntu C++ dev packages (`qt6-base-dev`, `libceres-dev`, `libblosc2-dev`, etc.) for `volume-cartographer`/`vc-reader`/`vc-object-store` — automated via `scripts/colab_bootstrap_villa.sh` (with `--wheel-cache-repo` fast wheel installs). Provision and manage runtimes via `tools/colab_api.py` (wrapping `google-colab-cli`, browser OAuth2, zero GCP). **Standing GPU Tier Authorization:** Authorized to lock higher-tier Colab Pro+ GPUs (`A100` 80 GB, `G4` RTX PRO 6000 96 GB without `--high-mem`, or `L4` 24 GB — falling back cleanly to `T4` only if higher tiers stall or refuse allocation) whenever a training or inference workload justifies it, while enforcing dual teardown (`0` active sessions on exit) and the `> 20 CU` human confirmation gate. Persist checkpoints headlessly to **Hugging Face Hub** (`HF_TOKEN`).
+- **Co-Scientist Standing Authorization:** Authorized to commission deep mathematical/physical hypothesis-tournament turns from Google Labs **Co-Scientist** (Science Workbench) whenever multi-hypothesis theoretical or algorithmic design is warranted, vendoring verified reference operators with full provenance.
+- Stream CT volumes via Zarr v3 (`FsspecStore`) from `s3://vesuvius-challenge-open-data/` (`anon=True`); never download multi-TB scrolls locally.
+
+## Scientific Rigor & Anti-Leakage
+- Never evaluate on training regions or pixel-random splits. Upstream `heldout.py` covers whole-scroll splits; for intra-segment validation masks, enforce a `>= 256 px` spatial embargo dead-zone (scale `0`, >= max XY patch size) around held-out blocks plus at least one hard-negative ink-free papyrus/artifact block (kollesis, cracks, fiber crossings).
+- Fix seeds, record exact CLI commands, commit SHAs, and metrics under `reports/<experiment-id>/`.
+- **Disclosure & Selective Public HF Mirror Rule:** Keep the primary working Hugging Face repository (`bedraggler/vesuvius-p1-ink-ablation`) permanently `private=True` (holding wheel caches, intermediate/scratch runs, and any First Letters / Title scouting). For approved Monthly Progress Prize releases, publish MIT code early to GitHub and mirror **only** the finalized, submitted Progress Prize checkpoints, evaluation JSONs/figures, and a CC-BY-NC 4.0 abstract model card into a dedicated per-submission public Hugging Face repository (e.g., `bedraggler/vesuvius-dec2026-progress-prize`); keep First Letters & Title candidates strictly private until official announcement.
+
+## Human Confirmation Gates
+- Ask before pushing to GitHub, opening upstream PRs on `ScrollPrize/villa`, starting Colab runs estimated over 20 Compute Units, creating/updating public Hugging Face mirror repos, or changing any private Hugging Face repo's visibility.

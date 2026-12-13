@@ -1,0 +1,95 @@
+{
+  "out_dir": "/content/runs_p1c/p1c_run2_eb_dual_c2",
+  "seed": 42,
+  "mode": "flat",
+  "model_type": "vesuvius_unet_3d_stem_2d",
+  "in_channels": 2,
+  "model_config": {
+    "autoconfigure": true,
+    "stem_channels": 16,
+    "stem_pool_mode": "default",
+    "z_projection_mode": "none"
+  },
+  "targets": {
+    "ink": {
+      "out_channels": 1,
+      "activation": "none",
+      "z_projection_mode": "none"
+    }
+  },
+  "image_normalization": {
+    "mode": "eb_dual"
+  },
+  "augmentation_preset": "coscientist_sync",
+  "augmentation_rotation_axes": [0],
+  "loss": {
+    "terms": [
+      {
+        "name": "AMbLSHardNegAndDiceLoss",
+        "metric_name": "ambls_hn",
+        "weight": 1.0,
+        "weight_ce": 1.0,
+        "weight_dice": 0.25,
+        "eps_pos": 0.05,
+        "eps_neg": 0.0,
+        "m_neg": 2.0,
+        "lam_hn": 0.5,
+        "m_cap": 5.0,
+        "lam_cap": 0.05,
+        "halo_radius": 2
+      }
+    ]
+  },
+  "patch_size": [17, 128, 128],
+  "patch_overlap": 0.5,
+  "patch_min_labeled_coverage": 0.02,
+  "batch_size": 16,
+  "num_iterations": 3000,
+  "learning_rate": 0.01,
+  "warmup_steps": 300,
+  "grad_clip": 1.0,
+  "mixed_precision": "fp16",
+  "dataloader_workers": 2,
+  "pin_memory": true,
+  "val_every": 500,
+  "val_steps": 25,
+  "val_preview_batches": 1,
+  "save_every": 1500,
+  "best_checkpoint_metric": "val_balanced_accuracy",
+  "verify_finite_gradients_steps": 100,
+  "max_amp_overflow_events": 4,
+  "sampling_strategy": "scroll_segment_balanced",
+  "datasets": [
+    {
+      "segments_path": "/content/ink-dataset-iso8um/phercparis4",
+      "segments": ["w00_20231016151002"],
+      "surface_volume_paths": {
+        "w00_20231016151002": "/content/ink-dataset-iso8um/phercparis4/w00_20231016151002/w00_20231016151002.zarr"
+      },
+      "volume_scale": 0,
+      "split": "train",
+      "sampling_scroll": "phercparis4"
+    },
+    {
+      "segments_path": "/content/ink-dataset-iso8um/0139",
+      "segments": ["w016_2025010815", "w029_202601261946"],
+      "surface_volume_paths": {
+        "w016_2025010815": "/content/ink-dataset-iso8um/0139/w016_2025010815/w016_2025010815.zarr",
+        "w029_202601261946": "/content/ink-dataset-iso8um/0139/w029_202601261946/w029_202601261946.zarr"
+      },
+      "volume_scale": 2,
+      "split": "train",
+      "sampling_scroll": "0139"
+    },
+    {
+      "segments_path": "/content/ink-dataset-iso8um/814",
+      "segments": ["814_46527_2um_try2"],
+      "surface_volume_paths": {
+        "814_46527_2um_try2": "/content/ink-dataset-iso8um/814/814_46527_2um_try2/814_46527_2um_try2.zarr"
+      },
+      "volume_scale": 2,
+      "split": "validation",
+      "sampling_scroll": "814"
+    }
+  ]
+}

@@ -1,0 +1,1408 @@
+From 0ddf0ae9e30d3c46492fc26d595c1b86013b7626 Mon Sep 17 00:00:00 2001
+From: Aaron Thomas Carpenter <atcarpen@gmail.com>
+Date: Sun, 13 Dec 2026 12:32:21 -0500
+Subject: [PATCH] feat(ink_detection): integrate Co-Scientist EB-Dual,
+ SurfaceLock-Attn-Z, and AMbLS-HN stack
+
+---
+ vesuvius/src/vesuvius/ink_detection/config.py |  52 +-
+ .../vesuvius/ink_detection/coscientist_ops.py | 493 ++++++++++++++++++
+ .../ink_detection/data/augmentations.py       |  14 +
+ .../vesuvius/ink_detection/data/dataset.py    |  35 +-
+ .../ink_detection/data/normalization.py       | 120 ++++-
+ .../vesuvius/ink_detection/inference/infer.py |  38 +-
+ .../ink_detection/models/hybrid_3d2d.py       |  83 ++-
+ .../vesuvius/ink_detection/models/model.py    |   3 +
+ .../vesuvius/ink_detection/training/losses.py | 124 ++++-
+ .../ink_detection/test_config_foundation.py   |  84 +++
+ 10 files changed, 999 insertions(+), 47 deletions(-)
+ create mode 100644 vesuvius/src/vesuvius/ink_detection/coscientist_ops.py
+
+diff --git a/vesuvius/src/vesuvius/ink_detection/config.py b/vesuvius/src/vesuvius/ink_detection/config.py
+index fc7b29e4b..a5025f2af 100644
+--- a/vesuvius/src/vesuvius/ink_detection/config.py
++++ b/vesuvius/src/vesuvius/ink_detection/config.py
+@@ -287,6 +287,8 @@ class NormalizationConfig:
+             "percentile_min_max": "percentile_minmax",
+             "clipped_minmax": "percentile_minmax",
+             "clipped_min_max": "percentile_minmax",
++            "scroll_anchored_robust": "scroll_anchored",
++            "eb_dual_c2": "eb_dual",
+             "identity": "none",
+         }
+         if value is None:
+@@ -308,6 +310,12 @@ class NormalizationConfig:
+             "minmax",
+             "percentile_minmax",
+             "clip_zscore",
++            "scroll_anchored",
++            "eb_dual",
++            "eb_phys3",
++            "vm_eb_nc",
++            "vm_eb_plane",
++            "eb_pmln",
+             "divide",
+             "none",
+         }
+@@ -471,14 +479,14 @@ class PatchFindingConfig:
+ 
+ @dataclass(frozen=True)
+ class AugmentationConfig:
+-    preset: Literal["default", "spatial_only", "spatial_intensity_no_clip", "none"] = "default"
++    preset: Literal["default", "spatial_only", "spatial_intensity_no_clip", "coscientist_sync", "none"] = "default"
+     rotation_axes: tuple[int, ...] | None = None
+     disabled: bool = False
+ 
+     @classmethod
+     def from_mapping(cls, authored: Mapping[str, Any]) -> "AugmentationConfig":
+         preset = str(authored.get("augmentation_preset", "default")).strip().lower()
+-        allowed = {"default", "spatial_only", "spatial_intensity_no_clip", "none"}
++        allowed = {"default", "spatial_only", "spatial_intensity_no_clip", "coscientist_sync", "none"}
+         if preset not in allowed:
+             raise ValueError(
+                 f"augmentation_preset must be one of {sorted(allowed)!r}, got {preset!r}"
+@@ -868,6 +876,7 @@ class InkModelConfig:
+     spacing: tuple[float, float, float]
+     stem_channels: int
+     input_pad_depth_to: int | None
++    stem_pool_mode: str = "default"
+ 
+     def model_settings_mapping(self) -> dict[str, Any]:
+         """Return independent model settings for NetworkFromConfig."""
+@@ -970,6 +979,12 @@ class InkModelConfig:
+             raise ValueError(
+                 f"model_config.stem_channels must be positive, got {stem_channels!r}"
+             )
++        stem_pool_mode = str(raw_model_config.get("stem_pool_mode", "default")).strip().lower()
++        if stem_pool_mode not in {"default", "surface_lock_attn"}:
++            raise ValueError(
++                f"model_config.stem_pool_mode must be 'default' or 'surface_lock_attn', "
++                f"got {stem_pool_mode!r}"
++            )
+         return cls(
+             model_type=model_type,
+             crop_size=crop_size,
+@@ -990,6 +1005,7 @@ class InkModelConfig:
+             spacing=spacing,
+             stem_channels=stem_channels,
+             input_pad_depth_to=input_pad_depth_to,
++            stem_pool_mode=stem_pool_mode,
+         )
+ 
+ 
+@@ -997,7 +1013,7 @@ class InkModelConfig:
+ class LossTermConfig:
+     """One weighted loss term in authored evaluation order."""
+ 
+-    name: Literal["LabelSmoothedDCAndBCELoss"]
++    name: Literal["LabelSmoothedDCAndBCELoss", "AMbLSHardNegAndDiceLoss"]
+     metric_name: str
+     weight: float
+     weight_dice: float
+@@ -1005,6 +1021,13 @@ class LossTermConfig:
+     dice_label_smoothing: float
+     bce_label_smoothing: float
+     bce_kwargs: Mapping[str, Any]
++    eps_pos: float = 0.05
++    eps_neg: float = 0.0
++    m_neg: float = 2.0
++    lam_hn: float = 0.5
++    m_cap: float = 5.0
++    lam_cap: float = 0.05
++    halo_radius: int = 2
+ 
+ 
+ @dataclass(frozen=True)
+@@ -1022,7 +1045,7 @@ class LossConfig:
+         if raw_terms is None:
+             term_values: list[Mapping[str, Any]] = [
+                 {
+-                    "name": "LabelSmoothedDCAndBCELoss",
++                    "name": str(raw_loss.get("name", "LabelSmoothedDCAndBCELoss")),
+                     "metric_name": "base",
+                     "weight": 1.0,
+                     "weight_dice": float(raw_loss.get("dice_weight", 0.25)),
+@@ -1039,6 +1062,13 @@ class LossConfig:
+                             authored.get("bce_label_smoothing", 0.0),
+                         )
+                     ),
++                    "eps_pos": float(raw_loss.get("eps_pos", 0.05)),
++                    "eps_neg": float(raw_loss.get("eps_neg", 0.0)),
++                    "m_neg": float(raw_loss.get("m_neg", 2.0)),
++                    "lam_hn": float(raw_loss.get("lam_hn", 0.5)),
++                    "m_cap": float(raw_loss.get("m_cap", 5.0)),
++                    "lam_cap": float(raw_loss.get("lam_cap", 0.05)),
++                    "halo_radius": int(raw_loss.get("halo_radius", 2)),
+                 }
+             ]
+         else:
+@@ -1050,6 +1080,7 @@ class LossConfig:
+                     raise TypeError(f"loss.terms[{index}] must be an object")
+                 term_values.append(value)
+ 
++        supported_losses = {"LabelSmoothedDCAndBCELoss", "AMbLSHardNegAndDiceLoss"}
+         terms = []
+         for index, value in enumerate(term_values):
+             if "name" not in value or not value["name"]:
+@@ -1061,10 +1092,10 @@ class LossConfig:
+                 raise ValueError(
+                     "Unsupported loss term 'BettiMatchingLoss': Betti matching"
+                 )
+-            if name != "LabelSmoothedDCAndBCELoss":
++            if name not in supported_losses:
+                 raise ValueError(
+                     f"Unsupported loss term {name!r}; supported: "
+-                    "LabelSmoothedDCAndBCELoss"
++                    "LabelSmoothedDCAndBCELoss, AMbLSHardNegAndDiceLoss"
+                 )
+             weight = float(value.get("weight", 1.0))
+             if weight == 0.0:
+@@ -1074,7 +1105,7 @@ class LossConfig:
+                 raise TypeError(f"loss.terms[{index}].bce_kwargs must be an object")
+             terms.append(
+                 LossTermConfig(
+-                    name="LabelSmoothedDCAndBCELoss",
++                    name=name,  # type: ignore[arg-type]
+                     metric_name=str(value.get("metric_name") or name),
+                     weight=weight,
+                     weight_dice=float(
+@@ -1101,6 +1132,13 @@ class LossConfig:
+                             for key, item in bce_kwargs.items()
+                         }
+                     ),
++                    eps_pos=float(value.get("eps_pos", 0.05)),
++                    eps_neg=float(value.get("eps_neg", 0.0)),
++                    m_neg=float(value.get("m_neg", 2.0)),
++                    lam_hn=float(value.get("lam_hn", 0.5)),
++                    m_cap=float(value.get("m_cap", 5.0)),
++                    lam_cap=float(value.get("lam_cap", 0.05)),
++                    halo_radius=int(value.get("halo_radius", 2)),
+                 )
+             )
+         if not terms:
+diff --git a/vesuvius/src/vesuvius/ink_detection/coscientist_ops.py b/vesuvius/src/vesuvius/ink_detection/coscientist_ops.py
+new file mode 100644
+index 000000000..055b35738
+--- /dev/null
++++ b/vesuvius/src/vesuvius/ink_detection/coscientist_ops.py
+@@ -0,0 +1,493 @@
++"""Physics-grounded radiometric detrending, SurfaceLock-Attn-Z pooling, and AMbLS-HN loss.
++
++Ported from Google Labs Co-Scientist (Science Workbench project
++d2fb30cf-542c-4a9b-87b7-5895fd3efbf9) with ScrollPrize/villa hardening:
++  - `ScrollAnchorStats.air_threshold_otsu` alias for evaluator compatibility
++  - `_skip_weight_init = True` on `SurfaceLockAttnZPool.depth_ctx` and `attn_w`
++    so `train.py`'s `InitWeights_He` pass preserves zero/small residual init
++  - float32 softmax arithmetic inside `SurfaceLockAttnZPool.forward` for fp16 autocast stability
++"""
++
++from __future__ import annotations
++
++from dataclasses import dataclass
++import math
++from typing import Literal, Optional, Tuple
++
++import numpy as np
++import torch
++import torch.nn as nn
++import torch.nn.functional as F
++
++
++@dataclass(frozen=True)
++class ScrollAnchorStats:
++    """Whole-segment / scroll-level robust radiometric anchors."""
++
++    tau_otsu: float
++    mu_global: float
++    sigma_global: float
++    voxel_size_um: float
++    sat_hi: float = 254.0
++    sat_lo: float = 1.0
++
++    @property
++    def air_threshold_otsu(self) -> float:
++        return self.tau_otsu
++
++
++def compute_scroll_anchors(
++    sample_voxels_u8: np.ndarray,
++    voxel_size_um: float = 7.91,
++    sat_hi: float = 254.0,
++    sat_lo: float = 1.0,
++    sigma_floor: float = 2.0,
++) -> ScrollAnchorStats:
++    """Compute scroll-level Otsu air threshold and robust papyrus (median, MAD)."""
++    x = np.asarray(sample_voxels_u8, dtype=np.uint8).ravel()
++    hist = np.bincount(x, minlength=256).astype(np.float64)
++    total = hist.sum()
++    if total == 0:
++        return ScrollAnchorStats(64.0, 128.0, 16.0, voxel_size_um, sat_hi, sat_lo)
++
++    p = hist / total
++    bins = np.arange(256, dtype=np.float64)
++    w0 = np.cumsum(p)
++    w1 = 1.0 - w0
++    cum_mean = np.cumsum(p * bins)
++    m_tot = cum_mean[-1]
++    m0 = cum_mean / np.maximum(w0, 1e-12)
++    m1 = (m_tot - cum_mean) / np.maximum(w1, 1e-12)
++    between_var = w0 * w1 * (m0 - m1) ** 2
++    tau_otsu = float(np.argmax(between_var))
++
++    valid = x[(x > max(tau_otsu, sat_lo)) & (x < sat_hi)].astype(np.float32)
++    if valid.size < 64:
++        mu_g, sig_g = 128.0, 16.0
++    else:
++        mu_g = float(np.median(valid))
++        mad_g = float(np.median(np.abs(valid - mu_g)))
++        sig_g = max(1.4826 * mad_g, sigma_floor)
++
++    return ScrollAnchorStats(
++        tau_otsu=tau_otsu,
++        mu_global=mu_g,
++        sigma_global=sig_g,
++        voxel_size_um=voxel_size_um,
++        sat_hi=sat_hi,
++        sat_lo=sat_lo,
++    )
++
++
++def _make_gaussian_1d(
++    sigma: float,
++    order: int = 0,
++    truncate: float = 3.0,
++    device=None,
++    dtype=torch.float32,
++) -> torch.Tensor:
++    if sigma <= 1e-4:
++        return torch.tensor([1.0], device=device, dtype=dtype)
++    radius = max(1, int(math.ceil(truncate * sigma)))
++    x = torch.arange(-radius, radius + 1, device=device, dtype=dtype)
++    g = torch.exp(-0.5 * (x / sigma) ** 2)
++    g = g / g.sum()
++    if order == 0:
++        return g
++    if order == 1:
++        return -(x / (sigma**2)) * g
++    if order == 2:
++        k = ((x**2 - sigma**2) / (sigma**4)) * g
++        return k - k.mean()
++    raise ValueError(f"Unsupported derivative order: {order}")
++
++
++def _separable_blur_2d(x: torch.Tensor, sigma: float) -> torch.Tensor:
++    if sigma <= 1e-4:
++        return x
++    k1d = _make_gaussian_1d(sigma, order=0, device=x.device, dtype=x.dtype)
++    r = k1d.numel() // 2
++    c = x.shape[1]
++    kx = k1d.view(1, 1, 1, -1).expand(c, 1, 1, -1)
++    ky = k1d.view(1, 1, -1, 1).expand(c, 1, -1, 1)
++    x = F.pad(x, (r, r, 0, 0), mode="replicate")
++    x = F.conv2d(x, kx, groups=c)
++    x = F.pad(x, (0, 0, r, r), mode="replicate")
++    x = F.conv2d(x, ky, groups=c)
++    return x
++
++
++class PhysicsRadiometricNormalizer(nn.Module):
++    """O(N) PyTorch radiometric detrending & physics feature operator."""
++
++    def __init__(
++        self,
++        mode: Literal["eb_dual", "eb_phys3", "vm_eb_nc", "vm_eb_plane", "eb_pmln"] = "eb_dual",
++        sigma_bg_px: float = 32.0,
++        alpha_mu: float = 0.05,
++        alpha_sig: float = 0.20,
++        erode_radius: int = 1,
++        floor_margin_sig: float = 0.5,
++        winsor_sig: float = 3.5,
++        scale_bounds: Tuple[float, float] = (0.45, 2.0),
++        clip_val: float = 4.0,
++        dz2_sigma_z: float = 1.1,
++        dz2_sigma_xy: float = 0.7,
++    ) -> None:
++        super().__init__()
++        self.mode = mode
++        self.sigma_bg_px = float(sigma_bg_px)
++        self.alpha_mu = float(alpha_mu)
++        self.alpha_sig = float(alpha_sig)
++        self.erode_radius = int(erode_radius)
++        self.floor_margin_sig = float(floor_margin_sig)
++        self.winsor_sig = float(winsor_sig)
++        self.scale_lo, self.scale_hi = scale_bounds
++        self.clip_val = float(clip_val)
++        self.dz2_sigma_z = float(dz2_sigma_z)
++        self.dz2_sigma_xy = float(dz2_sigma_xy)
++
++    @property
++    def out_channels(self) -> int:
++        if self.mode == "eb_dual":
++            return 2
++        if self.mode == "eb_phys3":
++            return 3
++        return 1
++
++    def _papyrus_stat_mask(
++        self,
++        x: torch.Tensor,
++        tau_otsu: torch.Tensor,
++        sig_g: torch.Tensor,
++        sat_hi: float = 254.0,
++    ) -> Tuple[torch.Tensor, torch.Tensor]:
++        tau_safe = tau_otsu + self.floor_margin_sig * sig_g
++        m_raw = (x > tau_safe) & (x < sat_hi)
++        if self.erode_radius > 0:
++            m_2d = (m_raw.float().mean(dim=1, keepdim=True) > 0.7).float()
++            k = 2 * self.erode_radius + 1
++            m_eroded = 1.0 - F.max_pool2d(
++                1.0 - m_2d, kernel_size=k, stride=1, padding=self.erode_radius
++            )
++            m_stat = m_raw.float() * m_eroded
++        else:
++            m_stat = m_raw.float()
++        temp = torch.clamp(0.25 * sig_g, min=1.0)
++        w_gate = torch.sigmoid((x - tau_otsu) / temp)
++        return m_stat, w_gate
++
++    def _compute_vm_eb_nc(
++        self,
++        x: torch.Tensor,
++        m_stat: torch.Tensor,
++        w_gate: torch.Tensor,
++        mu_g: torch.Tensor,
++        sig_g: torch.Tensor,
++    ) -> torch.Tensor:
++        w_2d = m_stat.mean(dim=1, keepdim=True)
++        wi_2d = (x * m_stat).mean(dim=1, keepdim=True)
++        gw = _separable_blur_2d(w_2d, self.sigma_bg_px)
++        gwi = _separable_blur_2d(wi_2d, self.sigma_bg_px)
++        mu_g_2d = mu_g[:, 0:1, :, :]
++        sig_g_2d = sig_g[:, 0:1, :, :]
++
++        mu_loc = (gwi + self.alpha_mu * mu_g_2d) / (gw + self.alpha_mu)
++        res = x - mu_loc
++        w_bound = self.winsor_sig * sig_g
++        res_w = torch.clamp(res, -w_bound, w_bound)
++        wres2_2d = ((res_w**2) * m_stat).mean(dim=1, keepdim=True)
++        gwres2 = _separable_blur_2d(wres2_2d, self.sigma_bg_px)
++        var_loc = (gwres2 + self.alpha_sig * (sig_g_2d**2)) / (gw + self.alpha_sig)
++        sig_loc = torch.sqrt(torch.clamp(var_loc, min=1e-6))
++        sig_loc = torch.clamp(sig_loc, self.scale_lo * sig_g_2d, self.scale_hi * sig_g_2d)
++        return w_gate * torch.clamp(res / sig_loc, -self.clip_val, self.clip_val)
++
++    def _compute_vm_eb_plane(
++        self,
++        x: torch.Tensor,
++        m_stat: torch.Tensor,
++        w_gate: torch.Tensor,
++        mu_g: torch.Tensor,
++        sig_g: torch.Tensor,
++        lam_0: float = 0.05,
++        lam_slope: float = 0.15,
++    ) -> torch.Tensor:
++        b, d, h, w = x.shape
++        hw = float(h * w)
++        w_2d = m_stat.mean(dim=1)
++        res_w = ((x - mu_g) * m_stat).mean(dim=1)
++
++        yn = torch.linspace(-1.0, 1.0, h, device=x.device, dtype=x.dtype).view(1, h, 1)
++        xn = torch.linspace(-1.0, 1.0, w, device=x.device, dtype=x.dtype).view(1, 1, w)
++
++        s1 = w_2d.sum(dim=(1, 2))
++        sx = (w_2d * xn).sum(dim=(1, 2))
++        sy = (w_2d * yn).sum(dim=(1, 2))
++        sxx = (w_2d * xn * xn).sum(dim=(1, 2))
++        syy = (w_2d * yn * yn).sum(dim=(1, 2))
++        sxy = (w_2d * xn * yn).sum(dim=(1, 2))
++
++        mat = torch.zeros((b, 3, 3), device=x.device, dtype=torch.float64)
++        mat[:, 0, 0] = s1 + lam_0 * hw
++        mat[:, 0, 1] = sx
++        mat[:, 0, 2] = sy
++        mat[:, 1, 0] = sx
++        mat[:, 1, 1] = sxx + lam_slope * hw
++        mat[:, 1, 2] = sxy
++        mat[:, 2, 0] = sy
++        mat[:, 2, 1] = sxy
++        mat[:, 2, 2] = syy + lam_slope * hw
++
++        rhs = torch.stack(
++            [
++                res_w.sum(dim=(1, 2)),
++                (res_w * xn).sum(dim=(1, 2)),
++                (res_w * yn).sum(dim=(1, 2)),
++            ],
++            dim=-1,
++        ).to(torch.float64)
++
++        theta = torch.linalg.solve(mat, rhs.unsqueeze(-1)).squeeze(-1).to(x.dtype)
++        bg_2d = mu_g[:, 0] + theta[:, 0:1, None] + theta[:, 1:2, None] * xn + theta[:, 2:3, None] * yn
++        res = x - bg_2d.unsqueeze(1)
++
++        res_w_clip = torch.clamp(res, -self.winsor_sig * sig_g, self.winsor_sig * sig_g)
++        n_pap = m_stat.sum(dim=(1, 2, 3), keepdim=True)
++        n_total = float(d * h * w)
++        var_loc = (res_w_clip**2 * m_stat).sum(dim=(1, 2, 3), keepdim=True) / torch.clamp(
++            n_pap, min=1.0
++        )
++        var_loc = torch.clamp(var_loc, (self.scale_lo * sig_g) ** 2, (self.scale_hi * sig_g) ** 2)
++        w_sig = n_pap / (n_pap + self.alpha_sig * n_total)
++        sig_eb = torch.sqrt(w_sig * var_loc + (1.0 - w_sig) * (sig_g**2))
++        return w_gate * torch.clamp(res / sig_eb, -self.clip_val, self.clip_val)
++
++    def _compute_eb_pmln(
++        self,
++        x: torch.Tensor,
++        m_stat: torch.Tensor,
++        mu_g: torch.Tensor,
++        sig_g: torch.Tensor,
++    ) -> torch.Tensor:
++        _, d, h, w = x.shape
++        n_total = float(d * h * w)
++        n_pap = m_stat.sum(dim=(1, 2, 3), keepdim=True)
++        mu_loc = (x * m_stat).sum(dim=(1, 2, 3), keepdim=True) / torch.clamp(n_pap, min=1.0)
++        w_mu = n_pap / (n_pap + self.alpha_mu * n_total)
++        mu_eb = w_mu * mu_loc + (1.0 - w_mu) * mu_g
++
++        res = torch.clamp(x - mu_eb, -self.winsor_sig * sig_g, self.winsor_sig * sig_g)
++        var_loc = ((res**2) * m_stat).sum(dim=(1, 2, 3), keepdim=True) / torch.clamp(n_pap, min=1.0)
++        var_loc = torch.clamp(var_loc, (self.scale_lo * sig_g) ** 2, (self.scale_hi * sig_g) ** 2)
++        w_sig = n_pap / (n_pap + self.alpha_sig * n_total)
++        sig_eb = torch.sqrt(w_sig * var_loc + (1.0 - w_sig) * (sig_g**2))
++        return torch.clamp((x - mu_eb) / sig_eb, -self.clip_val, self.clip_val)
++
++    def _compute_paganin_dz2(self, x_det: torch.Tensor, w_gate: torch.Tensor) -> torch.Tensor:
++        b, d, h, w = x_det.shape
++        x_s = _separable_blur_2d(x_det, self.dz2_sigma_xy)
++        kz = -_make_gaussian_1d(self.dz2_sigma_z, order=2, device=x_det.device, dtype=x_det.dtype)
++        rz = kz.numel() // 2
++        xt = x_s.permute(0, 2, 3, 1).reshape(b * h * w, 1, d)
++        xt = F.pad(xt, (rz, rz), mode="replicate")
++        dz2 = F.conv1d(xt, kz.view(1, 1, -1))
++        dz2 = dz2.view(b, h, w, d).permute(0, 3, 1, 2)
++        dz2 = dz2 * (self.dz2_sigma_z**2 * 2.5)
++        return torch.clamp(w_gate * dz2, -self.clip_val, self.clip_val)
++
++    def forward(
++        self,
++        image_u8: torch.Tensor,
++        tau_otsu: torch.Tensor | float,
++        mu_global: torch.Tensor | float,
++        sigma_global: torch.Tensor | float,
++        sat_hi: float = 254.0,
++    ) -> torch.Tensor:
++        if image_u8.ndim == 3:
++            image_u8 = image_u8.unsqueeze(0)
++        x = image_u8.to(dtype=torch.float32)
++        b = x.shape[0]
++
++        def _as_b111(val) -> torch.Tensor:
++            if isinstance(val, torch.Tensor):
++                t = val.to(device=x.device, dtype=torch.float32)
++                return t.view(b, 1, 1, 1) if t.numel() == b else t.view(1, 1, 1, 1).expand(b, 1, 1, 1)
++            return torch.full((b, 1, 1, 1), float(val), device=x.device, dtype=torch.float32)
++
++        tau = _as_b111(tau_otsu)
++        mu_g = _as_b111(mu_global)
++        sig_g = torch.clamp(_as_b111(sigma_global), min=1.0)
++
++        m_stat, w_gate = self._papyrus_stat_mask(x, tau, sig_g, sat_hi=sat_hi)
++
++        if self.mode == "eb_pmln":
++            return self._compute_eb_pmln(x, m_stat, mu_g, sig_g).unsqueeze(1)
++        if self.mode == "vm_eb_plane":
++            return self._compute_vm_eb_plane(x, m_stat, w_gate, mu_g, sig_g).unsqueeze(1)
++
++        x_det = self._compute_vm_eb_nc(x, m_stat, w_gate, mu_g, sig_g)
++        if self.mode == "vm_eb_nc":
++            return x_det.unsqueeze(1)
++
++        x_glob = torch.clamp((x - mu_g) / sig_g, -self.clip_val, self.clip_val)
++        if self.mode == "eb_dual":
++            return torch.stack([x_glob, x_det], dim=1)
++
++        if self.mode == "eb_phys3":
++            x_dz2 = self._compute_paganin_dz2(x_det, w_gate)
++            return torch.stack([x_glob, x_det, x_dz2], dim=1)
++
++        raise ValueError(f"Unknown mode: {self.mode}")
++
++
++class SurfaceLockAttnZPool(nn.Module):
++    """Shared-depth gated attention Z-pooler with 5x5 lateral smoothing, Gaussian prior, and null sink."""
++
++    def __init__(
++        self,
++        channels: int,
++        hidden_ratio: int = 4,
++        prior_sigma_vox: float = 4.5,
++        lateral_smooth_k: int = 5,
++        use_null_sink: bool = True,
++        return_depth_map: bool = False,
++    ) -> None:
++        super().__init__()
++        h_dim = max(16, int(channels) // int(hidden_ratio))
++        self.prior_sigma_vox = float(prior_sigma_vox)
++        self.lateral_smooth_k = int(lateral_smooth_k)
++        self.use_null_sink = bool(use_null_sink)
++        self.return_depth_map = bool(return_depth_map)
++
++        self.depth_ctx = nn.Conv3d(
++            channels, channels, kernel_size=(3, 1, 1), padding=(1, 0, 0), groups=channels, bias=False
++        )
++        nn.init.zeros_(self.depth_ctx.weight)
++        self.depth_ctx._skip_weight_init = True
++
++        self.attn_v = nn.Conv3d(channels, h_dim, kernel_size=(3, 1, 1), padding=(1, 0, 0))
++        self.attn_u = nn.Conv3d(channels, h_dim, kernel_size=(3, 1, 1), padding=(1, 0, 0))
++        self.attn_w = nn.Conv3d(h_dim, 1, kernel_size=1, bias=True)
++        nn.init.normal_(self.attn_w.weight, mean=0.0, std=0.02)
++        nn.init.zeros_(self.attn_w.bias)
++        self.attn_w._skip_weight_init = True
++
++        self.log_temp = nn.Parameter(torch.zeros(1))
++        if self.use_null_sink:
++            self.null_logit = nn.Parameter(torch.tensor(-2.0))
++        else:
++            self.register_parameter("null_logit", None)
++
++    def forward(self, feat_3d: torch.Tensor):
++        b, _, d, h, w = feat_3d.shape
++        enriched = feat_3d + self.depth_ctx(feat_3d)
++
++        gate = torch.tanh(self.attn_v(enriched)) * torch.sigmoid(self.attn_u(enriched))
++        logits = self.attn_w(gate).squeeze(1).float() * torch.exp(self.log_temp.float()).clamp(
++            0.25, 4.0
++        )
++
++        if self.lateral_smooth_k > 1:
++            pad = self.lateral_smooth_k // 2
++            logits = F.avg_pool2d(
++                logits,
++                kernel_size=self.lateral_smooth_k,
++                stride=1,
++                padding=pad,
++                count_include_pad=False,
++            )
++
++        z_coords = torch.arange(d, device=feat_3d.device, dtype=torch.float32)
++        z_center = 0.5 * (d - 1)
++        prior = -0.5 * ((z_coords - z_center) / self.prior_sigma_vox) ** 2
++        logits = logits + prior.view(1, d, 1, 1)
++
++        if self.use_null_sink:
++            null_pad = self.null_logit.float().view(1, 1, 1, 1).expand(b, 1, h, w)
++            logits_aug = torch.cat([logits, null_pad], dim=1)
++            weights_aug = F.softmax(logits_aug, dim=1)
++            weights = weights_aug[:, :d, :, :]
++        else:
++            weights = F.softmax(logits, dim=1)
++
++        pooled = torch.sum(enriched * weights.to(dtype=enriched.dtype).unsqueeze(1), dim=2)
++        if self.return_depth_map:
++            denom = torch.clamp(weights.sum(dim=1, keepdim=True), min=1e-6)
++            z_hat = torch.sum(weights * z_coords.view(1, d, 1, 1), dim=1, keepdim=True) / denom
++            return pooled, z_hat
++        return pooled
++
++
++class LogSumExpZPool(nn.Module):
++    """Lightweight 1-parameter-per-channel LogSumExp depth pooler."""
++
++    def __init__(self, channels: int, init_tau: float = 1.5) -> None:
++        super().__init__()
++        self.log_tau = nn.Parameter(torch.full((1, channels, 1, 1, 1), math.log(init_tau)))
++
++    def forward(self, feat_3d: torch.Tensor) -> torch.Tensor:
++        d = feat_3d.shape[2]
++        tau = torch.exp(self.log_tau.float()).clamp(0.1, 10.0)
++        scaled = tau * feat_3d.float()
++        lse = (torch.logsumexp(scaled, dim=2) - math.log(d)) / tau.squeeze(2)
++        return lse.to(dtype=feat_3d.dtype)
++
++
++class AMbLSHardNegLoss(nn.Module):
++    """Calibrated Asymmetric Margin-Based Label Smoothing + Hard-Negative Margin Barrier."""
++
++    def __init__(
++        self,
++        eps_pos: float = 0.05,
++        eps_neg: float = 0.0,
++        m_neg: float = 2.0,
++        lam_hn: float = 0.5,
++        hn_boost: float = 2.0,
++        m_cap: float = 5.0,
++        lam_cap: float = 0.05,
++        pos_weight: Optional[float] = None,
++    ) -> None:
++        super().__init__()
++        self.eps_pos = float(eps_pos)
++        self.eps_neg = float(eps_neg)
++        self.m_neg = float(m_neg)
++        self.lam_hn = float(lam_hn)
++        self.hn_boost = float(hn_boost)
++        self.m_cap = float(m_cap)
++        self.lam_cap = float(lam_cap)
++        self.pos_weight = pos_weight
++
++    def forward(
++        self,
++        logits: torch.Tensor,
++        targets: torch.Tensor,
++        valid_mask: Optional[torch.Tensor] = None,
++        hard_neg_mask: Optional[torch.Tensor] = None,
++        boundary_halo_mask: Optional[torch.Tensor] = None,
++    ) -> torch.Tensor:
++        y = targets.to(dtype=logits.dtype)
++        y_asym = y * (1.0 - self.eps_pos) + (1.0 - y) * self.eps_neg
++
++        pw = (
++            None
++            if self.pos_weight is None
++            else torch.tensor(self.pos_weight, device=logits.device, dtype=logits.dtype)
++        )
++        bce = F.binary_cross_entropy_with_logits(logits, y_asym, pos_weight=pw, reduction="none")
++
++        neg = 1.0 - y
++        if boundary_halo_mask is not None:
++            neg = neg * (1.0 - boundary_halo_mask.to(dtype=logits.dtype))
++        w_hn = neg
++        if hard_neg_mask is not None:
++            w_hn = w_hn * (1.0 + (self.hn_boost - 1.0) * hard_neg_mask.to(dtype=logits.dtype))
++        hn_pen = w_hn * (F.relu(logits + self.m_neg) ** 2)
++
++        cap_pen = F.relu(torch.abs(logits) - self.m_cap)
++
++        total = bce + self.lam_hn * hn_pen + self.lam_cap * cap_pen
++        if valid_mask is not None:
++            vm = valid_mask.to(dtype=logits.dtype)
++            return (total * vm).sum() / torch.clamp(vm.sum(), min=1.0)
++        return total.mean()
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/augmentations.py b/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
+index daf38b6bf..ab0494f25 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
+@@ -56,6 +56,18 @@ def _no_clip_intensity() -> list:
+     ]
+ 
+ 
++def _coscientist_sync(patch_size, rotation_axes) -> tuple[list, list]:
++    """Channel-synchronized spatial + mild PSF blur + polarity-preserving intensity jitter."""
++    geometric = _spatial(patch_size, rotation_axes)
++    photometric = [
++        A.GaussianBlur(sigma=A.Uniform(0.1, 0.8), shared_axes=True, shared=True, p=0.35),
++        A.BrightnessMultiply(factor=A.Uniform(0.85, 1.15), shared=True, p=0.30),
++        A.BrightnessAdd(shift=A.Uniform(-0.15, 0.15), shared=True, p=0.30),
++        A.GaussianNoise(std=A.Uniform(0.005, 0.04), shared=True, shared_noise=True, p=0.30),
++    ]
++    return geometric, photometric
++
++
+ def _default(patch_size) -> tuple[list, list]:
+     """The default ink training transforms: those changing geometry, then the others."""
+     dimension = len(patch_size)
+@@ -127,6 +139,8 @@ def _preset(preset: str, patch_size, rotation_axes) -> tuple[list, list] | None:
+         return _spatial(patch_size, rotation_axes), []
+     if preset == "spatial_intensity_no_clip":
+         return _spatial(patch_size, rotation_axes), _no_clip_intensity()
++    if preset == "coscientist_sync":
++        return _coscientist_sync(patch_size, rotation_axes)
+     if preset == "default":
+         return _default(patch_size)
+     raise ValueError(f"unknown augmentation preset {preset!r}")
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/dataset.py b/vesuvius/src/vesuvius/ink_detection/data/dataset.py
+index 7ffcfba3c..0611eb8b8 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/dataset.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/dataset.py
+@@ -34,8 +34,11 @@ from vesuvius.ink_detection.data.geometry import (
+     select_flat_pixel_bands_via_stored_resolution,
+ )
+ from vesuvius.ink_detection.data.normalization import (
++    ANCHORED_NORMALIZATION_MODES,
+     exclude_validation_voxels,
++    normalization_num_channels,
+     normalize_image,
++    volume_anchors_from_source,
+ )
+ from vesuvius.ink_detection.data.patch_cache import (
+     load_patch_cache,
+@@ -596,10 +599,6 @@ class InkDataset(Dataset):
+                 image_mask = (image > self.input_mask_threshold).astype(
+                     np.float32
+                 )
+-        if image_valid_slices is not None:
+-            image[image_valid_slices] = normalize_image(
+-                image[image_valid_slices], self.config.normalization
+-            )
+         for name, value in (
+             ("image", image),
+             ("inklabels", labels),
+@@ -610,8 +609,34 @@ class InkDataset(Dataset):
+                     f"{name} crop shape {tuple(value.shape)} does not match "
+                     f"requested patch size {self.patch_size}"
+                 )
++        num_channels = normalization_num_channels(self.config.normalization)
++        anchors = None
++        if self.config.normalization.mode in ANCHORED_NORMALIZATION_MODES:
++            anchors = volume_anchors_from_source(
++                str(patch.image_volume),
++                None
++                if self.config.volume_auth_json is None
++                else str(self.config.volume_auth_json),
++            )
++        if num_channels == 1:
++            if image_valid_slices is not None:
++                image[image_valid_slices] = normalize_image(
++                    image[image_valid_slices],
++                    self.config.normalization,
++                    anchors=anchors,
++                )
++            image_tensor = torch.from_numpy(image).float().unsqueeze(0)
++        else:
++            image_cdhw = np.zeros((num_channels, *image.shape), dtype=np.float32)
++            if image_valid_slices is not None:
++                image_cdhw[(slice(None), *image_valid_slices)] = normalize_image(
++                    image[image_valid_slices],
++                    self.config.normalization,
++                    anchors=anchors,
++                )
++            image_tensor = torch.from_numpy(image_cdhw).float()
+         data = {
+-            "image": torch.from_numpy(image).float().unsqueeze(0),
++            "image": image_tensor,
+             "inklabels": torch.from_numpy(np.asarray(labels)).float().unsqueeze(0),
+             "supervision_mask": torch.from_numpy(np.asarray(supervision)).float().unsqueeze(0),
+         }
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/normalization.py b/vesuvius/src/vesuvius/ink_detection/data/normalization.py
+index 05b075bbc..b66914903 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/normalization.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/normalization.py
+@@ -2,11 +2,46 @@
+ 
+ from __future__ import annotations
+ 
++from functools import lru_cache
+ import numpy as np
++import torch
+ 
+ from vesuvius.ink_detection.config import NormalizationConfig
++from vesuvius.ink_detection.coscientist_ops import (
++    PhysicsRadiometricNormalizer,
++    ScrollAnchorStats,
++    compute_scroll_anchors,
++)
+ import vc_reader.transforms as A
+-from functools import lru_cache
++
++ANCHORED_NORMALIZATION_MODES = frozenset(
++    {
++        "scroll_anchored",
++        "eb_dual",
++        "eb_phys3",
++        "vm_eb_nc",
++        "vm_eb_plane",
++        "eb_pmln",
++    }
++)
++PHYSICS_NORMALIZATION_MODES = frozenset(
++    {
++        "eb_dual",
++        "eb_phys3",
++        "vm_eb_nc",
++        "vm_eb_plane",
++        "eb_pmln",
++    }
++)
++
++
++def normalization_num_channels(config: NormalizationConfig) -> int:
++    """Return the output channel count produced by `normalize_image`."""
++    if config.mode == "eb_dual":
++        return 2
++    if config.mode == "eb_phys3":
++        return 3
++    return 1
+ 
+ 
+ @lru_cache(maxsize=32)
+@@ -14,13 +49,92 @@ def _normalizer(mode, options):
+     return A.Normalize(mode, **dict(options))
+ 
+ 
++@lru_cache(maxsize=16)
++def _physics_normalizer(mode: str) -> PhysicsRadiometricNormalizer:
++    return PhysicsRadiometricNormalizer(mode=mode)  # type: ignore[arg-type]
++
++
++@lru_cache(maxsize=64)
++def volume_anchors_from_source(
++    volume_path: str,
++    auth_json_path: str | None = None,
++) -> ScrollAnchorStats | None:
++    """Read the coarsest available Zarr pyramid level once and cache physical scroll anchors."""
++    from vesuvius.ink_detection.volume_io import open_volume_root, select_volume_level
++
++    try:
++        root = open_volume_root(volume_path, auth_json_path)
++    except Exception:
++        return None
++
++    selected = None
++    for level in ("5", "4", "3", "2", "1", "0"):
++        try:
++            candidate = select_volume_level(root, level, source=volume_path)
++            if hasattr(candidate, "shape") and len(candidate.shape) == 3:
++                selected = candidate
++                break
++        except Exception:
++            continue
++    if selected is None:
++        return None
++
++    z_dim, y_dim, x_dim = (int(v) for v in selected.shape)
++    if z_dim <= 0 or y_dim <= 0 or x_dim <= 0:
++        return None
++    z_idx = sorted(set(int(v) for v in np.linspace(0, z_dim - 1, num=min(7, z_dim))))
++    y_step = max(1, y_dim // 512)
++    x_step = max(1, x_dim // 512)
++    slices = [np.asarray(selected[z, ::y_step, ::x_step]) for z in z_idx]
++    sample = np.stack(slices, axis=0)
++    if np.count_nonzero(sample > 0) < 64:
++        return None
++    sample_u8 = np.clip(sample, 0, 255).astype(np.uint8, copy=False)
++    return compute_scroll_anchors(sample_u8, voxel_size_um=7.91)
++
++
+ def normalize_image(
+-    image: np.ndarray, config: NormalizationConfig
++    image: np.ndarray,
++    config: NormalizationConfig,
++    *,
++    anchors: ScrollAnchorStats | None = None,
+ ) -> np.ndarray:
+-    """Normalize one crop as float32 using the selected mode."""
++    """Normalize one 3D (D, H, W) crop as float32; returns (D, H, W) or (C, D, H, W)."""
+     image_f32 = np.asarray(image).astype(np.float32, copy=False)
+     if image_f32.size == 0 or config.mode == "none":
+         return image_f32
++
++    if config.mode in ANCHORED_NORMALIZATION_MODES:
++        resolved = anchors
++        if resolved is None and np.count_nonzero(image_f32 > 0) >= 64:
++            resolved = compute_scroll_anchors(
++                np.clip(image_f32, 0.0, 255.0).astype(np.uint8),
++                voxel_size_um=7.91,
++            )
++        if resolved is None:
++            resolved = ScrollAnchorStats(64.0, 128.0, 16.0, 7.91)
++
++        if config.mode == "scroll_anchored":
++            scaled = (image_f32 - float(resolved.mu_global)) / max(
++                float(resolved.sigma_global), 1.0
++            )
++            return np.clip(scaled, -4.0, 4.0).astype(np.float32, copy=False)
++
++        normalizer = _physics_normalizer(config.mode)
++        with torch.no_grad():
++            inp = torch.from_numpy(np.ascontiguousarray(image_f32))
++            out = normalizer(
++                inp,
++                tau_otsu=float(resolved.tau_otsu),
++                mu_global=float(resolved.mu_global),
++                sigma_global=float(resolved.sigma_global),
++                sat_hi=float(resolved.sat_hi),
++            )
++            arr = out.squeeze(0).cpu().numpy().astype(np.float32, copy=False)
++        if normalizer.out_channels == 1:
++            return arr[0]
++        return arr
++
+     if config.mode == "divide":
+         mode, options = "fixed", dict(scale=float(config.divisor))
+     elif config.mode == "clip_zscore":
+diff --git a/vesuvius/src/vesuvius/ink_detection/inference/infer.py b/vesuvius/src/vesuvius/ink_detection/inference/infer.py
+index 30d7b8f6a..441aabae8 100644
+--- a/vesuvius/src/vesuvius/ink_detection/inference/infer.py
++++ b/vesuvius/src/vesuvius/ink_detection/inference/infer.py
+@@ -2,7 +2,11 @@
+ 
+ from __future__ import annotations
+ 
+-from vesuvius.ink_detection.data.normalization import normalize_image
++from vesuvius.ink_detection.data.normalization import (
++    ANCHORED_NORMALIZATION_MODES,
++    normalize_image,
++    volume_anchors_from_source,
++)
+ 
+ import argparse
+ import json
+@@ -105,6 +109,8 @@ def flat_preprocessing_from_config(config: NormalizationConfig) -> str:
+                 f"got {config.divisor!r}"
+             )
+         return "divide_255"
++    if config.mode in ANCHORED_NORMALIZATION_MODES:
++        return config.mode
+     raise ValueError(
+         "Flat inference does not support image_normalization mode "
+         f"{config.mode!r}"
+@@ -114,11 +120,19 @@ def flat_preprocessing_from_config(config: NormalizationConfig) -> str:
+ def normalize_flat_patch(
+     patch_ZYX: np.ndarray,
+     preprocessing: str,
++    *,
++    anchors=None,
+ ) -> np.ndarray:
+-    """Normalize one reader-processed ZYX patch by the legacy flat contract."""
++    """Normalize one reader-processed ZYX patch by the flat inference contract."""
+ 
+     if preprocessing == "tifxyz_robust":
+         return normalize_image(patch_ZYX, NormalizationConfig(mode="robust_mad"))
++    if preprocessing in ANCHORED_NORMALIZATION_MODES:
++        return normalize_image(
++            patch_ZYX,
++            NormalizationConfig(mode=preprocessing),
++            anchors=anchors,
++        )
+     if preprocessing == "divide_255":
+         normalized = np.ascontiguousarray(patch_ZYX, dtype=np.float32)
+         normalized *= 1.0 / 255.0
+@@ -597,12 +611,13 @@ class FlatPatchReader:
+         y1, x1 = y0 + out_h, x0 + out_w
+         source_y0, source_x0 = max(0, y0), max(0, x0)
+         source_y1, source_x1 = min(self.height, y1), min(self.width, x1)
+-        dtype = np.float32 if self.preprocessing == "tifxyz_robust" else np.uint8
++        float_modes = {"tifxyz_robust", *ANCHORED_NORMALIZATION_MODES}
++        dtype = np.float32 if self.preprocessing in float_modes else np.uint8
+         output = np.zeros((out_h, out_w, self.output_depth), dtype=dtype)
+         if source_y1 <= source_y0 or source_x1 <= source_x0:
+             return output
+         block = self._read_raw(source_y0, source_y1, source_x0, source_x1)
+-        if self.preprocessing == "tifxyz_robust":
++        if self.preprocessing in float_modes:
+             block = np.asarray(block, dtype=np.float32)
+         elif self.preprocessing == "divide_255":
+             block = np.asarray(block)
+@@ -638,6 +653,11 @@ class FlatBlockDataset(Dataset):
+         self.blocks = tuple(blocks)
+         self.patch_size = int(patch_size)
+         self.preprocessing = str(preprocessing)
++        self._anchors = None
++        if self.preprocessing in ANCHORED_NORMALIZATION_MODES:
++            src = getattr(reader, "source", None) or getattr(reader, "volume_path", None)
++            if src is not None:
++                self._anchors = volume_anchors_from_source(str(src))
+ 
+     def __len__(self) -> int:
+         return len(self.blocks)
+@@ -654,8 +674,14 @@ class FlatBlockDataset(Dataset):
+         # maps an all-zero patch to nonzero values.
+         nonempty = int(patch_HWZ.any())
+         patch_ZYX = np.moveaxis(patch_HWZ, -1, 0)
+-        patch_ZYX = normalize_flat_patch(patch_ZYX, self.preprocessing)
+-        image_CZYX = torch.from_numpy(patch_ZYX).unsqueeze(0)
++        norm = normalize_flat_patch(
++            patch_ZYX, self.preprocessing, anchors=self._anchors
++        )
++        image_CZYX = (
++            torch.from_numpy(norm)
++            if norm.ndim == 4
++            else torch.from_numpy(norm).unsqueeze(0)
++        )
+         metadata = torch.tensor(
+             [block.y0, block.x0, block.valid_h, block.valid_w, nonempty],
+             dtype=torch.int64,
+diff --git a/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py b/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py
+index 5eb6f44c8..b591fdec2 100644
+--- a/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py
++++ b/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py
+@@ -5,30 +5,66 @@ from __future__ import annotations
+ import torch
+ from torch import nn
+ 
++from vesuvius.ink_detection.coscientist_ops import SurfaceLockAttnZPool
++
+ 
+ class LocalDepthFusionStem(nn.Module):
+-    """Map one BCZYX image channel to attention-weighted sum and max features."""
++    """Map BCZYX image channels to depth-fused 2D features (default attn+max or SurfaceLock-Attn-Z)."""
+ 
+-    def __init__(self, *, channels: int = 16) -> None:
++    def __init__(
++        self,
++        *,
++        channels: int = 16,
++        in_channels: int = 1,
++        pool_mode: str = "default",
++    ) -> None:
+         super().__init__()
+         channels = int(channels)
++        in_channels = int(in_channels)
++        pool_mode = str(pool_mode).strip().lower()
+         if channels <= 0:
+             raise ValueError(f"channels must be positive, got {channels!r}")
++        if in_channels <= 0:
++            raise ValueError(f"in_channels must be positive, got {in_channels!r}")
++        if pool_mode not in {"default", "surface_lock_attn"}:
++            raise ValueError(
++                f"pool_mode must be 'default' or 'surface_lock_attn', got {pool_mode!r}"
++            )
+         self.channels = channels
+-        self.features = nn.Sequential(
+-            nn.Conv3d(1, channels, kernel_size=3, padding=1, bias=False),
+-            nn.InstanceNorm3d(channels, affine=True),
+-            nn.LeakyReLU(negative_slope=1e-2, inplace=True),
+-            nn.Conv3d(channels, channels, kernel_size=3, padding=1, bias=False),
+-            nn.InstanceNorm3d(channels, affine=True),
+-            nn.LeakyReLU(negative_slope=1e-2, inplace=True),
+-        )
+-        self.attention_logits = nn.Conv3d(channels, 1, kernel_size=1)
+-        nn.init.zeros_(self.attention_logits.weight)
+-        nn.init.zeros_(self.attention_logits.bias)
++        self.in_channels = in_channels
++        self.pool_mode = pool_mode
++        if pool_mode == "surface_lock_attn":
++            out_channels = 2 * channels
++            self.features = nn.Sequential(
++                nn.Conv3d(in_channels, out_channels, kernel_size=3, padding=1, bias=False),
++                nn.InstanceNorm3d(out_channels, affine=True),
++                nn.LeakyReLU(negative_slope=1e-2, inplace=True),
++                nn.Conv3d(out_channels, out_channels, kernel_size=3, padding=1, bias=False),
++                nn.InstanceNorm3d(out_channels, affine=True),
++                nn.LeakyReLU(negative_slope=1e-2, inplace=True),
++            )
++            self.surface_lock = SurfaceLockAttnZPool(channels=out_channels)
++            self.attention_logits = None
++        else:
++            self.features = nn.Sequential(
++                nn.Conv3d(in_channels, channels, kernel_size=3, padding=1, bias=False),
++                nn.InstanceNorm3d(channels, affine=True),
++                nn.LeakyReLU(negative_slope=1e-2, inplace=True),
++                nn.Conv3d(channels, channels, kernel_size=3, padding=1, bias=False),
++                nn.InstanceNorm3d(channels, affine=True),
++                nn.LeakyReLU(negative_slope=1e-2, inplace=True),
++            )
++            self.attention_logits = nn.Conv3d(channels, 1, kernel_size=1)
++            nn.init.zeros_(self.attention_logits.weight)
++            nn.init.zeros_(self.attention_logits.bias)
++            self.surface_lock = None
+ 
+     def forward(self, image_BCZYX: torch.Tensor) -> torch.Tensor:
+         features_BCZYX = self.features(image_BCZYX)
++        if self.pool_mode == "surface_lock_attn":
++            assert self.surface_lock is not None
++            return self.surface_lock(features_BCZYX)
++        assert self.attention_logits is not None
+         # Keep the depth softmax stable under autocast. It begins as a depth
+         # mean while the parallel max branch preserves strong local features.
+         weights_B1ZYX = torch.softmax(
+@@ -50,13 +86,23 @@ class Local3DStem2DUNet(nn.Module):
+         *,
+         input_depth: int,
+         stem_channels: int = 16,
++        in_channels: int = 1,
++        stem_pool_mode: str = "default",
+     ) -> None:
+         super().__init__()
+         self.network = network
+         self.input_depth = int(input_depth)
++        self.in_channels = int(in_channels)
++        self.stem_pool_mode = str(stem_pool_mode).strip().lower()
+         if self.input_depth <= 0:
+             raise ValueError(f"input_depth must be positive, got {input_depth!r}")
+-        self.depth_fusion = LocalDepthFusionStem(channels=stem_channels)
++        if self.in_channels <= 0:
++            raise ValueError(f"in_channels must be positive, got {in_channels!r}")
++        self.depth_fusion = LocalDepthFusionStem(
++            channels=stem_channels,
++            in_channels=self.in_channels,
++            pool_mode=self.stem_pool_mode,
++        )
+ 
+     @property
+     def shared_encoder(self):
+@@ -68,9 +114,14 @@ class Local3DStem2DUNet(nn.Module):
+                 "3D-stem/2D-UNet input must have shape "
+                 f"[batch, channel, z, y, x], got {tuple(image_BCZYX.shape)}"
+             )
+-        if int(image_BCZYX.shape[1]) != 1:
++        if int(image_BCZYX.shape[1]) != self.in_channels:
++            if self.in_channels == 1:
++                raise ValueError(
++                    "3D-stem/2D-UNet requires one source image channel, "
++                    f"got {int(image_BCZYX.shape[1])}"
++                )
+             raise ValueError(
+-                "3D-stem/2D-UNet requires one source image channel, "
++                f"3D-stem/2D-UNet requires {self.in_channels} source image channels, "
+                 f"got {int(image_BCZYX.shape[1])}"
+             )
+         if int(image_BCZYX.shape[2]) != self.input_depth:
+diff --git a/vesuvius/src/vesuvius/ink_detection/models/model.py b/vesuvius/src/vesuvius/ink_detection/models/model.py
+index 248495273..26cd5102e 100644
+--- a/vesuvius/src/vesuvius/ink_detection/models/model.py
++++ b/vesuvius/src/vesuvius/ink_detection/models/model.py
+@@ -121,6 +121,7 @@ def _make_3d_stem_2d_model(config: InkConfig) -> Local3DStem2DUNet:
+     network_config = _base_build_mapping(config)
+     source_model_config = dict(network_config["model_config"])
+     source_model_config.pop("stem_channels", None)
++    source_model_config.pop("stem_pool_mode", None)
+     stem_channels = config.model.stem_channels
+     source_model_config.pop("input_pad_depth_to", None)
+     source_model_config["z_projection_mode"] = "none"
+@@ -138,6 +139,8 @@ def _make_3d_stem_2d_model(config: InkConfig) -> Local3DStem2DUNet:
+         _build_network(network_config, op_dims=2),
+         input_depth=input_depth,
+         stem_channels=stem_channels,
++        in_channels=config.model.in_channels,
++        stem_pool_mode=config.model.stem_pool_mode,
+     )
+ 
+ 
+diff --git a/vesuvius/src/vesuvius/ink_detection/training/losses.py b/vesuvius/src/vesuvius/ink_detection/training/losses.py
+index a2a7e6923..0ed65e726 100644
+--- a/vesuvius/src/vesuvius/ink_detection/training/losses.py
++++ b/vesuvius/src/vesuvius/ink_detection/training/losses.py
+@@ -6,8 +6,10 @@ from typing import Any
+ 
+ import torch
+ from torch import nn
++import torch.nn.functional as F
+ 
+ from vesuvius.ink_detection.config import InkConfig
++from vesuvius.ink_detection.coscientist_ops import AMbLSHardNegLoss
+ from vesuvius.models.training.loss.nnunet_losses import DC_and_BCE_loss
+ 
+ 
+@@ -54,6 +56,94 @@ class LabelSmoothedDCAndBCELoss(DC_and_BCE_loss):
+         return self.weight_ce * ce_loss + self.weight_dice * dc_loss
+ 
+ 
++class AMbLSHardNegAndDiceLoss(nn.Module):
++    """Asymmetric Margin-Based Label Smoothing + Hard-Negative Barrier + ink-gated Soft Dice."""
++
++    def __init__(
++        self,
++        *,
++        weight_ce: float = 1.0,
++        weight_dice: float = 0.25,
++        use_ignore_label: bool = True,
++        eps_pos: float = 0.05,
++        eps_neg: float = 0.0,
++        m_neg: float = 2.0,
++        lam_hn: float = 0.5,
++        m_cap: float = 5.0,
++        lam_cap: float = 0.05,
++        halo_radius: int = 2,
++    ) -> None:
++        super().__init__()
++        self.weight_ce = float(weight_ce)
++        self.weight_dice = float(weight_dice)
++        self.use_ignore_label = bool(use_ignore_label)
++        self.halo_radius = int(halo_radius)
++        self.ambls = AMbLSHardNegLoss(
++            eps_pos=eps_pos,
++            eps_neg=eps_neg,
++            m_neg=m_neg,
++            lam_hn=lam_hn,
++            m_cap=m_cap,
++            lam_cap=lam_cap,
++        )
++
++    def forward(
++        self,
++        net_output: torch.Tensor,
++        target: torch.Tensor,
++        loss_mask: torch.Tensor | None = None,
++    ) -> torch.Tensor:
++        if self.use_ignore_label:
++            if target.dtype == torch.bool:
++                mask = ~target[:, -1:]
++            else:
++                mask = (1 - target[:, -1:]).bool()
++            target_regions = target[:, :-1]
++        else:
++            target_regions = target
++            mask = (
++                torch.ones_like(target_regions, dtype=torch.bool)
++                if loss_mask is None
++                else loss_mask.bool()
++            )
++
++        logits_f32 = net_output.float()
++        targets_f32 = target_regions.float()
++        mask_f32 = mask.float()
++        pos_sup = ((targets_f32 > 0.5) & mask).float()
++
++        boundary_halo = None
++        if self.halo_radius > 0:
++            k = 2 * self.halo_radius + 1
++            if logits_f32.ndim == 4:
++                dilated = F.max_pool2d(pos_sup, kernel_size=k, stride=1, padding=self.halo_radius)
++            elif logits_f32.ndim == 5:
++                dilated = F.max_pool3d(pos_sup, kernel_size=k, stride=1, padding=self.halo_radius)
++            else:
++                dilated = pos_sup
++            boundary_halo = ((dilated > 0.5) & ~(pos_sup > 0.5)).float()
++
++        ce_loss = self.ambls(
++            logits_f32,
++            targets_f32,
++            valid_mask=mask_f32,
++            boundary_halo_mask=boundary_halo,
++        )
++
++        p_sup = (torch.sigmoid(logits_f32) * mask_f32).flatten(1)
++        y_sup = pos_sup.flatten(1)
++        has_ink = y_sup.sum(dim=1) > 0.5
++        if self.weight_dice > 0.0 and bool(has_ink.any()):
++            inter = (p_sup * y_sup).sum(dim=1)
++            denom = p_sup.sum(dim=1) + y_sup.sum(dim=1)
++            dice_per_sample = 1.0 - (2.0 * inter + 1.0) / (denom + 1.0)
++            dc_loss = dice_per_sample[has_ink].mean()
++        else:
++            dc_loss = logits_f32.sum() * 0.0
++
++        return self.weight_ce * ce_loss + self.weight_dice * dc_loss
++
++
+ class WeightedLossTerm(nn.Module):
+     """A named scalar-weighted objective and its metric label."""
+ 
+@@ -147,16 +237,30 @@ def create_loss(config: InkConfig) -> CompositeLoss:
+ 
+     terms = []
+     for term in config.loss.terms:
+-        module = LabelSmoothedDCAndBCELoss(
+-            bce_kwargs=dict(term.bce_kwargs),
+-            soft_dice_kwargs={
+-                "label_smoothing": term.dice_label_smoothing,
+-            },
+-            weight_dice=term.weight_dice,
+-            weight_ce=term.weight_ce,
+-            use_ignore_label=True,
+-            bce_label_smoothing=term.bce_label_smoothing,
+-        )
++        if term.name == "AMbLSHardNegAndDiceLoss":
++            module: nn.Module = AMbLSHardNegAndDiceLoss(
++                weight_ce=term.weight_ce,
++                weight_dice=term.weight_dice,
++                use_ignore_label=True,
++                eps_pos=term.eps_pos,
++                eps_neg=term.eps_neg,
++                m_neg=term.m_neg,
++                lam_hn=term.lam_hn,
++                m_cap=term.m_cap,
++                lam_cap=term.lam_cap,
++                halo_radius=term.halo_radius,
++            )
++        else:
++            module = LabelSmoothedDCAndBCELoss(
++                bce_kwargs=dict(term.bce_kwargs),
++                soft_dice_kwargs={
++                    "label_smoothing": term.dice_label_smoothing,
++                },
++                weight_dice=term.weight_dice,
++                weight_ce=term.weight_ce,
++                use_ignore_label=True,
++                bce_label_smoothing=term.bce_label_smoothing,
++            )
+         terms.append(
+             WeightedLossTerm(
+                 name=term.name,
+diff --git a/vesuvius/tests/ink_detection/test_config_foundation.py b/vesuvius/tests/ink_detection/test_config_foundation.py
+index c8906e281..860647d65 100644
+--- a/vesuvius/tests/ink_detection/test_config_foundation.py
++++ b/vesuvius/tests/ink_detection/test_config_foundation.py
+@@ -193,3 +193,87 @@ def test_unsupported_loss_names_fail_factually(name):
+ 
+     with pytest.raises(ValueError, match="Unsupported loss term"):
+         InkConfig.from_mapping(authored)
++
++
++@pytest.mark.parametrize(
++    ("mode_name", "expected_mode"),
++    [
++        ("scroll_anchored", "scroll_anchored"),
++        ("scroll_anchored_robust", "scroll_anchored"),
++        ("eb_dual", "eb_dual"),
++        ("eb_dual_c2", "eb_dual"),
++        ("eb_phys3", "eb_phys3"),
++        ("vm_eb_nc", "vm_eb_nc"),
++        ("vm_eb_plane", "vm_eb_plane"),
++        ("eb_pmln", "eb_pmln"),
++    ],
++)
++def test_coscientist_normalization_modes_are_accepted(mode_name, expected_mode):
++    authored = config_mapping()
++    authored["image_normalization"] = {"mode": mode_name}
++
++    config = InkConfig.from_mapping(authored)
++
++    assert config.data.normalization.mode == expected_mode
++    assert config.to_mapping()["image_normalization"] == {"mode": mode_name}
++
++
++def test_coscientist_ambls_loss_and_surfacelock_stem_roundtrip():
++    import torch
++    from torch import nn
++    from vesuvius.ink_detection.models.hybrid_3d2d import Local3DStem2DUNet
++    from vesuvius.ink_detection.training.losses import (
++        AMbLSHardNegAndDiceLoss,
++        create_loss,
++    )
++
++    authored = config_mapping()
++    authored["model_type"] = "vesuvius_unet_3d_stem_2d"
++    authored["in_channels"] = 2
++    authored["image_normalization"] = {"mode": "eb_dual"}
++    authored["augmentation_preset"] = "coscientist_sync"
++    authored["model_config"]["stem_pool_mode"] = "surface_lock_attn"
++    authored["loss"] = {
++        "terms": [
++            {
++                "name": "AMbLSHardNegAndDiceLoss",
++                "weight": 1.0,
++                "weight_ce": 1.0,
++                "weight_dice": 0.25,
++                "eps_pos": 0.05,
++                "eps_neg": 0.0,
++                "m_neg": 2.0,
++                "lam_hn": 0.5,
++                "m_cap": 5.0,
++                "lam_cap": 0.05,
++                "halo_radius": 2,
++            }
++        ]
++    }
++
++    config = InkConfig.from_mapping(authored)
++    assert config.model.in_channels == 2
++    assert config.model.stem_pool_mode == "surface_lock_attn"
++    assert config.data.augmentation.preset == "coscientist_sync"
++
++    loss_fn = create_loss(config)
++    assert isinstance(loss_fn.terms[0].module, AMbLSHardNegAndDiceLoss)
++
++    logits = torch.randn(2, 1, 16, 16, requires_grad=True)
++    targets = torch.zeros(2, 2, 16, 16)
++    targets[0, 0, 4:10, 4:10] = 1.0  # batch 1 is 100% blank
++    val = loss_fn(logits, targets)
++    assert torch.isfinite(val)
++    val.backward()
++    assert logits.grad is not None and torch.isfinite(logits.grad).all()
++
++    stem_model = Local3DStem2DUNet(
++        nn.Identity(),
++        input_depth=5,
++        stem_channels=8,
++        in_channels=2,
++        stem_pool_mode="surface_lock_attn",
++    )
++    out = stem_model(torch.randn(2, 2, 5, 16, 16))
++    assert out.shape == (2, 16, 16, 16)
++    assert torch.isfinite(out).all()
+-- 
+2.53.0.windows.2
+

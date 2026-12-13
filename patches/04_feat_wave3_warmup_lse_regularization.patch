@@ -1,0 +1,438 @@
+From abd628f491809de445283dfb0b8e4eec3e8e8005 Mon Sep 17 00:00:00 2001
+From: Aaron Thomas Carpenter <atcarpen@gmail.com>
+Date: Sun, 13 Dec 2026 15:10:31 -0500
+Subject: [PATCH] feat(ink_detection): add AMbLS-HN warmup schedule and lean
+ SurfaceLock-LSE regularized stem
+
+---
+ vesuvius/src/vesuvius/ink_detection/config.py | 23 ++++++-
+ .../vesuvius/ink_detection/coscientist_ops.py |  4 +-
+ .../ink_detection/models/hybrid_3d2d.py       | 50 ++++++++++++--
+ .../vesuvius/ink_detection/models/model.py    |  2 +
+ .../vesuvius/ink_detection/training/losses.py | 19 ++++++
+ .../vesuvius/ink_detection/training/train.py  |  5 ++
+ .../ink_detection/test_config_foundation.py   | 68 +++++++++++++++++++
+ 7 files changed, 161 insertions(+), 10 deletions(-)
+
+diff --git a/vesuvius/src/vesuvius/ink_detection/config.py b/vesuvius/src/vesuvius/ink_detection/config.py
+index a5025f2af..78846a87b 100644
+--- a/vesuvius/src/vesuvius/ink_detection/config.py
++++ b/vesuvius/src/vesuvius/ink_detection/config.py
+@@ -877,6 +877,7 @@ class InkModelConfig:
+     stem_channels: int
+     input_pad_depth_to: int | None
+     stem_pool_mode: str = "default"
++    stem_dropout: float = 0.0
+ 
+     def model_settings_mapping(self) -> dict[str, Any]:
+         """Return independent model settings for NetworkFromConfig."""
+@@ -980,10 +981,15 @@ class InkModelConfig:
+                 f"model_config.stem_channels must be positive, got {stem_channels!r}"
+             )
+         stem_pool_mode = str(raw_model_config.get("stem_pool_mode", "default")).strip().lower()
+-        if stem_pool_mode not in {"default", "surface_lock_attn"}:
++        if stem_pool_mode not in {"default", "surface_lock_attn", "surface_lock_lse"}:
+             raise ValueError(
+-                f"model_config.stem_pool_mode must be 'default' or 'surface_lock_attn', "
+-                f"got {stem_pool_mode!r}"
++                "model_config.stem_pool_mode must be 'default', 'surface_lock_attn', "
++                f"or 'surface_lock_lse', got {stem_pool_mode!r}"
++            )
++        stem_dropout = float(raw_model_config.get("stem_dropout", 0.0))
++        if not 0.0 <= stem_dropout < 1.0:
++            raise ValueError(
++                f"model_config.stem_dropout must be in [0, 1), got {stem_dropout!r}"
+             )
+         return cls(
+             model_type=model_type,
+@@ -1006,6 +1012,7 @@ class InkModelConfig:
+             stem_channels=stem_channels,
+             input_pad_depth_to=input_pad_depth_to,
+             stem_pool_mode=stem_pool_mode,
++            stem_dropout=stem_dropout,
+         )
+ 
+ 
+@@ -1025,6 +1032,7 @@ class LossTermConfig:
+     eps_neg: float = 0.0
+     m_neg: float = 2.0
+     lam_hn: float = 0.5
++    hn_warmup_steps: int = 0
+     m_cap: float = 5.0
+     lam_cap: float = 0.05
+     halo_radius: int = 2
+@@ -1066,6 +1074,7 @@ class LossConfig:
+                     "eps_neg": float(raw_loss.get("eps_neg", 0.0)),
+                     "m_neg": float(raw_loss.get("m_neg", 2.0)),
+                     "lam_hn": float(raw_loss.get("lam_hn", 0.5)),
++                    "hn_warmup_steps": int(raw_loss.get("hn_warmup_steps", 0)),
+                     "m_cap": float(raw_loss.get("m_cap", 5.0)),
+                     "lam_cap": float(raw_loss.get("lam_cap", 0.05)),
+                     "halo_radius": int(raw_loss.get("halo_radius", 2)),
+@@ -1103,6 +1112,13 @@ class LossConfig:
+             bce_kwargs = value.get("bce_kwargs") or {}
+             if not isinstance(bce_kwargs, Mapping):
+                 raise TypeError(f"loss.terms[{index}].bce_kwargs must be an object")
++            hn_warmup_steps = int(
++                value.get("hn_warmup_steps", raw_loss.get("hn_warmup_steps", 0))
++            )
++            if hn_warmup_steps < 0:
++                raise ValueError(
++                    f"loss.terms[{index}].hn_warmup_steps must be >= 0, got {hn_warmup_steps!r}"
++                )
+             terms.append(
+                 LossTermConfig(
+                     name=name,  # type: ignore[arg-type]
+@@ -1136,6 +1152,7 @@ class LossConfig:
+                     eps_neg=float(value.get("eps_neg", 0.0)),
+                     m_neg=float(value.get("m_neg", 2.0)),
+                     lam_hn=float(value.get("lam_hn", 0.5)),
++                    hn_warmup_steps=hn_warmup_steps,
+                     m_cap=float(value.get("m_cap", 5.0)),
+                     lam_cap=float(value.get("lam_cap", 0.05)),
+                     halo_radius=int(value.get("halo_radius", 2)),
+diff --git a/vesuvius/src/vesuvius/ink_detection/coscientist_ops.py b/vesuvius/src/vesuvius/ink_detection/coscientist_ops.py
+index 055b35738..6726abd7f 100644
+--- a/vesuvius/src/vesuvius/ink_detection/coscientist_ops.py
++++ b/vesuvius/src/vesuvius/ink_detection/coscientist_ops.py
+@@ -465,6 +465,7 @@ class AMbLSHardNegLoss(nn.Module):
+         valid_mask: Optional[torch.Tensor] = None,
+         hard_neg_mask: Optional[torch.Tensor] = None,
+         boundary_halo_mask: Optional[torch.Tensor] = None,
++        lam_hn_override: Optional[float] = None,
+     ) -> torch.Tensor:
+         y = targets.to(dtype=logits.dtype)
+         y_asym = y * (1.0 - self.eps_pos) + (1.0 - y) * self.eps_neg
+@@ -486,7 +487,8 @@ class AMbLSHardNegLoss(nn.Module):
+ 
+         cap_pen = F.relu(torch.abs(logits) - self.m_cap)
+ 
+-        total = bce + self.lam_hn * hn_pen + self.lam_cap * cap_pen
++        eff_lam_hn = self.lam_hn if lam_hn_override is None else float(lam_hn_override)
++        total = bce + eff_lam_hn * hn_pen + self.lam_cap * cap_pen
+         if valid_mask is not None:
+             vm = valid_mask.to(dtype=logits.dtype)
+             return (total * vm).sum() / torch.clamp(vm.sum(), min=1.0)
+diff --git a/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py b/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py
+index b591fdec2..e0815e289 100644
+--- a/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py
++++ b/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py
+@@ -5,11 +5,14 @@ from __future__ import annotations
+ import torch
+ from torch import nn
+ 
+-from vesuvius.ink_detection.coscientist_ops import SurfaceLockAttnZPool
++from vesuvius.ink_detection.coscientist_ops import (
++    LogSumExpZPool,
++    SurfaceLockAttnZPool,
++)
+ 
+ 
+ class LocalDepthFusionStem(nn.Module):
+-    """Map BCZYX image channels to depth-fused 2D features (default attn+max or SurfaceLock-Attn-Z)."""
++    """Map BCZYX image channels to depth-fused 2D features (default, SurfaceLock-Attn-Z, or SurfaceLock+LSE)."""
+ 
+     def __init__(
+         self,
+@@ -17,22 +20,31 @@ class LocalDepthFusionStem(nn.Module):
+         channels: int = 16,
+         in_channels: int = 1,
+         pool_mode: str = "default",
++        dropout: float = 0.0,
+     ) -> None:
+         super().__init__()
+         channels = int(channels)
+         in_channels = int(in_channels)
+         pool_mode = str(pool_mode).strip().lower()
++        dropout = float(dropout)
+         if channels <= 0:
+             raise ValueError(f"channels must be positive, got {channels!r}")
+         if in_channels <= 0:
+             raise ValueError(f"in_channels must be positive, got {in_channels!r}")
+-        if pool_mode not in {"default", "surface_lock_attn"}:
++        if pool_mode not in {"default", "surface_lock_attn", "surface_lock_lse"}:
+             raise ValueError(
+-                f"pool_mode must be 'default' or 'surface_lock_attn', got {pool_mode!r}"
++                "pool_mode must be 'default', 'surface_lock_attn', or "
++                f"'surface_lock_lse', got {pool_mode!r}"
+             )
++        if not 0.0 <= dropout < 1.0:
++            raise ValueError(f"dropout must be in [0, 1), got {dropout!r}")
+         self.channels = channels
+         self.in_channels = in_channels
+         self.pool_mode = pool_mode
++        self.dropout = dropout
++        self.out_dropout: nn.Module = (
++            nn.Dropout2d(p=dropout) if dropout > 0.0 else nn.Identity()
++        )
+         if pool_mode == "surface_lock_attn":
+             out_channels = 2 * channels
+             self.features = nn.Sequential(
+@@ -44,6 +56,19 @@ class LocalDepthFusionStem(nn.Module):
+                 nn.LeakyReLU(negative_slope=1e-2, inplace=True),
+             )
+             self.surface_lock = SurfaceLockAttnZPool(channels=out_channels)
++            self.lse_pool = None
++            self.attention_logits = None
++        elif pool_mode == "surface_lock_lse":
++            self.features = nn.Sequential(
++                nn.Conv3d(in_channels, channels, kernel_size=3, padding=1, bias=False),
++                nn.InstanceNorm3d(channels, affine=True),
++                nn.LeakyReLU(negative_slope=1e-2, inplace=True),
++                nn.Conv3d(channels, channels, kernel_size=3, padding=1, bias=False),
++                nn.InstanceNorm3d(channels, affine=True),
++                nn.LeakyReLU(negative_slope=1e-2, inplace=True),
++            )
++            self.surface_lock = SurfaceLockAttnZPool(channels=channels)
++            self.lse_pool = LogSumExpZPool(channels=channels, init_tau=1.5)
+             self.attention_logits = None
+         else:
+             self.features = nn.Sequential(
+@@ -58,12 +83,20 @@ class LocalDepthFusionStem(nn.Module):
+             nn.init.zeros_(self.attention_logits.weight)
+             nn.init.zeros_(self.attention_logits.bias)
+             self.surface_lock = None
++            self.lse_pool = None
+ 
+     def forward(self, image_BCZYX: torch.Tensor) -> torch.Tensor:
+         features_BCZYX = self.features(image_BCZYX)
+         if self.pool_mode == "surface_lock_attn":
+             assert self.surface_lock is not None
+-            return self.surface_lock(features_BCZYX)
++            return self.out_dropout(self.surface_lock(features_BCZYX))
++        if self.pool_mode == "surface_lock_lse":
++            assert self.surface_lock is not None and self.lse_pool is not None
++            fused = torch.cat(
++                [self.surface_lock(features_BCZYX), self.lse_pool(features_BCZYX)],
++                dim=1,
++            )
++            return self.out_dropout(fused)
+         assert self.attention_logits is not None
+         # Keep the depth softmax stable under autocast. It begins as a depth
+         # mean while the parallel max branch preserves strong local features.
+@@ -74,7 +107,9 @@ class LocalDepthFusionStem(nn.Module):
+             features_BCZYX * weights_B1ZYX.to(features_BCZYX.dtype)
+         ).sum(dim=2)
+         max_pooled_BCYX = features_BCZYX.amax(dim=2)
+-        return torch.cat([attention_pooled_BCYX, max_pooled_BCYX], dim=1)
++        return self.out_dropout(
++            torch.cat([attention_pooled_BCYX, max_pooled_BCYX], dim=1)
++        )
+ 
+ 
+ class Local3DStem2DUNet(nn.Module):
+@@ -88,12 +123,14 @@ class Local3DStem2DUNet(nn.Module):
+         stem_channels: int = 16,
+         in_channels: int = 1,
+         stem_pool_mode: str = "default",
++        stem_dropout: float = 0.0,
+     ) -> None:
+         super().__init__()
+         self.network = network
+         self.input_depth = int(input_depth)
+         self.in_channels = int(in_channels)
+         self.stem_pool_mode = str(stem_pool_mode).strip().lower()
++        self.stem_dropout = float(stem_dropout)
+         if self.input_depth <= 0:
+             raise ValueError(f"input_depth must be positive, got {input_depth!r}")
+         if self.in_channels <= 0:
+@@ -102,6 +139,7 @@ class Local3DStem2DUNet(nn.Module):
+             channels=stem_channels,
+             in_channels=self.in_channels,
+             pool_mode=self.stem_pool_mode,
++            dropout=self.stem_dropout,
+         )
+ 
+     @property
+diff --git a/vesuvius/src/vesuvius/ink_detection/models/model.py b/vesuvius/src/vesuvius/ink_detection/models/model.py
+index 26cd5102e..4430a5dc1 100644
+--- a/vesuvius/src/vesuvius/ink_detection/models/model.py
++++ b/vesuvius/src/vesuvius/ink_detection/models/model.py
+@@ -122,6 +122,7 @@ def _make_3d_stem_2d_model(config: InkConfig) -> Local3DStem2DUNet:
+     source_model_config = dict(network_config["model_config"])
+     source_model_config.pop("stem_channels", None)
+     source_model_config.pop("stem_pool_mode", None)
++    source_model_config.pop("stem_dropout", None)
+     stem_channels = config.model.stem_channels
+     source_model_config.pop("input_pad_depth_to", None)
+     source_model_config["z_projection_mode"] = "none"
+@@ -141,6 +142,7 @@ def _make_3d_stem_2d_model(config: InkConfig) -> Local3DStem2DUNet:
+         stem_channels=stem_channels,
+         in_channels=config.model.in_channels,
+         stem_pool_mode=config.model.stem_pool_mode,
++        stem_dropout=config.model.stem_dropout,
+     )
+ 
+ 
+diff --git a/vesuvius/src/vesuvius/ink_detection/training/losses.py b/vesuvius/src/vesuvius/ink_detection/training/losses.py
+index 0ed65e726..cc925e8a4 100644
+--- a/vesuvius/src/vesuvius/ink_detection/training/losses.py
++++ b/vesuvius/src/vesuvius/ink_detection/training/losses.py
+@@ -69,6 +69,7 @@ class AMbLSHardNegAndDiceLoss(nn.Module):
+         eps_neg: float = 0.0,
+         m_neg: float = 2.0,
+         lam_hn: float = 0.5,
++        hn_warmup_steps: int = 0,
+         m_cap: float = 5.0,
+         lam_cap: float = 0.05,
+         halo_radius: int = 2,
+@@ -78,6 +79,9 @@ class AMbLSHardNegAndDiceLoss(nn.Module):
+         self.weight_dice = float(weight_dice)
+         self.use_ignore_label = bool(use_ignore_label)
+         self.halo_radius = int(halo_radius)
++        self.base_lam_hn = float(lam_hn)
++        self.hn_warmup_steps = max(0, int(hn_warmup_steps))
++        self._current_step: int = 0
+         self.ambls = AMbLSHardNegLoss(
+             eps_pos=eps_pos,
+             eps_neg=eps_neg,
+@@ -87,6 +91,9 @@ class AMbLSHardNegAndDiceLoss(nn.Module):
+             lam_cap=lam_cap,
+         )
+ 
++    def set_step(self, step: int) -> None:
++        self._current_step = max(0, int(step))
++
+     def forward(
+         self,
+         net_output: torch.Tensor,
+@@ -123,11 +130,17 @@ class AMbLSHardNegAndDiceLoss(nn.Module):
+                 dilated = pos_sup
+             boundary_halo = ((dilated > 0.5) & ~(pos_sup > 0.5)).float()
+ 
++        if self.training and self.hn_warmup_steps > 0:
++            warmup_scale = min(1.0, float(self._current_step) / float(self.hn_warmup_steps))
++        else:
++            warmup_scale = 1.0
++
+         ce_loss = self.ambls(
+             logits_f32,
+             targets_f32,
+             valid_mask=mask_f32,
+             boundary_halo_mask=boundary_halo,
++            lam_hn_override=self.base_lam_hn * warmup_scale,
+         )
+ 
+         p_sup = (torch.sigmoid(logits_f32) * mask_f32).flatten(1)
+@@ -196,6 +209,11 @@ class CompositeLoss(nn.Module):
+         self.terms = nn.ModuleList(terms)
+         self.latest_metrics: dict[str, float] = {}
+ 
++    def set_step(self, step: int) -> None:
++        for term in self.terms:
++            if hasattr(term.module, "set_step"):
++                term.module.set_step(step)
++
+     def forward(
+         self,
+         net_output: torch.Tensor,
+@@ -246,6 +264,7 @@ def create_loss(config: InkConfig) -> CompositeLoss:
+                 eps_neg=term.eps_neg,
+                 m_neg=term.m_neg,
+                 lam_hn=term.lam_hn,
++                hn_warmup_steps=term.hn_warmup_steps,
+                 m_cap=term.m_cap,
+                 lam_cap=term.lam_cap,
+                 halo_radius=term.halo_radius,
+diff --git a/vesuvius/src/vesuvius/ink_detection/training/train.py b/vesuvius/src/vesuvius/ink_detection/training/train.py
+index 8de8d15c6..981734667 100644
+--- a/vesuvius/src/vesuvius/ink_detection/training/train.py
++++ b/vesuvius/src/vesuvius/ink_detection/training/train.py
+@@ -768,6 +768,10 @@ def _run_training(request: TrainingRequest) -> int:
+ 
+     for step in progress:
+         model.train()
++        loss.train()
++        loss_inner = getattr(loss, "loss", loss)
++        if hasattr(loss_inner, "set_step"):
++            loss_inner.set_step(step)
+         if frozen_encoder is not None:
+             frozen_encoder.eval()
+         fetch_started_at = time.perf_counter()
+@@ -973,6 +977,7 @@ def _run_training(request: TrainingRequest) -> int:
+                 preview_ignore,
+             )
+             model.eval()
++            loss.eval()
+             val_loss_total = torch.zeros(
+                 (), device=accelerator.device, dtype=torch.float32
+             )
+diff --git a/vesuvius/tests/ink_detection/test_config_foundation.py b/vesuvius/tests/ink_detection/test_config_foundation.py
+index 860647d65..0a60ba134 100644
+--- a/vesuvius/tests/ink_detection/test_config_foundation.py
++++ b/vesuvius/tests/ink_detection/test_config_foundation.py
+@@ -277,3 +277,71 @@ def test_coscientist_ambls_loss_and_surfacelock_stem_roundtrip():
+     out = stem_model(torch.randn(2, 2, 5, 16, 16))
+     assert out.shape == (2, 16, 16, 16)
+     assert torch.isfinite(out).all()
++
++
++def test_wave3_surfacelock_lse_dropout_and_hn_warmup_schedule():
++    import torch
++    from torch import nn
++    from vesuvius.ink_detection.models.hybrid_3d2d import Local3DStem2DUNet
++    from vesuvius.ink_detection.training.losses import create_loss
++
++    authored = config_mapping()
++    authored["model_type"] = "vesuvius_unet_3d_stem_2d"
++    authored["in_channels"] = 3
++    authored["image_normalization"] = {"mode": "eb_phys3"}
++    authored["augmentation_preset"] = "coscientist_sync"
++    authored["model_config"]["stem_pool_mode"] = "surface_lock_lse"
++    authored["model_config"]["stem_dropout"] = 0.10
++    authored["loss"] = {
++        "terms": [
++            {
++                "name": "AMbLSHardNegAndDiceLoss",
++                "weight": 1.0,
++                "weight_ce": 1.0,
++                "weight_dice": 0.25,
++                "eps_pos": 0.05,
++                "eps_neg": 0.0,
++                "m_neg": 2.0,
++                "lam_hn": 0.35,
++                "hn_warmup_steps": 600,
++                "m_cap": 5.0,
++                "lam_cap": 0.05,
++                "halo_radius": 2,
++            }
++        ]
++    }
++    config = InkConfig.from_mapping(authored)
++    assert config.model.stem_pool_mode == "surface_lock_lse"
++    assert config.model.stem_dropout == pytest.approx(0.10)
++    assert config.loss.terms[0].hn_warmup_steps == 600
++
++    loss_fn = create_loss(config)
++    logits = torch.full((2, 1, 16, 16), 0.5)
++    targets = torch.zeros(2, 2, 16, 16)
++    targets[0, 0, 4:8, 4:8] = 1.0
++
++    loss_fn.train()
++    loss_fn.set_step(0)
++    val_step0 = float(loss_fn(logits, targets).item())
++    loss_fn.set_step(600)
++    val_step600 = float(loss_fn(logits, targets).item())
++    assert val_step0 < val_step600
++
++    loss_fn.eval()
++    loss_fn.set_step(0)
++    eval_step0 = float(loss_fn(logits, targets).item())
++    loss_fn.set_step(600)
++    eval_step600 = float(loss_fn(logits, targets).item())
++    assert eval_step0 == pytest.approx(eval_step600, rel=1e-6)
++
++    stem_lse = Local3DStem2DUNet(
++        nn.Identity(),
++        input_depth=5,
++        stem_channels=8,
++        in_channels=3,
++        stem_pool_mode="surface_lock_lse",
++        stem_dropout=0.10,
++    ).eval()
++    out = stem_lse(torch.randn(2, 3, 5, 16, 16))
++    assert out.shape == (2, 16, 16, 16)
++    assert torch.isfinite(out).all()
+-- 
+2.53.0.windows.2
+

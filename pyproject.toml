@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vesuvius-control-plane"
+version = "0.1.0"
+description = "Outer control-plane tooling for Vesuvius Challenge research (Colab REST API runner, Zarr v3 S3 streaming, RTX 3080 smoke tests, embargoed validation splits, and cross-scroll radiometric normalization)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fsspec>=2024.10.0",
+    "google-auth>=2.35.0",
+    "google-auth-oauthlib>=1.2.0",
+    "google-colab-cli",
+    "huggingface_hub>=0.27.0",
+    "imagecodecs>=2024.9.22",
+    "matplotlib>=3.9.0",
+    "numpy>=2.0.0",
+    "pillow>=11.0.0",
+    "pyyaml>=6.0.0",
+    "requests>=2.32.0",
+    "rich>=13.9.0",
+    "s3fs>=2024.10.0",
+    "scipy>=1.13.0",
+    "tifffile>=2024.8.30",
+    "torch>=2.6.0",
+    "websocket-client>=1.8.0",
+    "zarr>=3.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128", marker = "sys_platform == 'win32'" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["external", ".venv", ".git", "runs", "data", "predictions"]

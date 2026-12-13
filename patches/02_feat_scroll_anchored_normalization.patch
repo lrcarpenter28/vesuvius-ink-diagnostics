@@ -1,0 +1,282 @@
+From 55210f9ac703fbc243bc15b1be55ce3721bf38d0 Mon Sep 17 00:00:00 2001
+From: Aaron Thomas Carpenter <atcarpen@gmail.com>
+Date: Sun, 13 Dec 2026 05:39:47 -0500
+Subject: [PATCH] feat(ink_detection): add scroll_anchored physical air/papyrus
+ radiometric normalization
+
+---
+ vesuvius/src/vesuvius/ink_detection/config.py |  2 +
+ .../vesuvius/ink_detection/data/dataset.py    | 13 ++-
+ .../ink_detection/data/normalization.py       | 98 ++++++++++++++++++-
+ .../vesuvius/ink_detection/inference/infer.py | 24 ++++-
+ .../ink_detection/test_config_foundation.py   | 11 +++
+ 5 files changed, 143 insertions(+), 5 deletions(-)
+
+diff --git a/vesuvius/src/vesuvius/ink_detection/config.py b/vesuvius/src/vesuvius/ink_detection/config.py
+index fc7b29e4b..aa492f7c3 100644
+--- a/vesuvius/src/vesuvius/ink_detection/config.py
++++ b/vesuvius/src/vesuvius/ink_detection/config.py
+@@ -287,6 +287,7 @@ class NormalizationConfig:
+             "percentile_min_max": "percentile_minmax",
+             "clipped_minmax": "percentile_minmax",
+             "clipped_min_max": "percentile_minmax",
++            "scroll_anchored_robust": "scroll_anchored",
+             "identity": "none",
+         }
+         if value is None:
+@@ -308,6 +309,7 @@ class NormalizationConfig:
+             "minmax",
+             "percentile_minmax",
+             "clip_zscore",
++            "scroll_anchored",
+             "divide",
+             "none",
+         }
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/dataset.py b/vesuvius/src/vesuvius/ink_detection/data/dataset.py
+index 7ffcfba3c..d608fc7b1 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/dataset.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/dataset.py
+@@ -36,6 +36,7 @@ from vesuvius.ink_detection.data.geometry import (
+ from vesuvius.ink_detection.data.normalization import (
+     exclude_validation_voxels,
+     normalize_image,
++    volume_anchors_from_source,
+ )
+ from vesuvius.ink_detection.data.patch_cache import (
+     load_patch_cache,
+@@ -597,8 +598,18 @@ class InkDataset(Dataset):
+                     np.float32
+                 )
+         if image_valid_slices is not None:
++            anchors = None
++            if self.config.normalization.mode == "scroll_anchored":
++                anchors = volume_anchors_from_source(
++                    str(patch.image_volume),
++                    None
++                    if self.config.volume_auth_json is None
++                    else str(self.config.volume_auth_json),
++                )
+             image[image_valid_slices] = normalize_image(
+-                image[image_valid_slices], self.config.normalization
++                image[image_valid_slices],
++                self.config.normalization,
++                anchors=anchors,
+             )
+         for name, value in (
+             ("image", image),
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/normalization.py b/vesuvius/src/vesuvius/ink_detection/data/normalization.py
+index 05b075bbc..ef99bcd0c 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/normalization.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/normalization.py
+@@ -2,11 +2,11 @@
+ 
+ from __future__ import annotations
+ 
++from functools import lru_cache
+ import numpy as np
+ 
+ from vesuvius.ink_detection.config import NormalizationConfig
+ import vc_reader.transforms as A
+-from functools import lru_cache
+ 
+ 
+ @lru_cache(maxsize=32)
+@@ -14,13 +14,107 @@ def _normalizer(mode, options):
+     return A.Normalize(mode, **dict(options))
+ 
+ 
++def _otsu_threshold(nonzero_f64: np.ndarray, *, nbins: int = 256) -> float:
++    """Two-class Otsu threshold separating interior air/void from carbonized papyrus."""
++    vmin, vmax = float(nonzero_f64.min()), float(nonzero_f64.max())
++    if vmax <= vmin:
++        return vmin
++    hist, bin_edges = np.histogram(nonzero_f64, bins=nbins, range=(vmin, vmax))
++    hist = hist.astype(np.float64)
++    centers = 0.5 * (bin_edges[:-1] + bin_edges[1:])
++    w1 = np.cumsum(hist)
++    w2 = np.cumsum(hist[::-1])[::-1]
++    m1 = np.cumsum(hist * centers) / np.maximum(w1, 1e-12)
++    m2 = (np.cumsum((hist * centers)[::-1]) / np.maximum(w2[::-1], 1e-12))[::-1]
++    between = w1[:-1] * w2[1:] * (m1[:-1] - m2[1:]) ** 2
++    return float(centers[int(np.argmax(between))])
++
++
++def estimate_volume_anchors(
++    sample: np.ndarray,
++) -> tuple[float, float, float, float]:
++    """Estimate scroll-level physical `(air_p50, papyrus_p50, papyrus_sigma_iqr, papyrus_p99)`."""
++    flat = np.asarray(sample).ravel()
++    nonzero = flat[flat > 0].astype(np.float64, copy=False)
++    if nonzero.size < 16:
++        return (0.0, 128.0, 32.0, 255.0)
++    otsu = _otsu_threshold(nonzero)
++    air = nonzero[nonzero <= otsu]
++    papyrus = nonzero[nonzero > otsu]
++    if air.size < 8:
++        air = nonzero[nonzero <= np.percentile(nonzero, 10)]
++    if papyrus.size < 8:
++        papyrus = nonzero[nonzero >= np.percentile(nonzero, 50)]
++    air_p50 = float(np.median(air))
++    p25, p50, p75, p99 = (float(x) for x in np.percentile(papyrus, [25, 50, 75, 99]))
++    sigma_iqr = max((p75 - p25) / 1.349, 1.0)
++    return (air_p50, p50, sigma_iqr, max(p99, p50 + sigma_iqr))
++
++
++@lru_cache(maxsize=64)
++def volume_anchors_from_source(
++    volume_path: str,
++    auth_json_path: str | None = None,
++) -> tuple[float, float, float, float] | None:
++    """Read the coarsest available Zarr pyramid level once and cache physical scroll anchors."""
++    from vesuvius.ink_detection.volume_io import open_volume_root, select_volume_level
++
++    try:
++        root = open_volume_root(volume_path, auth_json_path)
++    except Exception:
++        return None
++
++    selected = None
++    for level in ("5", "4", "3", "2", "1", "0"):
++        try:
++            candidate = select_volume_level(root, level, source=volume_path)
++            if hasattr(candidate, "shape") and len(candidate.shape) == 3:
++                selected = candidate
++                break
++        except Exception:
++            continue
++    if selected is None:
++        return None
++
++    z_dim, y_dim, x_dim = (int(v) for v in selected.shape)
++    if z_dim <= 0 or y_dim <= 0 or x_dim <= 0:
++        return None
++    z_idx = sorted(set(int(v) for v in np.linspace(0, z_dim - 1, num=min(7, z_dim))))
++    # Cap XY read if only a high-res level is present so anchor estimation stays < 50 ms.
++    y_step = max(1, y_dim // 512)
++    x_step = max(1, x_dim // 512)
++    slices = [np.asarray(selected[z, ::y_step, ::x_step]) for z in z_idx]
++    sample = np.stack(slices, axis=0)
++    if np.count_nonzero(sample > 0) < 64:
++        return None
++    return estimate_volume_anchors(sample)
++
++
+ def normalize_image(
+-    image: np.ndarray, config: NormalizationConfig
++    image: np.ndarray,
++    config: NormalizationConfig,
++    *,
++    anchors: tuple[float, float, float, float] | None = None,
+ ) -> np.ndarray:
+     """Normalize one crop as float32 using the selected mode."""
+     image_f32 = np.asarray(image).astype(np.float32, copy=False)
+     if image_f32.size == 0 or config.mode == "none":
+         return image_f32
++    if config.mode == "scroll_anchored":
++        resolved = anchors
++        if resolved is None and np.count_nonzero(image_f32 > 0) >= 64:
++            resolved = estimate_volume_anchors(image_f32)
++        if resolved is not None:
++            air_p50, pap_p50, sigma_iqr, pap_p99 = resolved
++            clipped = np.clip(image_f32, float(air_p50), float(pap_p99))
++            return ((clipped - float(pap_p50)) / max(float(sigma_iqr), 1e-6)).astype(
++                np.float32, copy=False
++            )
++        mode, options = "robust", dict(
++            lower=float(config.percentile_lower), upper=float(config.percentile_upper)
++        )
++        normalize = _normalizer(mode, tuple(sorted(options.items())))
++        return normalize(image_f32.reshape(1, 1, -1)).reshape(image_f32.shape)
+     if config.mode == "divide":
+         mode, options = "fixed", dict(scale=float(config.divisor))
+     elif config.mode == "clip_zscore":
+diff --git a/vesuvius/src/vesuvius/ink_detection/inference/infer.py b/vesuvius/src/vesuvius/ink_detection/inference/infer.py
+index 30d7b8f6a..e1b25022d 100644
+--- a/vesuvius/src/vesuvius/ink_detection/inference/infer.py
++++ b/vesuvius/src/vesuvius/ink_detection/inference/infer.py
+@@ -2,7 +2,10 @@
+ 
+ from __future__ import annotations
+ 
+-from vesuvius.ink_detection.data.normalization import normalize_image
++from vesuvius.ink_detection.data.normalization import (
++    normalize_image,
++    volume_anchors_from_source,
++)
+ 
+ import argparse
+ import json
+@@ -105,6 +108,8 @@ def flat_preprocessing_from_config(config: NormalizationConfig) -> str:
+                 f"got {config.divisor!r}"
+             )
+         return "divide_255"
++    if config.mode == "scroll_anchored":
++        return "scroll_anchored"
+     raise ValueError(
+         "Flat inference does not support image_normalization mode "
+         f"{config.mode!r}"
+@@ -114,11 +119,19 @@ def flat_preprocessing_from_config(config: NormalizationConfig) -> str:
+ def normalize_flat_patch(
+     patch_ZYX: np.ndarray,
+     preprocessing: str,
++    *,
++    anchors: tuple[float, float, float, float] | None = None,
+ ) -> np.ndarray:
+     """Normalize one reader-processed ZYX patch by the legacy flat contract."""
+ 
+     if preprocessing == "tifxyz_robust":
+         return normalize_image(patch_ZYX, NormalizationConfig(mode="robust_mad"))
++    if preprocessing == "scroll_anchored":
++        return normalize_image(
++            patch_ZYX,
++            NormalizationConfig(mode="scroll_anchored"),
++            anchors=anchors,
++        )
+     if preprocessing == "divide_255":
+         normalized = np.ascontiguousarray(patch_ZYX, dtype=np.float32)
+         normalized *= 1.0 / 255.0
+@@ -638,6 +651,11 @@ class FlatBlockDataset(Dataset):
+         self.blocks = tuple(blocks)
+         self.patch_size = int(patch_size)
+         self.preprocessing = str(preprocessing)
++        self._anchors = None
++        if self.preprocessing == "scroll_anchored":
++            src = getattr(reader, "source", None) or getattr(reader, "volume_path", None)
++            if src is not None:
++                self._anchors = volume_anchors_from_source(str(src))
+ 
+     def __len__(self) -> int:
+         return len(self.blocks)
+@@ -654,7 +672,9 @@ class FlatBlockDataset(Dataset):
+         # maps an all-zero patch to nonzero values.
+         nonempty = int(patch_HWZ.any())
+         patch_ZYX = np.moveaxis(patch_HWZ, -1, 0)
+-        patch_ZYX = normalize_flat_patch(patch_ZYX, self.preprocessing)
++        patch_ZYX = normalize_flat_patch(
++            patch_ZYX, self.preprocessing, anchors=self._anchors
++        )
+         image_CZYX = torch.from_numpy(patch_ZYX).unsqueeze(0)
+         metadata = torch.tensor(
+             [block.y0, block.x0, block.valid_h, block.valid_w, nonempty],
+diff --git a/vesuvius/tests/ink_detection/test_config_foundation.py b/vesuvius/tests/ink_detection/test_config_foundation.py
+index c8906e281..1654be48c 100644
+--- a/vesuvius/tests/ink_detection/test_config_foundation.py
++++ b/vesuvius/tests/ink_detection/test_config_foundation.py
+@@ -193,3 +193,14 @@ def test_unsupported_loss_names_fail_factually(name):
+ 
+     with pytest.raises(ValueError, match="Unsupported loss term"):
+         InkConfig.from_mapping(authored)
++
++
++@pytest.mark.parametrize("mode_name", ["scroll_anchored", "scroll_anchored_robust"])
++def test_scroll_anchored_normalization_mode_is_accepted(mode_name):
++    authored = config_mapping()
++    authored["image_normalization"] = {"mode": mode_name}
++
++    config = InkConfig.from_mapping(authored)
++
++    assert config.data.normalization.mode == "scroll_anchored"
++    assert config.to_mapping()["image_normalization"] == {"mode": mode_name}
+-- 
+2.53.0.windows.2
+

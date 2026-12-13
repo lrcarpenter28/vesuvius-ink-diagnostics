@@ -1,0 +1,89 @@
+{
+  "description": "Phase 1B Ablation: Scroll-Anchored Physical Radiometric Normalization (Air-floor + Papyrus-body sigma anchors) holding all architecture, batch, seed, and embargoed splits identical to p1b_baseline_robust_mad.",
+  "experiment_id": "p1b_ablation_scroll_anchored",
+  "villa_commit": "f182f60bde294c50583515b7a1e97e44386af848",
+  "mode": "flat",
+  "model_type": "vesuvius_unet_3d_stem_2d",
+  "in_channels": 1,
+  "model_config": {
+    "autoconfigure": true,
+    "basic_encoder_block": "BasicBlockD",
+    "basic_decoder_block": "ConvBlock",
+    "stem_channels": 16,
+    "z_projection_mode": "none"
+  },
+  "targets": {
+    "ink": {
+      "out_channels": 1,
+      "activation": "none",
+      "z_projection_mode": "none"
+    }
+  },
+  "patch_size": [17, 128, 128],
+  "patch_overlap": 0.5,
+  "patch_min_labeled_coverage": 0.02,
+  "image_normalization": {
+    "mode": "scroll_anchored"
+  },
+  "augmentation_preset": "default",
+  "augmentation_rotation_axes": [0],
+  "loss": {
+    "bce_label_smoothing": 0.5,
+    "dice_label_smoothing": 0.0
+  },
+  "optimizer": "sgd",
+  "learning_rate": 0.01,
+  "weight_decay": 3e-05,
+  "scheduler": {"name": "diffusers_cosine_warmup"},
+  "warmup_steps": 250,
+  "grad_clip": 1.0,
+  "mixed_precision": "fp16",
+  "batch_size": 16,
+  "num_iterations": 3000,
+  "seed": 42,
+  "sampling_strategy": "scroll_segment_balanced",
+  "best_checkpoint_metric": "val_balanced_accuracy",
+  "val_every": 500,
+  "val_steps": 32,
+  "val_preview_batches": 1,
+  "save_every": 1500,
+  "log_every": 50,
+  "dataloader_workers": 2,
+  "pin_memory": true,
+  "verify_finite_gradients_steps": 100,
+  "max_amp_overflow_events": 4,
+  "out_dir": "/content/runs/p1b_ablation_scroll_anchored",
+  "datasets": [
+    {
+      "segments_path": "/content/ink-dataset/0139",
+      "segments": ["w016_2025010815", "w029_202601261946"],
+      "surface_volume_paths": {
+        "w016_2025010815": "/content/ink-dataset/0139/w016_2025010815/w016_2025010815.zarr",
+        "w029_202601261946": "/content/ink-dataset/0139/w029_202601261946/w029_202601261946.zarr"
+      },
+      "volume_scale": 2,
+      "sampling_scroll": "0139",
+      "split": "train"
+    },
+    {
+      "segments_path": "/content/ink-dataset/phercparis4",
+      "segments": ["w00_20231016151002"],
+      "surface_volume_paths": {
+        "w00_20231016151002": "/content/ink-dataset/phercparis4/w00_20231016151002/w00_20231016151002.zarr"
+      },
+      "volume_scale": 2,
+      "sampling_scroll": "Paris4",
+      "split": "train"
+    },
+    {
+      "segments_path": "/content/ink-dataset/814",
+      "segments": ["814_46527_2um_try2"],
+      "surface_volume_paths": {
+        "814_46527_2um_try2": "/content/ink-dataset/814/814_46527_2um_try2/814_46527_2um_try2.zarr"
+      },
+      "volume_scale": 2,
+      "sampling_scroll": "0814",
+      "split": "validation"
+    }
+  ]
+}

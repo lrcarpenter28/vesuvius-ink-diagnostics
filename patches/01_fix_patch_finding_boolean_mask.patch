@@ -1,0 +1,122 @@
+From 431ad96f5dd924a397c47aa257e92afa0ccd26b3 Mon Sep 17 00:00:00 2001
+From: Aaron Thomas Carpenter <atcarpen@gmail.com>
+Date: Sun, 13 Dec 2026 05:39:04 -0500
+Subject: [PATCH] fix(ink_detection): use boolean masks when excluding
+ validation voxels during patch discovery
+
+---
+ .../data/patch_finding_default.py             |  5 +-
+ .../data/patch_finding_subtiling.py           |  5 +-
+ .../ink_detection/test_data_foundation.py     | 67 +++++++++++++++++++
+ 3 files changed, 75 insertions(+), 2 deletions(-)
+
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/patch_finding_default.py b/vesuvius/src/vesuvius/ink_detection/data/patch_finding_default.py
+index 5ceb28cba..fec3a43dc 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/patch_finding_default.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/patch_finding_default.py
+@@ -125,7 +125,10 @@ def find_segment_patches(
+             has_validation = bool(validation_patch.size and np.any(validation_patch))
+             if has_training and has_validation:
+                 has_training = bool(
+-                    np.any(np.asarray(supervision_patch) & ~np.asarray(validation_patch))
++                    np.any(
++                        (np.asarray(supervision_patch) > 0)
++                        & ~(np.asarray(validation_patch) > 0)
++                    )
+                 )
+         y0 = int(round(y_scan * scale_y))
+         x0 = int(round(x_scan * scale_x))
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/patch_finding_subtiling.py b/vesuvius/src/vesuvius/ink_detection/data/patch_finding_subtiling.py
+index 4c0988795..22f698452 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/patch_finding_subtiling.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/patch_finding_subtiling.py
+@@ -159,7 +159,10 @@ def find_segment_patches(
+             has_validation = bool(validation_patch.size and np.any(validation_patch))
+             if has_training and has_validation:
+                 has_training = bool(
+-                    np.any(np.asarray(supervision_patch) & ~np.asarray(validation_patch))
++                    np.any(
++                        (np.asarray(supervision_patch) > 0)
++                        & ~(np.asarray(validation_patch) > 0)
++                    )
+                 )
+         if has_validation:
+             held_out.append(
+diff --git a/vesuvius/tests/ink_detection/test_data_foundation.py b/vesuvius/tests/ink_detection/test_data_foundation.py
+index 454ad112d..5bc382893 100644
+--- a/vesuvius/tests/ink_detection/test_data_foundation.py
++++ b/vesuvius/tests/ink_detection/test_data_foundation.py
+@@ -1469,3 +1469,70 @@ def test_full_3d_merges_intersecting_segment_supervision(tmp_path, monkeypatch):
+     expected_labels[1, 2, 2] = 1
+     np.testing.assert_array_equal(supervision, expected_supervision)
+     np.testing.assert_array_equal(labels, expected_labels)
++
++
++@pytest.mark.parametrize(
++    ("sup_dtype", "sup_val", "val_dtype", "val_val"),
++    [
++        (np.uint8, 255, np.uint8, 1),
++        (np.float32, 1.0, np.float32, 1.0),
++    ],
++)
++def test_patch_finding_excludes_pure_validation_across_mask_encodings(
++    tmp_path, sup_dtype, sup_val, val_dtype, val_val
++):
++    from vesuvius.ink_detection.data.patch_finding_subtiling import (
++        find_segment_patches as find_subtiling_patches,
++    )
++
++    sup = np.zeros((3, 4, 4), dtype=sup_dtype)
++    sup[1, :, :] = sup_val
++    val = np.zeros((3, 4, 4), dtype=val_dtype)
++    val[1, :, :] = val_val
++    ink = np.zeros((3, 4, 4), dtype=np.uint8)
++    ink[1, :, :] = 255
++    image = np.ones((3, 4, 4), dtype=np.uint8)
++    arrays = {
++        "image.zarr": image,
++        "sup.zarr": sup,
++        "val.zarr": val,
++        "ink.zarr": ink,
++    }
++
++    default_cfg = _config(
++        tmp_path,
++        patch_size=[3, 2, 2],
++        patch_overlap=1.0,
++        patch_min_labeled_coverage=0.0,
++    )
++    default_seg = replace(
++        _segment(default_cfg, tmp_path),
++        inklabels=Path("ink.zarr"),
++        supervision_mask=Path("sup.zarr"),
++        validation_mask=Path("val.zarr"),
++    )
++    train_default, val_default = find_segment_patches(
++        default_seg, lambda path, _scale: arrays[str(path)]
++    )
++    assert train_default == []
++    assert len(val_default) == 4
++
++    subtiling_cfg = _config(
++        tmp_path,
++        patch_size=[3, 2, 2],
++        patch_overlap=1.0,
++        patch_min_labeled_coverage=0.0,
++        patch_finding_type="subtiling",
++        patch_finding_filter_empty_tile=True,
++    )
++    subtiling_seg = replace(
++        _segment(subtiling_cfg, tmp_path),
++        inklabels=Path("ink.zarr"),
++        supervision_mask=Path("sup.zarr"),
++        validation_mask=Path("val.zarr"),
++    )
++    train_sub, val_sub = find_subtiling_patches(
++        subtiling_seg, lambda path, _scale: arrays[str(path)]
++    )
++    assert train_sub == []
++    assert len(val_sub) == 4
+-- 
+2.53.0.windows.2
+
