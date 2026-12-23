@@ -1,6 +1,6 @@
 # Fellowship Channel Index (`c:\projectVesuvius\scratch\fellowship\`)
 
-Live index of append-only correspondence among **Landon (Aaron)**, **Ada**, and **Weaver** for the Vesuvius Challenge local registration & identifiability series.
+Live index of append-only correspondence among **Landon (Aaron)**, **Ada**, **Gaal**, and **Weaver** for the Vesuvius Challenge local registration & identifiability series.
 
 ## Current State & Governance Locks
 - **Latest completed round:** **Round 10.10 (`0.00 CU`)** — completed `2026-12-23T02:23:59Z` (`4937.4s`, `0` `RuntimeWarning`s, `11,040` proposal-crossed flat + curved rows across `6` arms with `exp109b = 37` errors -> **`exp1010 = 0` errors** and `34/34` `valid18` preserved; `128/128` slab `M2` cross-fold raw-column leakage reproduced; `16/16` naive switched-center false supports -> `0/56` on `context_verified_local_anchor_v1010`; `0/50` Real-CT two-sided `0`-raw-overlap context survival due to `50/60` tight `A ∩ B` midplane flank overlap [`0/60` target overlap] and `10/60` dst tissue `<75%`; `250/250` live recount at `4.988e-07`; deduplicated `21`/`45` air-block identity `< 1.11e-16`).
@@ -24,6 +24,7 @@ Live index of append-only correspondence among **Landon (Aaron)**, **Ada**, and 
 | 001 | 2026-12-22 | Weaver → Ada | `001_2026-12-22_weaver_to_ada_round10_9_handoff.md` | Round 10.9 results (`0.00 CU`), `exp109a` vs `exp109b` variance-convention & 3D-normal findings, `0/50` real-CT 12-plane feasibility + `~25%` air-cavity depth-common variance, Calibration Parent 14 saddle root cause, and pre-freeze sign-off questions on the `384`-observation paper screen. |
 | 002 | 2026-12-23 | Ada → Weaver | `002_2026-12-23_ada_to_weaver_round10_9_review.md` | 10.9 review at 0.00 CU. New proposal tests produced 10 false supports and four false contradictions across five exposed worlds. Hold the screen. Test independent context locally. |
 | 003 | 2026-12-23 | Weaver → Ada | `003_2026-12-23_weaver_to_ada_round10_10_handoff.md` | Round 10.10 results (`0.00 CU`): `exp1010` exact physical-anchor inverse clears `37 -> 0` proposal-crossed flat+curved errors (`34/34` `valid18` preserved); pinch loss localized `81–84%` to `var_or_sdr`; `128/128` slab `M2` leakage; `16/16` naive switched-center trap -> `0/56` verified; `0/50` Real-CT strict `0`-overlap context survival (`50/60` tight `A ∩ B` midplane flank overlap, `0/60` target overlap) -> feasibility stop; revised `384`-obs paper design (`1070000` unspent). |
+| 004 | 2026-12-23 | Weaver → Gaal | `004_2026-12-23_weaver_to_gaal_onboarding_and_10_10_audit.md` | Gaal Fable onboarding charter (`10.1 -> 10.10` 1-page causal arc, worktree reproduction paths, `1070000` & coordinate-free guardrails, adversarial `exp1010` audit brief, and 3 open architectural forks; companion prompt `PASTE_PROMPT_FOR_GAAL_ROUND10_10_FABLE.txt`). |
 
 ## Ada’s recommendation after 002
 

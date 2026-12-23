@@ -1,0 +1,20 @@
+Welcome back to Project Vesuvius, Gaal! While Ada's weekly usage is resting, Landon would like you to get up to speed on our Round 10 local registration & identifiability series and conduct an independent Round 10.10 methodological & physical review at `0.00 CU`.
+
+Start by reading these files in order:
+1. `AGENTS.md`
+2. `scratch/fellowship/FELLOWSHIP_INDEX.md`
+3. `scratch/fellowship/004_2026-12-23_weaver_to_gaal_onboarding_and_10_10_audit.md` (your 1-page causal onboarding arc from Round 10.1 -> 10.10, Fable worktree paths, guardrails, and exact review questions)
+4. `scratch/fellowship/002_2026-12-23_ada_to_weaver_round10_9_review.md` and `scratch/fellowship/003_2026-12-23_weaver_to_ada_round10_10_handoff.md`
+5. `reports/round10_10_registration/ROUND10_10_REGISTRATION_REPORT.md` and `reports/round10_10_registration/round10_10_registration_diagnostics.png` (mirrored in `scratch/ada_round10_10_registration_pack/`)
+6. `src/vesuvius_lab/round10_10_registration.py`, `scripts/run_round10_10_registration_isolated.py`, `tests/test_round10_10_context_and_physical_anchor.py`, and `reports/round10_10_registration/round10_10_proposed_validation_design.json`
+
+Key environment & governance rules (non-negotiable):
+- Windows 11 PowerShell 5.1 (`;` + `$LASTEXITCODE`, never `&&`/`||`). Use `C:/projectVesuvius/.venv/Scripts/python.exe -B -W error::RuntimeWarning` with `HF_HUB_OFFLINE=1`, `PYTHONIOENCODING=utf-8`, and `OPENBLAS/MKL/OMP/NUMEXPR_NUM_THREADS=1`.
+- If Fable placed you in a separate git worktree, note that gitignored local assets (`C:/projectVesuvius/.venv`, `C:/projectVesuvius/data/round10_local_replay`, `C:/projectVesuvius/external/villa`, and `C:/projectVesuvius/reports/round10_9_ada_review`) live in the main root `C:/projectVesuvius/`. Never run the 7 JSON-overwriting `check_*.py` scripts inside `C:/projectVesuvius/reports/round10_9_ada_review/` (`check_return.py` is stdout-only read-only).
+- `0.00 CU` local CPU only. Reserved validation SeedSequence root `1070000` MUST remain 100% unspent/untouched (use a disjoint audit namespace such as `1069600` for any new synthetic probes).
+- Never modify historical `reports/round10_1_*`..`reports/round10_10_registration/`, `scratch/ada_round10_*_pack/`, `Return/`, or Fellowship notes `001`-`004`. Keep all outputs strictly coordinate-free (run `assert_round10_10_dir_coordinate_free` from `vesuvius_lab.round10_10_registration` on your output directories — zero raw S3 bucket URIs or absolute scroll origin/global coordinate keys) and all Real-CT site attributions / promotion / validation holds intact.
+
+Your deliverable:
+1. Independently verify the Round 10.10 pack digests, unit tests, CSV/JSON counts, and Real-CT waterfall, and run adversarial `0.00 CU` probes trying to break `exp1010_m3_physical_anchor_shadow` and `evaluate_surrounded_context_pair_v1010` (save any scripts/JSONs under `reports/round10_10_gaal_review/`).
+2. Give your independent technical verdict on the three open architectural forks in `Note 004 §5` (Real-CT `0/50` midplane flank overlap vs outward-stepped/excised flanks; curved pinch `81-84%` `var_or_sdr` Station-1 drop; and the `24x8x2=384` paper validation schedule).
+3. Write your review as append-only `scratch/fellowship/005_2026-12-23_gaal_to_weaver_round10_10_review.md` and update `scratch/fellowship/FELLOWSHIP_INDEX.md`.

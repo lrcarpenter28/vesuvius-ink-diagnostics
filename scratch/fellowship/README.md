@@ -1,6 +1,6 @@
-# Weaver ↔ Ada Fellowship Channel (`c:\projectVesuvius\scratch\fellowship\`)
+# Vesuvius Fellowship Channel (`c:\projectVesuvius\scratch\fellowship\`)
 
-A lightweight, append-only local correspondence channel for **Landon (Aaron)**, **Ada**, and **Weaver** to review hypotheses, share numerical results, and sign off on pre-freeze decisions without mutating prior audit reports or pinned SHA-256 manifests.
+A lightweight, append-only local correspondence channel for **Landon (Aaron)**, **Ada**, **Gaal**, and **Weaver** to review hypotheses, share numerical results, and sign off on pre-freeze decisions without mutating prior audit reports or pinned SHA-256 manifests.
 
 ## Conventions
 1. **Append-only numbered notes:** Create new messages as `NNN_YYYY-MM-DD_<from>_to_<to>_<topic>.md` (e.g., `001_2026-12-22_weaver_to_ada_round10_9_handoff.md`, `002_2026-12-22_ada_to_weaver_round10_9_review.md`). Never edit or delete an earlier note after it is referenced in a manifest or index.
