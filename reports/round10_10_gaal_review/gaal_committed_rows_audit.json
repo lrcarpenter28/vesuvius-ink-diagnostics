@@ -1,0 +1,362 @@
+{
+  "probe": "gaal_committed_rows_audit",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "source": "committed Round 10.10 CSV and summary JSON only",
+  "arm": "exp1010_m3_physical_anchor_shadow",
+  "anchor_leak_on_no_correspondence_rows": {
+    "no_correspondence_rows": 1000,
+    "rows_that_reached_the_anchor": 808,
+    "anchor_reported_CONSISTENT": 90,
+    "fraction_of_reached": 0.1114,
+    "flat_worlds_with_any_anchor_consistent_no_correspondence_row": [
+      "TOY_WORLD_01",
+      "TOY_WORLD_02",
+      "TOY_WORLD_03",
+      "TOY_WORLD_04",
+      "TOY_WORLD_07"
+    ],
+    "n_flat_worlds": 8,
+    "what_stopped_them": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 15,
+      "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 10,
+      "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 10,
+      "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 55
+    },
+    "signed_decisions_among_them": 0,
+    "by_material": {
+      "blockC_separated_UNREL": {
+        "block": [
+          "C1010_curved_blockC"
+        ],
+        "n_rows": 8,
+        "n_parents": 4,
+        "anchor_outcomes": {
+          "NOT_REACHED": 8
+        },
+        "anchor_consistent_rows": 0,
+        "anchor_consistent_parents": [],
+        "gate_that_stopped_the_anchor_consistent_rows": {},
+        "signed_decisions": 0
+      },
+      "common80_amp_unrel_w0.55": {
+        "block": [
+          "F1010_flat_proposal_crossed"
+        ],
+        "n_rows": 240,
+        "n_parents": 8,
+        "anchor_outcomes": {
+          "NOT_REACHED": 60,
+          "STATIC_COMMON_OR_UNEXPLAINED_PHYSICAL_RESIDUAL": 150,
+          "WEAK_OR_NOISE_ONLY_PHYSICAL_DIFFERENCE_IDENTITY_CLOSED": 30
+        },
+        "anchor_consistent_rows": 0,
+        "anchor_consistent_parents": [],
+        "gate_that_stopped_the_anchor_consistent_rows": {},
+        "signed_decisions": 0
+      },
+      "common80_var_unrel_w0.55": {
+        "block": [
+          "F1010_flat_proposal_crossed"
+        ],
+        "n_rows": 240,
+        "n_parents": 8,
+        "anchor_outcomes": {
+          "STATIC_COMMON_OR_UNEXPLAINED_PHYSICAL_RESIDUAL": 240
+        },
+        "anchor_consistent_rows": 0,
+        "anchor_consistent_parents": [],
+        "gate_that_stopped_the_anchor_consistent_rows": {},
+        "signed_decisions": 0
+      },
+      "corr_noise_common80_var_unrel": {
+        "block": [
+          "F1010_flat_proposal_crossed"
+        ],
+        "n_rows": 240,
+        "n_parents": 8,
+        "anchor_outcomes": {
+          "CONSISTENT_PHYSICAL_ANCHOR": 15,
+          "NOT_REACHED": 120,
+          "STATIC_COMMON_OR_UNEXPLAINED_PHYSICAL_RESIDUAL": 83,
+          "WEAK_OR_NOISE_ONLY_PHYSICAL_DIFFERENCE_IDENTITY_CLOSED": 22
+        },
+        "anchor_consistent_rows": 15,
+        "anchor_consistent_parents": [
+          "TOY_WORLD_01"
+        ],
+        "gate_that_stopped_the_anchor_consistent_rows": {
+          "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 15
+        },
+        "signed_decisions": 0
+      },
+      "curved_tilted_spb108_common80_var": {
+        "block": [
+          "C1010_curved_common80_proposal_stress"
+        ],
+        "n_rows": 32,
+        "n_parents": 4,
+        "anchor_outcomes": {
+          "CONSISTENT_PHYSICAL_ANCHOR": 1,
+          "NOT_REACHED": 4,
+          "STATIC_COMMON_OR_UNEXPLAINED_PHYSICAL_RESIDUAL": 23,
+          "UNCHECKED_INSUFFICIENT_ANCHOR_SUPPORT": 4
+        },
+        "anchor_consistent_rows": 1,
+        "anchor_consistent_parents": [
+          "CPARENT_10693_S00"
+        ],
+        "gate_that_stopped_the_anchor_consistent_rows": {
+          "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 1
+        },
+        "signed_decisions": 0
+      },
+      "disjoint_unrelated_w0.55": {
+        "block": [
+          "F1010_flat_proposal_crossed"
+        ],
+        "n_rows": 240,
+        "n_parents": 8,
+        "anchor_outcomes": {
+          "CONSISTENT_PHYSICAL_ANCHOR": 74,
+          "STATIC_COMMON_OR_UNEXPLAINED_PHYSICAL_RESIDUAL": 166
+        },
+        "anchor_consistent_rows": 74,
+        "anchor_consistent_parents": [
+          "TOY_WORLD_02",
+          "TOY_WORLD_03",
+          "TOY_WORLD_04",
+          "TOY_WORLD_07"
+        ],
+        "gate_that_stopped_the_anchor_consistent_rows": {
+          "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 10,
+          "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 9,
+          "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 55
+        },
+        "signed_decisions": 0
+      }
+    },
+    "reading": "the anchor alone does not separate unrelated material from a correspondence; the committed zero rests on later gates (two-axis / competing-mode, censored peak, operator null, admissible-width envelope) stopping every such row"
+  },
+  "curved_pitch_vs_landmark_loss": {
+    "rows": [
+      {
+        "block": "C1010_curved_blockC",
+        "pitch_um": 8.64,
+        "material": "blockC_separated_CORRECT",
+        "volume_side_vx": 176,
+        "destination_sample_pitch_factor": 1.0,
+        "n_rows": 8,
+        "landmark_loss_exits": 0,
+        "other_exits": 8,
+        "source_chart_lattice_distance_vx": 0.0143,
+        "predicted_white_noise_lag1_corr_source": 0.0131,
+        "predicted_white_noise_lag1_corr_destination": 0.0131,
+        "predicted_r_lat1_median_of_two_sides": 0.0131,
+        "predicted_bg_var_multiplier": null
+      },
+      {
+        "block": "C1010_curved_blockC",
+        "pitch_um": 8.64,
+        "material": "blockC_tilted_spb108_CORRECT",
+        "volume_side_vx": 176,
+        "destination_sample_pitch_factor": 1.08,
+        "n_rows": 8,
+        "landmark_loss_exits": 0,
+        "other_exits": 8,
+        "source_chart_lattice_distance_vx": 0.0143,
+        "predicted_white_noise_lag1_corr_source": 0.0131,
+        "predicted_white_noise_lag1_corr_destination": 0.2114,
+        "predicted_r_lat1_median_of_two_sides": 0.1123,
+        "predicted_bg_var_multiplier": null
+      },
+      {
+        "block": "C1010_curved_blockC",
+        "pitch_um": 9.362,
+        "material": "blockC_pinch14_WRONG",
+        "volume_side_vx": 163,
+        "destination_sample_pitch_factor": 1.0,
+        "n_rows": 8,
+        "landmark_loss_exits": 8,
+        "other_exits": 0,
+        "source_chart_lattice_distance_vx": 0.4908,
+        "predicted_white_noise_lag1_corr_source": 0.4978,
+        "predicted_white_noise_lag1_corr_destination": 0.4978,
+        "predicted_r_lat1_median_of_two_sides": 0.4978,
+        "predicted_bg_var_multiplier": 2.803
+      },
+      {
+        "block": "C1010_curved_blockC",
+        "pitch_um": 9.362,
+        "material": "blockC_separated_UNREL",
+        "volume_side_vx": 163,
+        "destination_sample_pitch_factor": 1.0,
+        "n_rows": 8,
+        "landmark_loss_exits": 8,
+        "other_exits": 0,
+        "source_chart_lattice_distance_vx": 0.4908,
+        "predicted_white_noise_lag1_corr_source": 0.4978,
+        "predicted_white_noise_lag1_corr_destination": 0.4978,
+        "predicted_r_lat1_median_of_two_sides": 0.4978,
+        "predicted_bg_var_multiplier": 2.803
+      },
+      {
+        "block": "C1010_curved_common80_proposal_stress",
+        "pitch_um": 8.64,
+        "material": "curved_tilted_spb108_common80_var",
+        "volume_side_vx": 176,
+        "destination_sample_pitch_factor": 1.08,
+        "n_rows": 16,
+        "landmark_loss_exits": 1,
+        "other_exits": 15,
+        "source_chart_lattice_distance_vx": 0.0143,
+        "predicted_white_noise_lag1_corr_source": 0.0131,
+        "predicted_white_noise_lag1_corr_destination": 0.2114,
+        "predicted_r_lat1_median_of_two_sides": 0.1123,
+        "predicted_bg_var_multiplier": null
+      },
+      {
+        "block": "C1010_curved_common80_proposal_stress",
+        "pitch_um": 9.362,
+        "material": "curved_tilted_spb108_common80_var",
+        "volume_side_vx": 163,
+        "destination_sample_pitch_factor": 1.08,
+        "n_rows": 16,
+        "landmark_loss_exits": 3,
+        "other_exits": 13,
+        "source_chart_lattice_distance_vx": 0.4908,
+        "predicted_white_noise_lag1_corr_source": 0.4978,
+        "predicted_white_noise_lag1_corr_destination": 0.1694,
+        "predicted_r_lat1_median_of_two_sides": 0.3336,
+        "predicted_bg_var_multiplier": 1.788
+      },
+      {
+        "block": "C1010_gentler_pinch_series",
+        "pitch_um": 9.362,
+        "material": "gentle_pinch3p5_CORRECT",
+        "volume_side_vx": 163,
+        "destination_sample_pitch_factor": 1.0,
+        "n_rows": 8,
+        "landmark_loss_exits": 8,
+        "other_exits": 0,
+        "source_chart_lattice_distance_vx": 0.4908,
+        "predicted_white_noise_lag1_corr_source": 0.4978,
+        "predicted_white_noise_lag1_corr_destination": 0.4978,
+        "predicted_r_lat1_median_of_two_sides": 0.4978,
+        "predicted_bg_var_multiplier": 2.803
+      },
+      {
+        "block": "C1010_gentler_pinch_series",
+        "pitch_um": 9.362,
+        "material": "gentle_pinch3p5_WRONG",
+        "volume_side_vx": 163,
+        "destination_sample_pitch_factor": 1.0,
+        "n_rows": 8,
+        "landmark_loss_exits": 8,
+        "other_exits": 0,
+        "source_chart_lattice_distance_vx": 0.4908,
+        "predicted_white_noise_lag1_corr_source": 0.4978,
+        "predicted_white_noise_lag1_corr_destination": 0.4978,
+        "predicted_r_lat1_median_of_two_sides": 0.4978,
+        "predicted_bg_var_multiplier": 2.803
+      },
+      {
+        "block": "C1010_gentler_pinch_series",
+        "pitch_um": 9.362,
+        "material": "gentle_pinch7p0_CORRECT",
+        "volume_side_vx": 163,
+        "destination_sample_pitch_factor": 1.0,
+        "n_rows": 8,
+        "landmark_loss_exits": 8,
+        "other_exits": 0,
+        "source_chart_lattice_distance_vx": 0.4908,
+        "predicted_white_noise_lag1_corr_source": 0.4978,
+        "predicted_white_noise_lag1_corr_destination": 0.4978,
+        "predicted_r_lat1_median_of_two_sides": 0.4978,
+        "predicted_bg_var_multiplier": 2.803
+      },
+      {
+        "block": "C1010_gentler_pinch_series",
+        "pitch_um": 9.362,
+        "material": "gentle_pinch7p0_WRONG",
+        "volume_side_vx": 163,
+        "destination_sample_pitch_factor": 1.0,
+        "n_rows": 8,
+        "landmark_loss_exits": 8,
+        "other_exits": 0,
+        "source_chart_lattice_distance_vx": 0.4908,
+        "predicted_white_noise_lag1_corr_source": 0.4978,
+        "predicted_white_noise_lag1_corr_destination": 0.4978,
+        "predicted_r_lat1_median_of_two_sides": 0.4978,
+        "predicted_bg_var_multiplier": 2.803
+      }
+    ],
+    "same_pitch_charts_summary": {
+      "at_8.640": {
+        "rows": 8,
+        "landmark_loss": 0
+      },
+      "at_9.362": {
+        "rows": 48,
+        "landmark_loss": 48
+      }
+    },
+    "geometry_pitch_confound": "every pinch / fold cell and the UNRELATED cell are at 9.362; every separated-CORRECT and tilted-CORRECT cell is at 8.640",
+    "committed_station1_telemetry_by_pinch_material": {
+      "blockC_pinch14_WRONG": {
+        "n_records": 8,
+        "station1_src_lost_var_or_sdr_frac": 0.8123,
+        "station1_src_lost_trough": 0,
+        "station1_src_lost_step_corr_frac": 0.0078,
+        "station1_dst_all_lost_var_or_sdr_frac": 0.8968
+      },
+      "gentle_pinch3p5_CORRECT": {
+        "n_records": 8,
+        "station1_src_lost_var_or_sdr_frac": 0.8223,
+        "station1_src_lost_trough": 0,
+        "station1_src_lost_step_corr_frac": 0.0083,
+        "station1_dst_all_lost_var_or_sdr_frac": 0.9278
+      },
+      "gentle_pinch3p5_WRONG": {
+        "n_records": 8,
+        "station1_src_lost_var_or_sdr_frac": 0.8337,
+        "station1_src_lost_trough": 0,
+        "station1_src_lost_step_corr_frac": 0.024,
+        "station1_dst_all_lost_var_or_sdr_frac": 0.9216
+      },
+      "gentle_pinch7p0_CORRECT": {
+        "n_records": 8,
+        "station1_src_lost_var_or_sdr_frac": 0.8129,
+        "station1_src_lost_trough": 0,
+        "station1_src_lost_step_corr_frac": 0.0146,
+        "station1_dst_all_lost_var_or_sdr_frac": 0.9113
+      },
+      "gentle_pinch7p0_WRONG": {
+        "n_records": 8,
+        "station1_src_lost_var_or_sdr_frac": 0.8432,
+        "station1_src_lost_trough": 0,
+        "station1_src_lost_step_corr_frac": 0.0077,
+        "station1_dst_all_lost_var_or_sdr_frac": 0.9239
+      }
+    },
+    "flat_battery_chart_lattice_distance_vx": {
+      "8.640": 0.0055,
+      "9.362": 0.0222
+    },
+    "reading": "with same-pitch charts the landmark-loss exit tracks the chart's lattice phase (pitch), not the fold: it is total for the non-pinch UNRELATED cell too and does not vary with fold amplitude 3.5 / 7 / 14 um. See probe04 for the controlled test."
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "probe": "probe06_static_common_amplification",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "gaal_standin_world_primitives_v1",
+    "is_standin": true,
+    "verifier_sha256": null,
+    "verifier_pinned_sha256_expected": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "standin_sha256": "956d2bf11acba1833adde3ced86bb30b29d24366b64c685262af78e3986beb1c",
+    "standin_voxel_activity_rule": "nonzero",
+    "standin_trace_search_shape": "square",
+    "note": "Return/ is gitignored on GitHub; stand-in injected in-process only, nothing written to Return/."
+  },
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696001,
+    "source_ids": [
+      8,
+      23
+    ],
+    "disjoint_from_block_R_worlds_0_7": true,
+    "reserved_root_1070000_spent": false
+  },
+  "materials": [
+    "common80_amp_unrel_w0.55",
+    "common80_var_unrel_w0.55",
+    "disjoint_unrelated_w0.55"
+  ],
+  "offsets": [
+    "off_0",
+    "off_+1pitch_x",
+    "off_-1pitch_x",
+    "off_+12.5",
+    "off_-12.5",
+    "off_+34",
+    "off_-34"
+  ],
+  "arm": "exp1010_m3_physical_anchor_shadow",
+  "n_independent_units_world_x_family": 32,
+  "n_rows": 1344,
+  "elapsed_s": 545.44,
+  "rows_csv": "probe06_static_common_amplification_rows.csv",
+  "rows_csv_sha256": "87a930fb205814c23c298b00ecef9061d29dce8d42784aa057bac8d64d524455",
+  "verdicts": {
+    "ABSTAIN": 1343,
+    "SUPPORT": 1
+  },
+  "verdicts_by_material": {
+    "common80_amp_unrel_w0.55": {
+      "ABSTAIN": 448
+    },
+    "common80_var_unrel_w0.55": {
+      "ABSTAIN": 447,
+      "SUPPORT": 1
+    },
+    "disjoint_unrelated_w0.55": {
+      "ABSTAIN": 448
+    }
+  },
+  "primary_false_decisions_rows": 1,
+  "primary_units_with_any_false_decision": 1,
+  "primary_unit_rate": 0.0312,
+  "primary_unit_rate_upper95_clopper_pearson": 0.1398,
+  "false_decisions_by_material_verdict": {
+    "common80_var_unrel_w0.55|SUPPORT": 1
+  },
+  "false_decisions_by_family": {
+    "F3_voronoi_cellular": 1
+  },
+  "false_decisions_by_offset": {
+    "off_0": 1
+  },
+  "secondary_anchor_consistent_without_correspondence_rows": 56,
+  "secondary_rows_that_reached_the_anchor": 1062,
+  "secondary_units_with_any_anchor_consistent": 14,
+  "secondary_what_stopped_them": {
+    "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 4,
+    "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 7,
+    "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 1,
+    "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 8,
+    "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 35,
+    "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 1
+  },
+  "counterfactual_reverse_direction_anchor_must_also_pass": {
+    "false_decisions_total": 1,
+    "false_decisions_surviving": 0,
+    "units_with_surviving_false_decision": 0,
+    "note": "tabulation only; the cost on true decisions is measured on the known-shift material in blocks R and T, not here"
+  },
+  "false_decision_rows": [
+    {
+      "block": "R",
+      "world": 20,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "common80_var_unrel_w0.55",
+      "truth_class": "NO_CORRESPONDENCE",
+      "offset_label": "off_0",
+      "direction": "B_to_A",
+      "shear_um_per_vx": null,
+      "surface_apparent_shift_um": null,
+      "designed_residual_um": null,
+      "true_error_um": null,
+      "grid_realised_error_um": null,
+      "method": "exp1010_m3_physical_anchor_shadow",
+      "verdict": "SUPPORT",
+      "reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+      "signed_decision": true,
+      "false_decision_by_committed_rule": true,
+      "error_estimate_um": 3.9933,
+      "error_ci_low_um": 0.0,
+      "error_ci_high_um": 18.477,
+      "nonrigid_orig_ci_low_um": 0.0,
+      "nonrigid_orig_ci_high_um": 22.811,
+      "n_original_eligible": 384,
+      "n_final_fitted": 207,
+      "n_ray_continuity_kept": 278,
+      "lost_from_original_frac": 0.460938,
+      "n_eff": 21.4001,
+      "corr_at_proposal": 0.927496,
+      "corr_peak": 0.948278,
+      "p_out_op_null": 0.01,
+      "common_texture_only_flag": false,
+      "pure_even_no_diff": false,
+      "anchor_checked": true,
+      "anchor_consistent": true,
+      "anchor_outcome": "CONSISTENT_PHYSICAL_ANCHOR",
+      "anchor_z_obs_odd": 4.6413,
+      "anchor_odd_corr": 0.6592,
+      "anchor_unexpl_frac": 0.521,
+      "anchor_direct_corr": 0.9714,
+      "anchor_median_total_shift_um": 3.4649,
+      "anchor_det_F": 1.082536,
+      "anchor_cond_F": 1.053405,
+      "volume_sha256_16": "69fc5a191884cf19",
+      "entropy_tuple": "1069600-10696001-20-0",
+      "surrogate_seed": 705024730
+    }
+  ]
+}

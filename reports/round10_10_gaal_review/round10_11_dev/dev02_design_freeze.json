@@ -1,0 +1,25 @@
+{
+  "what": "design freeze for the fresh-entropy confirmation of the cross-validated physical anchor (dev02), written BEFORE namespace 10696101 was drawn",
+  "utc": "2026-12-23T10:35:46Z",
+  "spec_id": "gaal_exp1011_shadow_v2p1",
+  "sha256": {
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_flat_lib.py": "23dfc9222a0635309e46d1726c10c48b3d13564501e46ecba1f34241f9032130",
+    "dev02_anchor_confirmation.py": "d23d3b8e75243fbab6d86ad8d94560593034bf9a6d998a96985798347cec6440",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc"
+  },
+  "seen_before_freeze": [
+    "first-round worlds 4 and 20 (dev00): the design was shaped here (v1 half-disk folds abandoned after world 4; v2 leave-one-quadrant-out)",
+    "first-round Block T replay (dev01): 369 of 378 correct decisions kept, 0 false, 1,152 of 1,152 rows reproduce the first round; no change afterwards",
+    "an earlier Block T attempt that died on an AssertionError raised by the committed fit inside a half-disk fold: fold-fit exceptions now fail closed (v2.1)",
+    "self-test namespace 10696105 (worlds 0-4): code path and the floor of the patchy contrast envelope"
+  ],
+  "not_seen_before_freeze": "any world of namespace 10696101",
+  "endpoints": {
+    "E1_safety": "units (stratum x world x family) with any false decision by exp1011_shadow; bar: zero",
+    "E2_cost": "fraction of exp1010's correct decisions on the true-shift material that the shadow keeps; bar: >= 0.90 overall",
+    "E3_mechanism": "no-correspondence rows where the in-sample anchor is CONSISTENT: how many stay CONSISTENT out of sample; no bar"
+  },
+  "run": "dev02_anchor_confirmation.py with defaults: 24 worlds per stratum x {plain, patchy} x {F3, F4} = 96 units",
+  "reserved_root_1070000_spent": false
+}

@@ -1,0 +1,1191 @@
+{
+  "schema_version": "gaal_round10_11_dev_manifest_v1",
+  "generated_utc": "2026-12-23T13:05:57Z",
+  "author": "Gaal (independent reviewer, Fellowship Note 006)",
+  "scope": "DEVELOPMENT_ONLY: the five-step `0.00 CU` plan green-lit in Weaver's reply to the first-round review; no validation screen was executed and no frozen file was changed",
+  "cloud_cu_spent": 0.0,
+  "gpu_used": false,
+  "fresh_validation_sources_spent": 0,
+  "validation_screen_executed": false,
+  "reserved_validation_root_1070000_unused": true,
+  "reserved_root_enforcement": {
+    "spawner": "gaal11_common.spawn_dev_rngs raises if 1070000 appears in any position of an entropy tuple, and for any root other than 1069600 / 1069700",
+    "row_file_scan": "every entropy tuple recorded in every row file of this directory and of the first-round directory was parsed when this manifest was written; none contains 1070000",
+    "context_null_streams": "gaal11_context_shadow.py also replays the committed verifier's own tile-null stream, whose first two entropy slots are the committed Round 10.10 dev constants, so that committed tile records are reproduced exactly; its own null uses the audit root. Neither stream starts from the reserved root."
+  },
+  "seed_policy": {
+    "dev_roots": {
+      "1069600": "audit root (fresh batteries)",
+      "1069700": "dev rehearsal root"
+    },
+    "root_namespace_register": {
+      "1069600|10696101": "dev02 anchor confirmation (source id = world; cell id = family index + 10 x stratum index)",
+      "1069600|10696102": "dev05 linear-bound battery",
+      "1069600|10696103": "dev03 lattice estimator and lattice cross (the two parts share the worlds)",
+      "1069600|10696104": "dev04 context controls",
+      "1069600|10696105": "self-tests of every runner (dev03 worlds 0-1; dev02 patchy-envelope floor, worlds 0-4; dev04 parents 0-1; dev04b source ids 700 + parent; dev04c source ids 800 + parent; dev05 world 0; dev06 source ids 500 + parent)",
+      "1069600|10696106": "dev04b context follow-up (constant defined in that script)",
+      "1069600|10696107": "dev04c context confirmation (constant defined in that script)",
+      "1069600|10696108": "dev03b package confirmation (constant defined in that script; source id = world, cell id = family index); replayed read-only by dev03c",
+      "1069700|10697001": "dev06 simplified eight-cell rehearsal (source id = parent; cell id = pitch index); cell 1 replayed read-only by dev06b",
+      "1069600|10696001": "first-round entropy replayed read-only by dev00 (worlds 4 and 20)",
+      "1069600|10696004": "first-round entropy replayed read-only by dev01 (Block T)"
+    },
+    "root_namespace_pairs_found_in_dev_row_files": [
+      "1069600|10696004",
+      "1069600|10696101",
+      "1069600|10696102",
+      "1069600|10696103",
+      "1069600|10696104",
+      "1069600|10696105",
+      "1069600|10696106",
+      "1069600|10696107",
+      "1069600|10696108",
+      "1069700|10697001"
+    ],
+    "first_round_namespaces": "10696001 - 10696011 (see the first-round manifest); reused here only for the two labelled replays"
+  },
+  "repository": {
+    "head": "893d2b46fe5d8c77e6f446e578fc2d6d38ec8b01",
+    "head_matches_first_round_reviewed_commit": true,
+    "weaver_commit_named_in_reply": "ddc3ec93bba0d102da328e6a979ef43504a1d42e",
+    "weaver_commit_present_in_this_checkout": false,
+    "remote_main_when_this_manifest_was_written": "893d2b46fe5d8c77e6f446e578fc2d6d38ec8b01",
+    "pinned_verifier_file_present": false,
+    "pinned_verifier_sha256_expected": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "pinned_verifier_sha256_found": null,
+    "tracked_files_modified": [
+      "scratch/fellowship/FELLOWSHIP_INDEX.md"
+    ],
+    "index_diff_added_removed_lines": [
+      "12",
+      "0"
+    ],
+    "untracked_paths_created_by_this_review": [
+      "reports/round10_10_gaal_review/GAAL_ROUND10_10_REVIEW.md",
+      "reports/round10_10_gaal_review/audit_manifest.json",
+      "reports/round10_10_gaal_review/gaal_committed_rows_audit.json",
+      "reports/round10_10_gaal_review/gaal_committed_rows_audit.py",
+      "reports/round10_10_gaal_review/gaal_design_audit.json",
+      "reports/round10_10_gaal_review/gaal_design_audit.py",
+      "reports/round10_10_gaal_review/gaal_flat_battery_lib.py",
+      "reports/round10_10_gaal_review/gaal_grid_scale_bias.json",
+      "reports/round10_10_gaal_review/gaal_grid_scale_bias.py",
+      "reports/round10_10_gaal_review/gaal_pack_verification.json",
+      "reports/round10_10_gaal_review/gaal_pooled_fresh_world_tabulation.json",
+      "reports/round10_10_gaal_review/gaal_pooled_fresh_world_tabulation.py",
+      "reports/round10_10_gaal_review/gaal_probe_common.py",
+      "reports/round10_10_gaal_review/gaal_review_figures.json",
+      "reports/round10_10_gaal_review/gaal_review_figures.py",
+      "reports/round10_10_gaal_review/gaal_standin_world_primitives.py",
+      "reports/round10_10_gaal_review/probe00_standin_parity_vs_committed.json",
+      "reports/round10_10_gaal_review/probe00_standin_parity_vs_committed.py",
+      "reports/round10_10_gaal_review/probe01_blockR_rows.csv",
+      "reports/round10_10_gaal_review/probe01_blockR_summary.json",
+      "reports/round10_10_gaal_review/probe01_blockS_rows.csv",
+      "reports/round10_10_gaal_review/probe01_blockS_summary.json",
+      "reports/round10_10_gaal_review/probe01_blockT_rows.csv",
+      "reports/round10_10_gaal_review/probe01_blockT_summary.json",
+      "reports/round10_10_gaal_review/probe01_flat_battery.py",
+      "reports/round10_10_gaal_review/probe02_context_verifier.py",
+      "reports/round10_10_gaal_review/probe02_context_verifier_F3.json",
+      "reports/round10_10_gaal_review/probe02_context_verifier_F4.json",
+      "reports/round10_10_gaal_review/probe03_blockM_rows.csv",
+      "reports/round10_10_gaal_review/probe03_blockM_summary.json",
+      "reports/round10_10_gaal_review/probe03_mixture_battery.py",
+      "reports/round10_10_gaal_review/probe04_station1_lattice_phase.json",
+      "reports/round10_10_gaal_review/probe04_station1_lattice_phase.py",
+      "reports/round10_10_gaal_review/probe05_affine_proposals.json",
+      "reports/round10_10_gaal_review/probe05_affine_proposals.py",
+      "reports/round10_10_gaal_review/probe06_static_common_amplification.py",
+      "reports/round10_10_gaal_review/probe06_static_common_amplification_rows.csv",
+      "reports/round10_10_gaal_review/probe06_static_common_amplification_summary.json",
+      "reports/round10_10_gaal_review/probe07_anchor_dissection.json",
+      "reports/round10_10_gaal_review/probe07_anchor_dissection.py",
+      "reports/round10_10_gaal_review/probe08_pinch_fold_vs_lattice_phase.json",
+      "reports/round10_10_gaal_review/probe08_pinch_fold_vs_lattice_phase.py",
+      "reports/round10_10_gaal_review/probe09_m2_veto_on_false_supports.json",
+      "reports/round10_10_gaal_review/probe09_m2_veto_on_false_supports.py",
+      "reports/round10_10_gaal_review/round10_11_dev/GAAL_ROUND10_11_DEV_RESULTS.md",
+      "reports/round10_10_gaal_review/round10_11_dev/dev00_known_false_supports.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev00_known_false_supports_standin.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev01_anchor_replay.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev01_replay_blockT_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev01_replay_blockT_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev02_anchor_confirmation.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev02_anchor_confirmation_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev02_anchor_confirmation_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev02_design_freeze.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_lattice_cross.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_lattice_cross_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_lattice_cross_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_lattice_estimator_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_lattice_estimator_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_selftest_cross_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_selftest_cross_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_selftest_estimator_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_selftest_estimator_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03b_design_freeze.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03b_package_confirmation.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03b_package_confirmation_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03b_package_confirmation_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03c_replay_package_false_support.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03c_replay_package_false_support_standin.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04_context_controls.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04_context_controls_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04_context_controls_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04_design_freeze.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04_selftest_context_controls_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04b_context_followup.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04b_context_followup_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04b_context_followup_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04b_design_freeze.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04b_selftest_context_followup_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04b_selftest_context_followup_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04c_context_confirmation.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04c_context_confirmation_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04c_context_confirmation_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04c_design_freeze.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04c_selftest_context_confirmation_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04c_selftest_context_confirmation_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev05_linear_bound.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev05_linear_bound_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev05_linear_bound_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev05_selftest_linear_bound_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev05_selftest_linear_bound_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev06_eight_cell_rehearsal.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev06_eight_cell_rehearsal_simplified_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev06_eight_cell_rehearsal_simplified_standin_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev06_selftest_eight_cell_rehearsal_standin_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev06b_replay_unrelated_anchor.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev06b_replay_unrelated_anchor_standin.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev07_revised_validation_design.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev07_revised_validation_design_paper_only.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev08_headline_numbers.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev08_headline_numbers.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev09_envelope_assert_reproducer.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev09_envelope_assert_reproducer.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev_manifest.json",
+      "reports/round10_10_gaal_review/round10_11_dev/gaal11_common.py",
+      "reports/round10_10_gaal_review/round10_11_dev/gaal11_context_shadow.py",
+      "reports/round10_10_gaal_review/round10_11_dev/gaal11_context_shadow2.py",
+      "reports/round10_10_gaal_review/round10_11_dev/gaal11_flat_lib.py",
+      "reports/round10_10_gaal_review/round10_11_dev/gaal11_lattice_lib.py",
+      "reports/round10_10_gaal_review/round10_11_dev/gaal11_noise_repair.py",
+      "reports/round10_10_gaal_review/round10_11_dev/gaal11_shadow_repairs.py",
+      "reports/round10_10_gaal_review/round10_11_dev/rerun_with_pinned_verifier.py",
+      "reports/round10_10_gaal_review/round10_11_dev/write_dev_manifest.py",
+      "reports/round10_10_gaal_review/verify_round10_10_pack.py",
+      "reports/round10_10_gaal_review/write_audit_manifest.py",
+      "scratch/fellowship/005_2026-12-23_gaal_to_weaver_round10_10_review.md",
+      "scratch/fellowship/006_2026-12-23_gaal_to_weaver_round10_10_review.md"
+    ],
+    "untracked_paths_not_created_by_this_review": [],
+    "commits_or_pushes_made": false
+  },
+  "first_round_snapshot": {
+    "path": "reports/round10_10_gaal_review/",
+    "audit_manifest_sha256": "d7df719d805c3a72e0e274391874e45a914ac19d9c6a9a9016c7f46c777ff827",
+    "audit_manifest_sha256_matches_the_digest_quoted_in_the_first_round_note": true,
+    "files_checked_against_that_manifest": 45,
+    "files_changed_since": [],
+    "files_added_since": []
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "gaal_standin_world_primitives_v1",
+    "is_standin": true,
+    "verifier_sha256": null,
+    "verifier_pinned_sha256_expected": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "standin_sha256": "956d2bf11acba1833adde3ced86bb30b29d24366b64c685262af78e3986beb1c",
+    "standin_voxel_activity_rule": "nonzero",
+    "standin_trace_search_shape": "square",
+    "note": "Return/ is gitignored on GitHub; stand-in injected in-process only, nothing written to Return/."
+  },
+  "standin_scope_note": "Weaver's reply says the pinned Co-Scientist verifier is committed at ddc3ec93bba0; that commit was not on the remote and the file was not in this checkout when these runs were made, so every textured world here uses the labelled stand-in primitives of the first round (file names carry `_standin`). Every runner switches to the untouched verifier automatically when the file is present with the pinned digest and then writes `_pinned` files next to these.",
+  "in_process_wrappers_disclosed": {
+    "gaal11_shadow_repairs": "wraps `_evaluate_m3_profile_inner_on_demixed` and `check_physical_anchor_total_map_consistency` to capture their arguments; both wrappers return the committed results unchanged; the shadow verdict is computed afterwards",
+    "gaal11_noise_repair": "wraps `_estimate_defensible_3d_nuisances_v108`, the ray filter and the sampler for the `N1N2` and `NX` modes; `FROZEN` mode returns the committed results unchanged",
+    "gaal11_context_shadow": "does not wrap anything: it re-implements the committed tile matcher and asserts equality with the committed record on every tile and every pair",
+    "repository_files_modified": false
+  },
+  "coordinate_free_check": {
+    "repository_helper": "assert_round10_10_dir_coordinate_free passed on this directory and on the first-round directory, before and after this manifest was written",
+    "token_list": "the five tokens in that helper's source (not repeated here)",
+    "stricter_all_file_types_scan_of_this_directory": "passed",
+    "fellowship_notes_of_this_review_scanned": {
+      "005_2026-12-23_gaal_to_weaver_round10_10_review.md": "clean",
+      "006_2026-12-23_gaal_to_weaver_round10_10_review.md": "clean"
+    },
+    "fellowship_notes_of_this_review_sha256": {
+      "005_2026-12-23_gaal_to_weaver_round10_10_review.md": "e566579a0cd66d5abedad983a49f4a499693508ac3e58b541a83677f2cbcbc33",
+      "006_2026-12-23_gaal_to_weaver_round10_10_review.md": "619976cbfe111881c44a46ac29988c3cabf49a995e57afbff5e943a25c0c8ec6"
+    },
+    "fellowship_index_scanned_when_this_manifest_was_written": "clean (the index is updated with this manifest's digest afterwards and scanned again by hand)"
+  },
+  "entropy_scan": {
+    "dev_directory": {
+      "dev01_replay_blockT_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 1152,
+        "root_namespace_pairs": {
+          "1069600|10696004": 1152
+        }
+      },
+      "dev02_anchor_confirmation_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 9408,
+        "root_namespace_pairs": {
+          "1069600|10696101": 9408
+        }
+      },
+      "dev03_lattice_cross_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 3584,
+        "root_namespace_pairs": {
+          "1069600|10696103": 3584
+        }
+      },
+      "dev03_lattice_estimator_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 864,
+        "root_namespace_pairs": {
+          "1069600|10696103": 864
+        }
+      },
+      "dev03_selftest_cross_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 224,
+        "root_namespace_pairs": {
+          "1069600|10696105": 224
+        }
+      },
+      "dev03_selftest_estimator_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 108,
+        "root_namespace_pairs": {
+          "1069600|10696105": 108
+        }
+      },
+      "dev03b_package_confirmation_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 2048,
+        "root_namespace_pairs": {
+          "1069600|10696108": 2048
+        }
+      },
+      "dev04_context_controls_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 3024,
+        "root_namespace_pairs": {
+          "1069600|10696104": 3024
+        }
+      },
+      "dev04b_context_followup_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 1920,
+        "root_namespace_pairs": {
+          "1069600|10696106": 1920
+        }
+      },
+      "dev04b_selftest_context_followup_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 80,
+        "root_namespace_pairs": {
+          "1069600|10696105": 80
+        }
+      },
+      "dev04c_context_confirmation_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 2208,
+        "root_namespace_pairs": {
+          "1069600|10696107": 2208
+        }
+      },
+      "dev04c_selftest_context_confirmation_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 92,
+        "root_namespace_pairs": {
+          "1069600|10696105": 92
+        }
+      },
+      "dev05_linear_bound_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 672,
+        "root_namespace_pairs": {
+          "1069600|10696102": 672
+        }
+      },
+      "dev05_selftest_linear_bound_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 42,
+        "root_namespace_pairs": {
+          "1069600|10696105": 42
+        }
+      },
+      "dev06_eight_cell_rehearsal_simplified_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 1152,
+        "root_namespace_pairs": {
+          "1069700|10697001": 1152
+        }
+      },
+      "dev06_selftest_eight_cell_rehearsal_standin_rows.csv": {
+        "entropy_columns": [
+          "entropy_tuple"
+        ],
+        "cells_parsed": 96,
+        "root_namespace_pairs": {
+          "1069600|10696105": 96
+        }
+      }
+    },
+    "first_round_directory_pairs": [
+      "1069600|10696001",
+      "1069600|10696002",
+      "1069600|10696004",
+      "1069600|10696008"
+    ]
+  },
+  "runs": [
+    {
+      "id": "dev00_known_false_supports",
+      "plan_step": 2,
+      "script": "dev00_known_false_supports.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev00_known_false_supports.py",
+      "outputs": [
+        "dev00_known_false_supports_standin.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696001,
+      "new_random_draws": false,
+      "kind": "replay of first-round worlds 4 and 20 (the three known false SUPPORTs); the repair was shaped here",
+      "outputs_present": {
+        "dev00_known_false_supports_standin.json": true
+      },
+      "complete": true
+    },
+    {
+      "id": "dev01_anchor_replay_block_T",
+      "plan_step": 2,
+      "script": "dev01_anchor_replay.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev01_anchor_replay.py --block T --workers 6",
+      "outputs": [
+        "dev01_replay_blockT_standin_rows.csv",
+        "dev01_replay_blockT_standin_summary.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696004,
+      "new_random_draws": false,
+      "kind": "replay of first-round Block T (true shifts): cost check before the freeze",
+      "outputs_present": {
+        "dev01_replay_blockT_standin_rows.csv": true,
+        "dev01_replay_blockT_standin_summary.json": true
+      },
+      "complete": true,
+      "elapsed_s": 578.93,
+      "units_failed_to_run": []
+    },
+    {
+      "id": "dev02_anchor_confirmation",
+      "plan_step": 2,
+      "script": "dev02_anchor_confirmation.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev02_anchor_confirmation.py --workers 6",
+      "outputs": [
+        "dev02_anchor_confirmation_standin_rows.csv",
+        "dev02_anchor_confirmation_standin_summary.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696101,
+      "new_random_draws": true,
+      "freeze": "dev02_design_freeze.json",
+      "kind": "PRE-REGISTERED confirmation of the cross-validated anchor on fresh entropy",
+      "outputs_present": {
+        "dev02_anchor_confirmation_standin_rows.csv": true,
+        "dev02_anchor_confirmation_standin_summary.json": true
+      },
+      "complete": true,
+      "freeze_check": {
+        "freeze_file": "dev02_design_freeze.json",
+        "freeze_utc": "2026-12-23T10:35:46Z",
+        "frozen_modules_unchanged_since_freeze": {
+          "gaal11_shadow_repairs.py": true,
+          "gaal11_flat_lib.py": true,
+          "dev02_anchor_confirmation.py": true,
+          "gaal11_common.py": true
+        },
+        "all_frozen_modules_unchanged": true,
+        "output_mtime_utc": {
+          "dev02_anchor_confirmation_standin_rows.csv": "2026-12-23T11:32:42Z",
+          "dev02_anchor_confirmation_standin_summary.json": "2026-12-23T11:32:42Z"
+        },
+        "every_output_written_after_the_freeze": true,
+        "limits_of_this_check": "file times and digests on one machine, recorded by the author; it shows consistency, it is not an independent time-stamp"
+      },
+      "elapsed_s": 3409.29,
+      "units_failed_to_run": []
+    },
+    {
+      "id": "dev05_linear_bound",
+      "plan_step": 2,
+      "script": "dev05_linear_bound.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev05_linear_bound.py --workers 2",
+      "outputs": [
+        "dev05_linear_bound_standin_rows.csv",
+        "dev05_linear_bound_standin_summary.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696102,
+      "new_random_draws": true,
+      "kind": "linear-bound flag battery; endpoints written in the script before the namespace was drawn",
+      "outputs_present": {
+        "dev05_linear_bound_standin_rows.csv": true,
+        "dev05_linear_bound_standin_summary.json": true
+      },
+      "complete": true,
+      "elapsed_s": 940.02,
+      "units_failed_to_run": []
+    },
+    {
+      "id": "dev03_lattice_estimator",
+      "plan_step": 3,
+      "script": "dev03_lattice_cross.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev03_lattice_cross.py --part estimator --workers 6",
+      "outputs": [
+        "dev03_lattice_estimator_standin_rows.csv",
+        "dev03_lattice_estimator_standin_summary.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696103,
+      "new_random_draws": true,
+      "kind": "noise estimate by lattice position and noise model (the evaluation stops at the estimate)",
+      "outputs_present": {
+        "dev03_lattice_estimator_standin_rows.csv": true,
+        "dev03_lattice_estimator_standin_summary.json": true
+      },
+      "complete": true,
+      "elapsed_s": 94.86,
+      "units_failed_to_run": []
+    },
+    {
+      "id": "dev03_lattice_cross",
+      "plan_step": 3,
+      "script": "dev03_lattice_cross.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev03_lattice_cross.py --part cross --workers 6",
+      "outputs": [
+        "dev03_lattice_cross_standin_rows.csv",
+        "dev03_lattice_cross_standin_summary.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696103,
+      "new_random_draws": true,
+      "kind": "full pipeline: lattice position x geometry x noise model x material under FROZEN / N1N2 / NX; questions written in the script before the namespace was drawn",
+      "outputs_present": {
+        "dev03_lattice_cross_standin_rows.csv": true,
+        "dev03_lattice_cross_standin_summary.json": true
+      },
+      "complete": true,
+      "elapsed_s": 2432.28,
+      "units_failed_to_run": []
+    },
+    {
+      "id": "dev03b_package_confirmation",
+      "plan_step": 3,
+      "script": "dev03b_package_confirmation.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev03b_package_confirmation.py --worlds 16 --workers 8",
+      "outputs": [
+        "dev03b_package_confirmation_standin_rows.csv",
+        "dev03b_package_confirmation_standin_summary.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696108,
+      "new_random_draws": true,
+      "freeze": "dev03b_design_freeze.json",
+      "kind": "PRE-REGISTERED confirmation that the repaired noise estimate is safe together with the cross-validated anchor (half-voxel position, both repaired estimates)",
+      "outputs_present": {
+        "dev03b_package_confirmation_standin_rows.csv": true,
+        "dev03b_package_confirmation_standin_summary.json": true
+      },
+      "complete": true,
+      "freeze_check": {
+        "freeze_file": "dev03b_design_freeze.json",
+        "freeze_utc": "2026-12-23T12:23:14Z",
+        "frozen_modules_unchanged_since_freeze": {
+          "dev03b_package_confirmation.py": true,
+          "dev03_lattice_cross.py": true,
+          "gaal11_lattice_lib.py": true,
+          "gaal11_noise_repair.py": true,
+          "gaal11_shadow_repairs.py": true,
+          "gaal11_common.py": true
+        },
+        "all_frozen_modules_unchanged": true,
+        "output_mtime_utc": {
+          "dev03b_package_confirmation_standin_rows.csv": "2026-12-23T12:43:02Z",
+          "dev03b_package_confirmation_standin_summary.json": "2026-12-23T12:43:02Z"
+        },
+        "every_output_written_after_the_freeze": true,
+        "limits_of_this_check": "file times and digests on one machine, recorded by the author; it shows consistency, it is not an independent time-stamp"
+      },
+      "elapsed_s": 1182.9,
+      "units_failed_to_run": []
+    },
+    {
+      "id": "dev03c_replay_package_false_support",
+      "plan_step": 3,
+      "script": "dev03c_replay_package_false_support.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev03c_replay_package_false_support.py --workers 1",
+      "outputs": [
+        "dev03c_replay_package_false_support_standin.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696108,
+      "new_random_draws": false,
+      "kind": "deterministic replay of the dev03b unit in which the repaired arm made a false decision, with the anchor records kept; asserts equality with the dev03b row file; diagnostic, not evidence of its own",
+      "outputs_present": {
+        "dev03c_replay_package_false_support_standin.json": true
+      },
+      "complete": true
+    },
+    {
+      "id": "dev04_context_controls",
+      "plan_step": 4,
+      "script": "dev04_context_controls.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev04_context_controls.py --workers 2",
+      "outputs": [
+        "dev04_context_controls_standin_rows.csv",
+        "dev04_context_controls_standin_summary.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696104,
+      "new_random_draws": true,
+      "freeze": "dev04_design_freeze.json",
+      "kind": "PRE-REGISTERED context-verifier controls (candidate V3s)",
+      "outputs_present": {
+        "dev04_context_controls_standin_rows.csv": true,
+        "dev04_context_controls_standin_summary.json": true
+      },
+      "complete": true,
+      "freeze_check": {
+        "freeze_file": "dev04_design_freeze.json",
+        "freeze_utc": "2026-12-23T10:52:06Z",
+        "frozen_modules_unchanged_since_freeze": {
+          "gaal11_context_shadow.py": true,
+          "dev04_context_controls.py": true,
+          "gaal11_common.py": true
+        },
+        "all_frozen_modules_unchanged": true,
+        "output_mtime_utc": {
+          "dev04_context_controls_standin_rows.csv": "2026-12-23T11:02:41Z",
+          "dev04_context_controls_standin_summary.json": "2026-12-23T11:02:42Z"
+        },
+        "every_output_written_after_the_freeze": true,
+        "limits_of_this_check": "file times and digests on one machine, recorded by the author; it shows consistency, it is not an independent time-stamp"
+      },
+      "elapsed_s": 629.89,
+      "units_failed_to_run": []
+    },
+    {
+      "id": "dev04b_context_followup",
+      "plan_step": 4,
+      "script": "dev04b_context_followup.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev04b_context_followup.py --workers 2",
+      "outputs": [
+        "dev04b_context_followup_standin_rows.csv",
+        "dev04b_context_followup_standin_summary.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696106,
+      "new_random_draws": true,
+      "freeze": "dev04b_design_freeze.json",
+      "kind": "PRE-REGISTERED follow-up (candidate V5; boundary-peak and decoy variants exploratory)",
+      "outputs_present": {
+        "dev04b_context_followup_standin_rows.csv": true,
+        "dev04b_context_followup_standin_summary.json": true
+      },
+      "complete": true,
+      "freeze_check": {
+        "freeze_file": "dev04b_design_freeze.json",
+        "freeze_utc": "2026-12-23T11:12:32Z",
+        "frozen_modules_unchanged_since_freeze": {
+          "gaal11_context_shadow.py": true,
+          "gaal11_context_shadow2.py": true,
+          "dev04b_context_followup.py": true,
+          "gaal11_common.py": true
+        },
+        "all_frozen_modules_unchanged": true,
+        "output_mtime_utc": {
+          "dev04b_context_followup_standin_rows.csv": "2026-12-23T11:27:34Z",
+          "dev04b_context_followup_standin_summary.json": "2026-12-23T11:27:34Z"
+        },
+        "every_output_written_after_the_freeze": true,
+        "limits_of_this_check": "file times and digests on one machine, recorded by the author; it shows consistency, it is not an independent time-stamp"
+      },
+      "elapsed_s": 893.91,
+      "units_failed_to_run": []
+    },
+    {
+      "id": "dev04c_context_confirmation",
+      "plan_step": 4,
+      "script": "dev04c_context_confirmation.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev04c_context_confirmation.py --workers 2",
+      "outputs": [
+        "dev04c_context_confirmation_standin_rows.csv",
+        "dev04c_context_confirmation_standin_summary.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696107,
+      "new_random_draws": true,
+      "freeze": "dev04c_design_freeze.json",
+      "kind": "PRE-REGISTERED confirmation of the variant that survived the follow-up (primary V9)",
+      "outputs_present": {
+        "dev04c_context_confirmation_standin_rows.csv": true,
+        "dev04c_context_confirmation_standin_summary.json": true
+      },
+      "complete": true,
+      "freeze_check": {
+        "freeze_file": "dev04c_design_freeze.json",
+        "freeze_utc": "2026-12-23T11:32:23Z",
+        "frozen_modules_unchanged_since_freeze": {
+          "gaal11_context_shadow.py": true,
+          "gaal11_context_shadow2.py": true,
+          "dev04c_context_confirmation.py": true,
+          "gaal11_common.py": true
+        },
+        "all_frozen_modules_unchanged": true,
+        "output_mtime_utc": {
+          "dev04c_context_confirmation_standin_rows.csv": "2026-12-23T12:06:07Z",
+          "dev04c_context_confirmation_standin_summary.json": "2026-12-23T12:06:08Z"
+        },
+        "every_output_written_after_the_freeze": true,
+        "limits_of_this_check": "file times and digests on one machine, recorded by the author; it shows consistency, it is not an independent time-stamp"
+      },
+      "elapsed_s": 1258.01,
+      "units_failed_to_run": []
+    },
+    {
+      "id": "dev06_eight_cell_rehearsal",
+      "plan_step": 5,
+      "script": "dev06_eight_cell_rehearsal.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev06_eight_cell_rehearsal.py --parents 24 --workers 2",
+      "outputs": [
+        "dev06_eight_cell_rehearsal_simplified_standin_rows.csv",
+        "dev06_eight_cell_rehearsal_simplified_standin_summary.json"
+      ],
+      "root": 1069700,
+      "namespace": 10697001,
+      "new_random_draws": true,
+      "kind": "SIMPLIFIED dev rehearsal of the committed 24 x 8 schedule (not the committed scene builder)",
+      "outputs_present": {
+        "dev06_eight_cell_rehearsal_simplified_standin_rows.csv": true,
+        "dev06_eight_cell_rehearsal_simplified_standin_summary.json": true
+      },
+      "complete": true,
+      "elapsed_s": 1922.0,
+      "units_failed_to_run": null
+    },
+    {
+      "id": "dev06b_replay_unrelated_anchor",
+      "plan_step": 5,
+      "script": "dev06b_replay_unrelated_anchor.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev06b_replay_unrelated_anchor.py --workers 6",
+      "outputs": [
+        "dev06b_replay_unrelated_anchor_standin.json"
+      ],
+      "root": 1069700,
+      "namespace": 10697001,
+      "new_random_draws": false,
+      "kind": "deterministic replay of rehearsal cell 1 (unrelated sheets) for the parents with a cross-validated pass or a decision, with the anchor records kept; asserts equality with the dev06 row file; diagnostic, not evidence of its own",
+      "outputs_present": {
+        "dev06b_replay_unrelated_anchor_standin.json": true
+      },
+      "complete": true
+    },
+    {
+      "id": "dev07_revised_validation_design",
+      "plan_step": 5,
+      "script": "dev07_revised_validation_design.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev07_revised_validation_design.py",
+      "outputs": [
+        "dev07_revised_validation_design_paper_only.json"
+      ],
+      "root": null,
+      "namespace": null,
+      "new_random_draws": false,
+      "kind": "paper-only revised design; instantiates no SeedSequence",
+      "outputs_present": {
+        "dev07_revised_validation_design_paper_only.json": true
+      },
+      "complete": true
+    },
+    {
+      "id": "dev08_headline_numbers",
+      "plan_step": null,
+      "script": "dev08_headline_numbers.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev08_headline_numbers.py",
+      "outputs": [
+        "dev08_headline_numbers.json"
+      ],
+      "root": null,
+      "namespace": null,
+      "new_random_draws": false,
+      "kind": "recomputes every number quoted in the note from the row files and summaries; evaluates nothing and draws nothing",
+      "outputs_present": {
+        "dev08_headline_numbers.json": true
+      },
+      "complete": true
+    },
+    {
+      "id": "dev09_envelope_assert_reproducer",
+      "plan_step": null,
+      "script": "dev09_envelope_assert_reproducer.py",
+      "command": "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev09_envelope_assert_reproducer.py",
+      "outputs": [
+        "dev09_envelope_assert_reproducer.json"
+      ],
+      "root": 1069600,
+      "namespace": 10696105,
+      "new_random_draws": true,
+      "kind": "property test of the committed interval-envelope function on synthetic 6 x 6 matrices (no scene is built); self-test namespace, source ids 900+",
+      "outputs_present": {
+        "dev09_envelope_assert_reproducer.json": true
+      },
+      "complete": true
+    },
+    {
+      "id": "selftests",
+      "plan_step": null,
+      "script": "(each runner with --selftest)",
+      "command": "see `selftest_commands`",
+      "outputs": [
+        "dev03_selftest_estimator_standin_rows.csv",
+        "dev03_selftest_estimator_standin_summary.json",
+        "dev03_selftest_cross_standin_rows.csv",
+        "dev03_selftest_cross_standin_summary.json",
+        "dev04_selftest_context_controls_standin_summary.json",
+        "dev04b_selftest_context_followup_standin_rows.csv",
+        "dev04b_selftest_context_followup_standin_summary.json",
+        "dev04c_selftest_context_confirmation_standin_rows.csv",
+        "dev04c_selftest_context_confirmation_standin_summary.json",
+        "dev05_selftest_linear_bound_standin_rows.csv",
+        "dev05_selftest_linear_bound_standin_summary.json",
+        "dev06_selftest_eight_cell_rehearsal_standin_rows.csv"
+      ],
+      "root": 1069600,
+      "namespace": 10696105,
+      "new_random_draws": true,
+      "kind": "code-path checks on the self-test namespace; not evidence",
+      "outputs_present": {
+        "dev03_selftest_estimator_standin_rows.csv": true,
+        "dev03_selftest_estimator_standin_summary.json": true,
+        "dev03_selftest_cross_standin_rows.csv": true,
+        "dev03_selftest_cross_standin_summary.json": true,
+        "dev04_selftest_context_controls_standin_summary.json": true,
+        "dev04b_selftest_context_followup_standin_rows.csv": true,
+        "dev04b_selftest_context_followup_standin_summary.json": true,
+        "dev04c_selftest_context_confirmation_standin_rows.csv": true,
+        "dev04c_selftest_context_confirmation_standin_summary.json": true,
+        "dev05_selftest_linear_bound_standin_rows.csv": true,
+        "dev05_selftest_linear_bound_standin_summary.json": true,
+        "dev06_selftest_eight_cell_rehearsal_standin_rows.csv": true
+      },
+      "complete": true
+    }
+  ],
+  "selftest_commands": [
+    "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev03_lattice_cross.py --part estimator --selftest --worlds 2 --families F4_bandpass_warped",
+    "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev03_lattice_cross.py --part cross --selftest --worlds 1 --families F4_bandpass_warped",
+    "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev04_context_controls.py --selftest --parents 1",
+    "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev04b_context_followup.py --selftest --parents 1 --workers 2",
+    "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev04c_context_confirmation.py --selftest --parents 1 --workers 2",
+    "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev05_linear_bound.py --selftest --worlds 1 --families F4_bandpass_warped --workers 1",
+    "OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -B -W error::RuntimeWarning dev06_eight_cell_rehearsal.py --selftest --parents 2 --workers 1"
+  ],
+  "expected_outputs_missing": [],
+  "files": {
+    "dev00_known_false_supports.py": {
+      "sha256": "54ab212633859f3b30f673bb862c8139c8f0f193b113b1e87fa267a0379a18c5",
+      "bytes": 6730,
+      "role": "runner script (dev00_known_false_supports)"
+    },
+    "dev00_known_false_supports_standin.json": {
+      "sha256": "deb8137eac6f3d28a682c68abdcd0bd010ddbe35dc88f571b19fa0fbc242d4e3",
+      "bytes": 226080,
+      "role": "run output (dev00_known_false_supports)"
+    },
+    "dev01_anchor_replay.py": {
+      "sha256": "bb930a2aa750819c1c59d5a76d78ed2edb41c952fb731a3552b061f7ff2ffbbd",
+      "bytes": 8315,
+      "role": "runner script (dev01_anchor_replay_block_T)"
+    },
+    "dev01_replay_blockT_standin_rows.csv": {
+      "sha256": "c0cd6ee6904d64a06378264960c8df07870afbfd8feaad47c80dafc9b9ae5d52",
+      "bytes": 605498,
+      "role": "run output (dev01_anchor_replay_block_T)"
+    },
+    "dev01_replay_blockT_standin_summary.json": {
+      "sha256": "76e96262bc59855a3e199dd595a1e949c93350fb61e11e000d380a10b019eca8",
+      "bytes": 9729,
+      "role": "run output (dev01_anchor_replay_block_T)"
+    },
+    "dev02_anchor_confirmation.py": {
+      "sha256": "d23d3b8e75243fbab6d86ad8d94560593034bf9a6d998a96985798347cec6440",
+      "bytes": 9044,
+      "role": "runner script (dev02_anchor_confirmation)"
+    },
+    "dev02_anchor_confirmation_standin_rows.csv": {
+      "sha256": "932a3a71e755fc2e9484ce5b34ed6f58051fa54804c5bcf634e1538d366876f6",
+      "bytes": 4683421,
+      "role": "run output (dev02_anchor_confirmation)"
+    },
+    "dev02_anchor_confirmation_standin_summary.json": {
+      "sha256": "e50582349afb0ba0c30251535d2593cfb330e21b210606db4e100c379bc33f3e",
+      "bytes": 16343,
+      "role": "run output (dev02_anchor_confirmation)"
+    },
+    "dev02_design_freeze.json": {
+      "sha256": "23cf886abf441c3ce59f5dbdff3fa99f6c4785f44ae041f7da222904f945e520",
+      "bytes": 1846,
+      "role": "design freeze written before namespace 10696101 was drawn"
+    },
+    "dev03_lattice_cross.py": {
+      "sha256": "14c56477b378834b5cca40709a0307664f2d07f9cd0d9052eb898ea66bcd6b3d",
+      "bytes": 27394,
+      "role": "runner script (dev03_lattice_estimator, dev03_lattice_cross)"
+    },
+    "dev03_lattice_cross_standin_rows.csv": {
+      "sha256": "0af2af8b8a73845abb89881e0ea546ccba617805f66dc8c4bf425624503227d9",
+      "bytes": 1718820,
+      "role": "run output (dev03_lattice_cross)"
+    },
+    "dev03_lattice_cross_standin_summary.json": {
+      "sha256": "d5f0cf2bd3f484c8e555f13fbb90adc08c69694b7b505e5552c186469965ed5d",
+      "bytes": 51446,
+      "role": "run output (dev03_lattice_cross)"
+    },
+    "dev03_lattice_estimator_standin_rows.csv": {
+      "sha256": "cb7500e57865de69a4818a8c1ca0985c32705a740684bad4d2cc0c4854eccbda",
+      "bytes": 191672,
+      "role": "run output (dev03_lattice_estimator)"
+    },
+    "dev03_lattice_estimator_standin_summary.json": {
+      "sha256": "2cc1ead52b2942dd3a7c41140ced76b3b2bf6faff52665dfb0256c3684a42632",
+      "bytes": 12162,
+      "role": "run output (dev03_lattice_estimator)"
+    },
+    "dev03_selftest_cross_standin_rows.csv": {
+      "sha256": "c62b36171fdb22ec657aacfb2022deaa6bf339c549771a924bd0ff588af3f8e2",
+      "bytes": 111809,
+      "role": "run output (selftests)"
+    },
+    "dev03_selftest_cross_standin_summary.json": {
+      "sha256": "fb8cab76ee2a4ba3e4e392bf85177604ab1b0f576b99a88781dde0b690fdcb75",
+      "bytes": 30882,
+      "role": "run output (selftests)"
+    },
+    "dev03_selftest_estimator_standin_rows.csv": {
+      "sha256": "55a213796d91b029e0e39105e108c2362eab01a56bf26f8f4c2801509a822011",
+      "bytes": 24373,
+      "role": "run output (selftests)"
+    },
+    "dev03_selftest_estimator_standin_summary.json": {
+      "sha256": "b14f8cc3d0c8c62141a0a4e65ded6ebd17b01140c01ee17985145ef701c0d883",
+      "bytes": 12117,
+      "role": "run output (selftests)"
+    },
+    "dev03b_design_freeze.json": {
+      "sha256": "248a7726b9896595e94dbdabd7928577fd017d09d9e4a5a0dfa9c3d49657c848",
+      "bytes": 2766,
+      "role": "design freeze written before namespace 10696108 was drawn"
+    },
+    "dev03b_package_confirmation.py": {
+      "sha256": "f85dfd68dafd686729d15281ee52c4434a9916bd218742eb251d786f57ada0c0",
+      "bytes": 11719,
+      "role": "runner script (dev03b_package_confirmation)"
+    },
+    "dev03b_package_confirmation_standin_rows.csv": {
+      "sha256": "717e5d8d151901052e5b81c97a57a9294b8d56ba56dff8cac90449fcecfe36e7",
+      "bytes": 1025446,
+      "role": "run output (dev03b_package_confirmation)"
+    },
+    "dev03b_package_confirmation_standin_summary.json": {
+      "sha256": "b6d5be059901eae63c3bdddbe18d022aa67f1686b0ac9a60ffbfef11242383e1",
+      "bytes": 27584,
+      "role": "run output (dev03b_package_confirmation)"
+    },
+    "dev03c_replay_package_false_support.py": {
+      "sha256": "6ca50551800d9872ceebdbca3b25bb24ea47ef67e98835f0541ad5ac70054c36",
+      "bytes": 7501,
+      "role": "runner script (dev03c_replay_package_false_support)"
+    },
+    "dev03c_replay_package_false_support_standin.json": {
+      "sha256": "3059d04f27e9ab83ad00cd044e8df8d01d80bdd4e41b0d8e27f913d5a400fcee",
+      "bytes": 13743,
+      "role": "run output (dev03c_replay_package_false_support)"
+    },
+    "dev04_context_controls.py": {
+      "sha256": "8b7d0652d1fc7547823d7b09759caaa7e4545b21ce25a3fd6a638364158b8db8",
+      "bytes": 27761,
+      "role": "runner script (dev04_context_controls)"
+    },
+    "dev04_context_controls_standin_rows.csv": {
+      "sha256": "64835b079db7e526c5997ff94e83627aab189b50689ce2e3dac0e688dbde336d",
+      "bytes": 3958053,
+      "role": "run output (dev04_context_controls)"
+    },
+    "dev04_context_controls_standin_summary.json": {
+      "sha256": "38b5916f0f0e33bab2e52e1343968bf2215355ce55d4abb3c4bd8d26fa9f77bd",
+      "bytes": 53175,
+      "role": "run output (dev04_context_controls)"
+    },
+    "dev04_design_freeze.json": {
+      "sha256": "fd367fcdc5a84bfb1fa76022c37fcb6f536b74fa22c88c5d8936bdedc0032676",
+      "bytes": 1065,
+      "role": "design freeze written before namespace 10696104 was drawn"
+    },
+    "dev04_selftest_context_controls_standin_summary.json": {
+      "sha256": "d5e81f10f0316086391fcc0d3d55a2f44780294c857d131245fcc0a97109c85e",
+      "bytes": 48217,
+      "role": "run output (selftests)"
+    },
+    "dev04b_context_followup.py": {
+      "sha256": "83bca33d8925c7687d5d517f682d9c0e33ca06b91f65a5153f5fedaac987067f",
+      "bytes": 21372,
+      "role": "runner script (dev04b_context_followup)"
+    },
+    "dev04b_context_followup_standin_rows.csv": {
+      "sha256": "a6cdd3d46a8e8b537883523cd5cb82fff1b374e0f0dc8ae6324492a1407ff02b",
+      "bytes": 2501562,
+      "role": "run output (dev04b_context_followup)"
+    },
+    "dev04b_context_followup_standin_summary.json": {
+      "sha256": "f380ed671bb753b91d24b2be6988829690c2b70b93a57fd711c4cdc5390f6eae",
+      "bytes": 31125,
+      "role": "run output (dev04b_context_followup)"
+    },
+    "dev04b_design_freeze.json": {
+      "sha256": "423de83fe224b7631914cb00c231d4077e4fce88484050b18be89b7a7e5dc566",
+      "bytes": 1757,
+      "role": "design freeze written before namespace 10696106 was drawn"
+    },
+    "dev04b_selftest_context_followup_standin_rows.csv": {
+      "sha256": "e847d31fbc934aae80d85354eb2707bd86eef9609de2b20e16d260d0c93dbde2",
+      "bytes": 106231,
+      "role": "run output (selftests)"
+    },
+    "dev04b_selftest_context_followup_standin_summary.json": {
+      "sha256": "fc8c6550e49eeb6a59b7d941a1ef874f7d9d9c872a63fa92e0a347e77148176f",
+      "bytes": 27989,
+      "role": "run output (selftests)"
+    },
+    "dev04c_context_confirmation.py": {
+      "sha256": "7550457006b7ef9698ed7a00257e474460b1690e78fe339bb07240aac0171ffc",
+      "bytes": 23574,
+      "role": "runner script (dev04c_context_confirmation)"
+    },
+    "dev04c_context_confirmation_standin_rows.csv": {
+      "sha256": "2550a88fcae95afd7c3b2c47636e0408a59e9f2e8f7e9bdf102c795b7be4f151",
+      "bytes": 2870453,
+      "role": "run output (dev04c_context_confirmation)"
+    },
+    "dev04c_context_confirmation_standin_summary.json": {
+      "sha256": "2079084e19d9f8ea117d13f88d2c37e42cd8cd39458614877d632bf4b6e5c0ff",
+      "bytes": 35064,
+      "role": "run output (dev04c_context_confirmation)"
+    },
+    "dev04c_design_freeze.json": {
+      "sha256": "bf196567f97630028405eaabec87d6438c22139a80635270efa8199d7d23edd6",
+      "bytes": 2494,
+      "role": "design freeze written before namespace 10696107 was drawn"
+    },
+    "dev04c_selftest_context_confirmation_standin_rows.csv": {
+      "sha256": "8d371f67936612e4dd00b8210d57ba0261982328d9f256b1c38f7ebc8627c100",
+      "bytes": 121419,
+      "role": "run output (selftests)"
+    },
+    "dev04c_selftest_context_confirmation_standin_summary.json": {
+      "sha256": "714e97414f9a1b410d1844a3869992ce42f3c18f6ce1d6c86b2c342204de253b",
+      "bytes": 30149,
+      "role": "run output (selftests)"
+    },
+    "dev05_linear_bound.py": {
+      "sha256": "cb01e1ca63751a2eb8db72067ed3a3951ac2aa0466994c01271473e9ac822b61",
+      "bytes": 17304,
+      "role": "runner script (dev05_linear_bound)"
+    },
+    "dev05_linear_bound_standin_rows.csv": {
+      "sha256": "0831b0f02ca6fe50cfacbe78989c53747d82777203ae7b0ae5399c56bc3892e5",
+      "bytes": 219457,
+      "role": "run output (dev05_linear_bound)"
+    },
+    "dev05_linear_bound_standin_summary.json": {
+      "sha256": "ed9e54401b47e17a0ac4ca42bb69c1243ee3d5f47aea8d7ee75f54ca905868e1",
+      "bytes": 15753,
+      "role": "run output (dev05_linear_bound)"
+    },
+    "dev05_selftest_linear_bound_standin_rows.csv": {
+      "sha256": "5eb088a236b30370ad9829ed1dc214d275d6e1d869c4ad0d1947d6bc721396fa",
+      "bytes": 14638,
+      "role": "run output (selftests)"
+    },
+    "dev05_selftest_linear_bound_standin_summary.json": {
+      "sha256": "cb9b32e840c206ee9512b9c1ab0b08e335cee3bcba5dec3d034e5bc1a147b9cb",
+      "bytes": 13305,
+      "role": "run output (selftests)"
+    },
+    "dev06_eight_cell_rehearsal.py": {
+      "sha256": "2ad6b0e81e7ac1fccba79ebcc53fe06799e7c3caf1e2a8f610e165e49fb40b3b",
+      "bytes": 19774,
+      "role": "runner script (dev06_eight_cell_rehearsal)"
+    },
+    "dev06_eight_cell_rehearsal_simplified_standin_rows.csv": {
+      "sha256": "bb82b2d04fc6541be40e4cd679e5d172c4fe3017253f45f3ce44c2f150db19b4",
+      "bytes": 429888,
+      "role": "run output (dev06_eight_cell_rehearsal)"
+    },
+    "dev06_eight_cell_rehearsal_simplified_standin_summary.json": {
+      "sha256": "2a47e4a310db6ef89133224633deea532f394806ffffdacba9065271780940d2",
+      "bytes": 43050,
+      "role": "run output (dev06_eight_cell_rehearsal)"
+    },
+    "dev06_selftest_eight_cell_rehearsal_standin_rows.csv": {
+      "sha256": "9ce9c9e9676fa8e000e2913b984b01bac064e7e61a31e8a42df92cfec697360f",
+      "bytes": 36480,
+      "role": "run output (selftests)"
+    },
+    "dev06b_replay_unrelated_anchor.py": {
+      "sha256": "e51d31dd5e058c7ad2b30b5ebc35f44f29178d2394a5f1203cd5ecf7239f764e",
+      "bytes": 9358,
+      "role": "runner script (dev06b_replay_unrelated_anchor)"
+    },
+    "dev06b_replay_unrelated_anchor_standin.json": {
+      "sha256": "b9099a4b4a6a5163fb5eea0536911e2e915c7bb9a8f5a8ac56cacf7687d635d0",
+      "bytes": 79365,
+      "role": "run output (dev06b_replay_unrelated_anchor)"
+    },
+    "dev07_revised_validation_design.py": {
+      "sha256": "82247f61d446fb1689b95e356ce273e14002960c705c448ca65c85043d87406f",
+      "bytes": 21343,
+      "role": "runner script (dev07_revised_validation_design)"
+    },
+    "dev07_revised_validation_design_paper_only.json": {
+      "sha256": "ae883f6660d12e16347d660d1daa762fa17c5b52fb938ec9932ac003e559467b",
+      "bytes": 1038954,
+      "role": "run output (dev07_revised_validation_design)"
+    },
+    "dev08_headline_numbers.json": {
+      "sha256": "94a47718ff5fb3eabe2cb061c7cc6a63cac24898636143cf1c2a769f6f7494e6",
+      "bytes": 217344,
+      "role": "run output (dev08_headline_numbers)"
+    },
+    "dev08_headline_numbers.py": {
+      "sha256": "c905d130bb253b4b6e23ab742159fe21ad1c5daea8842bd223e0e9373fc03291",
+      "bytes": 42746,
+      "role": "runner script (dev08_headline_numbers)"
+    },
+    "dev09_envelope_assert_reproducer.json": {
+      "sha256": "23e7e506f11bf6a98bac93c067c2a01f46a63e89e292ddc5f57f793ef7309dcc",
+      "bytes": 7645,
+      "role": "run output (dev09_envelope_assert_reproducer)"
+    },
+    "dev09_envelope_assert_reproducer.py": {
+      "sha256": "3b5701a2ef2ff3db4f4282038d3b3a190dcf30f6a87d700c3250f90f15df4c00",
+      "bytes": 7630,
+      "role": "runner script (dev09_envelope_assert_reproducer)"
+    },
+    "gaal11_common.py": {
+      "sha256": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc",
+      "bytes": 4216,
+      "role": "shared dev harness: dev-root RNG spawner that refuses the reserved root in any position and any root outside the two green-lit dev roots"
+    },
+    "gaal11_context_shadow.py": {
+      "sha256": "544241c957d538ad1b7d583c438a4516ab948d0ec8290efe39adf7de090ef44d",
+      "bytes": 23898,
+      "role": "step 4 prototype v1: committed tile matcher replayed line for line plus search-aware null, zero-displacement guard, strain prior and near checkpoints"
+    },
+    "gaal11_context_shadow2.py": {
+      "sha256": "57f7aa7653e85f831a54423d7889200c2bc2138afbd902faa2008ef80d99dd8e",
+      "bytes": 8790,
+      "role": "step 4 follow-up: boundary-peak abstention and decoy rank gate on top of the frozen v1 module"
+    },
+    "gaal11_flat_lib.py": {
+      "sha256": "23dfc9222a0635309e46d1726c10c48b3d13564501e46ecba1f34241f9032130",
+      "bytes": 20393,
+      "role": "flat-world builders and row scoring shared by dev00 / dev01 / dev02 (first-round Block R / T recipes; `plain` and `patchy` strata)"
+    },
+    "gaal11_lattice_lib.py": {
+      "sha256": "f29debb36e947bf20ce3d4342769207bdc92f85b164b8d6acee6a508b8290fa5",
+      "bytes": 9642,
+      "role": "curved-builder scenes with a controlled lattice position and noise model (shared by dev03)"
+    },
+    "gaal11_noise_repair.py": {
+      "sha256": "e3ecda32730f40a38391abb37a4a1dbafd11fd8a8b327cbb006652f384d54d02",
+      "bytes": 20137,
+      "role": "step 3 prototype: lattice-position-invariant noise estimate (minimal `N1N2` and consistent `NX`), in-process wrappers only"
+    },
+    "gaal11_shadow_repairs.py": {
+      "sha256": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+      "bytes": 27482,
+      "role": "step 2 prototype: cross-validated (leave-one-quadrant-out) physical anchor and linear-bound flag, as an in-process shadow of `exp1010`"
+    },
+    "GAAL_ROUND10_11_DEV_RESULTS.md": {
+      "sha256": "f4b1f0e5c944faa7b0ff47b80c5b9651d5e081928c13b36dee85327b5df446f9",
+      "bytes": 63882,
+      "role": "the full written return that Fellowship Note 006 summarises"
+    },
+    "rerun_with_pinned_verifier.py": {
+      "sha256": "353066080fbddeed8ac299c9fe4ed9ba3faed370d5380f1e0f296d04690ef3fa",
+      "bytes": 8989,
+      "role": "plan step 1 as one command for when the pinned verifier file is in the checkout; refuses to run without it (dry-run and copy step exercised, the batteries themselves never run with the real verifier)"
+    },
+    "write_dev_manifest.py": {
+      "sha256": "36b423432b6fa9121b7ce1e0a814445a7537d259335ecfdd90fe26ad0c5e52f0",
+      "bytes": 28746,
+      "role": "this manifest writer"
+    }
+  }
+}

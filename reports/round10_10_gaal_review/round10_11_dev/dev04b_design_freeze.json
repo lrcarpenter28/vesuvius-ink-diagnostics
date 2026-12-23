@@ -1,0 +1,29 @@
+{
+  "what": "design freeze for the context-verifier follow-up (dev04b), written BEFORE namespace 10696106 was drawn",
+  "utc": "2026-12-23T11:12:32Z",
+  "spec_ids": [
+    "gaal_context_shadow_v1",
+    "gaal_context_shadow_v2_followup"
+  ],
+  "candidate_variant": "V5 (unchanged from gaal_context_shadow_v1; bar: zero parents with any false decision)",
+  "expectation_stated_in_advance": "V5 fails on the narrow switched patch (group S6n) at about the single-tile rate seen for V3s in dev04 (1 - 3 % of pairs)",
+  "exploratory_variants_no_bar": [
+    "V6 = V5 + boundary-peak abstention",
+    "V7 = V5 + decoy rank gate",
+    "V8 = V5 + both",
+    "V9 = V3s + both"
+  ],
+  "sha256": {
+    "gaal11_context_shadow.py": "544241c957d538ad1b7d583c438a4516ab948d0ec8290efe39adf7de090ef44d",
+    "gaal11_context_shadow2.py": "57f7aa7653e85f831a54423d7889200c2bc2138afbd902faa2008ef80d99dd8e",
+    "dev04b_context_followup.py": "83bca33d8925c7687d5d517f682d9c0e33ca06b91f65a5153f5fedaac987067f",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc"
+  },
+  "seen_before_freeze": [
+    "the complete pre-registered run dev04 on namespace 10696104 (summary sha256 38b5916f0f0e33bab2e52e1343968bf2215355ce55d4abb3c4bd8d26fa9f77bd): V3s failed its zero bar; V5 made no false decision there; E1 and E2 were designed after reading those rows",
+    "self-test namespace 10696105, source ids 700 and 700 (one parent per family, 80 rows) for the code path; nothing was changed afterwards except a table label"
+  ],
+  "not_seen_before_freeze": "any parent of namespace 10696106",
+  "run": "dev04b_context_followup.py with defaults: 24 parents per family x 2 families = 48 units, 40 pairs per unit",
+  "reserved_root_1070000_spent": false
+}

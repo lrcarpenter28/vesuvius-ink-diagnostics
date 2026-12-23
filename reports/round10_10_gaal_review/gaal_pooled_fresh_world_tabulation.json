@@ -1,0 +1,759 @@
+{
+  "probe": "gaal_pooled_fresh_world_tabulation",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "arm": "exp1010_m3_physical_anchor_shadow",
+  "inputs": {
+    "R": {
+      "file": "probe01_blockR_rows.csv",
+      "sha256": "e9977e4404a985e68116429b6adedfe1f8509cd8e26edae61694448fcbcfbc3a",
+      "exp1010_rows": 2528
+    },
+    "P06": {
+      "file": "probe06_static_common_amplification_rows.csv",
+      "sha256": "87a930fb205814c23c298b00ecef9061d29dce8d42784aa057bac8d64d524455",
+      "exp1010_rows": 1344
+    },
+    "T": {
+      "file": "probe01_blockT_rows.csv",
+      "sha256": "3433fcc9a77de3497756b613f0a2a07a850fa0d8e3471949a5d3800e3440f823",
+      "exp1010_rows": 1152
+    },
+    "S": {
+      "file": "probe01_blockS_rows.csv",
+      "sha256": "78754faaa1ce60a337afc4eba420bc5f70b61e2fb522a11d3528c2d96c22b341",
+      "exp1010_rows": 1680
+    }
+  },
+  "false_decisions_on_no_correspondence_material": {
+    "no_correspondence_rows": 3264,
+    "independent_units": 48,
+    "false_decision_rows": 3,
+    "units_with_any_false_decision": 2,
+    "unit_rate": 0.0417,
+    "unit_rate_upper95_one_sided_clopper_pearson": 0.1254,
+    "by_source": {
+      "R": {
+        "units": 16,
+        "units_with_false_decision": 1,
+        "false_rows": 2
+      },
+      "P06": {
+        "units": 32,
+        "units_with_false_decision": 1,
+        "false_rows": 1
+      }
+    },
+    "by_family_units": {
+      "F3_voronoi_cellular": {
+        "units": 24,
+        "with_false_decision": 2
+      },
+      "F4_bandpass_warped": {
+        "units": 24,
+        "with_false_decision": 0
+      }
+    },
+    "by_pitch_units": {
+      "8.64": {
+        "units": 24,
+        "with_false_decision": 2
+      },
+      "9.362": {
+        "units": 24,
+        "with_false_decision": 0
+      }
+    },
+    "by_material_rows": {
+      "common80_amp_unrel_w0.55": {
+        "rows": 928,
+        "false": 2
+      },
+      "common80_var_unrel_w0.55": {
+        "rows": 928,
+        "false": 1
+      },
+      "corr_noise_common80_var_unrel": {
+        "rows": 480,
+        "false": 0
+      },
+      "disjoint_unrelated_w0.55": {
+        "rows": 928,
+        "false": 0
+      }
+    },
+    "false_rows": [
+      {
+        "source": "R",
+        "world": "4",
+        "family": "F3_voronoi_cellular",
+        "pitch_um": "8.64",
+        "material": "common80_amp_unrel_w0.55",
+        "offset_label": "off_-1pitch_x",
+        "direction": "A_to_B",
+        "verdict": "SUPPORT",
+        "error_estimate_um": "11.04",
+        "error_ci_high_um": "21.1686",
+        "nonrigid_orig_ci_high_um": "23.3609",
+        "n_eff": "24.5788",
+        "corr_at_proposal": "0.73851",
+        "anchor_unexpl_frac": "0.341",
+        "anchor_odd_corr": "0.7667",
+        "anchor_det_F": "1.235441",
+        "anchor_z_obs_odd": "8.866",
+        "opposite_direction_verdict": "ABSTAIN",
+        "opposite_direction_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+        "opposite_direction_anchor_outcome": "STATIC_COMMON_OR_UNEXPLAINED_PHYSICAL_RESIDUAL",
+        "entropy_tuple": "1069600-10696001-4-0"
+      },
+      {
+        "source": "R",
+        "world": "4",
+        "family": "F3_voronoi_cellular",
+        "pitch_um": "8.64",
+        "material": "common80_amp_unrel_w0.55",
+        "offset_label": "off_0",
+        "direction": "A_to_B",
+        "verdict": "SUPPORT",
+        "error_estimate_um": "7.0227",
+        "error_ci_high_um": "19.6986",
+        "nonrigid_orig_ci_high_um": "23.4777",
+        "n_eff": "23.4641",
+        "corr_at_proposal": "0.823929",
+        "anchor_unexpl_frac": "0.3695",
+        "anchor_odd_corr": "0.7496",
+        "anchor_det_F": "1.23231",
+        "anchor_z_obs_odd": "8.7061",
+        "opposite_direction_verdict": "ABSTAIN",
+        "opposite_direction_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+        "opposite_direction_anchor_outcome": "STATIC_COMMON_OR_UNEXPLAINED_PHYSICAL_RESIDUAL",
+        "entropy_tuple": "1069600-10696001-4-0"
+      },
+      {
+        "source": "P06",
+        "world": "20",
+        "family": "F3_voronoi_cellular",
+        "pitch_um": "8.64",
+        "material": "common80_var_unrel_w0.55",
+        "offset_label": "off_0",
+        "direction": "B_to_A",
+        "verdict": "SUPPORT",
+        "error_estimate_um": "3.9933",
+        "error_ci_high_um": "18.477",
+        "nonrigid_orig_ci_high_um": "22.811",
+        "n_eff": "21.4001",
+        "corr_at_proposal": "0.927496",
+        "anchor_unexpl_frac": "0.521",
+        "anchor_odd_corr": "0.6592",
+        "anchor_det_F": "1.082536",
+        "anchor_z_obs_odd": "4.6413",
+        "opposite_direction_verdict": "ABSTAIN",
+        "opposite_direction_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+        "opposite_direction_anchor_outcome": "STATIC_COMMON_OR_UNEXPLAINED_PHYSICAL_RESIDUAL",
+        "entropy_tuple": "1069600-10696001-20-0"
+      }
+    ],
+    "probability_a_24_parent_zero_event_screen_passes_at_this_unit_rate": 0.3601,
+    "caveat": "stand-in texture families, flat worlds, committed material recipes; the committed battery (8 worlds, verifier textures) had 0"
+  },
+  "anchor_consistent_without_correspondence": {
+    "rows_that_reached_the_anchor": 2426,
+    "anchor_reported_CONSISTENT": 181,
+    "fraction": 0.0746,
+    "by_source": {
+      "R": {
+        "reached": 1158,
+        "consistent": 64,
+        "units": 16,
+        "units_with_any": 5
+      },
+      "P06": {
+        "reached": 1062,
+        "consistent": 56,
+        "units": 32,
+        "units_with_any": 14
+      },
+      "S": {
+        "reached": 206,
+        "consistent": 61,
+        "units": 12,
+        "units_with_any": 8
+      }
+    },
+    "by_material": {
+      "common80_amp_unrel_w0.55": 19,
+      "common80_var_unrel_w0.55": 1,
+      "disjoint_unrelated_w0.55": 100,
+      "oblique_common80_var_s3": 58,
+      "oblique_common80_var_s6": 3
+    },
+    "what_stopped_them": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 53,
+      "ABSTAIN_NONRIGID_MISSING_LANDMARK_MEDIAN_STRADDLES_25UM": 2,
+      "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 11,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 12,
+      "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 4,
+      "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 21,
+      "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 75,
+      "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 3
+    },
+    "opposite_direction_anchor_among_them": {
+      "CONSISTENT_PHYSICAL_ANCHOR": 84,
+      "NOT_REACHED": 5,
+      "STATIC_COMMON_OR_UNEXPLAINED_PHYSICAL_RESIDUAL": 83,
+      "UNCHECKED_INSUFFICIENT_ANCHOR_SUPPORT": 9
+    }
+  },
+  "anchor_score_distributions": {
+    "genuine_decided_rows": {
+      "n": 667,
+      "unexpl_frac": {
+        "p0": 0.0,
+        "p5": 0.0,
+        "p25": 0.0021,
+        "p50": 0.0122,
+        "p75": 0.1241,
+        "p95": 0.2058,
+        "p100": 0.4804
+      },
+      "odd_corr": {
+        "p0": 0.7932,
+        "p5": 0.9055,
+        "p25": 0.9467,
+        "p50": 0.9717,
+        "p75": 0.9858,
+        "p95": 0.991,
+        "p100": 0.9948
+      },
+      "det_F": {
+        "p0": 0.9483,
+        "p5": 0.9749,
+        "p25": 0.9859,
+        "p50": 1.0022,
+        "p75": 1.0113,
+        "p95": 1.022,
+        "p100": 1.0723
+      },
+      "z_obs_odd": {
+        "p0": 5.7087,
+        "p5": 13.096,
+        "p25": 20.1375,
+        "p50": 27.4953,
+        "p75": 37.2497,
+        "p95": 60.7083,
+        "p100": 90.0522
+      }
+    },
+    "no_correspondence_anchor_consistent_rows": {
+      "n": 181,
+      "unexpl_frac": {
+        "p0": 0.0,
+        "p5": 0.1591,
+        "p25": 0.3059,
+        "p50": 0.3926,
+        "p75": 0.4841,
+        "p95": 0.5341,
+        "p100": 0.5499
+      },
+      "odd_corr": {
+        "p0": 0.6181,
+        "p5": 0.6781,
+        "p25": 0.7335,
+        "p50": 0.7788,
+        "p75": 0.8253,
+        "p95": 0.9051,
+        "p100": 0.9423
+      },
+      "det_F": {
+        "p0": 0.6543,
+        "p5": 0.7495,
+        "p25": 0.8275,
+        "p50": 0.9563,
+        "p75": 1.0966,
+        "p95": 1.2354,
+        "p100": 1.3661
+      },
+      "z_obs_odd": {
+        "p0": 2.7246,
+        "p5": 8.6633,
+        "p25": 16.6665,
+        "p50": 49.4995,
+        "p75": 71.599,
+        "p95": 100.6762,
+        "p100": 102.5629
+      }
+    },
+    "committed_thresholds": {
+      "unexpl_frac_max": 0.55,
+      "odd_corr_min": 0.55,
+      "z_obs_min": 2.4,
+      "direct_corr_min": 0.3,
+      "det_F_min": 0.25,
+      "cond_F_max": 20.0
+    },
+    "single_threshold_trade_unexpl_frac": [
+      {
+        "unexpl_frac_max": 0.05,
+        "genuine_decisions_kept": 387,
+        "of": 667,
+        "no_correspondence_rows_admitted": 1,
+        "of_scored": 2237,
+        "false_decisions_surviving": 0,
+        "of_false": 3
+      },
+      {
+        "unexpl_frac_max": 0.1,
+        "genuine_decisions_kept": 452,
+        "of": 667,
+        "no_correspondence_rows_admitted": 2,
+        "of_scored": 2237,
+        "false_decisions_surviving": 0,
+        "of_false": 3
+      },
+      {
+        "unexpl_frac_max": 0.15,
+        "genuine_decisions_kept": 559,
+        "of": 667,
+        "no_correspondence_rows_admitted": 5,
+        "of_scored": 2237,
+        "false_decisions_surviving": 0,
+        "of_false": 3
+      },
+      {
+        "unexpl_frac_max": 0.2,
+        "genuine_decisions_kept": 631,
+        "of": 667,
+        "no_correspondence_rows_admitted": 22,
+        "of_scored": 2237,
+        "false_decisions_surviving": 0,
+        "of_false": 3
+      },
+      {
+        "unexpl_frac_max": 0.25,
+        "genuine_decisions_kept": 650,
+        "of": 667,
+        "no_correspondence_rows_admitted": 29,
+        "of_scored": 2237,
+        "false_decisions_surviving": 0,
+        "of_false": 3
+      },
+      {
+        "unexpl_frac_max": 0.35,
+        "genuine_decisions_kept": 661,
+        "of": 667,
+        "no_correspondence_rows_admitted": 63,
+        "of_scored": 2237,
+        "false_decisions_surviving": 1,
+        "of_false": 3
+      },
+      {
+        "unexpl_frac_max": 0.45,
+        "genuine_decisions_kept": 664,
+        "of": 667,
+        "no_correspondence_rows_admitted": 123,
+        "of_scored": 2237,
+        "false_decisions_surviving": 2,
+        "of_false": 3
+      },
+      {
+        "unexpl_frac_max": 0.55,
+        "genuine_decisions_kept": 667,
+        "of": 667,
+        "no_correspondence_rows_admitted": 194,
+        "of_scored": 2237,
+        "false_decisions_surviving": 3,
+        "of_false": 3
+      }
+    ],
+    "single_window_trade_det_F": [
+      {
+        "det_F_window": [
+          0.95,
+          1.05
+        ],
+        "genuine_decisions_kept": 660,
+        "of": 667,
+        "anchor_consistent_no_correspondence_rows_admitted": 23,
+        "of_leak": 181,
+        "false_decisions_surviving": 0,
+        "of_false": 3
+      },
+      {
+        "det_F_window": [
+          0.9,
+          1.1
+        ],
+        "genuine_decisions_kept": 667,
+        "of": 667,
+        "anchor_consistent_no_correspondence_rows_admitted": 64,
+        "of_leak": 181,
+        "false_decisions_surviving": 1,
+        "of_false": 3
+      },
+      {
+        "det_F_window": [
+          0.85,
+          1.15
+        ],
+        "genuine_decisions_kept": 667,
+        "of": 667,
+        "anchor_consistent_no_correspondence_rows_admitted": 96,
+        "of_leak": 181,
+        "false_decisions_surviving": 1,
+        "of_false": 3
+      },
+      {
+        "det_F_window": [
+          0.8,
+          1.2
+        ],
+        "genuine_decisions_kept": 667,
+        "of": 667,
+        "anchor_consistent_no_correspondence_rows_admitted": 127,
+        "of_leak": 181,
+        "false_decisions_surviving": 1,
+        "of_false": 3
+      }
+    ],
+    "reading": "no single score separates the two populations; the overlap is what a fixed-threshold in-sample check looks like after a six-parameter fit on roughly 20-30 effective samples"
+  },
+  "bidirectional_rules_tabulation": {
+    "true_decisions_blocks_R_and_T": {
+      "n": 667,
+      "opposite_anchor_consistent": 657,
+      "opposite_same_signed_verdict": 586,
+      "opposite_contrary_signed_verdict": 0
+    },
+    "false_decisions_blocks_R_and_P06": {
+      "n": 3,
+      "opposite_anchor_consistent": 0,
+      "opposite_same_signed_verdict": 0,
+      "opposite_contrary_signed_verdict": 0
+    },
+    "true_decisions_by_class": {
+      "CORRECT": {
+        "n": 454,
+        "opposite_anchor_consistent": 450,
+        "opposite_same_signed_verdict": 416,
+        "opposite_contrary_signed_verdict": 0
+      },
+      "WRONG": {
+        "n": 213,
+        "opposite_anchor_consistent": 207,
+        "opposite_same_signed_verdict": 170,
+        "opposite_contrary_signed_verdict": 0
+      },
+      "EXACT_BOUNDARY_25UM": {
+        "n": 0,
+        "opposite_anchor_consistent": 0,
+        "opposite_same_signed_verdict": 0,
+        "opposite_contrary_signed_verdict": 0
+      }
+    },
+    "status": "development candidate only: first seen on Block R (2 events), written down before probe06 and then met 1 fresh event; three events cannot calibrate a rule"
+  },
+  "landmark_retention": {
+    "definition": "retention = n_final_fitted / n_original_eligible; the evaluator requires only a strict majority (> 0.5)",
+    "committed_decisions": {
+      "n": 201,
+      "retention": {
+        "p0": 0.8932,
+        "p5": 0.8958,
+        "p25": 0.9367,
+        "p50": 0.9699,
+        "p75": 1.0,
+        "p95": 1.0,
+        "p100": 1.0
+      },
+      "by_block": {
+        "C1010_curved_blockC": 2,
+        "F1010_flat_proposal_crossed": 199
+      }
+    },
+    "fresh_world_true_decisions_by_family": {
+      "F3_voronoi_cellular": {
+        "n": 214,
+        "retention": {
+          "p0": 0.5599,
+          "p5": 0.572,
+          "p25": 0.6615,
+          "p50": 0.7695,
+          "p75": 0.8373,
+          "p95": 0.9384,
+          "p100": 0.9427
+        }
+      },
+      "F4_bandpass_warped": {
+        "n": 453,
+        "retention": {
+          "p0": 0.8283,
+          "p5": 0.8886,
+          "p25": 0.9548,
+          "p50": 0.994,
+          "p75": 1.0,
+          "p95": 1.0,
+          "p100": 1.0
+        }
+      }
+    },
+    "fresh_world_false_decisions": [
+      {
+        "source": "R",
+        "world": "4",
+        "family": "F3_voronoi_cellular",
+        "n_final_fitted": 244,
+        "n_original_eligible": 384,
+        "retention": 0.6354
+      },
+      {
+        "source": "R",
+        "world": "4",
+        "family": "F3_voronoi_cellular",
+        "n_final_fitted": 244,
+        "n_original_eligible": 384,
+        "retention": 0.6354
+      },
+      {
+        "source": "P06",
+        "world": "20",
+        "family": "F3_voronoi_cellular",
+        "n_final_fitted": 207,
+        "n_original_eligible": 384,
+        "retention": 0.5391
+      }
+    ],
+    "anchor_consistent_no_correspondence_rows_by_family": {
+      "F3_voronoi_cellular": {
+        "n": 70,
+        "retention": {
+          "p0": 0.4089,
+          "p5": 0.4913,
+          "p25": 0.5892,
+          "p50": 0.6439,
+          "p75": 0.756,
+          "p95": 0.7891,
+          "p100": 0.7982
+        }
+      },
+      "F4_bandpass_warped": {
+        "n": 111,
+        "retention": {
+          "p0": 0.5625,
+          "p5": 0.8516,
+          "p25": 0.9245,
+          "p50": 0.9639,
+          "p75": 0.991,
+          "p95": 1.0,
+          "p100": 1.0
+        }
+      }
+    },
+    "retention_gate_trade": [
+      {
+        "retention_min": 0.55,
+        "true_decisions_kept": 667,
+        "of": 667,
+        "true_decisions_kept_by_family": {
+          "F3_voronoi_cellular": "214/214",
+          "F4_bandpass_warped": "453/453"
+        },
+        "false_decisions_surviving": 2,
+        "of_false": 3,
+        "anchor_consistent_no_correspondence_rows_remaining": 167,
+        "of_leak": 181,
+        "committed_decisions_kept": 201,
+        "of_committed": 201
+      },
+      {
+        "retention_min": 0.65,
+        "true_decisions_kept": 626,
+        "of": 667,
+        "true_decisions_kept_by_family": {
+          "F3_voronoi_cellular": "173/214",
+          "F4_bandpass_warped": "453/453"
+        },
+        "false_decisions_surviving": 0,
+        "of_false": 3,
+        "anchor_consistent_no_correspondence_rows_remaining": 142,
+        "of_leak": 181,
+        "committed_decisions_kept": 201,
+        "of_committed": 201
+      },
+      {
+        "retention_min": 0.75,
+        "true_decisions_kept": 566,
+        "of": 667,
+        "true_decisions_kept_by_family": {
+          "F3_voronoi_cellular": "113/214",
+          "F4_bandpass_warped": "453/453"
+        },
+        "false_decisions_surviving": 0,
+        "of_false": 3,
+        "anchor_consistent_no_correspondence_rows_remaining": 135,
+        "of_leak": 181,
+        "committed_decisions_kept": 201,
+        "of_committed": 201
+      },
+      {
+        "retention_min": 0.85,
+        "true_decisions_kept": 487,
+        "of": 667,
+        "true_decisions_kept_by_family": {
+          "F3_voronoi_cellular": "40/214",
+          "F4_bandpass_warped": "447/453"
+        },
+        "false_decisions_surviving": 0,
+        "of_false": 3,
+        "anchor_consistent_no_correspondence_rows_remaining": 107,
+        "of_leak": 181,
+        "committed_decisions_kept": 201,
+        "of_committed": 201
+      },
+      {
+        "retention_min": 0.9,
+        "true_decisions_kept": 463,
+        "of": 667,
+        "true_decisions_kept_by_family": {
+          "F3_voronoi_cellular": "40/214",
+          "F4_bandpass_warped": "423/453"
+        },
+        "false_decisions_surviving": 0,
+        "of_false": 3,
+        "anchor_consistent_no_correspondence_rows_remaining": 85,
+        "of_leak": 181,
+        "committed_decisions_kept": 179,
+        "of_committed": 201
+      }
+    ],
+    "reading": "every committed decision has retention >= 0.89; the false decisions found here have retention 0.54-0.64, a band the committed battery never decided in",
+    "status": "descriptive for the committed column; the gate trade is post hoc on three events and is a development candidate only"
+  },
+  "gate_routing_by_texture_family": {
+    "known_shift_valid18_w0.55": {
+      "committed_flat_8_worlds_verifier_F3": {
+        "n": 304,
+        "top_reasons": {
+          "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 0.352,
+          "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 0.345,
+          "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 0.303
+        }
+      },
+      "fresh_F3_voronoi_cellular": {
+        "n": 304,
+        "top_reasons": {
+          "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 0.359,
+          "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 0.181,
+          "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 0.148,
+          "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 0.125,
+          "ABSTAIN_SINGLE_OUTER_STATION_CANNOT_EXCLUDE_SHARED_MIXING": 0.102
+        }
+      },
+      "fresh_F4_bandpass_warped": {
+        "n": 304,
+        "top_reasons": {
+          "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 0.362,
+          "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 0.322,
+          "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 0.316
+        }
+      }
+    },
+    "common80_amp_unrel_w0.55": {
+      "committed_flat_8_worlds_verifier_F3": {
+        "n": 240,
+        "top_reasons": {
+          "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 0.75,
+          "ABSTAIN_COMMON_TEXTURE_ONLY_SHIFT_UNIDENTIFIABLE": 0.25
+        }
+      },
+      "fresh_F3_voronoi_cellular": {
+        "n": 464,
+        "top_reasons": {
+          "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 0.319,
+          "ABSTAIN_COMMON_TEXTURE_ONLY_SHIFT_UNIDENTIFIABLE": 0.312,
+          "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 0.263,
+          "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 0.062,
+          "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 0.019
+        }
+      },
+      "fresh_F4_bandpass_warped": {
+        "n": 464,
+        "top_reasons": {
+          "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 0.905,
+          "ABSTAIN_COMMON_TEXTURE_ONLY_SHIFT_UNIDENTIFIABLE": 0.095
+        }
+      }
+    },
+    "common80_var_unrel_w0.55": {
+      "committed_flat_8_worlds_verifier_F3": {
+        "n": 240,
+        "top_reasons": {
+          "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 0.875,
+          "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 0.125
+        }
+      },
+      "fresh_F3_voronoi_cellular": {
+        "n": 464,
+        "top_reasons": {
+          "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 0.614,
+          "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 0.256,
+          "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 0.095,
+          "ABSTAIN_PHYSICAL_ANCHOR_UNCHECKED_OR_DEGENERATE": 0.028,
+          "ABSTAIN_SINGLE_OUTER_STATION_CANNOT_EXCLUDE_SHARED_MIXING": 0.002
+        }
+      },
+      "fresh_F4_bandpass_warped": {
+        "n": 464,
+        "top_reasons": {
+          "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 0.905,
+          "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 0.095
+        }
+      }
+    },
+    "disjoint_unrelated_w0.55": {
+      "committed_flat_8_worlds_verifier_F3": {
+        "n": 240,
+        "top_reasons": {
+          "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 0.692,
+          "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 0.229,
+          "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 0.042,
+          "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 0.037
+        }
+      },
+      "fresh_F3_voronoi_cellular": {
+        "n": 464,
+        "top_reasons": {
+          "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 0.726,
+          "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 0.093,
+          "ABSTAIN_PHYSICAL_ANCHOR_UNCHECKED_OR_DEGENERATE": 0.078,
+          "ABSTAIN_SINGLE_OUTER_STATION_CANNOT_EXCLUDE_SHARED_MIXING": 0.052,
+          "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 0.039
+        }
+      },
+      "fresh_F4_bandpass_warped": {
+        "n": 464,
+        "top_reasons": {
+          "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 0.795,
+          "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 0.155,
+          "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 0.03,
+          "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 0.019
+        }
+      }
+    },
+    "committed_flat_battery_texture_families": "one: every committed flat world draws `F3_voronoi_cellular` from the verifier (round10_10_registration.py, `_flat_world_worker_1010`)",
+    "reading": "the stand-in F4 family routes through the gates almost exactly as the committed worlds do and stays at zero; the stand-in F3 family is patchier (many landmark-loss exits, low retention) and is where the false decisions occur"
+  }
+}

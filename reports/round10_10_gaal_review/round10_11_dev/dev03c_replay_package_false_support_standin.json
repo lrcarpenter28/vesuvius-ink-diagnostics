@@ -1,0 +1,414 @@
+{
+  "probe": "dev03c_replay_package_false_support (deterministic replay of dev03b units; no new random draws)",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "gaal_standin_world_primitives_v1",
+    "is_standin": true,
+    "verifier_sha256": null,
+    "verifier_pinned_sha256_expected": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "standin_sha256": "956d2bf11acba1833adde3ced86bb30b29d24366b64c685262af78e3986beb1c",
+    "standin_voxel_activity_rule": "nonzero",
+    "standin_trace_search_shape": "square",
+    "note": "Return/ is gitignored on GitHub; stand-in injected in-process only, nothing written to Return/."
+  },
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696108,
+    "reserved_root_1070000_spent": false,
+    "first_round_namespaces_reused": false,
+    "note": "replayed read-only; dev03b drew these tuples"
+  },
+  "module_sha256": {
+    "dev03b_package_confirmation.py": "f85dfd68dafd686729d15281ee52c4434a9916bd218742eb251d786f57ada0c0",
+    "dev03_lattice_cross.py": "14c56477b378834b5cca40709a0307664f2d07f9cd0d9052eb898ea66bcd6b3d",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_noise_repair.py": "e3ecda32730f40a38391abb37a4a1dbafd11fd8a8b327cbb006652f384d54d02",
+    "gaal11_lattice_lib.py": "f29debb36e947bf20ce3d4342769207bdc92f85b164b8d6acee6a508b8290fa5",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc"
+  },
+  "dev03b_rows_csv": "dev03b_package_confirmation_standin_rows.csv",
+  "dev03b_rows_csv_sha256": "717e5d8d151901052e5b81c97a57a9294b8d56ba56dff8cac90449fcecfe36e7",
+  "units_replayed": [
+    "world 7 F3_voronoi_cellular"
+  ],
+  "rows_replayed": 64,
+  "rows_equal_to_the_dev03b_row_file": 64,
+  "false_decisions_by_exp1011_shadow": [
+    {
+      "world": 7,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 9.362,
+      "geometry": "asymmetric_pinch_fold",
+      "noise_model": "correlated_sigma0p6vx",
+      "material": "common80_amp_unrelated",
+      "direction": "B_to_A",
+      "proposal_label": "offset_0um",
+      "truth_class": "NO_CORRESPONDENCE",
+      "mode": "NX",
+      "verdict": "SUPPORT",
+      "reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+      "x11_verdict": "SUPPORT",
+      "x11_reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+      "error_estimate_um": 7.2332,
+      "nonrigid_orig_ci_low_um": 0.0,
+      "nonrigid_orig_ci_high_um": 23.0114,
+      "n_final_fitted": 224,
+      "n_eff": 23.1458,
+      "cvq_pass": true,
+      "lin_bound_active": false,
+      "bg_var_used": 0.164088,
+      "target_px_with_separation_below_1vx_frac": 0.2651,
+      "entropy_tuple": "1069600-10696108-7-0",
+      "in_sample_anchor": {
+        "outcome": "CONSISTENT_PHYSICAL_ANCHOR",
+        "odd_corr": 0.6516,
+        "unexpl_frac": 0.3611,
+        "direct_bg_afinv_corr": 0.8851,
+        "z_obs_odd": 2.7826,
+        "median_phys_total_shift_um": 7.5803,
+        "n_anchor_orig": 210,
+        "det_F": 1.110101,
+        "cond_F": 1.112315
+      },
+      "heldout_anchor": {
+        "outcome": "CONSISTENT_PHYSICAL_ANCHOR",
+        "odd_corr": 0.691,
+        "unexpl_frac": 0.2264,
+        "direct_bg_afinv_corr": 0.9031,
+        "z_obs_odd": 2.5611,
+        "median_phys_total_shift_um": 5.8953,
+        "n_anchor_orig": 169,
+        "det_F": 1.095284,
+        "cond_F": 1.140925
+      },
+      "folds": [
+        {
+          "heldout_quadrant": "++",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.096617,
+          "error_estimate_um": 7.0049,
+          "vs_full_map_disagreement_median_um": 5.3234
+        },
+        {
+          "heldout_quadrant": "+-",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.117762,
+          "error_estimate_um": 7.9522,
+          "vs_full_map_disagreement_median_um": 0.2435
+        },
+        {
+          "heldout_quadrant": "-+",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.120858,
+          "error_estimate_um": 7.9925,
+          "vs_full_map_disagreement_median_um": 1.6082
+        },
+        {
+          "heldout_quadrant": "--",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.135063,
+          "error_estimate_um": 5.9771,
+          "vs_full_map_disagreement_median_um": 3.2143
+        }
+      ],
+      "fold_vs_full_map_disagreement_max_um": 5.3234
+    }
+  ],
+  "no_correspondence_rows_where_the_cross_validated_anchor_passed_or_exp1010_decided": [
+    {
+      "world": 7,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 9.362,
+      "geometry": "asymmetric_pinch_fold",
+      "noise_model": "correlated_sigma0p6vx",
+      "material": "common80_amp_unrelated",
+      "direction": "A_to_B",
+      "proposal_label": "offset_0um",
+      "truth_class": "NO_CORRESPONDENCE",
+      "mode": "NX",
+      "verdict": "SUPPORT",
+      "reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+      "x11_verdict": "ABSTAIN",
+      "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED",
+      "error_estimate_um": 5.7002,
+      "nonrigid_orig_ci_low_um": 0.0,
+      "nonrigid_orig_ci_high_um": 20.0035,
+      "n_final_fitted": 247,
+      "n_eff": 28.0467,
+      "cvq_pass": false,
+      "lin_bound_active": false,
+      "bg_var_used": 0.155169,
+      "target_px_with_separation_below_1vx_frac": 0.2651,
+      "entropy_tuple": "1069600-10696108-7-0",
+      "in_sample_anchor": {
+        "outcome": "CONSISTENT_PHYSICAL_ANCHOR",
+        "odd_corr": 0.726,
+        "unexpl_frac": 0.3003,
+        "direct_bg_afinv_corr": 0.8837,
+        "z_obs_odd": 3.4182,
+        "median_phys_total_shift_um": 7.3638,
+        "n_anchor_orig": 239,
+        "det_F": 0.89981,
+        "cond_F": 1.104687
+      },
+      "heldout_anchor": {
+        "outcome": "STATIC_COMMON_OR_UNEXPLAINED_PHYSICAL_RESIDUAL",
+        "odd_corr": 0.5429,
+        "unexpl_frac": 0.7732,
+        "direct_bg_afinv_corr": 0.8308,
+        "z_obs_odd": 2.8432,
+        "median_phys_total_shift_um": 8.2767,
+        "n_anchor_orig": 183,
+        "det_F": 0.851248,
+        "cond_F": 1.125357
+      },
+      "folds": [
+        {
+          "heldout_quadrant": "++",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.063074,
+          "error_estimate_um": 4.3698,
+          "vs_full_map_disagreement_median_um": 3.6026
+        },
+        {
+          "heldout_quadrant": "+-",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.126734,
+          "error_estimate_um": 5.4675,
+          "vs_full_map_disagreement_median_um": 3.0895
+        },
+        {
+          "heldout_quadrant": "-+",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.091111,
+          "error_estimate_um": 6.2825,
+          "vs_full_map_disagreement_median_um": 2.3856
+        },
+        {
+          "heldout_quadrant": "--",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.136507,
+          "error_estimate_um": 5.6715,
+          "vs_full_map_disagreement_median_um": 1.2726
+        }
+      ],
+      "fold_vs_full_map_disagreement_max_um": 3.6026
+    },
+    {
+      "world": 7,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 9.362,
+      "geometry": "asymmetric_pinch_fold",
+      "noise_model": "correlated_sigma0p6vx",
+      "material": "common80_amp_unrelated",
+      "direction": "B_to_A",
+      "proposal_label": "offset_0um",
+      "truth_class": "NO_CORRESPONDENCE",
+      "mode": "NX",
+      "verdict": "SUPPORT",
+      "reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+      "x11_verdict": "SUPPORT",
+      "x11_reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+      "error_estimate_um": 7.2332,
+      "nonrigid_orig_ci_low_um": 0.0,
+      "nonrigid_orig_ci_high_um": 23.0114,
+      "n_final_fitted": 224,
+      "n_eff": 23.1458,
+      "cvq_pass": true,
+      "lin_bound_active": false,
+      "bg_var_used": 0.164088,
+      "target_px_with_separation_below_1vx_frac": 0.2651,
+      "entropy_tuple": "1069600-10696108-7-0",
+      "in_sample_anchor": {
+        "outcome": "CONSISTENT_PHYSICAL_ANCHOR",
+        "odd_corr": 0.6516,
+        "unexpl_frac": 0.3611,
+        "direct_bg_afinv_corr": 0.8851,
+        "z_obs_odd": 2.7826,
+        "median_phys_total_shift_um": 7.5803,
+        "n_anchor_orig": 210,
+        "det_F": 1.110101,
+        "cond_F": 1.112315
+      },
+      "heldout_anchor": {
+        "outcome": "CONSISTENT_PHYSICAL_ANCHOR",
+        "odd_corr": 0.691,
+        "unexpl_frac": 0.2264,
+        "direct_bg_afinv_corr": 0.9031,
+        "z_obs_odd": 2.5611,
+        "median_phys_total_shift_um": 5.8953,
+        "n_anchor_orig": 169,
+        "det_F": 1.095284,
+        "cond_F": 1.140925
+      },
+      "folds": [
+        {
+          "heldout_quadrant": "++",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.096617,
+          "error_estimate_um": 7.0049,
+          "vs_full_map_disagreement_median_um": 5.3234
+        },
+        {
+          "heldout_quadrant": "+-",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.117762,
+          "error_estimate_um": 7.9522,
+          "vs_full_map_disagreement_median_um": 0.2435
+        },
+        {
+          "heldout_quadrant": "-+",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.120858,
+          "error_estimate_um": 7.9925,
+          "vs_full_map_disagreement_median_um": 1.6082
+        },
+        {
+          "heldout_quadrant": "--",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.135063,
+          "error_estimate_um": 5.9771,
+          "vs_full_map_disagreement_median_um": 3.2143
+        }
+      ],
+      "fold_vs_full_map_disagreement_max_um": 5.3234
+    },
+    {
+      "world": 7,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 9.362,
+      "geometry": "asymmetric_pinch_fold",
+      "noise_model": "correlated_sigma0p6vx",
+      "material": "common80_amp_unrelated",
+      "direction": "B_to_A",
+      "proposal_label": "offset_34um",
+      "truth_class": "NO_CORRESPONDENCE",
+      "mode": "NX",
+      "verdict": "ABSTAIN",
+      "reason": "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE",
+      "x11_verdict": "ABSTAIN",
+      "x11_reason": "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE",
+      "error_estimate_um": 28.0577,
+      "nonrigid_orig_ci_low_um": 13.3584,
+      "nonrigid_orig_ci_high_um": 43.2292,
+      "n_final_fitted": 223,
+      "n_eff": 26.584,
+      "cvq_pass": true,
+      "lin_bound_active": false,
+      "bg_var_used": 0.163696,
+      "target_px_with_separation_below_1vx_frac": 0.2651,
+      "entropy_tuple": "1069600-10696108-7-0",
+      "in_sample_anchor": {
+        "outcome": "CONSISTENT_PHYSICAL_ANCHOR",
+        "odd_corr": 0.6688,
+        "unexpl_frac": 0.3942,
+        "direct_bg_afinv_corr": 0.8746,
+        "z_obs_odd": 3.0852,
+        "median_phys_total_shift_um": 7.7468,
+        "n_anchor_orig": 208,
+        "det_F": 1.115701,
+        "cond_F": 1.108608
+      },
+      "heldout_anchor": {
+        "outcome": "CONSISTENT_PHYSICAL_ANCHOR",
+        "odd_corr": 0.7699,
+        "unexpl_frac": 0.105,
+        "direct_bg_afinv_corr": 0.9158,
+        "z_obs_odd": 2.9062,
+        "median_phys_total_shift_um": 8.0423,
+        "n_anchor_orig": 171,
+        "det_F": 1.071856,
+        "cond_F": 1.131768
+      },
+      "folds": [
+        {
+          "heldout_quadrant": "++",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.143614,
+          "error_estimate_um": 32.8799,
+          "vs_full_map_disagreement_median_um": 2.5182
+        },
+        {
+          "heldout_quadrant": "+-",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.114893,
+          "error_estimate_um": 28.4866,
+          "vs_full_map_disagreement_median_um": 0.4352
+        },
+        {
+          "heldout_quadrant": "-+",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.098545,
+          "error_estimate_um": 27.6193,
+          "vs_full_map_disagreement_median_um": 2.375
+        },
+        {
+          "heldout_quadrant": "--",
+          "n_train_original": 228,
+          "n_test_original": 64,
+          "fit_valid": true,
+          "lin_frob": 0.139099,
+          "error_estimate_um": 29.2956,
+          "vs_full_map_disagreement_median_um": 4.5429
+        }
+      ],
+      "fold_vs_full_map_disagreement_max_um": 4.5429
+    }
+  ],
+  "true_shift_rows_of_the_same_unit_for_scale": {
+    "n_with_heldout_anchor": 21,
+    "heldout_median_physical_total_shift_um_range": [
+      17.034,
+      24.741
+    ],
+    "heldout_unexplained_fraction_range": [
+      0.0,
+      0.0831
+    ]
+  }
+}

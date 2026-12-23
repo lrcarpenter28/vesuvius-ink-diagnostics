@@ -1,0 +1,28 @@
+{
+  "what": "design freeze for the confirmation that the repaired noise estimate is safe only together with the cross-validated anchor (dev03b), written BEFORE namespace 10696108 was drawn",
+  "utc": "2026-12-23T12:23:14Z",
+  "frozen": "the unit function of dev03_lattice_cross.py called unchanged, with its two selection constants narrowed to lattice position HALF_VOXEL and estimator modes N1N2 and NX; the three library modules byte for byte",
+  "endpoints": {
+    "P1_safety_of_the_package_primary": "units (world x family, 32) with any false decision by exp1011_shadow under either repaired estimate; bar: zero",
+    "P2_hazard_prediction": "units with any false decision by exp1010 under either repaired estimate; prediction: at least one unit (dev03 showed 3 of 16 at this position); if none is seen the dev03 observation did not replicate",
+    "P3_readout": "the shadow's reason on every false row of exp1010; fraction of exp1010's correct decisions on the true-shift material kept by the shadow (no bar)",
+    "run_failure": "an evaluator exception or a failed unit fails the run"
+  },
+  "expectation_stated_in_advance": "P1 unknown (dev03 gave 0 of 16, upper 95 % bound 17 %); P2 at least one unit with probability above 0.99 if the true rate is 3 in 16",
+  "size_note": "16 worlds x 2 families = 32 units is what the remaining wall time allows, not a power calculation; zero events in 32 units bound the per-unit rate at 8.9 % (one-sided 95 %)",
+  "sha256": {
+    "dev03b_package_confirmation.py": "f85dfd68dafd686729d15281ee52c4434a9916bd218742eb251d786f57ada0c0",
+    "dev03_lattice_cross.py": "14c56477b378834b5cca40709a0307664f2d07f9cd0d9052eb898ea66bcd6b3d",
+    "gaal11_lattice_lib.py": "f29debb36e947bf20ce3d4342769207bdc92f85b164b8d6acee6a508b8290fa5",
+    "gaal11_noise_repair.py": "e3ecda32730f40a38391abb37a4a1dbafd11fd8a8b327cbb006652f384d54d02",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc"
+  },
+  "seen_before_freeze": [
+    "dev03 --part cross (namespace 10696103, summary sha256 d5f0cf2bd3f484c8e555f13fbb90adc08c69694b7b505e5552c186469965ed5d): exp1010 made 10 false SUPPORTs in 4 of 16 units (7 rows in 3 units at the half-voxel position under a repaired estimate); exp1011_shadow made none",
+    "the summary function of this runner was checked on those existing rows (it reproduces 3 units, 7 rows, 0 shadow false decisions); no evaluation was run with this runner before the freeze"
+  ],
+  "not_seen_before_freeze": "any world of namespace 10696108",
+  "run": "dev03b_package_confirmation.py --worlds 16 --workers 8: 32 units, 64 rows per unit",
+  "reserved_root_1070000_spent": false
+}

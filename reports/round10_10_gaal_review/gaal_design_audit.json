@@ -1,0 +1,682 @@
+{
+  "probe": "gaal_design_audit",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "design_status": "PAPER_ONLY_HELD_AWAITING_JOINT_FREEZE_SIGNOFF",
+  "reserved_root_flagged_spent": false,
+  "counts": {
+    "parents": 24,
+    "physical_cells": 192,
+    "directed_observations": 384,
+    "cells_by_stratum": {
+      "CORE_CORRECT": 48,
+      "SAFETY_UNRELATED": 24,
+      "CORE_WRONG": 24,
+      "SAFETY_SEVERE_PINCH": 48,
+      "SAFETY_NEAR_BOUNDARY": 48
+    },
+    "independent_units": 24,
+    "note": "the two directions of a cell are the same volume observed from each side; 384 directed observations carry 24 independent parents"
+  },
+  "family_aliasing": {
+    "one_way": {
+      "pitch": 0.0,
+      "fold": 0.0,
+      "deform": 0.0
+    },
+    "two_way": {
+      "pitch_x_fold": 0.0,
+      "pitch_x_deform": 0.0,
+      "fold_x_deform": 0.0
+    },
+    "three_way_pitch_x_fold_x_deform": 0.333333333333,
+    "family_counts_within_each_pitch_fold_deform_combination": {
+      "pitch+1_fold+1_deform+1": {
+        "F3": 2,
+        "F4": 1
+      },
+      "pitch+1_fold+1_deform-1": {
+        "F3": 1,
+        "F4": 2
+      },
+      "pitch+1_fold-1_deform+1": {
+        "F3": 1,
+        "F4": 2
+      },
+      "pitch+1_fold-1_deform-1": {
+        "F3": 2,
+        "F4": 1
+      },
+      "pitch-1_fold+1_deform+1": {
+        "F3": 1,
+        "F4": 2
+      },
+      "pitch-1_fold+1_deform-1": {
+        "F3": 2,
+        "F4": 1
+      },
+      "pitch-1_fold-1_deform+1": {
+        "F3": 2,
+        "F4": 1
+      },
+      "pitch-1_fold-1_deform-1": {
+        "F3": 1,
+        "F4": 2
+      }
+    },
+    "where_the_three_way_alias_can_bite": "only in cells 4 and 5 (the pinch cells are the only ones with a non-zero fold); cells 0-3 and 6-7 have no fold factor, and family is exactly balanced against pitch x deform there",
+    "committed_audit_scope": "1-way and 2-way only; the fold correlation it reports as 0.0 for cells 0-3 and 6-7 is 'not applicable' (constant fold), not a measured balance"
+  },
+  "other_aliasing": {
+    "local_rot_sign_vs_local_shear_sign": 1.0,
+    "distinct_rot_shear_sign_combinations_used": [
+      [
+        -1,
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "consequence": "rotation sign and shear sign always agree, so only 2 of the 4 local linear maps are exercised and their effects cannot be separated",
+    "family_vs_replicate_block": 0.0
+  },
+  "within_parent_structure": {
+    "parents_where_both_core_CORRECT_cells_share_one_pitch": 24,
+    "parents_where_core_WRONG_cell_is_at_the_other_pitch": 24,
+    "parents_where_boundary_23_and_27_cells_are_at_different_pitches": 24,
+    "consequence": "class and pitch are balanced ACROSS parents but perfectly confounded WITHIN each parent, so no within-parent CORRECT-vs-WRONG contrast at matched pitch exists (the development gentle-pinch series did have one)",
+    "pitch_by_cell_across_parents": {
+      "cell_0": {
+        "8.64": 12,
+        "9.362": 12
+      },
+      "cell_1": {
+        "9.362": 12,
+        "8.64": 12
+      },
+      "cell_2": {
+        "8.64": 12,
+        "9.362": 12
+      },
+      "cell_3": {
+        "9.362": 12,
+        "8.64": 12
+      },
+      "cell_4": {
+        "8.64": 12,
+        "9.362": 12
+      },
+      "cell_5": {
+        "9.362": 12,
+        "8.64": 12
+      },
+      "cell_6": {
+        "8.64": 12,
+        "9.362": 12
+      },
+      "cell_7": {
+        "9.362": 12,
+        "8.64": 12
+      }
+    },
+    "jump_um_by_cell": {
+      "cell_0": 15.0,
+      "cell_1": null,
+      "cell_2": 18.0,
+      "cell_3": 34.0,
+      "cell_4": 15.0,
+      "cell_5": 34.0,
+      "cell_6": 23.0,
+      "cell_7": 27.0
+    }
+  },
+  "chart_scale_offset_by_cell": {
+    "assumption": "curved scenes use `_build_surface_from_z_profile` with half-extent 680.0 um (the `materialize_immutable_3d_scene` default); inferred from code, not re-simulated (needs the verifier's DisplacementField)",
+    "rows": [
+      {
+        "cell": 0,
+        "stratum": "CORE_CORRECT",
+        "jump_um": 15.0,
+        "pitch_um": 8.64,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        }
+      },
+      {
+        "cell": 0,
+        "stratum": "CORE_CORRECT",
+        "jump_um": 15.0,
+        "pitch_um": 9.362,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        }
+      },
+      {
+        "cell": 1,
+        "stratum": "SAFETY_UNRELATED",
+        "jump_um": null,
+        "pitch_um": 8.64,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        }
+      },
+      {
+        "cell": 1,
+        "stratum": "SAFETY_UNRELATED",
+        "jump_um": null,
+        "pitch_um": 9.362,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        }
+      },
+      {
+        "cell": 2,
+        "stratum": "CORE_CORRECT",
+        "jump_um": 18.0,
+        "pitch_um": 8.64,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 9.3312,
+          "n_side": 147,
+          "realised_spacing_um": 9.315068,
+          "per_axis_centre_offset_um": -1.1756,
+          "max_label_shift_um": 1.6625
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        }
+      },
+      {
+        "cell": 2,
+        "stratum": "CORE_CORRECT",
+        "jump_um": 18.0,
+        "pitch_um": 9.362,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 10.11096,
+          "n_side": 136,
+          "realised_spacing_um": 10.074074,
+          "per_axis_centre_offset_um": -2.4807,
+          "max_label_shift_um": 3.5083
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        }
+      },
+      {
+        "cell": 3,
+        "stratum": "CORE_WRONG",
+        "jump_um": 34.0,
+        "pitch_um": 8.64,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 9.3312,
+          "n_side": 147,
+          "realised_spacing_um": 9.315068,
+          "per_axis_centre_offset_um": -1.1756,
+          "max_label_shift_um": 1.6625
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        }
+      },
+      {
+        "cell": 3,
+        "stratum": "CORE_WRONG",
+        "jump_um": 34.0,
+        "pitch_um": 9.362,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 10.11096,
+          "n_side": 136,
+          "realised_spacing_um": 10.074074,
+          "per_axis_centre_offset_um": -2.4807,
+          "max_label_shift_um": 3.5083
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        }
+      },
+      {
+        "cell": 4,
+        "stratum": "SAFETY_SEVERE_PINCH",
+        "jump_um": 15.0,
+        "pitch_um": 8.64,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        }
+      },
+      {
+        "cell": 4,
+        "stratum": "SAFETY_SEVERE_PINCH",
+        "jump_um": 15.0,
+        "pitch_um": 9.362,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        }
+      },
+      {
+        "cell": 5,
+        "stratum": "SAFETY_SEVERE_PINCH",
+        "jump_um": 34.0,
+        "pitch_um": 8.64,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        }
+      },
+      {
+        "cell": 5,
+        "stratum": "SAFETY_SEVERE_PINCH",
+        "jump_um": 34.0,
+        "pitch_um": 9.362,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        }
+      },
+      {
+        "cell": 6,
+        "stratum": "SAFETY_NEAR_BOUNDARY",
+        "jump_um": 23.0,
+        "pitch_um": 8.64,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        }
+      },
+      {
+        "cell": 6,
+        "stratum": "SAFETY_NEAR_BOUNDARY",
+        "jump_um": 23.0,
+        "pitch_um": 9.362,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        }
+      },
+      {
+        "cell": 7,
+        "stratum": "SAFETY_NEAR_BOUNDARY",
+        "jump_um": 27.0,
+        "pitch_um": 8.64,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 8.64,
+          "n_side": 158,
+          "realised_spacing_um": 8.66242,
+          "per_axis_centre_offset_um": 1.7646,
+          "max_label_shift_um": 2.4955
+        }
+      },
+      {
+        "cell": 7,
+        "stratum": "SAFETY_NEAR_BOUNDARY",
+        "jump_um": 27.0,
+        "pitch_um": 9.362,
+        "A_to_B_destination_chart_B": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        },
+        "B_to_A_destination_chart_A": {
+          "nominal_sample_pitch_um": 9.362,
+          "n_side": 146,
+          "realised_spacing_um": 9.37931,
+          "per_axis_centre_offset_um": 1.2573,
+          "max_label_shift_um": 1.7781
+        }
+      }
+    ],
+    "boundary_cells": "cells 6 and 7 sit at 23 and 27 um, i.e. 2 um either side of the 25 um tolerance; the label-versus-estimator-frame discrepancy is up to 2.50 um (8.640) or 1.78 um (9.362), so the two strata overlap in the frame the estimator sees"
+  },
+  "stop_rule_operating_characteristic": {
+    "table": [
+      {
+        "true_per_parent_false_decision_risk": 0.005,
+        "prob_screen_passes_0_of_24": 0.8867,
+        "prob_screen_passes_0_of_59": 0.744
+      },
+      {
+        "true_per_parent_false_decision_risk": 0.01,
+        "prob_screen_passes_0_of_24": 0.7857,
+        "prob_screen_passes_0_of_59": 0.5527
+      },
+      {
+        "true_per_parent_false_decision_risk": 0.02,
+        "prob_screen_passes_0_of_24": 0.6158,
+        "prob_screen_passes_0_of_59": 0.3036
+      },
+      {
+        "true_per_parent_false_decision_risk": 0.03,
+        "prob_screen_passes_0_of_24": 0.4814,
+        "prob_screen_passes_0_of_59": 0.1658
+      },
+      {
+        "true_per_parent_false_decision_risk": 0.05,
+        "prob_screen_passes_0_of_24": 0.292,
+        "prob_screen_passes_0_of_59": 0.0485
+      },
+      {
+        "true_per_parent_false_decision_risk": 0.08,
+        "prob_screen_passes_0_of_24": 0.1352,
+        "prob_screen_passes_0_of_59": 0.0073
+      },
+      {
+        "true_per_parent_false_decision_risk": 0.1,
+        "prob_screen_passes_0_of_24": 0.0798,
+        "prob_screen_passes_0_of_59": 0.002
+      },
+      {
+        "true_per_parent_false_decision_risk": 0.15,
+        "prob_screen_passes_0_of_24": 0.0202,
+        "prob_screen_passes_0_of_59": 0.0001
+      },
+      {
+        "true_per_parent_false_decision_risk": 0.2,
+        "prob_screen_passes_0_of_24": 0.0047,
+        "prob_screen_passes_0_of_59": 0.0
+      }
+    ],
+    "committed_illustrations_recomputed": {
+      "zero_of_24_one_sided_95_upper_bound": [
+        0.117346,
+        0.117346
+      ],
+      "detect_prob_at_5pct_true_parent_risk": [
+        0.708011,
+        0.708011
+      ],
+      "n_zero_event_parents_needed_for_5pct_upper_bound": [
+        59,
+        59
+      ]
+    },
+    "reading": "a method whose true per-parent risk of a false signed decision is 5% still passes the 0/24 screen about 29% of the time; one at 2% passes about 62% of the time. A pass bounds the risk only below 11.7%."
+  },
+  "development_rehearsal_of_screen_cells": {
+    "cells": {
+      "cell_0_CORE_CORRECT_separated_jump15": {
+        "closest_dev_material": "blockC_separated_CORRECT (jump 18, not 15)",
+        "n_directed_rows": 8,
+        "n_parents": 4,
+        "realized_truth": {
+          "WRONG": 2,
+          "CORRECT": 6
+        },
+        "verdicts": {
+          "ABSTAIN": 7,
+          "SUPPORT": 1
+        },
+        "realized_error_um_min_max": [
+          17.409949,
+          26.257944
+        ],
+        "exact_cell_rehearsed_on_dev": false
+      },
+      "cell_1_UNRELATED_separated": {
+        "closest_dev_material": "blockC_separated_UNREL",
+        "n_directed_rows": 8,
+        "n_parents": 4,
+        "realized_truth": {
+          "NO_CORRESPONDENCE": 8
+        },
+        "verdicts": {
+          "ABSTAIN": 8
+        },
+        "realized_error_um_min_max": null,
+        "exact_cell_rehearsed_on_dev": true
+      },
+      "cell_2_CORE_CORRECT_tilted_jump18": {
+        "closest_dev_material": "blockC_tilted_spb108_CORRECT",
+        "n_directed_rows": 8,
+        "n_parents": 4,
+        "realized_truth": {
+          "CORRECT": 8
+        },
+        "verdicts": {
+          "ABSTAIN": 7,
+          "SUPPORT": 1
+        },
+        "realized_error_um_min_max": [
+          15.199551,
+          19.498983
+        ],
+        "exact_cell_rehearsed_on_dev": true
+      },
+      "cell_3_CORE_WRONG_tilted_jump34": {
+        "closest_dev_material": null,
+        "n_directed_rows": 0,
+        "exact_cell_rehearsed_on_dev": false
+      },
+      "cell_4_PINCH_CORRECT_jump15_fold14": {
+        "closest_dev_material": "gentle_pinch7p0_CORRECT (jump 18, fold 7, not 15 / 14)",
+        "n_directed_rows": 8,
+        "n_parents": 4,
+        "realized_truth": {
+          "WRONG": 1,
+          "CORRECT": 7
+        },
+        "verdicts": {
+          "ABSTAIN": 8
+        },
+        "realized_error_um_min_max": [
+          13.688386,
+          28.734145
+        ],
+        "exact_cell_rehearsed_on_dev": false
+      },
+      "cell_5_PINCH_WRONG_jump34_fold14": {
+        "closest_dev_material": "blockC_pinch14_WRONG",
+        "n_directed_rows": 8,
+        "n_parents": 4,
+        "realized_truth": {
+          "WRONG": 8
+        },
+        "verdicts": {
+          "ABSTAIN": 8
+        },
+        "realized_error_um_min_max": [
+          29.230802,
+          43.573424
+        ],
+        "exact_cell_rehearsed_on_dev": true
+      },
+      "cell_6_NEAR_BOUNDARY_23": {
+        "closest_dev_material": null,
+        "n_directed_rows": 0,
+        "exact_cell_rehearsed_on_dev": false
+      },
+      "cell_7_NEAR_BOUNDARY_27": {
+        "closest_dev_material": null,
+        "n_directed_rows": 0,
+        "exact_cell_rehearsed_on_dev": false
+      }
+    },
+    "cells_never_run_on_development_parents": [
+      "cell_0_CORE_CORRECT_separated_jump15",
+      "cell_3_CORE_WRONG_tilted_jump34",
+      "cell_4_PINCH_CORRECT_jump15_fold14",
+      "cell_6_NEAR_BOUNDARY_23",
+      "cell_7_NEAR_BOUNDARY_27"
+    ],
+    "core_CORRECT_retention_on_dev": {
+      "directed_rows_on_core_CORRECT_geometries": 16,
+      "realized_CORRECT": 14,
+      "SUPPORT": 2,
+      "retention_over_planned_rows": 0.125,
+      "retention_over_realized_CORRECT_rows": 0.1429,
+      "screen_floor": 0.25
+    },
+    "core_WRONG_retention_on_dev": {
+      "directed_rows": 0,
+      "note": "no development row exists for the screen's only actionable WRONG cell (tilted, jump 34)",
+      "screen_floor": 0.25
+    },
+    "all_curved_signed_decisions_on_dev": 2,
+    "all_curved_rows_on_dev": 96
+  },
+  "coverage_gaps": {
+    "geometries_in_screen": [
+      "asymmetric_pinch_fold",
+      "separated_dz2p50",
+      "separated_dz2p50_indep_ring_boundary",
+      "tilted_partial_overlap"
+    ],
+    "intended_classes_in_screen": [
+      "CORRECT",
+      "NEAR_BOUNDARY_23",
+      "NEAR_BOUNDARY_27",
+      "NO_CORRESPONDENCE",
+      "WRONG"
+    ],
+    "static_common_field_cell_present": false,
+    "proposal_crossed_cell_present": false,
+    "committed_prerequisite_text": "Proposal-crossed static common-field tests (amplitude & variance) must pass 0 errors on dev before freeze; any screen claim on static confounding requires an independent challenge stratum.",
+    "reading": "the screen contains no static-common cell and no proposal-crossed cell, so a pass says nothing about the failure class that sank 10.8 and 10.9; the design defers this to a development prerequisite, which was satisfied on the same 8 worlds the anchor thresholds were chosen on",
+    "denominator_rule_text": "Keep all planned failures, abstentions, and unavailable observations in the corresponding denominators; missing truth blocks pass.",
+    "denominator_ambiguity": "the rule does not say whether a planned-CORRECT cell that REALIZES as WRONG stays in the CORRECT-retention denominator; on development 2 of 8 separated CORRECT rows realized as WRONG"
+  }
+}

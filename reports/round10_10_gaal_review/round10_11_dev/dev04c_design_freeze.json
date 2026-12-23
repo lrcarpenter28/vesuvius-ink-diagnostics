@@ -1,0 +1,31 @@
+{
+  "what": "design freeze for the confirmation of the context-verifier variant V9 (dev04c), written BEFORE namespace 10696107 was drawn",
+  "utc": "2026-12-23T11:32:23Z",
+  "spec_ids": [
+    "gaal_context_shadow_v1",
+    "gaal_context_shadow_v2_followup"
+  ],
+  "primary_variant": "V9 = V3s + boundary-peak abstention + decoy rank gate, exactly as defined in gaal11_context_shadow2.py (unchanged since dev04b_design_freeze.json)",
+  "nested_variant_without_its_own_bar": "V8 = V9 + two near checkpoints (can only abstain where V9 decides)",
+  "endpoints": {
+    "G1_safety_primary": "parents (family x parent, 48 units) with any false decision by V9; bar: zero",
+    "G2_cost": "fraction of the committed verifier's correct decisions that V9 keeps; bar: >= 0.90",
+    "G3_per_pair": "false decisions of V9 over the 1,632 no-correspondence pairs, with a 95 % Clopper-Pearson bound; pooled with dev04b only as a labelled descriptive figure",
+    "G4_calibration": "decoy rank gate on unrelated tiles against the nominal 1 / (K + 1); no bar"
+  },
+  "expectation_stated_in_advance": "unknown; at a true per-pair rate of 0.1 % this run shows at least one false decision with probability 0.80, at 0.02 % with probability 0.28",
+  "sha256": {
+    "gaal11_context_shadow.py": "544241c957d538ad1b7d583c438a4516ab948d0ec8290efe39adf7de090ef44d",
+    "gaal11_context_shadow2.py": "57f7aa7653e85f831a54423d7889200c2bc2138afbd902faa2008ef80d99dd8e",
+    "dev04c_context_confirmation.py": "7550457006b7ef9698ed7a00257e474460b1690e78fe339bb07240aac0171ffc",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc"
+  },
+  "seen_before_freeze": [
+    "dev04 (namespace 10696104, summary sha256 38b5916f0f0e33bab2e52e1343968bf2215355ce55d4abb3c4bd8d26fa9f77bd): candidate V3s failed its zero bar",
+    "dev04b (namespace 10696106, summary sha256 f380ed671bb753b91d24b2be6988829690c2b70b93a57fd711c4cdc5390f6eae): candidate V5 failed its zero bar; V8 and V9 made no false decision there (exploratory); V9 was chosen as primary here because it also kept every committed correct decision",
+    "self-test namespace 10696105, source ids 800 and 800 (one parent per family, 92 rows) for the code path of this runner; nothing was changed afterwards"
+  ],
+  "not_seen_before_freeze": "any parent of namespace 10696107",
+  "run": "dev04c_context_confirmation.py with defaults: 24 parents per family x 2 families = 48 units, 46 pairs per unit",
+  "reserved_root_1070000_spent": false
+}

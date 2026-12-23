@@ -1,0 +1,328 @@
+{
+  "probe": "gaal_grid_scale_bias",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "seed_policy": "read-only replication of committed development entropy [1060000, 10601, j, 0] (geometry role); no new draws; 1070000 untouched",
+  "source_rows": "reports/round10_10_registration/round10_10_proposal_crossed_rows.csv (exp1010 arm, known_shift_valid18_w0.55)",
+  "per_pitch": {
+    "8.64": {
+      "n_side": 112,
+      "realised_spacing_um": 8.648649,
+      "nominal_pitch_um": 8.64,
+      "scale": 1.001001,
+      "per_axis_centre_offset_um": 0.48048,
+      "diagonal_offset_um": 0.679502,
+      "n_rows_material": 152,
+      "n_rows_in_regression_true_error_ge_12um": 110,
+      "predicted_bias_vector_uv_um": [
+        -0.4805,
+        -0.4805
+      ],
+      "fitted_bias_vector_uv_um": [
+        -0.6545,
+        -0.3517
+      ],
+      "fitted_bias_magnitude_um": 0.7431,
+      "r_squared_free_fit": 0.4481,
+      "r_squared_zero_parameter_prediction": 0.4351,
+      "residual_sd_after_fit_um": 0.6584,
+      "raw_sd_of_estimate_minus_truth_um": 0.8898,
+      "raw_range_of_estimate_minus_truth_um": [
+        -1.635,
+        1.941
+      ],
+      "mean_estimate_when_true_error_is_zero_um": 1.153,
+      "n_estimates_when_true_error_is_zero": 8
+    },
+    "9.362": {
+      "n_side": 104,
+      "realised_spacing_um": 9.320388,
+      "nominal_pitch_um": 9.362,
+      "scale": 0.995555,
+      "per_axis_centre_offset_um": -2.133475,
+      "diagonal_offset_um": 3.017189,
+      "n_rows_material": 152,
+      "n_rows_in_regression_true_error_ge_12um": 108,
+      "predicted_bias_vector_uv_um": [
+        2.1335,
+        2.1335
+      ],
+      "fitted_bias_vector_uv_um": [
+        2.1718,
+        1.9752
+      ],
+      "fitted_bias_magnitude_um": 2.9357,
+      "r_squared_free_fit": 0.9556,
+      "r_squared_zero_parameter_prediction": 0.9527,
+      "residual_sd_after_fit_um": 0.4597,
+      "raw_sd_of_estimate_minus_truth_um": 2.1845,
+      "raw_range_of_estimate_minus_truth_um": [
+        -3.42,
+        3.449
+      ],
+      "mean_estimate_when_true_error_is_zero_um": 3.159,
+      "n_estimates_when_true_error_is_zero": 8
+    }
+  },
+  "rows_whose_analytic_label_differs_from_grid_realised_label": {
+    "n": 23,
+    "by_verdict": {
+      "ABSTAIN": 23
+    },
+    "by_analytic_to_realised": {
+      "EXACT->WRONG": 8,
+      "EXACT->CORRECT": 8,
+      "WRONG->CORRECT": 5,
+      "CORRECT->WRONG": 2
+    },
+    "signed_decisions_among_them": [],
+    "rows": [
+      {
+        "case_id": "R1010_w00_known_shift_valid18_w0.55_off_-7_res25_exact_A_to_B",
+        "pitch_um": 8.64,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 25.561,
+        "grid_realised_label": "WRONG",
+        "verdict": "ABSTAIN",
+        "estimate_um": 25.4582
+      },
+      {
+        "case_id": "R1010_w00_known_shift_valid18_w0.55_off_-7_res25_exact_B_to_A",
+        "pitch_um": 8.64,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 24.445,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 24.482
+      },
+      {
+        "case_id": "R1010_w02_known_shift_valid18_w0.55_off_-7_res25_exact_A_to_B",
+        "pitch_um": 8.64,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 24.384,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 24.3262
+      },
+      {
+        "case_id": "R1010_w02_known_shift_valid18_w0.55_off_-7_res25_exact_B_to_A",
+        "pitch_um": 8.64,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 25.619,
+        "grid_realised_label": "WRONG",
+        "verdict": "ABSTAIN",
+        "estimate_um": 25.9025
+      },
+      {
+        "case_id": "R1010_w04_known_shift_valid18_w0.55_off_-7_res25_exact_A_to_B",
+        "pitch_um": 8.64,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 25.523,
+        "grid_realised_label": "WRONG",
+        "verdict": "ABSTAIN",
+        "estimate_um": 26.435
+      },
+      {
+        "case_id": "R1010_w04_known_shift_valid18_w0.55_off_-7_res25_exact_B_to_A",
+        "pitch_um": 8.64,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 24.485,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 25.616
+      },
+      {
+        "case_id": "R1010_w06_known_shift_valid18_w0.55_off_-1pitch_x_A_to_B",
+        "pitch_um": 8.64,
+        "analytic_true_error_um": 25.296885,
+        "analytic_label": "WRONG",
+        "grid_realised_error_um": 24.653,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 23.6621
+      },
+      {
+        "case_id": "R1010_w06_known_shift_valid18_w0.55_off_-7_res25_exact_A_to_B",
+        "pitch_um": 8.64,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 24.324,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 23.4977
+      },
+      {
+        "case_id": "R1010_w06_known_shift_valid18_w0.55_off_-7_res25_exact_B_to_A",
+        "pitch_um": 8.64,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 25.676,
+        "grid_realised_label": "WRONG",
+        "verdict": "ABSTAIN",
+        "estimate_um": 24.8226
+      },
+      {
+        "case_id": "R1010_w01_known_shift_valid18_w0.55_off_-7_res25_exact_A_to_B",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 26.166,
+        "grid_realised_label": "WRONG",
+        "verdict": "ABSTAIN",
+        "estimate_um": 26.3532
+      },
+      {
+        "case_id": "R1010_w01_known_shift_valid18_w0.55_off_-7_res25_exact_B_to_A",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 24.157,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 24.0626
+      },
+      {
+        "case_id": "R1010_w03_known_shift_valid18_w0.55_off_+1pitch_x_A_to_B",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 27.225583,
+        "analytic_label": "WRONG",
+        "grid_realised_error_um": 24.884,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 24.429
+      },
+      {
+        "case_id": "R1010_w03_known_shift_valid18_w0.55_off_-5_res23_B_to_A",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 23.0,
+        "analytic_label": "CORRECT",
+        "grid_realised_error_um": 25.585,
+        "grid_realised_label": "WRONG",
+        "verdict": "ABSTAIN",
+        "estimate_um": 25.0291
+      },
+      {
+        "case_id": "R1010_w03_known_shift_valid18_w0.55_off_-7_res25_exact_A_to_B",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 22.527,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 21.9996
+      },
+      {
+        "case_id": "R1010_w03_known_shift_valid18_w0.55_off_-7_res25_exact_B_to_A",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 27.581,
+        "grid_realised_label": "WRONG",
+        "verdict": "ABSTAIN",
+        "estimate_um": 27.0227
+      },
+      {
+        "case_id": "R1010_w03_known_shift_valid18_w0.55_off_-9_res27_A_to_B",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 27.0,
+        "analytic_label": "WRONG",
+        "grid_realised_error_um": 24.523,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 23.9917
+      },
+      {
+        "case_id": "R1010_w05_known_shift_valid18_w0.55_off_-7_res25_exact_A_to_B",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 26.938,
+        "grid_realised_label": "WRONG",
+        "verdict": "ABSTAIN",
+        "estimate_um": 26.9216
+      },
+      {
+        "case_id": "R1010_w05_known_shift_valid18_w0.55_off_-7_res25_exact_B_to_A",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 23.293,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 24.1263
+      },
+      {
+        "case_id": "R1010_w07_known_shift_valid18_w0.55_off_+1pitch_x_A_to_B",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 26.266084,
+        "analytic_label": "WRONG",
+        "grid_realised_error_um": 23.501,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 22.8669
+      },
+      {
+        "case_id": "R1010_w07_known_shift_valid18_w0.55_off_-5_res23_B_to_A",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 23.0,
+        "analytic_label": "CORRECT",
+        "grid_realised_error_um": 25.971,
+        "grid_realised_label": "WRONG",
+        "verdict": "ABSTAIN",
+        "estimate_um": 25.6672
+      },
+      {
+        "case_id": "R1010_w07_known_shift_valid18_w0.55_off_-7_res25_exact_A_to_B",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 22.042,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 21.6483
+      },
+      {
+        "case_id": "R1010_w07_known_shift_valid18_w0.55_off_-7_res25_exact_B_to_A",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 25.0,
+        "analytic_label": "EXACT",
+        "grid_realised_error_um": 27.971,
+        "grid_realised_label": "WRONG",
+        "verdict": "ABSTAIN",
+        "estimate_um": 27.6627
+      },
+      {
+        "case_id": "R1010_w07_known_shift_valid18_w0.55_off_-9_res27_A_to_B",
+        "pitch_um": 9.362,
+        "analytic_true_error_um": 27.0,
+        "analytic_label": "WRONG",
+        "grid_realised_error_um": 24.041,
+        "grid_realised_label": "CORRECT",
+        "verdict": "ABSTAIN",
+        "estimate_um": 23.6747
+      }
+    ]
+  },
+  "worst_case_offset_for_any_chart": "per-axis offset is |2H - p * round(2H / p)| / 2 <= p / 4, i.e. up to 2.16 um (8.640) or 2.34 um (9.362) per axis, 3.1-3.3 um diagonal, depending only on half-extent H and pitch p",
+  "real_ct_exposure": "none expected: the Real-CT charts are built with origin (0, 0) and spacing equal to sample_pitch_um, so the index conversion is exact there; the bias is a property of the synthetic chart builder only"
+}
