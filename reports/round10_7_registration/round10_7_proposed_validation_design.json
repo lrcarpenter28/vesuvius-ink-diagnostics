@@ -1,0 +1,90 @@
+{
+  "schema_version": "round10_7_proposed_validation_design_v2",
+  "status": "PROPOSED_UNSCORED_HELD_AWAITING_FREEZE_APPROVAL",
+  "partition_when_executed": "FUTURE_FRESH_SYNTHETIC_VALIDATION_ONCE",
+  "reserved_seed_sequence_root": 1070000,
+  "reserved_root_spent_in_10_7": false,
+  "disjoint_from_all_dev_namespaces": [
+    1060000,
+    1067000,
+    10671,
+    10672,
+    10673,
+    10674,
+    10675,
+    10676,
+    10679
+  ],
+  "source_unit": {
+    "n_independent_continuous_parents": 24,
+    "master_carrier_pitch_um": 2.0,
+    "master_half_extent_um": 820.0,
+    "texture_families_balanced": [
+      "F3_voronoi_cellular",
+      "F4_bandpass_warped",
+      "F5_periodic_ribbed",
+      "F6_low_snr_faint"
+    ],
+    "primary_acquisition_distribution": "single_acquisition_common_noise_volume_only",
+    "independent_noise_and_signal_only_role": "diagnostic_sensitivity_strata_not_pooled_into_primary_precision"
+  },
+  "balanced_within_parent_design_replacing_55296_full_cross": {
+    "rationale": "Replaces the unfeasible 4,608-base / 55,296-observation full factorial (which included 4,608 structurally unavailable pure_noise x signal_only zero fields) with a predeclared balanced 16-cell within-parent design (384 primary single-acquisition instances across 24 parents) plus named adverse stress strata.",
+    "cells_per_parent_primary": 16,
+    "total_primary_single_acquisition_instances": 384,
+    "direction_pairs_preserved": [
+      "A_to_B",
+      "B_to_A"
+    ],
+    "pitches_balanced": [
+      8.64,
+      9.362
+    ],
+    "fractional_phases_crossed_independently": [
+      0.0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "overlap_geometries_reported_separately": [
+      "separated_dz2p50",
+      "tilted_partial_overlap",
+      "asymmetric_pinch_fold_plus",
+      "asymmetric_pinch_fold_minus",
+      "flat_subvoxel_dz0p25_thin_and_slab"
+    ],
+    "boundary_error_targets_included_um": [
+      18.0,
+      23.0,
+      24.5,
+      25.0,
+      25.5,
+      27.0,
+      34.0
+    ],
+    "pure_noise_x_signal_only_status": "STRUCTURALLY_UNAVAILABLE_FOR_EFFICACY_ONE_CELL_SANITY_CHECK_ONLY",
+    "adverse_stress_strata_separate": [
+      "copied_outer_layer_borrow_A_and_B",
+      "third_sheet_interception",
+      "empty_or_clipped_outer_depth",
+      "constant_common_structure",
+      "psf_mismatch",
+      "correlated_3d_reconstruction_noise"
+    ]
+  },
+  "statistical_bounds_and_honest_power_framing": {
+    "parent_level_zero_failure_upper_95_bound_n24": 0.117346,
+    "iid_zero_failure_trials_needed_for_3pct_upper_95": 99,
+    "paired_sign_test_two_sided_4_unanimous_discordant": 0.125,
+    "paired_sign_test_two_sided_6_unanimous_discordant": 0.03125,
+    "study_classification": "24-parent screen with paired whole-parent cluster resampling and in-replicate native-only ranking; a 24-parent zero-failure event yields an 11.73% upper 95% parent-level bound (not 3%, which requires 99 iid zero-failure units). Errors per accepted match uses a cluster-valid ratio estimator on the prespecified single-acquisition distribution and is reported as undefined when 0 accepts occur.",
+    "retention_target_definitions": {
+      "separated_dz2p50_80pct": "descriptive_point_rate_target_with_whole_parent_95pct_CI",
+      "tilted_partial_overlap_60pct": "descriptive_point_rate_target_reported_separately_from_pinch",
+      "asymmetric_pinch_fold": "reported_separately_both_sides_no_pooling_with_tilted",
+      "zero_unique_thin_merged_sheets": "applicability_explicitly_narrowed_to_ABSTAIN_UNKNOWN"
+    },
+    "intra_segment_embargo_preserved": "scale-0 spatial embargo >= max(256 px, max XY patch extent) + hard-negative blocks",
+    "cloud_compute_policy": "0.00 CU until method passes all local falsifiers AND a verified batched/parity acceleration path exists"
+  }
+}

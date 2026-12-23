@@ -1,0 +1,19 @@
+[package]
+name = "vesuvius_fast"
+version = "0.1.0"
+edition = "2021"
+description = "Selective Rust (PyO3 + rayon) kernels for Vesuvius Challenge Round-10 geometry and CT registration"
+
+[lib]
+name = "vesuvius_fast"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py312"] }
+numpy = "0.30"
+rayon = "1.12"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

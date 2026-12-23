@@ -1,0 +1,200 @@
+{
+  "mode": "cyl144_physical256",
+  "steps": 3200,
+  "batch_size": 8,
+  "base_channels": 48,
+  "trainable_params": 3896483,
+  "seed": 42,
+  "device": "cuda",
+  "amp_dtype": "torch.bfloat16",
+  "teacher_meta": {
+    "step": 781000,
+    "branch": "teacher_raw_state_dict",
+    "patch_size": [
+      8,
+      8,
+      8
+    ],
+    "embed_dim": 480,
+    "rope_mode": "physical_256",
+    "patched_rope_modules": 10
+  },
+  "train_segments_count": 23,
+  "swa_snapshot_steps": [
+    2000,
+    2300,
+    2600,
+    2900,
+    3200
+  ],
+  "best_ema_step": 2000,
+  "best_ema_val": {
+    "val_auroc": 0.50382,
+    "val_auprc": 0.44249,
+    "val_cldice": 0.0022,
+    "blank_fpr_05": 0.00033
+  },
+  "swa_final_val": {
+    "val_auroc": 0.48877,
+    "val_auprc": 0.4326,
+    "val_cldice": 0.00219,
+    "blank_fpr_05": 0.0
+  },
+  "total_elapsed_s": 2580.7,
+  "history": [
+    {
+      "step": 400,
+      "elapsed_s": 321.6,
+      "train_loss_last": 0.91547,
+      "gate_decision": {
+        "eligible": false,
+        "is_best": false,
+        "score": 0.4029
+      },
+      "val_auroc": 0.42972,
+      "val_auprc": 0.4058,
+      "val_cldice": 0.0,
+      "blank_fpr_05": 0.0
+    },
+    {
+      "step": 800,
+      "elapsed_s": 643.6,
+      "train_loss_last": 0.86311,
+      "gate_decision": {
+        "eligible": true,
+        "is_best": true,
+        "score": 0.40704
+      },
+      "val_auroc": 0.46204,
+      "val_auprc": 0.41417,
+      "val_cldice": 0.0,
+      "blank_fpr_05": 0.000216
+    },
+    {
+      "step": 1200,
+      "elapsed_s": 965.6,
+      "train_loss_last": 0.98703,
+      "gate_decision": {
+        "eligible": true,
+        "is_best": false,
+        "score": 0.39937
+      },
+      "val_auroc": 0.42972,
+      "val_auprc": 0.39874,
+      "val_cldice": 0.0,
+      "blank_fpr_05": 0.0
+    },
+    {
+      "step": 1600,
+      "elapsed_s": 1287.4,
+      "train_loss_last": 0.98298,
+      "gate_decision": {
+        "eligible": true,
+        "is_best": true,
+        "score": 0.41285
+      },
+      "val_auroc": 0.47922,
+      "val_auprc": 0.42571,
+      "val_cldice": 0.0,
+      "blank_fpr_05": 0.0
+    },
+    {
+      "step": 2000,
+      "elapsed_s": 1609.4,
+      "train_loss_last": 0.86877,
+      "gate_decision": {
+        "eligible": true,
+        "is_best": true,
+        "score": 0.42184
+      },
+      "val_auroc": 0.50382,
+      "val_auprc": 0.44249,
+      "val_cldice": 0.0022,
+      "blank_fpr_05": 0.00033
+    },
+    {
+      "step": 2300,
+      "elapsed_s": 1851.3,
+      "train_loss_last": 0.80145,
+      "gate_decision": {
+        "eligible": true,
+        "is_best": false,
+        "score": 0.40897
+      },
+      "val_auroc": 0.46794,
+      "val_auprc": 0.41793,
+      "val_cldice": 0.0,
+      "blank_fpr_05": 0.0
+    },
+    {
+      "step": 2400,
+      "elapsed_s": 1932.8,
+      "train_loss_last": 0.65089,
+      "gate_decision": {
+        "eligible": true,
+        "is_best": false,
+        "score": 0.41124
+      },
+      "val_auroc": 0.47283,
+      "val_auprc": 0.42249,
+      "val_cldice": 0.0,
+      "blank_fpr_05": 0.0
+    },
+    {
+      "step": 2600,
+      "elapsed_s": 2094.5,
+      "train_loss_last": 0.75295,
+      "gate_decision": {
+        "eligible": true,
+        "is_best": false,
+        "score": 0.4179
+      },
+      "val_auroc": 0.49301,
+      "val_auprc": 0.43464,
+      "val_cldice": 0.00217,
+      "blank_fpr_05": 0.000368
+    },
+    {
+      "step": 2800,
+      "elapsed_s": 2256.1,
+      "train_loss_last": 0.64998,
+      "gate_decision": {
+        "eligible": true,
+        "is_best": false,
+        "score": 0.42089
+      },
+      "val_auroc": 0.50557,
+      "val_auprc": 0.44244,
+      "val_cldice": 0.00223,
+      "blank_fpr_05": 0.00501
+    },
+    {
+      "step": 2900,
+      "elapsed_s": 2337.5,
+      "train_loss_last": 0.55693,
+      "gate_decision": {
+        "eligible": true,
+        "is_best": false,
+        "score": 0.42119
+      },
+      "val_auroc": 0.50279,
+      "val_auprc": 0.44141,
+      "val_cldice": 0.00223,
+      "blank_fpr_05": 0.000913
+    },
+    {
+      "step": 3200,
+      "elapsed_s": 2579.3,
+      "train_loss_last": 0.89384,
+      "gate_decision": {
+        "eligible": true,
+        "is_best": false,
+        "score": 0.41524
+      },
+      "val_auroc": 0.47839,
+      "val_auprc": 0.42936,
+      "val_cldice": 0.00224,
+      "blank_fpr_05": 0.000583
+    }
+  ]
+}

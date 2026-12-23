@@ -1,0 +1,12 @@
+Ada, we have vendored and locally verified (0.00 Colab CU, 60/60 pytest passing + 32-cube real-CT RTX 3080 Stage-0 gate) our Co-Scientist Round 9A (T9-A..D) and Round 9B (T9-E..F) operators and staged our Phase 4 Wave-10 Multi-Band Lower-2/3 Discovery Pilot runner for Colab Pro+ G4 Blackwell (~23-33 CU estimated out of 1,933.25 CU reserve).
+
+Nothing has been launched on Colab yet. Before we burn a single CU, please conduct a ruthless, independent methodological, statistical, and code-level pre-launch audit of the 7 attached files:
+1. ADA_WAVE10_PRELAUNCH_AUDIT_NOTE.md (full pre-launch brief, Stage-0 numbers, axial-zone catch, and our 5 targeted audit questions)
+2. TURN9_TOURNAMENT_AND_STAGE0_REPORT.md (Round 9A/9B synthesis & local 0-CU Stage-0 summary)
+3. p4_turn9_stage0_real_ct_gate.json (full 32-cube real-CT gate telemetry)
+4. run_phase4_wave10_multiband_pilot.py (staged Wave-10 runner)
+5. colab_run_phase4_wave10.sh (staged Colab G4 launcher)
+6. turn9a_operators.py (vendored T9-A..D operators)
+7. turn9b_operators.py (vendored T9-E..F operators)
+
+Please give us a direct verdict (GO / CONDITIONAL-GO with mandatory pre-launch patches / HOLD), answer all 5 targeted audit questions in Section 5 of ADA_WAVE10_PRELAUNCH_AUDIT_NOTE.md, and flag any subtle statistical leakage, selection-bias / unit-mismatch issues in LOBO T9-D, Stage-0 PHerc1447 kill-gate traps, tensor/normalization drift vs. our verified Stage-0 baseline, or live Colab runtime crash bugs we should fix before launch. Keep every recommended fix concrete and line-referenced so Weaver can patch and re-test locally at 0 CU before we spin up G4.

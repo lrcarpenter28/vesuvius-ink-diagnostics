@@ -1,0 +1,1879 @@
+{
+  "schema_version": "round10_9_proposed_validation_design_v4_paper_only",
+  "status": "PAPER_ONLY_HELD_AWAITING_JOINT_FREEZE_SIGNOFF",
+  "reserved_seed_sequence_root": 1070000,
+  "reserved_root_spent_in_10_9": false,
+  "disjoint_from_dev_roots": [
+    1060000,
+    1067000,
+    1068000,
+    1069000
+  ],
+  "independent_unit": "parent_source_id (N = 24)",
+  "counts": {
+    "n_parents": 24,
+    "n_physical_cells": 192,
+    "n_directed_observations": 384
+  },
+  "counterbalance_contract": {
+    "within_geometry_and_intended_class": "pitch (8.640 vs 9.362), fold_z_um (+14 vs -14), and deform_sign (+1 vs -1) balanced with corr = 0.0 across the 24 parents.",
+    "directed_truths_policy": "Store BOTH independently refit directed realized truths (A->B and B->A) plus a separate exact-inverse-proposal diagnostic test; NEVER resample to fill realized classes.",
+    "truth_ladder_policy": "Truth-constructed proposal ladder remains strictly diagnostic-only."
+  },
+  "operating_thresholds_to_freeze_before_scoring": {
+    "primary_error_metric": "wrong_supports / native_supports (undefined/null if 0 supports, NEVER 0.0)",
+    "min_useful_core_retention": 0.25,
+    "max_parent_false_support_rate_screen_budget": 0.05,
+    "zero_parent_failure_one_sided_95_upper_bound": 0.117346
+  },
+  "parent_cell_schedule_24x8": [
+    {
+      "parent_idx": 0,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 1,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 2,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 3,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 4,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 5,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 6,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 7,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 8,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 9,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 10,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 11,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 12,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 13,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 14,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 15,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 16,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 17,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 18,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 19,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": 1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 20,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 21,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    },
+    {
+      "parent_idx": 22,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        }
+      ]
+    },
+    {
+      "parent_idx": 23,
+      "cells": [
+        {
+          "cell": 0,
+          "geometry": "separated_dz2p50",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 1,
+          "geometry": "separated_dz2p50",
+          "intended_class": "NO_CORRESPONDENCE",
+          "jump_um": null,
+          "fold_z_um": 0.0,
+          "deform_sign": 0.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 2,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "CORRECT",
+          "jump_um": 18.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 3,
+          "geometry": "tilted_partial_overlap",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 4,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "CORRECT",
+          "jump_um": 0.0,
+          "fold_z_um": -14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 5,
+          "geometry": "asymmetric_pinch_fold",
+          "intended_class": "WRONG",
+          "jump_um": 34.0,
+          "fold_z_um": 14.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        },
+        {
+          "cell": 6,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_23",
+          "jump_um": 23.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 9.362
+        },
+        {
+          "cell": 7,
+          "geometry": "separated_dz2p50_indep_ring_boundary",
+          "intended_class": "NEAR_BOUNDARY_27",
+          "jump_um": 27.0,
+          "fold_z_um": 0.0,
+          "deform_sign": -1.0,
+          "pitch_um": 8.64
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,7 @@ Follow these five steps in order for every modeling, normalization, validation, 
 ## Step 1: Hypothesis & Anatomy Check
 1. State one falsifiable hypothesis grounded in `SPEC.md` and `external/villa/SCROLL_ANATOMY.md` (e.g., air/Nylon-12 radiometric normalization, depth-window ensembling, or a Zarr v3 loader fix).
 2. Confirm the exact dataset URI (S3 OME-Zarr or HF bucket segment) and verify zero spatial overlap plus a `>= 256 px` scale-0 spatial embargo dead-zone around all held-out validation regions.
-3. Estimate Colab Pro+ Compute Unit (CU) cost. If estimated cost exceeds **20 CU**, stop and request explicit user approval.
+3. Estimate Colab Pro+ Compute Unit (CU) cost. If estimated cost exceeds **50 CU**, stop and request explicit user approval.
 
 ## Step 2: Local RTX 3080 Zero-CU Smoke Gate
 1. Validate JSON/YAML configs and run `uv run pytest -v` from `c:\projectVesuvius`.

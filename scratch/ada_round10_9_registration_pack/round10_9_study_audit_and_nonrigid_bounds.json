@@ -1,0 +1,161 @@
+{
+  "calibration_parent14_saddle_audit": {
+    "parent": "[20260101, 1, 14]",
+    "regime": "shift0",
+    "diagnosis": "Both fwd and rev hit the exact symmetric boundary optimum (w=0.2, z0=+/-2.8, ty=+/-2.5) with lr_margin_vs_6.0 = 19.07 despite odd_z_c0 = 0.247 (pure zero-odd identity!). Whole-volume additive constants cancel in Yc = Y - mean(Y) inside estimate_noise_model, explaining why +/-1e-6 offsets never restore the NumPy 2.3.5 return (which had flipped across the flat boundary saddle). Also exposes V-line-196 reporting final_fitted=384 on an unrun early exit.",
+    "directions": {
+      "fwd": {
+        "raw_decision": "ABSTAIN",
+        "raw_reason": "interface_near_slab_boundary",
+        "raw_reported_final_fitted_bug": 384,
+        "odd_z_c0": 0.247273,
+        "top2_grid_inits": [
+          [
+            0.25,
+            0.0,
+            4191.610845
+          ],
+          [
+            0.5,
+            0.0,
+            4195.823642
+          ]
+        ],
+        "lbfgsb_status": 0,
+        "lbfgsb_nit": 7,
+        "lbfgsb_x_w_z0_ty_tx": [
+          0.2,
+          2.8,
+          2.5,
+          2.227779
+        ],
+        "lr_margin_vs_6p0": 19.069079
+      },
+      "rev": {
+        "raw_decision": "ABSTAIN",
+        "raw_reason": "interface_near_slab_boundary",
+        "raw_reported_final_fitted_bug": 384,
+        "odd_z_c0": 0.247273,
+        "top2_grid_inits": [
+          [
+            0.25,
+            0.0,
+            4191.610845
+          ],
+          [
+            0.5,
+            0.0,
+            4195.823642
+          ]
+        ],
+        "lbfgsb_status": 0,
+        "lbfgsb_nit": 7,
+        "lbfgsb_x_w_z0_ty_tx": [
+          0.2,
+          -2.8,
+          -2.5,
+          -2.227796
+        ],
+        "lr_margin_vs_6p0": 19.069077
+      }
+    }
+  },
+  "ve_repair_probes": {
+    "keys_4x4_outside_impulse_col20_at_17p5": {
+      "accepted": true,
+      "response": 0.0
+    },
+    "strict_gauss_blur_sigma1p1_trunc3_hole_col21_at_col17": {
+      "full_ok": true,
+      "hole_ok": false,
+      "both_claimed_full": false
+    },
+    "nonzero_proposal_id_subset_checks": [
+      {
+        "dx_um": 0.0,
+        "direction": "fwd",
+        "original": 384,
+        "eligible": 258,
+        "retained": 258,
+        "final_fitted": 0
+      },
+      {
+        "dx_um": 0.0,
+        "direction": "rev",
+        "original": 384,
+        "eligible": 258,
+        "retained": 258,
+        "final_fitted": 0
+      },
+      {
+        "dx_um": 18.0,
+        "direction": "fwd",
+        "original": 384,
+        "eligible": 214,
+        "retained": 214,
+        "final_fitted": 0
+      },
+      {
+        "dx_um": 18.0,
+        "direction": "rev",
+        "original": 384,
+        "eligible": 258,
+        "retained": 258,
+        "final_fitted": 0
+      },
+      {
+        "dx_um": 34.0,
+        "direction": "fwd",
+        "original": 384,
+        "eligible": 192,
+        "retained": 192,
+        "final_fitted": 0
+      },
+      {
+        "dx_um": 34.0,
+        "direction": "rev",
+        "original": 384,
+        "eligible": 258,
+        "retained": 258,
+        "final_fitted": 0
+      },
+      {
+        "dx_um": -34.0,
+        "direction": "fwd",
+        "original": 384,
+        "eligible": 258,
+        "retained": 258,
+        "final_fitted": 0
+      },
+      {
+        "dx_um": -34.0,
+        "direction": "rev",
+        "original": 384,
+        "eligible": 192,
+        "retained": 192,
+        "final_fitted": 0
+      }
+    ],
+    "all_field_order_invariance_16_repeats_passed": true,
+    "nonrigid_bounds_examples": {
+      "exact_half_192_of_384": {
+        "strict_majority_holds": false,
+        "n_original_eligible": 384,
+        "n_surviving": 192,
+        "n_missing": 192,
+        "m_orig_min_um": null,
+        "m_orig_max_um": null,
+        "upper_bound_is_infinite": true
+      },
+      "strict_maj_240_of_384": {
+        "strict_majority_holds": true,
+        "n_original_eligible": 384,
+        "n_surviving": 240,
+        "n_missing": 144,
+        "m_orig_min_um": 13.987448,
+        "m_orig_max_um": 20.012552,
+        "upper_bound_is_infinite": false
+      }
+    }
+  }
+}

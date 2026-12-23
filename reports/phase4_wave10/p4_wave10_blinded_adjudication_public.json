@@ -1,0 +1,75 @@
+{
+  "generated_utc": "2026-12-21T01:25:00+00:00",
+  "record_version": "v2_corrected_post_ada_audit",
+  "public_safe_no_coordinates": true,
+  "colab_cu_spent": 0.0,
+  "locked_wave10_code_digest": "556f51052ca38fa8917f9c3bce173f648a84187a6cd6890e83e3b63d3f1c0323",
+  "shuffle_seed": 20261221,
+  "protocol": "2-reviewer blinded Stage-A raw-CT observations (historical v1 preserved) with formal post-audit withdrawals, denominator corrections, and updated working dispositions",
+  "reviewers": [
+    "Gemini Browser Reader (independent unexposed)",
+    "Claude / Gaal Reader (independent unexposed, zoomed crops)"
+  ],
+  "any_unread_letter_established": false,
+  "formal_withdrawals": {
+    "positive_vs_negative_calibration_claim_withdrawn": true,
+    "reason_calibration_withdrawn": "Control selector L 2292 had 0/37,920 zero-ink >=95%-evaluated 463x463 windows in pherc1447_w058_control_bundle.npz (min ink = 35,203), causing argmax(-1.0) silent fallback to index (0, 0). SITE_03 (30.66% ink) and SITE_07 (35.80% ink) shared 85.10% (182,422 / 214,369) of pixels and both contained GT ink labels. Excluded from calibration.",
+    "bright_band_contradicts_ink_rule_withdrawn": true,
+    "reason_brightness_withdrawn": "Stage-A display mapped foreground p98.5 (~152.21 / 255) to white (SITE_08: 2.26% display-white vs 0.156% nearest uint8 == 255; SITE_09: 3.64% display-white vs 0.012% nearest uint8 == 255). High attenuation is preserved strictly as a warning (SCROLL_ANATOMY.md S 181, 330, 341), leaving material and ink identity open."
+  },
+  "historical_inter_reader_observations": {
+    "n_sites": 10,
+    "sheet_continuity_exact_agreement": 0.5,
+    "neighbor_contact_exact_agreement": 0.8,
+    "mineral_high_z_exact_agreement": 0.7,
+    "mineral_high_z_hard_contradictions": 0,
+    "shared_candidate_or_uncertain_sites": [
+      "PHerc0800_B04_W13_secondary_12mm_candidate",
+      "PHerc0800_B04_W5_patch_candidate"
+    ],
+    "reviewer_2_additional_uncertain_sites": [
+      "PHerc0813_B02_W11_unactivated_rim_control",
+      "PHerc0813_B02_W25_quiet_weave_control"
+    ],
+    "scope_caveat": "Descriptive agreement counts between two model readers on selected, partly overlapping panels; supplies no validated estimate of detection accuracy or radiometric equivalence."
+  },
+  "working_dispositions_for_development": {
+    "cavity_and_compression_stress_cases": "SITE_01, SITE_02, SITE_05 retained as stress cases; accepted 3 mm tile membership unverified; quiet prediction cannot certify ink-free tissue.",
+    "pherc0800_b04_w12_w13_copy_pair": "Strong shared-response case (Euclidean median sep 34.69 um vs projected 30.4 um; registered pred NCC 0.7481). Review both faces together; fused anatomy and unique owner remain unproven.",
+    "pherc0800_b04_w6_and_w5_pair": "Plausible coupled rim and patch (Euclidean median sep 48.27-52.74 um vs projected 42.6-46.4 um). Keep both components linked for review; show each neighbor separately before asserting a single delaminated sheet.",
+    "pherc0813_b02_w25_wedge_candidate": "Wedge is a coverage gap with recovered CT (median 104.7) and lower prediction (p99=0.3048). W24 is an important missed comparison (Euclidean median sep 35.01 um vs projected 32.5 um; directional +-3 vx shell proxy 44.72%; two-sided 6.5-vx union 88.1%; 3D pred NCC 0.5589). Both CT registrations are weak (0.0681, 0.0839). Retain ambiguous contact and rim review; sole cause and flake identity open.",
+    "pherc0800_b04_w13_secondary_12mm": "Separate unresolved interface feature (Euclidean sep 55.21 um vs projected 48.5 um; 2.26% display-white vs 0.156% nearest uint8==255). Keep accessible independently of W12/W13; broad outer CT medians (71.8-79.0) show material in field; establish local sheet path before claiming ownership."
+  },
+  "quantitative_replay_corrections": {
+    "b00_shadow_mixed_provenance": "42/42 would-skip on local replay plus 0/389 from original reported controls and valid bands (first two coarse slices had max 0 turned into all-ones foreground by G 313). No population false-discard risk claim.",
+    "plan_and_ranking_instability": "10/10 crop counts and 9/9 valid arc lengths matched; historical origins unverified; PHerc0800 B04 local winner W13 (0.83093) vs original W12 (0.81095).",
+    "corridor_and_area_note": "Eight wide bands had 4-7 centerline dropouts (0 uncapped; 6/8 still had gaps on 33-39 distinct-cube two-row, improving longest run on 5/8). Serialized area ratios 1.0121 and 1.0257 carry double-ds caveat pending triangulated unit-plane fix.",
+    "grid_shift_realized_relative_phases_yx_vx": {
+      "PHerc0800_B04_30_cubes": [36, -16],
+      "PHerc0813_B02_20_shifted_cubes": [96, -32],
+      "PHerc0813_B02_15_gapfill_cubes": [0, 0]
+    },
+    "ct_registration_all_integer_lag_caveat": "Swapped symmetric search forced zero reciprocal error; odd radii 29/27 with step=2 omitted (0,0) and even lags. All-integer-lag rerun peaks W6/W7 at (0,0) (0.2938) and leaves W25/W24 (0.0681) and W25/W26 (0.0839) weak."
+  },
+  "round10_commission_status": {
+    "status": "GO_FOR_TWO_PARALLEL_STANDALONE_COMMISSIONS",
+    "commissions": [
+      "Round 10A: T10-B (Ownership & Uncertainty) + T10-D (Review Selection)",
+      "Round 10B: T10-A (Placement & Continuity) + T10-C (Substrate & Morphology)"
+    ],
+    "shared_schema": "round10.v1",
+    "review_priority_order": ["B", "A", "D", "C"],
+    "holds": [
+      "Original SITE_03/SITE_07 calibration claim (withdrawn)",
+      "Hard vetoes",
+      "Active scientific skips",
+      "Paid Wave 11"
+    ],
+    "selective_rust_acceleration_plan": "Preserve Python canonical reference; profile Round-10 operators locally at 0 CU after 10A/10B return; evaluate interchangeable PyO3+maturin Rust kernels under strict numerical and decision/abstention parity; monitor Rattle without adding dependency."
+  },
+  "stage_a_v2_display_fixes": [
+    "Remove per-scan um/vx conversions from panel titles to prevent scan-pitch grouping.",
+    "Mark (s, nu) and (z, nu) cut lines explicitly on nu=0 and render native detail plus smooth trilinear sections with declared aspect.",
+    "Label ground truth separately on unsealing (never title binary GT masks 'Orig CHAMP'), show invalid areas explicitly, and label actual irregular nu offsets (-8,-6,-4,-2,-1,0,+1,+2,+4,+6,+8 vx)."
+  ]
+}

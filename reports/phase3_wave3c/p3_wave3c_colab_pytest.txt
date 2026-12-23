@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0 -- /content/villa/vesuvius/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /content
+plugins: platformdirs-4.15.1, zarr-3.4.2, anyio-4.16.0
+collecting ... collected 21 items
+
+../../p3/tests/test_phase3_3d_scout.py::test_splat_multisheet_voronoi_identity_and_pressed_seam_suppression PASSED [  4%]
+../../p3/tests/test_phase3_3d_scout.py::test_fuse_calibrated_readers_suppresses_blank_fp_and_keeps_strokes PASSED [  9%]
+../../p3/tests/test_phase3_3d_scout.py::test_plan_compliant_3d_crop_grid_and_hann_stitching PASSED [ 14%]
+../../p3/tests/test_phase3_3d_scout.py::test_estimate_slice_umbilicus_and_candidates_avoids_outer_case PASSED [ 19%]
+../../p3/tests/test_phase3_3d_scout.py::test_laminar_winding_selector_prefers_smooth_wraps_over_crumpled_folds PASSED [ 23%]
+../../p3/tests/test_phase3_3d_scout.py::test_audit_phase3_training_catalog_and_base_atlas_block PASSED [ 28%]
+../../p3/tests/test_phase3_wave3_preflight.py::test_torch_q4_align_and_unrotate_matches_scipy_and_roundtrips PASSED [ 33%]
+../../p3/tests/test_phase3_wave3_preflight.py::test_infer_flat_stacks_batched_exact_parity_and_cuda_speedup PASSED [ 38%]
+../../p3/tests/test_phase3_wave3_preflight.py::test_infer_adapter_cube_sheets_batched_exact_parity_and_speedup PASSED [ 42%]
+../../p3/tests/test_phase3_wave3_preflight.py::test_splat_gate_reproduces_turn3_bugs_and_verifies_two_level_fix PASSED [ 47%]
+../../p3/tests/test_phase4_coscientist_turn4.py::test_turn4_splat_passes_independent_tilted_porous_ls05_gate_and_vram PASSED [ 52%]
+../../p3/tests/test_phase4_coscientist_turn4.py::test_turn4_tear_rim_and_masked_mad_and_packer_and_adapter_v2 PASSED [ 57%]
+../../p3/tests/test_phase4_coscientist_turn4.py::test_turn4_fusion_v2_gpu_q4fft_and_tifxyz_valid_box PASSED [ 61%]
+../../p3/tests/test_phase3_wave3_harness.py::test_wave3_raw_student_slab_and_centered_reflect_pad PASSED [ 66%]
+../../p3/tests/test_phase3_wave3_harness.py::test_wave3_batched_reader_v3_masked_tifxyz_and_end_to_end_m2 PASSED [ 71%]
+../../p3/tests/test_phase3_wave3_harness.py::test_wave3_trainer_dry_run_hybrid_70_30_and_reload PASSED [ 76%]
+../../p3/tests/test_phase3_wave3_harness.py::test_wave3_hard_gates_pilot_resolver_and_lf_bash PASSED [ 80%]
+../../p3/tests/test_phase3_wave3_harness.py::test_wave3b_fast_stem_dynamic_vb_gpu_std_parity_and_soft_air_splat PASSED [ 85%]
+../../p3/tests/test_phase3_wave3_harness.py::test_wave3b_crisp_z48_trainer_dry_run_and_lf_bash PASSED [ 90%]
+../../p3/tests/test_phase3_wave3_harness.py::test_wave3c_fused_steerable_so2_exact_parity_and_vram PASSED [ 95%]
+../../p3/tests/test_phase3_wave3_harness.py::test_wave3c_adaptive_local_d_gap_antibleed_and_lf_bash PASSED [100%]
+
+============================= 21 passed in 13.88s ==============================

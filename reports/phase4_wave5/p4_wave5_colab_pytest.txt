@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0 -- /content/villa/vesuvius/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /content
+plugins: anyio-4.16.0, platformdirs-4.15.1, zarr-3.4.2
+collecting ... collected 28 items
+
+../../p4/tests/test_phase3_3d_scout.py::test_splat_multisheet_voronoi_identity_and_pressed_seam_suppression PASSED [  3%]
+../../p4/tests/test_phase3_3d_scout.py::test_fuse_calibrated_readers_suppresses_blank_fp_and_keeps_strokes PASSED [  7%]
+../../p4/tests/test_phase3_3d_scout.py::test_plan_compliant_3d_crop_grid_and_hann_stitching PASSED [ 10%]
+../../p4/tests/test_phase3_3d_scout.py::test_estimate_slice_umbilicus_and_candidates_avoids_outer_case PASSED [ 14%]
+../../p4/tests/test_phase3_3d_scout.py::test_laminar_winding_selector_prefers_smooth_wraps_over_crumpled_folds PASSED [ 17%]
+../../p4/tests/test_phase3_3d_scout.py::test_audit_phase3_training_catalog_and_base_atlas_block PASSED [ 21%]
+../../p4/tests/test_phase3_3d_scout.py::test_curved_ribbon_planner_compliance_and_compression PASSED [ 25%]
+../../p4/tests/test_phase3_3d_scout.py::test_sparse_ribbon_volume_exact_hann_parity_and_cylindrical_unwrap PASSED [ 28%]
+../../p4/tests/test_phase3_3d_scout.py::test_steerable_so2_auto_micro_batch_scaling PASSED [ 32%]
+../../p4/tests/test_phase4_coscientist_turn4.py::test_turn4_splat_passes_independent_tilted_porous_ls05_gate_and_vram PASSED [ 35%]
+../../p4/tests/test_phase4_coscientist_turn4.py::test_turn4_tear_rim_and_masked_mad_and_packer_and_adapter_v2 PASSED [ 39%]
+../../p4/tests/test_phase4_coscientist_turn4.py::test_turn4_fusion_v2_gpu_q4fft_and_tifxyz_valid_box PASSED [ 42%]
+../../p4/tests/test_phase3_wave3_harness.py::test_wave3_raw_student_slab_and_centered_reflect_pad PASSED [ 46%]
+../../p4/tests/test_phase3_wave3_harness.py::test_wave3_batched_reader_v3_masked_tifxyz_and_end_to_end_m2 PASSED [ 50%]
+../../p4/tests/test_phase3_wave3_harness.py::test_wave3_trainer_dry_run_hybrid_70_30_and_reload PASSED [ 53%]
+../../p4/tests/test_phase3_wave3_harness.py::test_wave3_hard_gates_pilot_resolver_and_lf_bash PASSED [ 57%]
+../../p4/tests/test_phase3_wave3_harness.py::test_wave3b_fast_stem_dynamic_vb_gpu_std_parity_and_soft_air_splat PASSED [ 60%]
+../../p4/tests/test_phase3_wave3_harness.py::test_wave3b_crisp_z48_trainer_dry_run_and_lf_bash PASSED [ 64%]
+../../p4/tests/test_phase3_wave3_harness.py::test_wave3c_fused_steerable_so2_exact_parity_and_vram PASSED [ 67%]
+../../p4/tests/test_phase3_wave3_harness.py::test_wave3c_adaptive_local_d_gap_antibleed_and_lf_bash PASSED [ 71%]
+../../p4/tests/test_phase4_wave4_sprint.py::test_sparse_ribbon_volume_lut_sha256_and_h5a3_integration PASSED [ 75%]
+../../p4/tests/test_phase4_wave4_sprint.py::test_t5b_scale_invariance_and_distractor_rejection PASSED [ 78%]
+../../p4/tests/test_phase4_wave4_sprint.py::test_t5c_wired_into_reader_v3_batched_cuda PASSED [ 82%]
+../../p4/tests/test_phase4_wave4_sprint.py::test_air_trimmed_narrow_ribbon_and_public_aggregate_zero_leakage PASSED [ 85%]
+../../p4/tests/test_phase4_wave5_elliptical.py::test_wave5_pore_filtered_h5b2_recovers_porous_ct_and_still_rejects_d3 PASSED [ 89%]
+../../p4/tests/test_phase4_wave5_elliptical.py::test_wave5_elliptical_radial_guide_and_2d_axial_tilt_h5a3_tracking PASSED [ 92%]
+../../p4/tests/test_phase4_wave5_elliptical.py::test_wave5_partial_gated_h5c3_bit_exact_on_full_and_active_on_partial PASSED [ 96%]
+../../p4/tests/test_phase4_wave5_elliptical.py::test_wave5_promotion_veto_and_public_sanitizer_zero_leakage PASSED [100%]
+
+============================= 28 passed in 13.20s ==============================

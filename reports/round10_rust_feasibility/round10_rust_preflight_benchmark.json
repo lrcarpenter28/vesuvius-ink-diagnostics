@@ -1,0 +1,473 @@
+{
+  "schema_version": "round10_rust_preflight_benchmark.v2",
+  "generated_utc": "2026-12-21T02:25:58.101499+00:00",
+  "colab_cu_spent": 0.0,
+  "wave10_locked_code_digest": "556f51052ca38fa8917f9c3bce173f648a84187a6cd6890e83e3b63d3f1c0323",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.16"
+  },
+  "rust_backend": {
+    "available": true,
+    "metadata": {
+      "rust_pkg_version": "0.1.0",
+      "abi3_min_python": "3.12",
+      "rayon_num_threads": 20,
+      "target_arch": "x86_64",
+      "target_os": "windows"
+    }
+  },
+  "all_parity_passed": true,
+  "cases": [
+    {
+      "case_id": "PHerc0800_B04_W12_W13",
+      "scroll_id": "PHerc0800",
+      "band_index": 4,
+      "wrap_pair": [
+        12,
+        13
+      ],
+      "voxel_um": 8.64,
+      "common_grid_hw": [
+        657,
+        1660
+      ],
+      "n_joint_surface_points": 1090620,
+      "rust_b3_2_large_strip_ms": 446.79,
+      "rust_b3_2_large_strip_active_px": 672768,
+      "operators": [
+        {
+          "operator": "T10-B_B3_2_max_contributor_attribution",
+          "priority": "Highest (Returned 10A Winner)",
+          "workload_note": "Real 3D wrap strip 128x256 (32,768 active px, \u00b12 vx in 17-slice \u00b18 vx stack)",
+          "python": {
+            "operator_name": "T10-B_B3_2_max_contributor_attribution",
+            "backend": "python",
+            "wall_ms": 72122.0117,
+            "cpu_ms": 71109.375,
+            "peak_tracemalloc_bytes": 16031896,
+            "n_items": 32768,
+            "items_per_sec": 454.34
+          },
+          "rust": {
+            "operator_name": "T10-B_B3_2_max_contributor_attribution",
+            "backend": "rust",
+            "wall_ms": 25.1519,
+            "cpu_ms": 312.5,
+            "peak_tracemalloc_bytes": 17535588,
+            "n_items": 32768,
+            "items_per_sec": 1302804.16
+          },
+          "wall_speedup_x": 2867.46,
+          "tracemalloc_reduction_x": 0.91,
+          "parity": {
+            "passed": true,
+            "max_abs_diff": 0.0,
+            "n_mismatches": 0,
+            "mismatches": []
+          },
+          "result_summary": {
+            "method": "B3-2_max_contributor_attribution",
+            "window_spec": "\u00b12.0_vx",
+            "pitch_um": 8.64,
+            "common_requested_pixels": 32768,
+            "common_supported_pixels": 32768,
+            "stack_support_fraction": 1.0,
+            "required_stack_half_vx": 8,
+            "insufficient_stack_support": false,
+            "geometric_proximity_45um_frac": 0.608521,
+            "median_separation_um": 39.7045,
+            "potential_stencil_overlap": {
+              "a_to_b": 0.0,
+              "b_to_a": 0.0,
+              "symmetric": 0.0
+            },
+            "max_contributor_overlap": {
+              "a_to_b": 0.0,
+              "b_to_a": 0.0,
+              "symmetric": 0.0
+            },
+            "tie_counts": {
+              "a": 2628,
+              "b": 1402
+            },
+            "median_argmax_depth_vx": {
+              "a": 0.0,
+              "b": 0.0
+            },
+            "exclusive_support_fraction_a": 1.0,
+            "exclusive_support_fraction_b": 1.0,
+            "exclusive_joint_fraction": 1.0,
+            "abstain_no_exclusive_evidence": false,
+            "pred_corr_all_sources": 0.148865,
+            "pred_corr_exclusive_sources": 0.148865,
+            "pred_corr_drop_on_exclusive": 0.0,
+            "mean_pred_a_all": 0.047928,
+            "mean_pred_b_all": 0.079898,
+            "mean_pred_a_exclusive": 0.047928,
+            "mean_pred_b_exclusive": 0.079898,
+            "p3d_immutable_verified": true
+          }
+        },
+        {
+          "operator": "T10-B_trilinear_source_voxel_sharing",
+          "priority": "Highest (Full-Wrap Set Overlap)",
+          "workload_note": "1,090,620 joint surface points x 5 nu offsets (5,453,100 3D samples)",
+          "python": {
+            "operator_name": "T10-B_trilinear_source_voxel_sharing",
+            "backend": "python",
+            "wall_ms": 42751.4971,
+            "cpu_ms": 41187.5,
+            "peak_tracemalloc_bytes": 2463026344,
+            "n_items": 5453100,
+            "items_per_sec": 127553.43
+          },
+          "rust": {
+            "operator_name": "T10-B_trilinear_source_voxel_sharing",
+            "backend": "rust",
+            "wall_ms": 1059.9036,
+            "cpu_ms": 12937.5,
+            "peak_tracemalloc_bytes": 1497,
+            "n_items": 5453100,
+            "items_per_sec": 5144901.86
+          },
+          "wall_speedup_x": 40.34,
+          "tracemalloc_reduction_x": 1645308.18,
+          "parity": {
+            "passed": true,
+            "max_abs_diff": 0.0,
+            "n_mismatches": 0,
+            "mismatches": []
+          },
+          "result_summary": {
+            "status": "OK",
+            "n_joint_points": 1090620,
+            "euclidean_sep_um_p50": 168.552,
+            "signed_normal_sep_um_p50": -38.3961,
+            "positive_weight_dir_a_frac": 0.292329,
+            "positive_weight_dir_b_frac": 0.292715,
+            "positive_weight_symmetric_jaccard": 0.171318,
+            "potential_8corner_dir_a_frac": 0.294804,
+            "n_positive_voxels_a": 7274408,
+            "n_potential_8corner_voxels_a": 7299289
+          }
+        },
+        {
+          "operator": "T10-B_all_integer_lag_ct_ncc",
+          "priority": "High",
+          "workload_note": "SYNTHETIC_BIDIRECTIONAL_BENCHMARK_LOAD_ON_REAL_CT_SURFACES: 657x1660 (1,090,620 px), max_lag_px=12 (1250 masked NCC evals)",
+          "python": {
+            "operator_name": "T10-B_all_integer_lag_ct_ncc",
+            "backend": "python",
+            "wall_ms": 24610.3689,
+            "cpu_ms": 24046.875,
+            "peak_tracemalloc_bytes": 44721730,
+            "n_items": 1250,
+            "items_per_sec": 50.79
+          },
+          "rust": {
+            "operator_name": "T10-B_all_integer_lag_ct_ncc",
+            "backend": "rust",
+            "wall_ms": 184.8591,
+            "cpu_ms": 3578.125,
+            "peak_tracemalloc_bytes": 66544,
+            "n_items": 1250,
+            "items_per_sec": 6761.91
+          },
+          "wall_speedup_x": 133.13,
+          "tracemalloc_reduction_x": 672.06,
+          "parity": {
+            "passed": true,
+            "max_abs_diff": 0.0,
+            "n_mismatches": 0,
+            "mismatches": []
+          },
+          "result_summary": {
+            "status": "ABSTAIN_UNIDENTIFIABLE_CT_REG",
+            "identifiable": false,
+            "abstention_reason": "PERIODIC_OR_AMBIGUOUS_CT_PEAK",
+            "reverse_mode": "INDEPENDENT_SURFACE_B_REVERSE_MAP",
+            "lag_ab_px": [
+              -1,
+              12
+            ],
+            "lag_ba_px": [
+              1,
+              -12
+            ],
+            "ct_ncc_ab": 0.292876,
+            "ct_ncc_zero_lag": 0.178737,
+            "ct_ncc_ba": 0.292876,
+            "peak_margin_ab": 0.011026,
+            "cycle_err_px": 0.0
+          }
+        },
+        {
+          "operator": "round10_triangulated_sheet_area_and_arc",
+          "priority": "Foundation (T10-A/D support)",
+          "workload_note": "657x1660 (1,090,620 3D vertices, single wrap W12)",
+          "python": {
+            "operator_name": "round10_triangulated_sheet_area_and_arc",
+            "backend": "python",
+            "wall_ms": 165.9979,
+            "cpu_ms": 171.875,
+            "peak_tracemalloc_bytes": 158918144,
+            "n_items": 1090620,
+            "items_per_sec": 6570083.12
+          },
+          "rust": {
+            "operator_name": "round10_triangulated_sheet_area_and_arc",
+            "backend": "rust",
+            "wall_ms": 1.6643,
+            "cpu_ms": 0.0,
+            "peak_tracemalloc_bytes": 1171,
+            "n_items": 1090620,
+            "items_per_sec": 655302536.08
+          },
+          "wall_speedup_x": 99.74,
+          "tracemalloc_reduction_x": 135711.48,
+          "parity": {
+            "passed": true,
+            "max_abs_diff": 0.0,
+            "n_mismatches": 0,
+            "mismatches": []
+          },
+          "result_summary": {
+            "n_z_intervals": 656,
+            "n_s_intervals": 1659,
+            "n_valid_quad_cells": 1088304,
+            "median_arc_length_mm": 14.300076,
+            "mean_arc_length_mm": 14.243272,
+            "triangulated_track_area_mm2": 81.507162,
+            "triangulated_track_area_cm2": 0.815072
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "PHerc0813_B02_W24_W25",
+      "scroll_id": "PHerc0813",
+      "band_index": 2,
+      "wrap_pair": [
+        24,
+        25
+      ],
+      "voxel_um": 9.362,
+      "common_grid_hw": [
+        657,
+        4077
+      ],
+      "n_joint_surface_points": 1861433,
+      "rust_b3_2_large_strip_ms": 424.15,
+      "rust_b3_2_large_strip_active_px": 532855,
+      "operators": [
+        {
+          "operator": "T10-B_B3_2_max_contributor_attribution",
+          "priority": "Highest (Returned 10A Winner)",
+          "workload_note": "Real 3D wrap strip 128x256 (10,305 active px, \u00b12 vx in 17-slice \u00b18 vx stack)",
+          "python": {
+            "operator_name": "T10-B_B3_2_max_contributor_attribution",
+            "backend": "python",
+            "wall_ms": 23652.8162,
+            "cpu_ms": 23140.625,
+            "peak_tracemalloc_bytes": 11371911,
+            "n_items": 10305,
+            "items_per_sec": 435.68
+          },
+          "rust": {
+            "operator_name": "T10-B_B3_2_max_contributor_attribution",
+            "backend": "rust",
+            "wall_ms": 18.7733,
+            "cpu_ms": 15.625,
+            "peak_tracemalloc_bytes": 17535686,
+            "n_items": 10305,
+            "items_per_sec": 548917.88
+          },
+          "wall_speedup_x": 1259.92,
+          "tracemalloc_reduction_x": 0.65,
+          "parity": {
+            "passed": true,
+            "max_abs_diff": 0.0,
+            "n_mismatches": 0,
+            "mismatches": []
+          },
+          "result_summary": {
+            "method": "B3-2_max_contributor_attribution",
+            "window_spec": "\u00b12.0_vx",
+            "pitch_um": 9.362,
+            "common_requested_pixels": 10305,
+            "common_supported_pixels": 10305,
+            "stack_support_fraction": 1.0,
+            "required_stack_half_vx": 8,
+            "insufficient_stack_support": false,
+            "geometric_proximity_45um_frac": 0.58884,
+            "median_separation_um": 40.1592,
+            "potential_stencil_overlap": {
+              "a_to_b": 0.174645,
+              "b_to_a": 0.177222,
+              "symmetric": 0.039948
+            },
+            "max_contributor_overlap": {
+              "a_to_b": 0.049303,
+              "b_to_a": 0.058272,
+              "symmetric": 0.010988
+            },
+            "tie_counts": {
+              "a": 1118,
+              "b": 1436
+            },
+            "median_argmax_depth_vx": {
+              "a": 0.0,
+              "b": 0.0
+            },
+            "exclusive_support_fraction_a": 0.910141,
+            "exclusive_support_fraction_b": 0.909267,
+            "exclusive_joint_fraction": 0.88753,
+            "abstain_no_exclusive_evidence": false,
+            "pred_corr_all_sources": 0.374348,
+            "pred_corr_exclusive_sources": 0.522662,
+            "pred_corr_drop_on_exclusive": -0.148314,
+            "mean_pred_a_all": 0.047938,
+            "mean_pred_b_all": 0.04643,
+            "mean_pred_a_exclusive": 0.045309,
+            "mean_pred_b_exclusive": 0.04293,
+            "p3d_immutable_verified": true
+          }
+        },
+        {
+          "operator": "T10-B_trilinear_source_voxel_sharing",
+          "priority": "Highest (Full-Wrap Set Overlap)",
+          "workload_note": "1,861,433 joint surface points x 5 nu offsets (9,307,165 3D samples)",
+          "python": {
+            "operator_name": "T10-B_trilinear_source_voxel_sharing",
+            "backend": "python",
+            "wall_ms": 79845.2774,
+            "cpu_ms": 78125.0,
+            "peak_tracemalloc_bytes": 4263115826,
+            "n_items": 9307165,
+            "items_per_sec": 116565.0
+          },
+          "rust": {
+            "operator_name": "T10-B_trilinear_source_voxel_sharing",
+            "backend": "rust",
+            "wall_ms": 1954.6902,
+            "cpu_ms": 23578.125,
+            "peak_tracemalloc_bytes": 1497,
+            "n_items": 9307165,
+            "items_per_sec": 4761452.74
+          },
+          "wall_speedup_x": 40.85,
+          "tracemalloc_reduction_x": 2847772.76,
+          "parity": {
+            "passed": true,
+            "max_abs_diff": 0.0,
+            "n_mismatches": 0,
+            "mismatches": []
+          },
+          "result_summary": {
+            "status": "OK",
+            "n_joint_points": 1861433,
+            "euclidean_sep_um_p50": 66.6177,
+            "signed_normal_sep_um_p50": -45.4544,
+            "positive_weight_dir_a_frac": 0.297092,
+            "positive_weight_dir_b_frac": 0.298136,
+            "positive_weight_symmetric_jaccard": 0.174821,
+            "potential_8corner_dir_a_frac": 0.298773,
+            "n_positive_voxels_a": 12851564,
+            "n_potential_8corner_voxels_a": 12888585
+          }
+        },
+        {
+          "operator": "T10-B_all_integer_lag_ct_ncc",
+          "priority": "High",
+          "workload_note": "SYNTHETIC_BIDIRECTIONAL_BENCHMARK_LOAD_ON_REAL_CT_SURFACES: 657x4077 (2,678,589 px), max_lag_px=12 (1250 masked NCC evals)",
+          "python": {
+            "operator_name": "T10-B_all_integer_lag_ct_ncc",
+            "backend": "python",
+            "wall_ms": 43828.609,
+            "cpu_ms": 43453.125,
+            "peak_tracemalloc_bytes": 77285446,
+            "n_items": 1250,
+            "items_per_sec": 28.52
+          },
+          "rust": {
+            "operator_name": "T10-B_all_integer_lag_ct_ncc",
+            "backend": "rust",
+            "wall_ms": 448.271,
+            "cpu_ms": 8421.875,
+            "peak_tracemalloc_bytes": 66544,
+            "n_items": 1250,
+            "items_per_sec": 2788.49
+          },
+          "wall_speedup_x": 97.77,
+          "tracemalloc_reduction_x": 1161.42,
+          "parity": {
+            "passed": true,
+            "max_abs_diff": 0.0,
+            "n_mismatches": 0,
+            "mismatches": []
+          },
+          "result_summary": {
+            "status": "ABSTAIN_UNIDENTIFIABLE_CT_REG",
+            "identifiable": false,
+            "abstention_reason": "PERIODIC_OR_AMBIGUOUS_CT_PEAK",
+            "reverse_mode": "INDEPENDENT_SURFACE_B_REVERSE_MAP",
+            "lag_ab_px": [
+              4,
+              -2
+            ],
+            "lag_ba_px": [
+              -4,
+              2
+            ],
+            "ct_ncc_ab": 0.355909,
+            "ct_ncc_zero_lag": 0.313542,
+            "ct_ncc_ba": 0.355909,
+            "peak_margin_ab": 0.030548,
+            "cycle_err_px": 0.0
+          }
+        },
+        {
+          "operator": "round10_triangulated_sheet_area_and_arc",
+          "priority": "Foundation (T10-A/D support)",
+          "workload_note": "657x4077 (2,678,589 3D vertices, single wrap W24)",
+          "python": {
+            "operator_name": "round10_triangulated_sheet_area_and_arc",
+            "backend": "python",
+            "wall_ms": 404.5193,
+            "cpu_ms": 406.25,
+            "peak_tracemalloc_bytes": 390430489,
+            "n_items": 2678589,
+            "items_per_sec": 6621659.34
+          },
+          "rust": {
+            "operator_name": "round10_triangulated_sheet_area_and_arc",
+            "backend": "rust",
+            "wall_ms": 2.069,
+            "cpu_ms": 0.0,
+            "peak_tracemalloc_bytes": 1171,
+            "n_items": 2678589,
+            "items_per_sec": 1294629785.28
+          },
+          "wall_speedup_x": 195.51,
+          "tracemalloc_reduction_x": 333416.3,
+          "parity": {
+            "passed": true,
+            "max_abs_diff": 0.0,
+            "n_mismatches": 0,
+            "mismatches": []
+          },
+          "result_summary": {
+            "n_z_intervals": 656,
+            "n_s_intervals": 4076,
+            "n_valid_quad_cells": 1901323,
+            "median_arc_length_mm": 25.778204,
+            "mean_arc_length_mm": 27.028734,
+            "triangulated_track_area_mm2": 170.238778,
+            "triangulated_track_area_cm2": 1.702388
+          }
+        }
+      ]
+    }
+  ]
+}

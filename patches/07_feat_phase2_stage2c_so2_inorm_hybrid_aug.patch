@@ -1,0 +1,431 @@
+From 81f8eef41bf5110c9864a3a375265ac427e647ea Mon Sep 17 00:00:00 2001
+From: Aaron Thomas Carpenter <atcarpen@gmail.com>
+Date: Mon, 14 Dec 2026 05:45:18 -0500
+Subject: [PATCH] feat(ink_detection): Stage 2C SteerableSO2 origin fix,
+ checkpointed hybrid stem, InstanceNorm, and hybrid PSF preset
+
+---
+ vesuvius/src/vesuvius/ink_detection/config.py | 10 ++++
+ .../ink_detection/data/augmentations.py       | 12 +++++
+ .../vesuvius/ink_detection/data/dataset.py    |  4 +-
+ .../ink_detection/models/hybrid_3d2d.py       | 25 ++++++++-
+ .../vesuvius/ink_detection/models/model.py    |  2 +
+ .../src/vesuvius/ink_detection/phase2_ops.py  | 53 +++++++++++++++----
+ .../ink_detection/test_config_foundation.py   | 42 +++++++++++++++
+ 7 files changed, 135 insertions(+), 13 deletions(-)
+
+diff --git a/vesuvius/src/vesuvius/ink_detection/config.py b/vesuvius/src/vesuvius/ink_detection/config.py
+index bd8796ee9..f96d3f080 100644
+--- a/vesuvius/src/vesuvius/ink_detection/config.py
++++ b/vesuvius/src/vesuvius/ink_detection/config.py
+@@ -486,6 +486,7 @@ class AugmentationConfig:
+         "coscientist_sync",
+         "native_9um_psf_sync",
+         "native_9um_psf_pre_norm",
++        "native_9um_psf_hybrid",
+         "none",
+     ] = "default"
+     rotation_axes: tuple[int, ...] | None = None
+@@ -501,6 +502,7 @@ class AugmentationConfig:
+             "coscientist_sync",
+             "native_9um_psf_sync",
+             "native_9um_psf_pre_norm",
++            "native_9um_psf_hybrid",
+             "none",
+         }
+         if preset not in allowed:
+@@ -901,6 +903,7 @@ class InkModelConfig:
+     stem_dropout: float = 0.0
+     stem_type: str = "conv3d"
+     recto_side: str = "neg"
++    stem_norm: str = "batch"
+ 
+     def model_settings_mapping(self) -> dict[str, Any]:
+         """Return independent model settings for NetworkFromConfig."""
+@@ -908,6 +911,7 @@ class InkModelConfig:
+         out = _thaw_json(self.model_config)
+         out.pop("stem_type", None)
+         out.pop("recto_side", None)
++        out.pop("stem_norm", None)
+         return out
+ 
+     @classmethod
+@@ -1033,6 +1037,11 @@ class InkModelConfig:
+             raise ValueError(
+                 f"model_config.recto_side must be 'neg' or 'pos', got {recto_side!r}"
+             )
++        stem_norm = str(raw_model_config.get("stem_norm", "batch")).strip().lower()
++        if stem_norm not in {"batch", "instance"}:
++            raise ValueError(
++                f"model_config.stem_norm must be 'batch' or 'instance', got {stem_norm!r}"
++            )
+         return cls(
+             model_type=model_type,
+             crop_size=crop_size,
+@@ -1057,6 +1066,7 @@ class InkModelConfig:
+             stem_dropout=stem_dropout,
+             stem_type=stem_type,
+             recto_side=recto_side,
++            stem_norm=stem_norm,
+         )
+ 
+ 
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/augmentations.py b/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
+index 62ca119c0..2dd530ac7 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
+@@ -80,6 +80,16 @@ def _native_9um_psf_sync(patch_size) -> tuple[list, list]:
+     return geometric, photometric
+ 
+ 
++def _native_9um_psf_hybrid(patch_size) -> tuple[list, list]:
++    """Recto-safe YX-only spatial + mild polarity-preserving contrast/offset jitter (paired with pre-norm PSF aug)."""
++    geometric = _spatial(patch_size, (0,))
++    photometric = [
++        A.BrightnessMultiply(factor=A.Uniform(0.88, 1.12), shared=True, p=0.30),
++        A.BrightnessAdd(shift=A.Uniform(-0.12, 0.12), shared=True, p=0.30),
++    ]
++    return geometric, photometric
++
++
+ def _default(patch_size) -> tuple[list, list]:
+     """The default ink training transforms: those changing geometry, then the others."""
+     dimension = len(patch_size)
+@@ -157,6 +167,8 @@ def _preset(preset: str, patch_size, rotation_axes) -> tuple[list, list] | None:
+         return _native_9um_psf_sync(patch_size)
+     if preset == "native_9um_psf_pre_norm":
+         return _spatial(patch_size, (0,)), []
++    if preset == "native_9um_psf_hybrid":
++        return _native_9um_psf_hybrid(patch_size)
+     if preset == "default":
+         return _default(patch_size)
+     raise ValueError(f"unknown augmentation preset {preset!r}")
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/dataset.py b/vesuvius/src/vesuvius/ink_detection/data/dataset.py
+index cba83f45c..747e571f8 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/dataset.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/dataset.py
+@@ -624,7 +624,7 @@ class InkDataset(Dataset):
+         anchors = None
+         if (
+             self.config.normalization.mode in ANCHORED_NORMALIZATION_MODES
+-            or self.config.augmentation.preset == "native_9um_psf_pre_norm"
++            or self.config.augmentation.preset in {"native_9um_psf_pre_norm", "native_9um_psf_hybrid"}
+         ):
+             anchors = volume_anchors_from_source(
+                 str(patch.image_volume),
+@@ -635,7 +635,7 @@ class InkDataset(Dataset):
+         if (
+             self.do_augmentations
+             and not patch.is_validation
+-            and self.config.augmentation.preset == "native_9um_psf_pre_norm"
++            and self.config.augmentation.preset in {"native_9um_psf_pre_norm", "native_9um_psf_hybrid"}
+             and image_valid_slices is not None
+         ):
+             tau_val = 78.0 if anchors is None else float(anchors.tau_otsu)
+diff --git a/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py b/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py
+index dffe4a9bc..e4ccf7c07 100644
+--- a/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py
++++ b/vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py
+@@ -27,6 +27,7 @@ class LocalDepthFusionStem(nn.Module):
+         dropout: float = 0.0,
+         stem_type: str = "conv3d",
+         recto_side: str = "neg",
++        stem_norm: str = "batch",
+     ) -> None:
+         super().__init__()
+         channels = int(channels)
+@@ -35,6 +36,7 @@ class LocalDepthFusionStem(nn.Module):
+         dropout = float(dropout)
+         stem_type = str(stem_type).strip().lower()
+         recto_side = str(recto_side).strip().lower()
++        stem_norm = str(stem_norm).strip().lower()
+         if channels <= 0:
+             raise ValueError(f"channels must be positive, got {channels!r}")
+         if in_channels <= 0:
+@@ -56,12 +58,15 @@ class LocalDepthFusionStem(nn.Module):
+             raise ValueError(f"stem_type must be 'conv3d' or 'steerable_so2', got {stem_type!r}")
+         if recto_side not in {"neg", "pos"}:
+             raise ValueError(f"recto_side must be 'neg' or 'pos', got {recto_side!r}")
++        if stem_norm not in {"batch", "instance"}:
++            raise ValueError(f"stem_norm must be 'batch' or 'instance', got {stem_norm!r}")
+         self.channels = channels
+         self.in_channels = in_channels
+         self.pool_mode = pool_mode
+         self.dropout = dropout
+         self.stem_type = stem_type
+         self.recto_side = recto_side
++        self.stem_norm = stem_norm
+         self.out_dropout: nn.Module = (
+             nn.Dropout2d(p=dropout)
+             if (dropout > 0.0 and pool_mode != "antibleed_surface_lock_lse")
+@@ -70,9 +75,21 @@ class LocalDepthFusionStem(nn.Module):
+ 
+         feat_channels = 2 * channels if pool_mode == "surface_lock_attn" else channels
+         if stem_type == "steerable_so2":
++            layer2_norm: nn.Module = (
++                nn.InstanceNorm3d(feat_channels, affine=True)
++                if stem_norm == "instance"
++                else nn.BatchNorm3d(feat_channels)
++            )
+             self.features = nn.Sequential(
+-                SteerableSO2Stem3D(in_channels=in_channels, out_channels=feat_channels),
+-                SteerableSO2Stem3D(in_channels=feat_channels, out_channels=feat_channels),
++                SteerableSO2Stem3D(
++                    in_channels=in_channels,
++                    out_channels=feat_channels,
++                    norm_type=stem_norm,  # type: ignore[arg-type]
++                    use_checkpoint=True,
++                ),
++                nn.Conv3d(feat_channels, feat_channels, kernel_size=3, padding=1, bias=False),
++                layer2_norm,
++                nn.LeakyReLU(negative_slope=1e-2, inplace=True),
+             )
+         else:
+             self.features = nn.Sequential(
+@@ -100,6 +117,7 @@ class LocalDepthFusionStem(nn.Module):
+                 out_channels=2 * channels,
+                 recto_side=recto_side,  # type: ignore[arg-type]
+                 dropout_p=dropout,
++                norm_type=stem_norm,  # type: ignore[arg-type]
+             )
+         else:
+             self.attention_logits = nn.Conv3d(channels, 1, kernel_size=1)
+@@ -206,6 +224,7 @@ class Local3DStem2DUNet(nn.Module):
+         stem_dropout: float = 0.0,
+         stem_type: str = "conv3d",
+         recto_side: str = "neg",
++        stem_norm: str = "batch",
+     ) -> None:
+         super().__init__()
+         self.network = network
+@@ -215,6 +234,7 @@ class Local3DStem2DUNet(nn.Module):
+         self.stem_dropout = float(stem_dropout)
+         self.stem_type = str(stem_type).strip().lower()
+         self.recto_side = str(recto_side).strip().lower()
++        self.stem_norm = str(stem_norm).strip().lower()
+         if self.input_depth <= 0:
+             raise ValueError(f"input_depth must be positive, got {input_depth!r}")
+         if self.in_channels <= 0:
+@@ -226,6 +246,7 @@ class Local3DStem2DUNet(nn.Module):
+             dropout=self.stem_dropout,
+             stem_type=self.stem_type,
+             recto_side=self.recto_side,
++            stem_norm=self.stem_norm,
+         )
+ 
+     @property
+diff --git a/vesuvius/src/vesuvius/ink_detection/models/model.py b/vesuvius/src/vesuvius/ink_detection/models/model.py
+index cc2a140b3..856c34764 100644
+--- a/vesuvius/src/vesuvius/ink_detection/models/model.py
++++ b/vesuvius/src/vesuvius/ink_detection/models/model.py
+@@ -125,6 +125,7 @@ def _make_3d_stem_2d_model(config: InkConfig) -> Local3DStem2DUNet:
+     source_model_config.pop("stem_dropout", None)
+     source_model_config.pop("stem_type", None)
+     source_model_config.pop("recto_side", None)
++    source_model_config.pop("stem_norm", None)
+     stem_channels = config.model.stem_channels
+     source_model_config.pop("input_pad_depth_to", None)
+     source_model_config["z_projection_mode"] = "none"
+@@ -147,6 +148,7 @@ def _make_3d_stem_2d_model(config: InkConfig) -> Local3DStem2DUNet:
+         stem_dropout=config.model.stem_dropout,
+         stem_type=config.model.stem_type,
+         recto_side=config.model.recto_side,
++        stem_norm=config.model.stem_norm,
+     )
+ 
+ 
+diff --git a/vesuvius/src/vesuvius/ink_detection/phase2_ops.py b/vesuvius/src/vesuvius/ink_detection/phase2_ops.py
+index c8d681112..4f361a032 100644
+--- a/vesuvius/src/vesuvius/ink_detection/phase2_ops.py
++++ b/vesuvius/src/vesuvius/ink_detection/phase2_ops.py
+@@ -34,6 +34,7 @@ from typing import Callable, Dict, Iterable, List, Literal, Optional, Sequence,
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
++from torch.utils.checkpoint import checkpoint as _torch_checkpoint
+ 
+ 
+ # =============================================================================
+@@ -368,6 +369,7 @@ class AntiBleedSurfaceLockLSEPool(nn.Module):
+         dropout_p: float = 0.10,
+         use_null_sink: bool = True,
+         barrier_kwargs: Optional[Dict] = None,
++        norm_type: Literal["batch", "instance"] = "batch",
+     ):
+         super().__init__()
+         self.channels = int(channels)
+@@ -376,6 +378,10 @@ class AntiBleedSurfaceLockLSEPool(nn.Module):
+         self.recto_side = recto_side
+         self.lateral_smooth_k = int(lateral_smooth_k)
+         self.use_null_sink = bool(use_null_sink)
++        norm_type = str(norm_type).strip().lower()  # type: ignore[assignment]
++        if norm_type not in ("batch", "instance"):
++            raise ValueError(f"norm_type must be 'batch' or 'instance', got {norm_type!r}")
++        self.norm_type = norm_type
+ 
+         self.barrier = NormalRayAirBarrier(recto_side=recto_side, **(barrier_kwargs or {}))
+ 
+@@ -385,12 +391,16 @@ class AntiBleedSurfaceLockLSEPool(nn.Module):
+             groups=self.channels, bias=False,
+         )
+         nn.init.zeros_(self.depth_ctx.weight)
++        self.depth_ctx._skip_weight_init = True  # type: ignore[attr-defined]
+ 
+         # Gated MIL scorer conditioned on [h (C), signed_offset_norm (1), transmittance (1)]
+         scorer_in = self.channels + 2
+         self.attn_v = nn.Conv3d(scorer_in, h_dim, kernel_size=(3, 1, 1), padding=(1, 0, 0))
+         self.attn_u = nn.Conv3d(scorer_in, h_dim, kernel_size=(3, 1, 1), padding=(1, 0, 0))
+         self.attn_w = nn.Conv3d(h_dim, 1, kernel_size=1, bias=True)
++        nn.init.normal_(self.attn_w.weight, mean=0.0, std=0.02)
++        nn.init.zeros_(self.attn_w.bias)
++        self.attn_w._skip_weight_init = True  # type: ignore[attr-defined]
+ 
+         # Learnable temperature, asymmetric split-Gaussian sigmas, and null-void sink
+         self.log_temp = nn.Parameter(torch.zeros(1))
+@@ -403,9 +413,14 @@ class AntiBleedSurfaceLockLSEPool(nn.Module):
+ 
+         # Barrier-weighted LSE companion branch + lean Run-4/5 fusion head
+         self.bw_lse = BarrierWeightedLogSumExpZPool(self.channels)
++        fuse_norm: nn.Module = (
++            nn.InstanceNorm2d(self.out_channels, affine=True)
++            if self.norm_type == "instance"
++            else nn.BatchNorm2d(self.out_channels)
++        )
+         self.fuse = nn.Sequential(
+             nn.Conv2d(2 * self.channels, self.out_channels, kernel_size=1, bias=False),
+-            nn.BatchNorm2d(self.out_channels),
++            fuse_norm,
+             nn.SiLU(inplace=True),
+             nn.Dropout2d(p=dropout_p) if dropout_p > 0.0 else nn.Identity(),
+         )
+@@ -739,6 +754,8 @@ class SteerableSO2Stem3D(nn.Module):
+         max_order: int = 4,
+         radii: Tuple[float, ...] = (0.0, 1.0, 1.85),
+         sigma_r: float = 0.65,
++        norm_type: Literal["batch", "instance"] = "batch",
++        use_checkpoint: bool = True,
+     ):
+         super().__init__()
+         assert kernel_xy % 2 == 1 and kernel_z % 2 == 1
+@@ -747,6 +764,11 @@ class SteerableSO2Stem3D(nn.Module):
+         self.kernel_xy = int(kernel_xy)
+         self.kernel_z = int(kernel_z)
+         self.num_orientations = int(num_orientations)
++        self.use_checkpoint = bool(use_checkpoint)
++        norm_type = str(norm_type).strip().lower()  # type: ignore[assignment]
++        if norm_type not in ("batch", "instance"):
++            raise ValueError(f"norm_type must be 'batch' or 'instance', got {norm_type!r}")
++        self.norm_type = norm_type
+ 
+         # Construct analytical rotated circular-harmonic basis [N_theta, N_basis, Kxy, Kxy]
+         basis = self._build_rotated_basis(
+@@ -770,7 +792,11 @@ class SteerableSO2Stem3D(nn.Module):
+         # Learnable orientation aggregation: [mean, C8-LSE(max), C4-weave-contrast] -> C_out
+         self.log_lse_tau = nn.Parameter(torch.tensor(math.log(2.0)))
+         self.orient_proj = nn.Conv3d(3 * self.out_channels, self.out_channels, kernel_size=1, bias=False)
+-        self.norm = nn.BatchNorm3d(self.out_channels)
++        self.norm: nn.Module = (
++            nn.InstanceNorm3d(self.out_channels, affine=True)
++            if self.norm_type == "instance"
++            else nn.BatchNorm3d(self.out_channels)
++        )
+         self.act = nn.SiLU(inplace=True)
+ 
+     @staticmethod
+@@ -807,6 +833,9 @@ class SteerableSO2Stem3D(nn.Module):
+             funcs = []
+             for r0, m, trig in specs:
+                 radial = torch.exp(-0.5 * ((rr - r0) / sigma_r) ** 2) * disk_env
++                if m > 0:
++                    # Enforce exact R_m(0) = 0 boundary condition at origin where atan2(0,0) is undefined.
++                    radial = radial * (rr > 1e-6).to(dtype=radial.dtype)
+                 if m == 0:
+                     f = radial
+                 elif trig == "cos":
+@@ -827,13 +856,7 @@ class SteerableSO2Stem3D(nn.Module):
+         w = w.reshape(N_t * self.out_channels, self.in_channels, self.kernel_z, self.kernel_xy, self.kernel_xy)
+         return w.to(dtype=dtype)
+ 
+-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+-        """
+-        Args:
+-            x: [B, C_in, D, H, W]
+-        Returns:
+-            out: [B, C_out, D, H, W] (C8-invariant in-plane, asymmetric along Z)
+-        """
++    def _forward_impl(self, x: torch.Tensor, _grad_trigger: Optional[torch.Tensor] = None) -> torch.Tensor:
+         in_dtype = x.dtype
+         B, _, D, H, W = x.shape
+         N_t = self.num_orientations
+@@ -864,6 +887,18 @@ class SteerableSO2Stem3D(nn.Module):
+         out = self.act(self.norm(self.orient_proj(agg)))
+         return out
+ 
++    def forward(self, x: torch.Tensor) -> torch.Tensor:
++        """
++        Args:
++            x: [B, C_in, D, H, W]
++        Returns:
++            out: [B, C_out, D, H, W] (C8-invariant in-plane, asymmetric along Z)
++        """
++        if self.use_checkpoint and self.training and torch.is_grad_enabled():
++            dummy = torch.zeros(1, device=x.device, dtype=torch.float32, requires_grad=True)
++            return _torch_checkpoint(self._forward_impl, x, dummy, use_reentrant=False)
++        return self._forward_impl(x)
++
+ 
+ # =============================================================================
+ # 3. Challenge 2A: Saddle-Free Thin-Stroke Topology (SoftClDice) + AMbLS-HN Loss
+diff --git a/vesuvius/tests/ink_detection/test_config_foundation.py b/vesuvius/tests/ink_detection/test_config_foundation.py
+index dbf945ea5..e7ae06576 100644
+--- a/vesuvius/tests/ink_detection/test_config_foundation.py
++++ b/vesuvius/tests/ink_detection/test_config_foundation.py
+@@ -462,3 +462,45 @@ def test_phase2_antibleed_pool_so2_stem_cldice_loss_and_prenorm_psf():
+     assert out.shape == (2, 16, 16, 16)
+     assert aux["recto_3d_gate"].shape == (2, 1, 5, 16, 16)
+     assert torch.isfinite(out).all() and torch.isfinite(aux["recto_3d_gate"]).all()
++
++
++def test_stage2c_steerable_so2_instancenorm_and_hybrid_psf_preset():
++    import torch
++    from torch import nn
++    from vesuvius.ink_detection.data.augmentations import _preset
++    from vesuvius.ink_detection.models.hybrid_3d2d import Local3DStem2DUNet
++    from vesuvius.models.utils import InitWeights_He
++
++    authored = config_mapping()
++    authored["model_type"] = "vesuvius_unet_3d_stem_2d"
++    authored["in_channels"] = 3
++    authored["image_normalization"] = {"mode": "eb_phys3"}
++    authored["augmentation_preset"] = "native_9um_psf_hybrid"
++    authored["model_config"]["stem_type"] = "steerable_so2"
++    authored["model_config"]["stem_norm"] = "instance"
++    authored["model_config"]["stem_pool_mode"] = "surface_lock_lse"
++    authored["model_config"]["stem_dropout"] = 0.15
++    cfg = InkConfig.from_mapping(authored)
++    assert cfg.model.stem_norm == "instance"
++    assert "stem_norm" not in cfg.model.model_settings_mapping()
++    assert cfg.data.augmentation.preset == "native_9um_psf_hybrid"
++
++    geom, photo = _preset("native_9um_psf_hybrid", (17, 192, 192), (0,))
++    assert len(geom) == 2 and len(photo) == 2
++    assert all("Invert" not in repr(t) and "GaussianBlur" not in repr(t) for t in photo)
++
++    stem = Local3DStem2DUNet(
++        nn.Identity(),
++        input_depth=5,
++        stem_channels=8,
++        in_channels=3,
++        stem_pool_mode="antibleed_surface_lock_lse",
++        stem_type="steerable_so2",
++        stem_norm="instance",
++    )
++    assert isinstance(stem.depth_fusion.features[0].norm, nn.InstanceNorm3d)
++    assert isinstance(stem.depth_fusion.antibleed_pool.fuse[1], nn.InstanceNorm2d)
++    stem.apply(InitWeights_He(neg_slope=0.2))
++    assert float(stem.depth_fusion.antibleed_pool.depth_ctx.weight.abs().max().item()) == 0.0
++    out = stem.eval()(torch.randn(2, 3, 5, 16, 16))
++    assert out.shape == (2, 16, 16, 16) and torch.isfinite(out).all()
+-- 
+2.53.0.windows.2
+

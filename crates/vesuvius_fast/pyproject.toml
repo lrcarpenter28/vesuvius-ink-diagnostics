@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "vesuvius-fast"
+version = "0.1.0"
+description = "Selective Rust (PyO3 + rayon) acceleration kernels for settled Vesuvius Challenge Round-10 geometry and CT registration primitives"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0.0"]
+
+[tool.maturin]
+module-name = "vesuvius_fast"
+bindings = "pyo3"
+features = ["pyo3/extension-module", "pyo3/abi3-py312"]

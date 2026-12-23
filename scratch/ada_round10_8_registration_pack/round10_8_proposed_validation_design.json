@@ -1,0 +1,116 @@
+{
+  "schema_version": "round10_8_proposed_validation_design_v3_paper_only",
+  "status": "PAPER_ONLY_HELD_AWAITING_COSCIENTIST_RETURN_AND_FREEZE_APPROVAL",
+  "reserved_seed_sequence_root": 1070000,
+  "reserved_root_spent_in_10_8": false,
+  "disjoint_from_dev_roots": [
+    1060000,
+    1067000,
+    1068000
+  ],
+  "independent_unit": "parent_source_id (N = 24 independent continuous parents; never cells, pitches, or directions!)",
+  "primary_allocation_384": {
+    "n_parents": 24,
+    "physical_cells_per_parent": 8,
+    "directions_per_physical_cell_same_acquisition": [
+      "A_to_B",
+      "B_to_A"
+    ],
+    "total_directed_primary_observations": 384,
+    "eight_physical_cell_table": [
+      {
+        "cell": 0,
+        "geometry": "separated_dz2p50",
+        "class": "CORRECT",
+        "jump_um": 0.0,
+        "fold_sign": 0,
+        "pitch_um": "balanced_12_each_8.640_9.362"
+      },
+      {
+        "cell": 1,
+        "geometry": "separated_dz2p50",
+        "class": "NO_CORRESPONDENCE",
+        "jump_um": null,
+        "fold_sign": 0,
+        "pitch_um": "balanced_12_each_8.640_9.362"
+      },
+      {
+        "cell": 2,
+        "geometry": "tilted_partial_overlap",
+        "class": "CORRECT",
+        "jump_um": 18.0,
+        "fold_sign": 0,
+        "pitch_um": "balanced_12_each_8.640_9.362"
+      },
+      {
+        "cell": 3,
+        "geometry": "tilted_partial_overlap",
+        "class": "WRONG",
+        "jump_um": 34.0,
+        "fold_sign": 0,
+        "pitch_um": "balanced_12_each_8.640_9.362"
+      },
+      {
+        "cell": 4,
+        "geometry": "asymmetric_pinch_fold",
+        "class": "CORRECT",
+        "jump_um": 0.0,
+        "fold_sign": "+14um_12_parents_-14um_12_parents",
+        "pitch_um": "balanced_crossed_with_fold_sign"
+      },
+      {
+        "cell": 5,
+        "geometry": "asymmetric_pinch_fold",
+        "class": "WRONG",
+        "jump_um": 34.0,
+        "fold_sign": "+14um_12_parents_-14um_12_parents",
+        "pitch_um": "balanced_crossed_with_fold_sign"
+      },
+      {
+        "cell": 6,
+        "geometry": "separated_dz2p50_indep_ring_boundary",
+        "class": "CORRECT_NEAR_BOUNDARY",
+        "jump_um": 23.0,
+        "fold_sign": 0,
+        "pitch_um": "paired_independent_proposal_both_dirs"
+      },
+      {
+        "cell": 7,
+        "geometry": "separated_dz2p50_indep_ring_boundary",
+        "class": "WRONG_NEAR_BOUNDARY",
+        "jump_um": 27.0,
+        "fold_sign": 0,
+        "pitch_um": "paired_independent_proposal_both_dirs"
+      }
+    ],
+    "primary_class_weights": {
+      "CORRECT": 0.5,
+      "WRONG": 0.375,
+      "NO_CORRESPONDENCE": 0.125,
+      "weighting_note": "Cell-level weights declared identically before scoring; pure-noise x signal_only excluded as structurally unavailable."
+    }
+  },
+  "prespecified_exclusions_and_stress_only": {
+    "excluded_from_primary_precision": [
+      "pure_noise_x_signal_only (structurally zero field)",
+      "zero_unique_thin_merged_sheets (applicability explicitly narrowed to ABSTAIN/UNKNOWN)",
+      "truth_constructed_proposal_ladder (diagnostic only)"
+    ],
+    "stress_only_strata_reported_separately": [
+      "copied_mean_w0.55_w1.00",
+      "copy_A_and_copy_B_w0.25_w0.55_w1.00",
+      "smooth_logistic_w0.25_to_3.00_unrelated_and_wrong34",
+      "third_sheet_interception",
+      "asymmetric_clipping_clipA_clipB_both_dirs",
+      "unequal_side_blur_and_correlated_3d_noise"
+    ]
+  },
+  "inference_and_uncertainty_contract": {
+    "acceptance_denominator": "Native SUPPORT verdicts only (never turn ABSTAIN into SUPPORT for matched coverage; UNAVAILABLE excluded from n_attempts).",
+    "primary_error_metric": "errors_per_acceptance = sum_parents(bad_accepts) / sum_parents(total_accepts) via whole-parent cluster bootstrap 95% CI.",
+    "zero_accept_behavior": "If total_accepts == 0, errors_per_acceptance is reported explicitly as null/undefined (NOT 0.0), and retention is 0/denominator.",
+    "power_framing": "N=24 zero-failure event yields 11.73% one-sided 95% parent-level upper bound (NOT 3%, which requires 99 iid units).",
+    "decision_rule_freeze_gate": "NO scoring on root 1070000 until Co-Scientist depth-profile return is reviewed and all counterexamples / applicability limits are closed."
+  },
+  "cloud_compute_policy": "0.00 CU (defer Colab until a measured bottleneck has a parity-checked accelerator implementation)."
+}

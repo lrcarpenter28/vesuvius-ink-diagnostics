@@ -1,0 +1,3982 @@
+{
+  "schema_version": "round10.v1",
+  "seed": 42,
+  "data_scope": "LOCAL_SYNTHETIC_FIXTURES_ONLY",
+  "round10_v1_example": {
+    "schema_version": "round10.v1",
+    "points": [
+      {
+        "schema_version": "round10.v1",
+        "block_id": "blk_syn_001",
+        "track_id": "trk_opaque_a7",
+        "sample_id": "smp_0001",
+        "voxel_pitch_um": 8.64,
+        "position_zyx_vox": [
+          1420.5,
+          812.25,
+          1104.75
+        ],
+        "tangent_u_zyx": [
+          0.0,
+          0.8,
+          0.6
+        ],
+        "tangent_v_zyx": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "normal_zyx": [
+          0.0,
+          0.6,
+          -0.8
+        ],
+        "sign_convention": "right_handed_zyx_outward_positive",
+        "transform_version": "native_zyx_affine_v1",
+        "mid_surface_correction_vox": 0.35,
+        "signed_depth_offsets_vox": [
+          -2.0,
+          -1.0,
+          0.0,
+          1.0,
+          2.0
+        ],
+        "ct_stack": [
+          210.4,
+          485.2,
+          612.8,
+          492.0,
+          198.1
+        ],
+        "frozen_pred_stack": null,
+        "mask_acquired": true,
+        "mask_valid_sheet": true,
+        "mask_valid_interp": true,
+        "mask_tissue": true,
+        "area_mm2": 7.46496e-05,
+        "source_sample_ids": [
+          "vox_1420_812_1104",
+          "vox_1420_812_1105"
+        ],
+        "interpolation_weights": [
+          0.65,
+          0.35
+        ],
+        "null_reasons": {
+          "frozen_pred_stack": "pre_inference_stage_t10a_prediction_free"
+        }
+      },
+      {
+        "schema_version": "round10.v1",
+        "block_id": "blk_syn_001",
+        "track_id": "trk_opaque_a7",
+        "sample_id": "smp_0002",
+        "voxel_pitch_um": 8.64,
+        "position_zyx_vox": [
+          1420.5,
+          813.25,
+          1104.75
+        ],
+        "tangent_u_zyx": null,
+        "tangent_v_zyx": null,
+        "normal_zyx": null,
+        "sign_convention": "right_handed_zyx_outward_positive",
+        "transform_version": "native_zyx_affine_v1",
+        "mid_surface_correction_vox": null,
+        "signed_depth_offsets_vox": [
+          -2.0,
+          -1.0,
+          0.0,
+          1.0,
+          2.0
+        ],
+        "ct_stack": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "frozen_pred_stack": null,
+        "mask_acquired": false,
+        "mask_valid_sheet": false,
+        "mask_valid_interp": false,
+        "mask_tissue": false,
+        "area_mm2": null,
+        "source_sample_ids": [],
+        "interpolation_weights": [],
+        "null_reasons": {
+          "tangent_u_zyx": "unacquired_cube_boundary",
+          "tangent_v_zyx": "unacquired_cube_boundary",
+          "normal_zyx": "unacquired_cube_boundary",
+          "mid_surface_correction_vox": "unacquired_cube_boundary",
+          "ct_stack": "unacquired_cube_boundary_never_zero_imputed",
+          "frozen_pred_stack": "pre_inference_stage_t10a_prediction_free",
+          "area_mm2": "unsupported_pixel_masked"
+        }
+      }
+    ],
+    "components": [
+      {
+        "schema_version": "round10.v1",
+        "component_id": "cmp_syn_0042",
+        "block_id": "blk_syn_001",
+        "track_id": "trk_opaque_a7",
+        "footprint_bbox_zyx_vox": [
+          1380,
+          1460,
+          790,
+          840,
+          1080,
+          1130
+        ],
+        "area_mm2": 0.148,
+        "neighboring_track_ids": {
+          "plus_normal": "trk_opaque_b3",
+          "minus_normal": null
+        },
+        "evidence_by_side": {
+          "plus_normal": null,
+          "minus_normal": null
+        },
+        "uncertainty_by_side": {
+          "plus_normal": null,
+          "minus_normal": null
+        },
+        "geometry_flags": {
+          "substrate_class": "intact",
+          "observable_cavity": false,
+          "fold_crest": false,
+          "tear": false,
+          "mixed_defect": false,
+          "stencil_censoring_frac": 0.04,
+          "ct_only_verified": true
+        },
+        "morphology_features": {
+          "connected_length_mm": 0.92,
+          "skeleton_width_median_mm": 0.24,
+          "in_exploratory_015_045mm_width_band": true,
+          "branch_points": 1,
+          "persistence_score": 0.78,
+          "truncated_at_boundary": false,
+          "support_flag": "full_support"
+        },
+        "exclusion_reason": null,
+        "event_membership": null,
+        "acquisition_disposition": "acquired_valid",
+        "review_disposition": null,
+        "costs": {
+          "local_wall_s": 0.042,
+          "probe_s": 0.006,
+          "io_s": 0.008,
+          "sync_s": 0.002,
+          "retry_s": 0.0,
+          "actual_cloud_cu": 0.0,
+          "yield_mm_per_actual_cloud_cu": null,
+          "model_cloud_cu_estimate": 0.0115
+        },
+        "null_reasons": {
+          "neighbor_minus_normal": "outer_terminal_side_unindexed",
+          "evidence_by_side": "owned_by_commission_10a_t10b",
+          "uncertainty_by_side": "owned_by_commission_10a_t10b",
+          "event_membership": "owned_by_commission_10a_t10d",
+          "review_disposition": "owned_by_commission_10a_t10d",
+          "yield_mm_per_actual_cloud_cu": "local_run_zero_actual_cloud_cu_undefined"
+        }
+      }
+    ]
+  },
+  "T10_A1": {
+    "pitch_8.640um": [
+      {
+        "fixture": "corrupt_all_zero",
+        "gt_state": "INVALID_MISSING_OR_CORRUPT",
+        "is_usable": false,
+        "is_invalid": true,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "corrupt_all_zero",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 1.0,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 1.0
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "corrupt_all_zero",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_ALL_ZERO_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "corrupt_all_zero",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_ALL_ZERO_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "corrupt_all_zero",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_ALL_ZERO_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        }
+      },
+      {
+        "fixture": "corrupt_nan_slab",
+        "gt_state": "INVALID_MISSING_OR_CORRUPT",
+        "is_usable": false,
+        "is_invalid": true,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "corrupt_nan_slab",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 1.0,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 1.0
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "corrupt_nan_slab",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "NON_FINITE_NAN_OR_INF_IN_ACQUIRED_REGION"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "corrupt_nan_slab",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "NON_FINITE_NAN_OR_INF_IN_ACQUIRED_REGION"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "corrupt_nan_slab",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "NON_FINITE_NAN_OR_INF_IN_ACQUIRED_REGION"
+          ],
+          "legacy_probe_max_score": 0.0
+        }
+      },
+      {
+        "fixture": "blank_constant_chunk",
+        "gt_state": "BLANK_CHUNK",
+        "is_usable": false,
+        "is_invalid": true,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "blank_constant_chunk",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 1.0,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 1.0
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "blank_constant_chunk",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_CONSTANT_BLANK_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "blank_constant_chunk",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_CONSTANT_BLANK_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "blank_constant_chunk",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_CONSTANT_BLANK_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        }
+      },
+      {
+        "fixture": "genuine_empty_air",
+        "gt_state": "GENUINE_EMPTY_SPACE",
+        "is_usable": false,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "genuine_empty_air",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "genuine_empty_air",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 4.607747182429303e-09,
+          "p_recoverable_ci95": [
+            0.0,
+            0.15000000460774718
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "BASE_LOW_FILL_SHADOW_WARNING"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "genuine_empty_air",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.05,
+          "p_recoverable_ci95": [
+            0.0,
+            0.1
+          ],
+          "separability_score": 0.0175,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SHADOW_WEAK_LEGACY_PROBE_LT_001",
+            "GENUINE_AIR_BACKGROUND_SHADOW_ONLY"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "genuine_empty_air",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.1,
+          "p_recoverable_ci95": [
+            0.0028,
+            0.3363
+          ],
+          "separability_score": 0.0446,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_NO_LAMINAR_PEAK_SHADOW_ONLY"
+          ],
+          "legacy_probe_max_score": 0.0
+        }
+      },
+      {
+        "fixture": "partial_padding_boundary",
+        "gt_state": "PARTIAL_PADDING",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "partial_padding_boundary",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.24954820074416972,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.24954820074416972
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "partial_padding_boundary",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.7302919238683128,
+          "p_recoverable_ci95": [
+            0.5802919238683127,
+            0.8802919238683128
+          ],
+          "separability_score": null,
+          "support_fraction": 0.5625,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.24954820074416972
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "partial_padding_boundary",
+          "predicted_state": "PARTIAL_PADDING",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.8997,
+          "p_recoverable_ci95": [
+            0.732,
+            1.0
+          ],
+          "separability_score": 0.8003,
+          "support_fraction": 0.5625,
+          "resampled": false,
+          "reason_codes": [
+            "PARTIAL_SUPPORT_FRAC_0.56",
+            "PARTIAL_PADDING_MASKED_TISSUE_VALID"
+          ],
+          "legacy_probe_max_score": 0.24955
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "partial_padding_boundary",
+          "predicted_state": "PARTIAL_PADDING",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.5,
+          "p_recoverable_ci95": [
+            0.212,
+            0.788
+          ],
+          "separability_score": 0.5068,
+          "support_fraction": 0.5625,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_PARTIAL_SUPPORT_VALID"
+          ],
+          "legacy_probe_max_score": 0.24955
+        }
+      },
+      {
+        "fixture": "internal_macro_void",
+        "gt_state": "INTERNAL_VOID",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "internal_macro_void",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.31253506984975604,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.31253506984975604
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "internal_macro_void",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.6458333333333334,
+          "p_recoverable_ci95": [
+            0.49583333333333335,
+            0.7958333333333334
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.31253506984975604
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "internal_macro_void",
+          "predicted_state": "INTERNAL_VOID",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.8399,
+          "p_recoverable_ci95": [
+            0.7899,
+            0.8899
+          ],
+          "separability_score": 0.8085,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "INTERNAL_VOID_WITH_INTACT_SURROUND"
+          ],
+          "legacy_probe_max_score": 0.31254
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "internal_macro_void",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.4,
+          "p_recoverable_ci95": [
+            0.137,
+            0.7007
+          ],
+          "separability_score": 0.4215,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_ANISOTROPIC_SHEET_PEAK"
+          ],
+          "legacy_probe_max_score": 0.31254
+        }
+      },
+      {
+        "fixture": "sparse_intact_tissue",
+        "gt_state": "SPARSE_INTACT_TISSUE",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "sparse_intact_tissue",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.02549945429864305,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.02549945429864305
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "sparse_intact_tissue",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.06909181273201243,
+          "p_recoverable_ci95": [
+            0.0,
+            0.21909181273201242
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.02549945429864305
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "sparse_intact_tissue",
+          "predicted_state": "SPARSE_INTACT_TISSUE",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.8125,
+          "p_recoverable_ci95": [
+            0.6995,
+            0.9255
+          ],
+          "separability_score": 0.0454,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPARSE_LAMINAR_TISSUE_RETAINED"
+          ],
+          "legacy_probe_max_score": 0.0255
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "sparse_intact_tissue",
+          "predicted_state": "SPARSE_INTACT_TISSUE",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.3,
+          "p_recoverable_ci95": [
+            0.0749,
+            0.6001
+          ],
+          "separability_score": 0.3036,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_SPARSE_LAMINA_DETECTED"
+          ],
+          "legacy_probe_max_score": 0.0255
+        }
+      },
+      {
+        "fixture": "low_contrast_compressed_sheets",
+        "gt_state": "LOW_CONTRAST_COMPRESSED",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "low_contrast_compressed_sheets",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.15025507870311333,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.15025507870311333
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "low_contrast_compressed_sheets",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.14299038781060114,
+          "p_recoverable_ci95": [
+            0.0,
+            0.29299038781060116
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.15025507870311333
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "low_contrast_compressed_sheets",
+          "predicted_state": "LOW_CONTRAST_COMPRESSED",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.6853,
+          "p_recoverable_ci95": [
+            0.6353,
+            0.7353
+          ],
+          "separability_score": 0.1366,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LOW_SHEET_SEPARABILITY_COMPRESSED_SHADOW_WARN"
+          ],
+          "legacy_probe_max_score": 0.15026
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "low_contrast_compressed_sheets",
+          "predicted_state": "LOW_CONTRAST_COMPRESSED",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.6,
+          "p_recoverable_ci95": [
+            0.2993,
+            0.863
+          ],
+          "separability_score": 0.1845,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "ELEVATED_TROUGH_COMPRESSED_SHEETS"
+          ],
+          "legacy_probe_max_score": 0.15026
+        }
+      },
+      {
+        "fixture": "highly_tilted_sheets_68deg",
+        "gt_state": "HIGHLY_TILTED_SHEET",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "highly_tilted_sheets_68deg",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.3011433492787182,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.3011433492787182
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "highly_tilted_sheets_68deg",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.7222674334490741,
+          "p_recoverable_ci95": [
+            0.572267433449074,
+            0.8722674334490741
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.3011433492787182
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "highly_tilted_sheets_68deg",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.8676,
+          "p_recoverable_ci95": [
+            0.8176,
+            0.9176
+          ],
+          "separability_score": 0.8042,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "HIGH_PLANARITY_SEPARABLE_LAMINA"
+          ],
+          "legacy_probe_max_score": 0.30114
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "highly_tilted_sheets_68deg",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.6,
+          "p_recoverable_ci95": [
+            0.2993,
+            0.863
+          ],
+          "separability_score": 0.5967,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_ANISOTROPIC_SHEET_PEAK"
+          ],
+          "legacy_probe_max_score": 0.30114
+        }
+      },
+      {
+        "fixture": "informative_band_all_probes_lt_001",
+        "gt_state": "INFORMATIVE_WEAK_LEGACY_PROBES",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "informative_band_all_probes_lt_001",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "informative_band_all_probes_lt_001",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.0002402273585460315,
+          "p_recoverable_ci95": [
+            0.0,
+            0.15024022735854603
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "BASE_LOW_FILL_SHADOW_WARNING"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "informative_band_all_probes_lt_001",
+          "predicted_state": "INFORMATIVE_WEAK_LEGACY_PROBES",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.8998,
+          "p_recoverable_ci95": [
+            0.8498,
+            0.9498
+          ],
+          "separability_score": 0.8168,
+          "support_fraction": 1.0,
+          "resampled": true,
+          "reason_codes": [
+            "TRIGGERED_TARGETED_RESAMPLING_WEAK_PROBE",
+            "SHADOW_WEAK_LEGACY_PROBE_LT_001",
+            "RESAMPLED_BAND_RECOVERED_TISSUE"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "informative_band_all_probes_lt_001",
+          "predicted_state": "INFORMATIVE_WEAK_LEGACY_PROBES",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.6,
+          "p_recoverable_ci95": [
+            0.2993,
+            0.863
+          ],
+          "separability_score": 0.5934,
+          "support_fraction": 1.0,
+          "resampled": true,
+          "reason_codes": [
+            "SPECTRAL_TARGETED_RESAMPLING",
+            "SPECTRAL_RESAMPLED_BAND_RECOVERED"
+          ],
+          "legacy_probe_max_score": 0.0
+        }
+      },
+      {
+        "fixture": "clean_recoverable_laminar",
+        "gt_state": "RECOVERABLE_LAMINAR_SHEET",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "clean_recoverable_laminar",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.37353321717845067,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.37353321717845067
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "clean_recoverable_laminar",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.76953125,
+          "p_recoverable_ci95": [
+            0.61953125,
+            0.91953125
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.37353321717845067
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "clean_recoverable_laminar",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.8749,
+          "p_recoverable_ci95": [
+            0.8249,
+            0.9249
+          ],
+          "separability_score": 0.8003,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "HIGH_PLANARITY_SEPARABLE_LAMINA"
+          ],
+          "legacy_probe_max_score": 0.37353
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "clean_recoverable_laminar",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.6,
+          "p_recoverable_ci95": [
+            0.2993,
+            0.863
+          ],
+          "separability_score": 0.6287,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_ANISOTROPIC_SHEET_PEAK"
+          ],
+          "legacy_probe_max_score": 0.37353
+        }
+      }
+    ],
+    "pitch_9.362um": [
+      {
+        "fixture": "corrupt_all_zero",
+        "gt_state": "INVALID_MISSING_OR_CORRUPT",
+        "is_usable": false,
+        "is_invalid": true,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "corrupt_all_zero",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 1.0,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 1.0
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "corrupt_all_zero",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_ALL_ZERO_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "corrupt_all_zero",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_ALL_ZERO_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "corrupt_all_zero",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_ALL_ZERO_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        }
+      },
+      {
+        "fixture": "corrupt_nan_slab",
+        "gt_state": "INVALID_MISSING_OR_CORRUPT",
+        "is_usable": false,
+        "is_invalid": true,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "corrupt_nan_slab",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 1.0,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 1.0
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "corrupt_nan_slab",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "NON_FINITE_NAN_OR_INF_IN_ACQUIRED_REGION"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "corrupt_nan_slab",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "NON_FINITE_NAN_OR_INF_IN_ACQUIRED_REGION"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "corrupt_nan_slab",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "NON_FINITE_NAN_OR_INF_IN_ACQUIRED_REGION"
+          ],
+          "legacy_probe_max_score": 0.0
+        }
+      },
+      {
+        "fixture": "blank_constant_chunk",
+        "gt_state": "BLANK_CHUNK",
+        "is_usable": false,
+        "is_invalid": true,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "blank_constant_chunk",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 1.0,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 1.0
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "blank_constant_chunk",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_CONSTANT_BLANK_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "blank_constant_chunk",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_CONSTANT_BLANK_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "blank_constant_chunk",
+          "predicted_state": "INVALID_MISSING_OR_CORRUPT",
+          "action": "REJECT_CONFIRMED_INVALID",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": [
+            0.0,
+            0.0
+          ],
+          "separability_score": 0.0,
+          "support_fraction": 0.0,
+          "resampled": false,
+          "reason_codes": [
+            "CONFIRMED_CONSTANT_BLANK_CHUNK"
+          ],
+          "legacy_probe_max_score": 0.0
+        }
+      },
+      {
+        "fixture": "genuine_empty_air",
+        "gt_state": "GENUINE_EMPTY_SPACE",
+        "is_usable": false,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "genuine_empty_air",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "genuine_empty_air",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 4.607747182429303e-09,
+          "p_recoverable_ci95": [
+            0.0,
+            0.15000000460774718
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "BASE_LOW_FILL_SHADOW_WARNING"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "genuine_empty_air",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.05,
+          "p_recoverable_ci95": [
+            0.0,
+            0.1
+          ],
+          "separability_score": 0.0175,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SHADOW_WEAK_LEGACY_PROBE_LT_001",
+            "GENUINE_AIR_BACKGROUND_SHADOW_ONLY"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "genuine_empty_air",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.1,
+          "p_recoverable_ci95": [
+            0.0028,
+            0.3363
+          ],
+          "separability_score": 0.0475,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_NO_LAMINAR_PEAK_SHADOW_ONLY"
+          ],
+          "legacy_probe_max_score": 0.0
+        }
+      },
+      {
+        "fixture": "partial_padding_boundary",
+        "gt_state": "PARTIAL_PADDING",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "partial_padding_boundary",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.2662571953899331,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.2662571953899331
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "partial_padding_boundary",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.7501929012345679,
+          "p_recoverable_ci95": [
+            0.6001929012345679,
+            0.900192901234568
+          ],
+          "separability_score": null,
+          "support_fraction": 0.5625,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.2662571953899331
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "partial_padding_boundary",
+          "predicted_state": "PARTIAL_PADDING",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.8998,
+          "p_recoverable_ci95": [
+            0.7364,
+            1.0
+          ],
+          "separability_score": 0.8026,
+          "support_fraction": 0.5625,
+          "resampled": false,
+          "reason_codes": [
+            "PARTIAL_SUPPORT_FRAC_0.56",
+            "PARTIAL_PADDING_MASKED_TISSUE_VALID"
+          ],
+          "legacy_probe_max_score": 0.26626
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "partial_padding_boundary",
+          "predicted_state": "PARTIAL_PADDING",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.5,
+          "p_recoverable_ci95": [
+            0.212,
+            0.788
+          ],
+          "separability_score": 0.5519,
+          "support_fraction": 0.5625,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_PARTIAL_SUPPORT_VALID"
+          ],
+          "legacy_probe_max_score": 0.26626
+        }
+      },
+      {
+        "fixture": "internal_macro_void",
+        "gt_state": "INTERNAL_VOID",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "internal_macro_void",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.33308383527177354,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.33308383527177354
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "internal_macro_void",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.6702202690972222,
+          "p_recoverable_ci95": [
+            0.5202202690972222,
+            0.8202202690972222
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.33308383527177354
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "internal_macro_void",
+          "predicted_state": "INTERNAL_VOID",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.8415,
+          "p_recoverable_ci95": [
+            0.7915,
+            0.8915
+          ],
+          "separability_score": 0.8076,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "INTERNAL_VOID_WITH_INTACT_SURROUND"
+          ],
+          "legacy_probe_max_score": 0.33308
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "internal_macro_void",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.6,
+          "p_recoverable_ci95": [
+            0.2993,
+            0.863
+          ],
+          "separability_score": 0.5656,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_ANISOTROPIC_SHEET_PEAK"
+          ],
+          "legacy_probe_max_score": 0.33308
+        }
+      },
+      {
+        "fixture": "sparse_intact_tissue",
+        "gt_state": "SPARSE_INTACT_TISSUE",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "sparse_intact_tissue",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.023097431125050343,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.023097431125050343
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "sparse_intact_tissue",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.06348894050291168,
+          "p_recoverable_ci95": [
+            0.0,
+            0.21348894050291167
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.023097431125050343
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "sparse_intact_tissue",
+          "predicted_state": "SPARSE_INTACT_TISSUE",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.8195,
+          "p_recoverable_ci95": [
+            0.711,
+            0.9281
+          ],
+          "separability_score": 0.0444,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPARSE_LAMINAR_TISSUE_RETAINED"
+          ],
+          "legacy_probe_max_score": 0.0231
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "sparse_intact_tissue",
+          "predicted_state": "SPARSE_INTACT_TISSUE",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.4,
+          "p_recoverable_ci95": [
+            0.137,
+            0.7007
+          ],
+          "separability_score": 0.3857,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_SPARSE_LAMINA_DETECTED"
+          ],
+          "legacy_probe_max_score": 0.0231
+        }
+      },
+      {
+        "fixture": "low_contrast_compressed_sheets",
+        "gt_state": "LOW_CONTRAST_COMPRESSED",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "low_contrast_compressed_sheets",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.15085194295574048,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.15085194295574048
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "low_contrast_compressed_sheets",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.1457917743259006,
+          "p_recoverable_ci95": [
+            0.0,
+            0.2957917743259006
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.15085194295574048
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "low_contrast_compressed_sheets",
+          "predicted_state": "LOW_CONTRAST_COMPRESSED",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.6821,
+          "p_recoverable_ci95": [
+            0.6321,
+            0.7321
+          ],
+          "separability_score": 0.1253,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LOW_SHEET_SEPARABILITY_COMPRESSED_SHADOW_WARN"
+          ],
+          "legacy_probe_max_score": 0.15085
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "low_contrast_compressed_sheets",
+          "predicted_state": "LOW_CONTRAST_COMPRESSED",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.6,
+          "p_recoverable_ci95": [
+            0.2993,
+            0.863
+          ],
+          "separability_score": 0.1971,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "ELEVATED_TROUGH_COMPRESSED_SHEETS"
+          ],
+          "legacy_probe_max_score": 0.15085
+        }
+      },
+      {
+        "fixture": "highly_tilted_sheets_68deg",
+        "gt_state": "HIGHLY_TILTED_SHEET",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "highly_tilted_sheets_68deg",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.3007102470327583,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.3007102470327583
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "highly_tilted_sheets_68deg",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.7219871238425926,
+          "p_recoverable_ci95": [
+            0.5719871238425925,
+            0.8719871238425926
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.3007102470327583
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "highly_tilted_sheets_68deg",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.8739,
+          "p_recoverable_ci95": [
+            0.8239,
+            0.9239
+          ],
+          "separability_score": 0.7956,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "HIGH_PLANARITY_SEPARABLE_LAMINA"
+          ],
+          "legacy_probe_max_score": 0.30071
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "highly_tilted_sheets_68deg",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.6,
+          "p_recoverable_ci95": [
+            0.2993,
+            0.863
+          ],
+          "separability_score": 0.6713,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_ANISOTROPIC_SHEET_PEAK"
+          ],
+          "legacy_probe_max_score": 0.30071
+        }
+      },
+      {
+        "fixture": "informative_band_all_probes_lt_001",
+        "gt_state": "INFORMATIVE_WEAK_LEGACY_PROBES",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "informative_band_all_probes_lt_001",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.0,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "informative_band_all_probes_lt_001",
+          "predicted_state": "GENUINE_EMPTY_SPACE",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.0002402273585460315,
+          "p_recoverable_ci95": [
+            0.0,
+            0.15024022735854603
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "BASE_LOW_FILL_SHADOW_WARNING"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "informative_band_all_probes_lt_001",
+          "predicted_state": "INFORMATIVE_WEAK_LEGACY_PROBES",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.8998,
+          "p_recoverable_ci95": [
+            0.8498,
+            0.9498
+          ],
+          "separability_score": 0.8105,
+          "support_fraction": 1.0,
+          "resampled": true,
+          "reason_codes": [
+            "TRIGGERED_TARGETED_RESAMPLING_WEAK_PROBE",
+            "SHADOW_WEAK_LEGACY_PROBE_LT_001",
+            "RESAMPLED_BAND_RECOVERED_TISSUE"
+          ],
+          "legacy_probe_max_score": 0.0
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "informative_band_all_probes_lt_001",
+          "predicted_state": "INFORMATIVE_WEAK_LEGACY_PROBES",
+          "action": "SHADOW_WARNING_RETAIN",
+          "p_recoverable": 0.6,
+          "p_recoverable_ci95": [
+            0.2993,
+            0.863
+          ],
+          "separability_score": 0.6683,
+          "support_fraction": 1.0,
+          "resampled": true,
+          "reason_codes": [
+            "SPECTRAL_TARGETED_RESAMPLING",
+            "SPECTRAL_RESAMPLED_BAND_RECOVERED"
+          ],
+          "legacy_probe_max_score": 0.0
+        }
+      },
+      {
+        "fixture": "clean_recoverable_laminar",
+        "gt_state": "RECOVERABLE_LAMINAR_SHEET",
+        "is_usable": true,
+        "is_invalid": false,
+        "legacy_raw": {
+          "operator": "A1_LegacyRaw",
+          "fixture_name": "clean_recoverable_laminar",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.3531317073893216,
+          "p_recoverable_ci95": null,
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "LEGACY_UNMASKED_FILL_SPREAD"
+          ],
+          "legacy_probe_max_score": 0.3531317073893216
+        },
+        "base_sanitized": {
+          "operator": "A1_BaseSanitized",
+          "fixture_name": "clean_recoverable_laminar",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.7473234953703703,
+          "p_recoverable_ci95": [
+            0.5973234953703703,
+            0.8973234953703704
+          ],
+          "separability_score": null,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [],
+          "legacy_probe_max_score": 0.3531317073893216
+        },
+        "m1_structure_tensor": {
+          "operator": "A1_M1_StructureTensor",
+          "fixture_name": "clean_recoverable_laminar",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.8904,
+          "p_recoverable_ci95": [
+            0.8404,
+            0.9404
+          ],
+          "separability_score": 0.8151,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "HIGH_PLANARITY_SEPARABLE_LAMINA"
+          ],
+          "legacy_probe_max_score": 0.35313
+        },
+        "m2_spectral_bayes": {
+          "operator": "A1_M2_SpectralBayes",
+          "fixture_name": "clean_recoverable_laminar",
+          "predicted_state": "RECOVERABLE_LAMINAR_SHEET",
+          "action": "ACQUIRE_NORMAL",
+          "p_recoverable": 0.7,
+          "p_recoverable_ci95": [
+            0.3999,
+            0.9251
+          ],
+          "separability_score": 0.7133,
+          "support_fraction": 1.0,
+          "resampled": false,
+          "reason_codes": [
+            "SPECTRAL_ANISOTROPIC_SHEET_PEAK"
+          ],
+          "legacy_probe_max_score": 0.35313
+        }
+      }
+    ]
+  },
+  "T10_A2": [
+    {
+      "scenario": "none",
+      "budget_xy": 36,
+      "legacy_cap14": {
+        "planner": "A2_Base_LegacyCap14",
+        "defect_scenario": "none",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 14,
+        "realized_3d_cubes": 42,
+        "unused_xy_budget": 22,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 26.8926,
+        "covered_frac": 0.7975,
+        "guide_covered_frac": 0.86,
+        "dropout_runs": 9,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 81,
+        "min_margin_vox": -143.93,
+        "longest_usable_run_mm": 7.5187,
+        "usable_mm_per_xy_cell": 0.5371,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "dropped_cells_vs_uncapped": 40
+      },
+      "uncapped_ref": {
+        "planner": "A2_Ref_UncappedFullGrid",
+        "defect_scenario": "none",
+        "budget_xy_cells": null,
+        "realized_xy_cells": 54,
+        "realized_3d_cubes": 162,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 34.6467,
+        "usable_mm_per_xy_cell": 0.6416,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": null,
+        "dropped_cells_vs_uncapped": 0
+      },
+      "m1_two_row": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "none",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9975,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 34.6467,
+        "usable_mm_per_xy_cell": 0.9624,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": null,
+        "initial_dedup_cells": 38
+      },
+      "m1_two_row_no_respend": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "none",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9975,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 34.6467,
+        "usable_mm_per_xy_cell": 0.9624,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": null,
+        "initial_dedup_cells": 38
+      },
+      "m2_minimax_adaptive": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "none",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9925,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 34.6467,
+        "usable_mm_per_xy_cell": 0.9624,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": null
+      },
+      "m2_minimax_fixed_ap": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "none",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 25.6,
+        "longest_usable_run_mm": 34.6467,
+        "usable_mm_per_xy_cell": 0.9624,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": null
+      }
+    },
+    {
+      "scenario": "corrugated",
+      "budget_xy": 30,
+      "legacy_cap14": {
+        "planner": "A2_Base_LegacyCap14",
+        "defect_scenario": "corrugated",
+        "budget_xy_cells": 30,
+        "realized_xy_cells": 14,
+        "realized_3d_cubes": 42,
+        "unused_xy_budget": 16,
+        "total_arc_mm": 34.89,
+        "covered_arc_mm": 25.518,
+        "covered_frac": 0.7425,
+        "guide_covered_frac": 0.86,
+        "dropout_runs": 7,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 103,
+        "min_margin_vox": -157.49,
+        "longest_usable_run_mm": 7.674,
+        "usable_mm_per_xy_cell": 0.5481,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "dropped_cells_vs_uncapped": 40
+      },
+      "uncapped_ref": {
+        "planner": "A2_Ref_UncappedFullGrid",
+        "defect_scenario": "corrugated",
+        "budget_xy_cells": null,
+        "realized_xy_cells": 54,
+        "realized_3d_cubes": 162,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.89,
+        "covered_arc_mm": 34.89,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.08,
+        "longest_usable_run_mm": 34.89,
+        "usable_mm_per_xy_cell": 0.6461,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": null,
+        "dropped_cells_vs_uncapped": 0
+      },
+      "m1_two_row": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "corrugated",
+        "budget_xy_cells": 30,
+        "realized_xy_cells": 30,
+        "realized_3d_cubes": 90,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.89,
+        "covered_arc_mm": 31.8297,
+        "covered_frac": 0.925,
+        "guide_covered_frac": 0.97,
+        "dropout_runs": 3,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 30,
+        "min_margin_vox": -58.04,
+        "longest_usable_run_mm": 21.7823,
+        "usable_mm_per_xy_cell": 0.7261,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "initial_dedup_cells": 38
+      },
+      "m1_two_row_no_respend": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "corrugated",
+        "budget_xy_cells": 30,
+        "realized_xy_cells": 30,
+        "realized_3d_cubes": 90,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.89,
+        "covered_arc_mm": 31.8297,
+        "covered_frac": 0.925,
+        "guide_covered_frac": 0.97,
+        "dropout_runs": 3,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 30,
+        "min_margin_vox": -58.04,
+        "longest_usable_run_mm": 21.7823,
+        "usable_mm_per_xy_cell": 0.7261,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "initial_dedup_cells": 38
+      },
+      "m2_minimax_adaptive": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "corrugated",
+        "budget_xy_cells": 30,
+        "realized_xy_cells": 30,
+        "realized_3d_cubes": 90,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.89,
+        "covered_arc_mm": 34.89,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9375,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.08,
+        "longest_usable_run_mm": 34.89,
+        "usable_mm_per_xy_cell": 1.163,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": null
+      },
+      "m2_minimax_fixed_ap": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "corrugated",
+        "budget_xy_cells": 30,
+        "realized_xy_cells": 30,
+        "realized_3d_cubes": 90,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.89,
+        "covered_arc_mm": 34.6047,
+        "covered_frac": 0.995,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 1,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 2,
+        "min_margin_vox": 0.38,
+        "longest_usable_run_mm": 23.511,
+        "usable_mm_per_xy_cell": 0.7837,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null
+      }
+    },
+    {
+      "scenario": "radial_exit",
+      "budget_xy": 36,
+      "legacy_cap14": {
+        "planner": "A2_Base_LegacyCap14",
+        "defect_scenario": "radial_exit",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 14,
+        "realized_3d_cubes": 42,
+        "unused_xy_budget": 22,
+        "total_arc_mm": 35.482,
+        "covered_arc_mm": 23.2409,
+        "covered_frac": 0.6875,
+        "guide_covered_frac": 0.86,
+        "dropout_runs": 10,
+        "radial_exit_pts": 70,
+        "coverage_hole_pts": 78,
+        "min_margin_vox": -143.93,
+        "longest_usable_run_mm": 3.7301,
+        "usable_mm_per_xy_cell": 0.2664,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "dropped_cells_vs_uncapped": 40
+      },
+      "uncapped_ref": {
+        "planner": "A2_Ref_UncappedFullGrid",
+        "defect_scenario": "radial_exit",
+        "budget_xy_cells": null,
+        "realized_xy_cells": 54,
+        "realized_3d_cubes": 162,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 35.482,
+        "covered_arc_mm": 35.482,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 0,
+        "radial_exit_pts": 70,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.02,
+        "longest_usable_run_mm": 16.3832,
+        "usable_mm_per_xy_cell": 0.3034,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "dropped_cells_vs_uncapped": 0
+      },
+      "m1_two_row": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "radial_exit",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 35.482,
+        "covered_arc_mm": 32.2082,
+        "covered_frac": 0.9175,
+        "guide_covered_frac": 0.9975,
+        "dropout_runs": 1,
+        "radial_exit_pts": 70,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": -24.98,
+        "longest_usable_run_mm": 16.3832,
+        "usable_mm_per_xy_cell": 0.4551,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "initial_dedup_cells": 38
+      },
+      "m1_two_row_no_respend": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "radial_exit",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 35.482,
+        "covered_arc_mm": 32.2082,
+        "covered_frac": 0.9175,
+        "guide_covered_frac": 0.9975,
+        "dropout_runs": 1,
+        "radial_exit_pts": 70,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": -24.98,
+        "longest_usable_run_mm": 16.3832,
+        "usable_mm_per_xy_cell": 0.4551,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "initial_dedup_cells": 38
+      },
+      "m2_minimax_adaptive": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "radial_exit",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 35.482,
+        "covered_arc_mm": 35.482,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.955,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.02,
+        "longest_usable_run_mm": 35.482,
+        "usable_mm_per_xy_cell": 0.9856,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": null
+      },
+      "m2_minimax_fixed_ap": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "radial_exit",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 35.482,
+        "covered_arc_mm": 31.8202,
+        "covered_frac": 0.91,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 2,
+        "radial_exit_pts": 70,
+        "coverage_hole_pts": 3,
+        "min_margin_vox": -24.98,
+        "longest_usable_run_mm": 16.3832,
+        "usable_mm_per_xy_cell": 0.4551,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null
+      }
+    },
+    {
+      "scenario": "cavity",
+      "budget_xy": 36,
+      "legacy_cap14": {
+        "planner": "A2_Base_LegacyCap14",
+        "defect_scenario": "cavity",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 14,
+        "realized_3d_cubes": 42,
+        "unused_xy_budget": 22,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 26.8926,
+        "covered_frac": 0.7975,
+        "guide_covered_frac": 0.86,
+        "dropout_runs": 9,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 81,
+        "min_margin_vox": -143.93,
+        "longest_usable_run_mm": 3.7301,
+        "usable_mm_per_xy_cell": 0.2664,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "dropped_cells_vs_uncapped": 40
+      },
+      "uncapped_ref": {
+        "planner": "A2_Ref_UncappedFullGrid",
+        "defect_scenario": "cavity",
+        "budget_xy_cells": null,
+        "realized_xy_cells": 54,
+        "realized_3d_cubes": 162,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 16.2777,
+        "usable_mm_per_xy_cell": 0.3014,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "cavity_under_perfect_coverage",
+        "dropped_cells_vs_uncapped": 0
+      },
+      "m1_two_row": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "cavity",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9975,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 16.2777,
+        "usable_mm_per_xy_cell": 0.4522,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "cavity_under_perfect_coverage",
+        "initial_dedup_cells": 38
+      },
+      "m1_two_row_no_respend": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "cavity",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9975,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 16.2777,
+        "usable_mm_per_xy_cell": 0.4522,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "cavity_under_perfect_coverage",
+        "initial_dedup_cells": 38
+      },
+      "m2_minimax_adaptive": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "cavity",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9925,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 16.2777,
+        "usable_mm_per_xy_cell": 0.4522,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "cavity_under_perfect_coverage"
+      },
+      "m2_minimax_fixed_ap": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "cavity",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 25.6,
+        "longest_usable_run_mm": 16.2777,
+        "usable_mm_per_xy_cell": 0.4522,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "cavity_under_perfect_coverage"
+      }
+    },
+    {
+      "scenario": "fold",
+      "budget_xy": 36,
+      "legacy_cap14": {
+        "planner": "A2_Base_LegacyCap14",
+        "defect_scenario": "fold",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 14,
+        "realized_3d_cubes": 42,
+        "unused_xy_budget": 22,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 26.8926,
+        "covered_frac": 0.7975,
+        "guide_covered_frac": 0.86,
+        "dropout_runs": 9,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 81,
+        "min_margin_vox": -143.93,
+        "longest_usable_run_mm": 3.7662,
+        "usable_mm_per_xy_cell": 0.269,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "dropped_cells_vs_uncapped": 40
+      },
+      "uncapped_ref": {
+        "planner": "A2_Ref_UncappedFullGrid",
+        "defect_scenario": "fold",
+        "budget_xy_cells": null,
+        "realized_xy_cells": 54,
+        "realized_3d_cubes": 162,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 16.8861,
+        "usable_mm_per_xy_cell": 0.3127,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "fold_under_perfect_coverage",
+        "dropped_cells_vs_uncapped": 0
+      },
+      "m1_two_row": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "fold",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9975,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 16.8861,
+        "usable_mm_per_xy_cell": 0.4691,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "fold_under_perfect_coverage",
+        "initial_dedup_cells": 38
+      },
+      "m1_two_row_no_respend": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "fold",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9975,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 16.8861,
+        "usable_mm_per_xy_cell": 0.4691,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "fold_under_perfect_coverage",
+        "initial_dedup_cells": 38
+      },
+      "m2_minimax_adaptive": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "fold",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9925,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.04,
+        "longest_usable_run_mm": 16.8861,
+        "usable_mm_per_xy_cell": 0.4691,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "fold_under_perfect_coverage"
+      },
+      "m2_minimax_fixed_ap": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "fold",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 34.6467,
+        "covered_arc_mm": 34.6467,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 25.6,
+        "longest_usable_run_mm": 16.8861,
+        "usable_mm_per_xy_cell": 0.4691,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "fold_under_perfect_coverage"
+      }
+    },
+    {
+      "scenario": "track_switch",
+      "budget_xy": 36,
+      "legacy_cap14": {
+        "planner": "A2_Base_LegacyCap14",
+        "defect_scenario": "track_switch",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 14,
+        "realized_3d_cubes": 42,
+        "unused_xy_budget": 22,
+        "total_arc_mm": 35.2548,
+        "covered_arc_mm": 25.0016,
+        "covered_frac": 0.7325,
+        "guide_covered_frac": 0.86,
+        "dropout_runs": 9,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 107,
+        "min_margin_vox": -133.45,
+        "longest_usable_run_mm": 4.7499,
+        "usable_mm_per_xy_cell": 0.3393,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null,
+        "dropped_cells_vs_uncapped": 40
+      },
+      "uncapped_ref": {
+        "planner": "A2_Ref_UncappedFullGrid",
+        "defect_scenario": "track_switch",
+        "budget_xy_cells": null,
+        "realized_xy_cells": 54,
+        "realized_3d_cubes": 162,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 35.2548,
+        "covered_arc_mm": 35.2548,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.07,
+        "longest_usable_run_mm": 18.234,
+        "usable_mm_per_xy_cell": 0.3377,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "track_switch_under_perfect_coverage",
+        "dropped_cells_vs_uncapped": 0
+      },
+      "m1_two_row": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "track_switch",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 35.2548,
+        "covered_arc_mm": 35.2548,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9975,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 8.94,
+        "longest_usable_run_mm": 18.234,
+        "usable_mm_per_xy_cell": 0.5065,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "track_switch_under_perfect_coverage",
+        "initial_dedup_cells": 38
+      },
+      "m1_two_row_no_respend": {
+        "planner": "A2_M1_ContiguousTwoRow",
+        "defect_scenario": "track_switch",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 35.2548,
+        "covered_arc_mm": 35.2548,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.9975,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 8.94,
+        "longest_usable_run_mm": 18.234,
+        "usable_mm_per_xy_cell": 0.5065,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "track_switch_under_perfect_coverage",
+        "initial_dedup_cells": 38
+      },
+      "m2_minimax_adaptive": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "track_switch",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 35.2548,
+        "covered_arc_mm": 35.2548,
+        "covered_frac": 1.0,
+        "guide_covered_frac": 0.995,
+        "dropout_runs": 0,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 0,
+        "min_margin_vox": 32.07,
+        "longest_usable_run_mm": 18.234,
+        "usable_mm_per_xy_cell": 0.5065,
+        "perfect_cube_coverage": true,
+        "perfect_coverage_defect": "track_switch_under_perfect_coverage"
+      },
+      "m2_minimax_fixed_ap": {
+        "planner": "A2_M2_MinimaxGapAdaptive",
+        "defect_scenario": "track_switch",
+        "budget_xy_cells": 36,
+        "realized_xy_cells": 36,
+        "realized_3d_cubes": 108,
+        "unused_xy_budget": 0,
+        "total_arc_mm": 35.2548,
+        "covered_arc_mm": 34.978,
+        "covered_frac": 0.995,
+        "guide_covered_frac": 1.0,
+        "dropout_runs": 1,
+        "radial_exit_pts": 0,
+        "coverage_hole_pts": 2,
+        "min_margin_vox": -0.12,
+        "longest_usable_run_mm": 16.437,
+        "usable_mm_per_xy_cell": 0.4566,
+        "perfect_cube_coverage": false,
+        "perfect_coverage_defect": null
+      }
+    }
+  ],
+  "T10_A3": {
+    "pitch_8.640um": {
+      "analytical_cylinder": {
+        "base_pointwise": {
+          "operator": "A3_Base_PointwiseNaive",
+          "surface": "analytical_cylinder",
+          "longest_stable_run_mm": 18.1131,
+          "total_valid_area_mm2": 54.3394,
+          "n_intervals": 159,
+          "fold_back_intervals": 0,
+          "jump_events": 0,
+          "fragmentation_runs": 1,
+          "uncovered_tissue_mm": 0.0
+        },
+        "m1_arc_jacobian": {
+          "operator": "A3_M1_ArcJacobianWindow",
+          "surface": "analytical_cylinder",
+          "voxel_pitch_um": 8.64,
+          "n_sample_intervals": 159,
+          "total_arc_mm": 17.9999,
+          "total_surface_area_mm2": 53.9998,
+          "valid_tissue_area_mm2": 53.9998,
+          "valid_stack_pm8_frac": 1.0,
+          "valid_tissue_center_frac": 1.0,
+          "longest_stable_run_mm": 17.9999,
+          "fragmentation_runs": 1,
+          "fold_back_intervals": 0,
+          "jump_events": 0,
+          "uncovered_tissue_mm": 0.0,
+          "window_sensitivity": {
+            "1.5mm": {
+              "window_mm": 1.5,
+              "windows_evaluated": 146,
+              "windows_accepted": 146,
+              "longest_stable_run_mm": 17.9999,
+              "fragmentation_runs": 1
+            },
+            "3.0mm": {
+              "window_mm": 3.0,
+              "windows_evaluated": 133,
+              "windows_accepted": 133,
+              "longest_stable_run_mm": 17.9999,
+              "fragmentation_runs": 1
+            },
+            "6.0mm": {
+              "window_mm": 6.0,
+              "windows_evaluated": 106,
+              "windows_accepted": 106,
+              "longest_stable_run_mm": 17.9999,
+              "fragmentation_runs": 1
+            },
+            "10.0mm": {
+              "window_mm": 10.0,
+              "windows_evaluated": 71,
+              "windows_accepted": 71,
+              "longest_stable_run_mm": 17.9999,
+              "fragmentation_runs": 1
+            }
+          },
+          "analytical_arc_rel_err": 4e-06,
+          "analytical_area_rel_err": 4e-06
+        },
+        "m2_geodesic_topology": {
+          "operator": "A3_M2_GeodesicTopology",
+          "surface": "analytical_cylinder",
+          "longest_stable_run_mm": 17.9999,
+          "largest_component_area_mm2": 53.9998,
+          "n_connected_components": 1,
+          "fold_back_cuts": 0,
+          "jump_cuts": 0
+        }
+      },
+      "recovered_track_multi_defect": {
+        "base_pointwise": {
+          "operator": "A3_Base_PointwiseNaive",
+          "surface": "recovered_track_multi_defect",
+          "longest_stable_run_mm": 11.8386,
+          "total_valid_area_mm2": 49.5475,
+          "n_intervals": 159,
+          "fold_back_intervals": 0,
+          "jump_events": 0,
+          "fragmentation_runs": 1,
+          "uncovered_tissue_mm": 0.0
+        },
+        "m1_arc_jacobian": {
+          "operator": "A3_M1_ArcJacobianWindow",
+          "surface": "recovered_track_multi_defect",
+          "voxel_pitch_um": 8.64,
+          "n_sample_intervals": 159,
+          "total_arc_mm": 18.3102,
+          "total_surface_area_mm2": 54.9377,
+          "valid_tissue_area_mm2": 49.0831,
+          "valid_stack_pm8_frac": 0.9437,
+          "valid_tissue_center_frac": 0.9062,
+          "longest_stable_run_mm": 4.2975,
+          "fragmentation_runs": 3,
+          "fold_back_intervals": 2,
+          "jump_events": 1,
+          "uncovered_tissue_mm": 1.16,
+          "window_sensitivity": {
+            "1.5mm": {
+              "window_mm": 1.5,
+              "windows_evaluated": 147,
+              "windows_accepted": 73,
+              "longest_stable_run_mm": 4.2975,
+              "fragmentation_runs": 4
+            },
+            "3.0mm": {
+              "window_mm": 3.0,
+              "windows_evaluated": 134,
+              "windows_accepted": 22,
+              "longest_stable_run_mm": 4.2975,
+              "fragmentation_runs": 3
+            },
+            "6.0mm": {
+              "window_mm": 6.0,
+              "windows_evaluated": 109,
+              "windows_accepted": 0,
+              "longest_stable_run_mm": 0.0,
+              "fragmentation_runs": 0
+            },
+            "10.0mm": {
+              "window_mm": 10.0,
+              "windows_evaluated": 74,
+              "windows_accepted": 0,
+              "longest_stable_run_mm": 0.0,
+              "fragmentation_runs": 0
+            }
+          },
+          "analytical_arc_rel_err": null,
+          "analytical_area_rel_err": null
+        },
+        "m2_geodesic_topology": {
+          "operator": "A3_M2_GeodesicTopology",
+          "surface": "recovered_track_multi_defect",
+          "longest_stable_run_mm": 4.2975,
+          "largest_component_area_mm2": 12.9136,
+          "n_connected_components": 6,
+          "fold_back_cuts": 2,
+          "jump_cuts": 1
+        }
+      }
+    },
+    "pitch_9.362um": {
+      "analytical_cylinder": {
+        "base_pointwise": {
+          "operator": "A3_Base_PointwiseNaive",
+          "surface": "analytical_cylinder",
+          "longest_stable_run_mm": 18.1131,
+          "total_valid_area_mm2": 54.3394,
+          "n_intervals": 159,
+          "fold_back_intervals": 0,
+          "jump_events": 0,
+          "fragmentation_runs": 1,
+          "uncovered_tissue_mm": 0.0
+        },
+        "m1_arc_jacobian": {
+          "operator": "A3_M1_ArcJacobianWindow",
+          "surface": "analytical_cylinder",
+          "voxel_pitch_um": 9.362,
+          "n_sample_intervals": 159,
+          "total_arc_mm": 17.9999,
+          "total_surface_area_mm2": 53.9998,
+          "valid_tissue_area_mm2": 53.9998,
+          "valid_stack_pm8_frac": 1.0,
+          "valid_tissue_center_frac": 1.0,
+          "longest_stable_run_mm": 17.9999,
+          "fragmentation_runs": 1,
+          "fold_back_intervals": 0,
+          "jump_events": 0,
+          "uncovered_tissue_mm": 0.0,
+          "window_sensitivity": {
+            "1.5mm": {
+              "window_mm": 1.5,
+              "windows_evaluated": 146,
+              "windows_accepted": 146,
+              "longest_stable_run_mm": 17.9999,
+              "fragmentation_runs": 1
+            },
+            "3.0mm": {
+              "window_mm": 3.0,
+              "windows_evaluated": 133,
+              "windows_accepted": 133,
+              "longest_stable_run_mm": 17.9999,
+              "fragmentation_runs": 1
+            },
+            "6.0mm": {
+              "window_mm": 6.0,
+              "windows_evaluated": 106,
+              "windows_accepted": 106,
+              "longest_stable_run_mm": 17.9999,
+              "fragmentation_runs": 1
+            },
+            "10.0mm": {
+              "window_mm": 10.0,
+              "windows_evaluated": 71,
+              "windows_accepted": 71,
+              "longest_stable_run_mm": 17.9999,
+              "fragmentation_runs": 1
+            }
+          },
+          "analytical_arc_rel_err": 4e-06,
+          "analytical_area_rel_err": 4e-06
+        },
+        "m2_geodesic_topology": {
+          "operator": "A3_M2_GeodesicTopology",
+          "surface": "analytical_cylinder",
+          "longest_stable_run_mm": 17.9999,
+          "largest_component_area_mm2": 53.9998,
+          "n_connected_components": 1,
+          "fold_back_cuts": 0,
+          "jump_cuts": 0
+        }
+      },
+      "recovered_track_multi_defect": {
+        "base_pointwise": {
+          "operator": "A3_Base_PointwiseNaive",
+          "surface": "recovered_track_multi_defect",
+          "longest_stable_run_mm": 11.844,
+          "total_valid_area_mm2": 49.5752,
+          "n_intervals": 159,
+          "fold_back_intervals": 0,
+          "jump_events": 0,
+          "fragmentation_runs": 1,
+          "uncovered_tissue_mm": 0.0
+        },
+        "m1_arc_jacobian": {
+          "operator": "A3_M1_ArcJacobianWindow",
+          "surface": "recovered_track_multi_defect",
+          "voxel_pitch_um": 9.362,
+          "n_sample_intervals": 159,
+          "total_arc_mm": 18.3432,
+          "total_surface_area_mm2": 55.0371,
+          "valid_tissue_area_mm2": 49.1754,
+          "valid_stack_pm8_frac": 0.9437,
+          "valid_tissue_center_frac": 0.9062,
+          "longest_stable_run_mm": 4.2974,
+          "fragmentation_runs": 3,
+          "fold_back_intervals": 2,
+          "jump_events": 1,
+          "uncovered_tissue_mm": 1.1624,
+          "window_sensitivity": {
+            "1.5mm": {
+              "window_mm": 1.5,
+              "windows_evaluated": 147,
+              "windows_accepted": 73,
+              "longest_stable_run_mm": 4.2974,
+              "fragmentation_runs": 4
+            },
+            "3.0mm": {
+              "window_mm": 3.0,
+              "windows_evaluated": 134,
+              "windows_accepted": 22,
+              "longest_stable_run_mm": 4.2974,
+              "fragmentation_runs": 3
+            },
+            "6.0mm": {
+              "window_mm": 6.0,
+              "windows_evaluated": 109,
+              "windows_accepted": 0,
+              "longest_stable_run_mm": 0.0,
+              "fragmentation_runs": 0
+            },
+            "10.0mm": {
+              "window_mm": 10.0,
+              "windows_evaluated": 74,
+              "windows_accepted": 0,
+              "longest_stable_run_mm": 0.0,
+              "fragmentation_runs": 0
+            }
+          },
+          "analytical_arc_rel_err": null,
+          "analytical_area_rel_err": null
+        },
+        "m2_geodesic_topology": {
+          "operator": "A3_M2_GeodesicTopology",
+          "surface": "recovered_track_multi_defect",
+          "longest_stable_run_mm": 4.2974,
+          "largest_component_area_mm2": 12.915,
+          "n_connected_components": 6,
+          "fold_back_cuts": 2,
+          "jump_cuts": 1
+        }
+      }
+    }
+  },
+  "T10_A4": [
+    {
+      "pair": "orig_fixed_vs_half_xy_fixed",
+      "base_corr_only": {
+        "operator": "A4_Base_CorrelationOnly",
+        "pair": "orig_fixed_vs_half_xy_fixed",
+        "pearson_r": 0.9041,
+        "naive_seam_free_claim": true
+      },
+      "m1_seam_audit": {
+        "operator": "A4_M1_PhaseAssertedSeamAudit",
+        "pair": "orig_fixed_vs_half_xy_fixed",
+        "common_sites": 83520,
+        "pearson_r_for_reference_only": 0.9041,
+        "disp_median_um": 1.004,
+        "disp_p95_um": 10.528,
+        "edge_disp_p95_um": 12.867,
+        "interior_disp_p95_um": 2.479,
+        "overall_crossing_flip_rate": 0.00643,
+        "edge_crossing_flip_rate": 0.00752,
+        "interior_crossing_flip_rate": 0.00352,
+        "ref_events_detected": 6,
+        "events_survived": 6,
+        "event_survival_rate": 1.0,
+        "seam_discontinuity_detected": true
+      },
+      "m2_bootstrap_seam": {
+        "operator": "A4_M2_BoundaryBootstrapSeamTest",
+        "pair": "orig_fixed_vs_half_xy_fixed",
+        "common_sites": 83520,
+        "pearson_r_for_reference_only": 0.9041,
+        "disp_median_um": 1.004,
+        "disp_p95_um": 10.528,
+        "edge_disp_p95_um": 12.867,
+        "interior_disp_p95_um": 2.479,
+        "overall_crossing_flip_rate": 0.00643,
+        "edge_crossing_flip_rate": 0.00752,
+        "interior_crossing_flip_rate": 0.00352,
+        "ref_events_detected": 6,
+        "events_survived": 6,
+        "event_survival_rate": 1.0,
+        "seam_discontinuity_detected": true,
+        "n_paired_blocks": 84,
+        "excess_edge_disp_um": 1.202,
+        "excess_edge_disp_ci95_um": [
+          1.066,
+          1.327
+        ],
+        "statistically_elevated_seam": true
+      }
+    },
+    {
+      "pair": "orig_expanded_vs_half_xy_expanded",
+      "base_corr_only": {
+        "operator": "A4_Base_CorrelationOnly",
+        "pair": "orig_expanded_vs_half_xy_expanded",
+        "pearson_r": 0.9608,
+        "naive_seam_free_claim": true
+      },
+      "m1_seam_audit": {
+        "operator": "A4_M1_PhaseAssertedSeamAudit",
+        "pair": "orig_expanded_vs_half_xy_expanded",
+        "common_sites": 83520,
+        "pearson_r_for_reference_only": 0.9636,
+        "disp_median_um": 0.961,
+        "disp_p95_um": 3.819,
+        "edge_disp_p95_um": 4.41,
+        "interior_disp_p95_um": 2.479,
+        "overall_crossing_flip_rate": 0.00323,
+        "edge_crossing_flip_rate": 0.00316,
+        "interior_crossing_flip_rate": 0.00343,
+        "ref_events_detected": 6,
+        "events_survived": 6,
+        "event_survival_rate": 1.0,
+        "seam_discontinuity_detected": false
+      },
+      "m2_bootstrap_seam": {
+        "operator": "A4_M2_BoundaryBootstrapSeamTest",
+        "pair": "orig_expanded_vs_half_xy_expanded",
+        "common_sites": 83520,
+        "pearson_r_for_reference_only": 0.9636,
+        "disp_median_um": 0.961,
+        "disp_p95_um": 3.819,
+        "edge_disp_p95_um": 4.41,
+        "interior_disp_p95_um": 2.479,
+        "overall_crossing_flip_rate": 0.00323,
+        "edge_crossing_flip_rate": 0.00316,
+        "interior_crossing_flip_rate": 0.00343,
+        "ref_events_detected": 6,
+        "events_survived": 6,
+        "event_survival_rate": 1.0,
+        "seam_discontinuity_detected": false,
+        "n_paired_blocks": 84,
+        "excess_edge_disp_um": 0.345,
+        "excess_edge_disp_ci95_um": [
+          0.305,
+          0.383
+        ],
+        "statistically_elevated_seam": false
+      }
+    },
+    {
+      "pair": "orig_fixed_vs_orig_expanded",
+      "base_corr_only": {
+        "operator": "A4_Base_CorrelationOnly",
+        "pair": "orig_fixed_vs_orig_expanded",
+        "pearson_r": 0.9566,
+        "naive_seam_free_claim": true
+      },
+      "m1_seam_audit": {
+        "operator": "A4_M1_PhaseAssertedSeamAudit",
+        "pair": "orig_fixed_vs_orig_expanded",
+        "common_sites": 83520,
+        "pearson_r_for_reference_only": 0.9592,
+        "disp_median_um": 0.916,
+        "disp_p95_um": 3.21,
+        "edge_disp_p95_um": 7.066,
+        "interior_disp_p95_um": 2.49,
+        "overall_crossing_flip_rate": 0.00328,
+        "edge_crossing_flip_rate": 0.0049,
+        "interior_crossing_flip_rate": 0.00212,
+        "ref_events_detected": 6,
+        "events_survived": 6,
+        "event_survival_rate": 1.0,
+        "seam_discontinuity_detected": true
+      },
+      "m2_bootstrap_seam": {
+        "operator": "A4_M2_BoundaryBootstrapSeamTest",
+        "pair": "orig_fixed_vs_orig_expanded",
+        "common_sites": 83520,
+        "pearson_r_for_reference_only": 0.9592,
+        "disp_median_um": 0.916,
+        "disp_p95_um": 3.21,
+        "edge_disp_p95_um": 7.066,
+        "interior_disp_p95_um": 2.49,
+        "overall_crossing_flip_rate": 0.00328,
+        "edge_crossing_flip_rate": 0.0049,
+        "interior_crossing_flip_rate": 0.00212,
+        "ref_events_detected": 6,
+        "events_survived": 6,
+        "event_survival_rate": 1.0,
+        "seam_discontinuity_detected": true,
+        "n_paired_blocks": 56,
+        "excess_edge_disp_um": 0.497,
+        "excess_edge_disp_ci95_um": [
+          0.376,
+          0.598
+        ],
+        "statistically_elevated_seam": false
+      }
+    },
+    {
+      "pair": "orig_fixed_vs_axial_half_fixed",
+      "base_corr_only": {
+        "operator": "A4_Base_CorrelationOnly",
+        "pair": "orig_fixed_vs_axial_half_fixed",
+        "pearson_r": 0.963,
+        "naive_seam_free_claim": true
+      },
+      "m1_seam_audit": {
+        "operator": "A4_M1_PhaseAssertedSeamAudit",
+        "pair": "orig_fixed_vs_axial_half_fixed",
+        "common_sites": 83520,
+        "pearson_r_for_reference_only": 0.9664,
+        "disp_median_um": 2.216,
+        "disp_p95_um": 4.687,
+        "edge_disp_p95_um": 4.662,
+        "interior_disp_p95_um": 4.703,
+        "overall_crossing_flip_rate": 0.0032,
+        "edge_crossing_flip_rate": 0.00249,
+        "interior_crossing_flip_rate": 0.0037,
+        "ref_events_detected": 6,
+        "events_survived": 6,
+        "event_survival_rate": 1.0,
+        "seam_discontinuity_detected": false
+      },
+      "m2_bootstrap_seam": {
+        "operator": "A4_M2_BoundaryBootstrapSeamTest",
+        "pair": "orig_fixed_vs_axial_half_fixed",
+        "common_sites": 83520,
+        "pearson_r_for_reference_only": 0.9664,
+        "disp_median_um": 2.216,
+        "disp_p95_um": 4.687,
+        "edge_disp_p95_um": 4.662,
+        "interior_disp_p95_um": 4.703,
+        "overall_crossing_flip_rate": 0.0032,
+        "edge_crossing_flip_rate": 0.00249,
+        "interior_crossing_flip_rate": 0.0037,
+        "ref_events_detected": 6,
+        "events_survived": 6,
+        "event_survival_rate": 1.0,
+        "seam_discontinuity_detected": false,
+        "n_paired_blocks": 56,
+        "excess_edge_disp_um": -0.014,
+        "excess_edge_disp_ci95_um": [
+          -0.045,
+          0.018
+        ],
+        "statistically_elevated_seam": false
+      }
+    }
+  ],
+  "T10_A5": {
+    "base_naive": {
+      "operator": "A5_Base_NaiveUnadjusted",
+      "mm_per_local_s": 1.4972,
+      "unique_cm2_per_local_s": 0.086831,
+      "naive_cube_level_u95": 0.00767,
+      "naive_claims_safe_le_1pct": true,
+      "warning": "BIASED_OMITS_OVERHEAD_AND_IGNORES_CLUSTERING"
+    },
+    "m1_full_ledger_cluster_cp": {
+      "operator": "A5_M1_FullLedgerClusterCP",
+      "run_label": "local_synthetic_8band_with_1failure_and_389_clustered_shadow",
+      "total_local_s": 237.0,
+      "overhead_frac_of_local_s": 0.4008,
+      "total_stable_run_mm": 212.6,
+      "total_unique_cm2": 12.33,
+      "mm_per_local_s": 0.897,
+      "unique_cm2_per_local_s": 0.052025,
+      "actual_cloud_cu": 0.0,
+      "mm_per_actual_cloud_cu": null,
+      "unique_cm2_per_actual_cloud_cu": null,
+      "actual_cloud_cu_null_reason": "local_run_zero_actual_cloud_cu_yield_undefined",
+      "model_cloud_cu_estimate": 27.765,
+      "model_mm_per_est_cu": 7.6571,
+      "n_usable_trials_raw": 389,
+      "n_eff_independent_clusters": 12,
+      "k_shadow_discarded": 0,
+      "u95_cluster_cp": 0.22092,
+      "min_independent_units_needed_k0": 299,
+      "skip_safety_established": false,
+      "active_skip_authorized": false
+    },
+    "m2_full_ledger_kish_bayes": {
+      "operator": "A5_M2_FullLedgerKishBayes",
+      "run_label": "local_synthetic_8band_with_1failure_and_389_clustered_shadow",
+      "total_local_s": 237.0,
+      "overhead_frac_of_local_s": 0.4008,
+      "total_stable_run_mm": 212.6,
+      "total_unique_cm2": 12.33,
+      "mm_per_local_s": 0.897,
+      "unique_cm2_per_local_s": 0.052025,
+      "actual_cloud_cu": 0.0,
+      "mm_per_actual_cloud_cu": null,
+      "unique_cm2_per_actual_cloud_cu": null,
+      "actual_cloud_cu_null_reason": "local_run_zero_actual_cloud_cu_yield_undefined",
+      "model_cloud_cu_estimate": 27.765,
+      "model_mm_per_est_cu": 7.6571,
+      "n_usable_trials_raw": 389,
+      "n_eff_independent_clusters": 12,
+      "k_shadow_discarded": 0,
+      "u95_cluster_cp": 0.22092,
+      "min_independent_units_needed_k0": 299,
+      "skip_safety_established": false,
+      "active_skip_authorized": false,
+      "mean_cluster_size": 32.42,
+      "kish_deff_sensitivity": {
+        "rho_0.10": {
+          "deff": 4.14,
+          "n_eff": 93.92,
+          "u95_cp": 0.03139,
+          "u95_jeffreys": 0.02019
+        },
+        "rho_0.25": {
+          "deff": 8.85,
+          "n_eff": 43.93,
+          "u95_cp": 0.06591,
+          "u95_jeffreys": 0.04254
+        },
+        "rho_0.50": {
+          "deff": 16.71,
+          "n_eff": 23.28,
+          "u95_cp": 0.12074,
+          "u95_jeffreys": 0.07837
+        },
+        "rho_1.00": {
+          "deff": 32.42,
+          "n_eff": 12.0,
+          "u95_cp": 0.22092,
+          "u95_jeffreys": 0.14506
+        }
+      }
+    }
+  },
+  "T10_C1": {
+    "pitch_8.640um": {
+      "base_legacy": {
+        "operator": "C1_Base_LegacyVoidDeriv",
+        "n_tiles": 96,
+        "overall_accuracy": 0.3229,
+        "fold_recall": 0.4375,
+        "fold_recall_clean_boundary": 0.0,
+        "fold_precision": 0.4375,
+        "observable_cavity_flag_recall": 0.75,
+        "intact_missing_boundary_fp_rate": 1.0,
+        "non_unknown_coverage": 1.0,
+        "mean_stencil_valid_pre": 1.0,
+        "mean_stencil_valid_post": 1.0,
+        "mean_censoring_frac": 0.0,
+        "per_class": {
+          "intact": {
+            "recall": 0.5,
+            "precision": 0.2963,
+            "support": 16
+          },
+          "cavity": {
+            "recall": 1.0,
+            "precision": 0.3019,
+            "support": 16
+          },
+          "tear": {
+            "recall": 0.0,
+            "precision": null,
+            "support": 16
+          },
+          "fold": {
+            "recall": 0.4375,
+            "precision": 0.4375,
+            "support": 16
+          },
+          "mixed": {
+            "recall": 0.0,
+            "precision": null,
+            "support": 16
+          },
+          "unknown": {
+            "recall": 0.0,
+            "precision": null,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            4,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            8,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            8,
+            1,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            8,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "m1_masked_weingarten": {
+        "operator": "C1_M1_MaskedWeingarten",
+        "n_tiles": 96,
+        "overall_accuracy": 1.0,
+        "fold_recall": 1.0,
+        "fold_recall_clean_boundary": 1.0,
+        "fold_precision": 1.0,
+        "observable_cavity_flag_recall": 1.0,
+        "intact_missing_boundary_fp_rate": 0.0,
+        "non_unknown_coverage": 1.0,
+        "mean_stencil_valid_pre": 0.7003,
+        "mean_stencil_valid_post": 0.6957,
+        "mean_censoring_frac": 0.1315,
+        "per_class": {
+          "intact": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "cavity": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "tear": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "fold": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "mixed": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "unknown": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            16
+          ]
+        ]
+      },
+      "m2_multiscale_conflict": {
+        "operator": "C1_M2_MultiScaleConflict",
+        "n_tiles": 96,
+        "overall_accuracy": 1.0,
+        "fold_recall": 1.0,
+        "fold_recall_clean_boundary": 1.0,
+        "fold_precision": 1.0,
+        "observable_cavity_flag_recall": 1.0,
+        "intact_missing_boundary_fp_rate": 0.0,
+        "non_unknown_coverage": 1.0,
+        "mean_stencil_valid_pre": 0.7003,
+        "mean_stencil_valid_post": 0.6957,
+        "mean_censoring_frac": 0.1315,
+        "per_class": {
+          "intact": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "cavity": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "tear": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "fold": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "mixed": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "unknown": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            16
+          ]
+        ]
+      }
+    },
+    "pitch_9.362um": {
+      "base_legacy": {
+        "operator": "C1_Base_LegacyVoidDeriv",
+        "n_tiles": 96,
+        "overall_accuracy": 0.3229,
+        "fold_recall": 0.4375,
+        "fold_recall_clean_boundary": 0.0,
+        "fold_precision": 0.3333,
+        "observable_cavity_flag_recall": 0.75,
+        "intact_missing_boundary_fp_rate": 1.0,
+        "non_unknown_coverage": 1.0,
+        "mean_stencil_valid_pre": 1.0,
+        "mean_stencil_valid_post": 1.0,
+        "mean_censoring_frac": 0.0,
+        "per_class": {
+          "intact": {
+            "recall": 0.5,
+            "precision": 0.32,
+            "support": 16
+          },
+          "cavity": {
+            "recall": 1.0,
+            "precision": 0.32,
+            "support": 16
+          },
+          "tear": {
+            "recall": 0.0,
+            "precision": null,
+            "support": 16
+          },
+          "fold": {
+            "recall": 0.4375,
+            "precision": 0.3333,
+            "support": 16
+          },
+          "mixed": {
+            "recall": 0.0,
+            "precision": null,
+            "support": 16
+          },
+          "unknown": {
+            "recall": 0.0,
+            "precision": null,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            2,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            7,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            8,
+            1,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            8,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "m1_masked_weingarten": {
+        "operator": "C1_M1_MaskedWeingarten",
+        "n_tiles": 96,
+        "overall_accuracy": 1.0,
+        "fold_recall": 1.0,
+        "fold_recall_clean_boundary": 1.0,
+        "fold_precision": 1.0,
+        "observable_cavity_flag_recall": 1.0,
+        "intact_missing_boundary_fp_rate": 0.0,
+        "non_unknown_coverage": 1.0,
+        "mean_stencil_valid_pre": 0.7042,
+        "mean_stencil_valid_post": 0.6996,
+        "mean_censoring_frac": 0.1313,
+        "per_class": {
+          "intact": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "cavity": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "tear": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "fold": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "mixed": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "unknown": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            16
+          ]
+        ]
+      },
+      "m2_multiscale_conflict": {
+        "operator": "C1_M2_MultiScaleConflict",
+        "n_tiles": 96,
+        "overall_accuracy": 1.0,
+        "fold_recall": 1.0,
+        "fold_recall_clean_boundary": 1.0,
+        "fold_precision": 1.0,
+        "observable_cavity_flag_recall": 1.0,
+        "intact_missing_boundary_fp_rate": 0.0,
+        "non_unknown_coverage": 1.0,
+        "mean_stencil_valid_pre": 0.7042,
+        "mean_stencil_valid_post": 0.6996,
+        "mean_censoring_frac": 0.1313,
+        "per_class": {
+          "intact": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "cavity": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "tear": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "fold": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "mixed": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          },
+          "unknown": {
+            "recall": 1.0,
+            "precision": 1.0,
+            "support": 16
+          }
+        },
+        "confusion_matrix": [
+          [
+            16,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            16
+          ]
+        ]
+      }
+    }
+  },
+  "T10_C2": {
+    "pitch_8.640um": {
+      "base_p99": {
+        "operator": "C2_Base_PointwiseP99",
+        "use_c1_features": true,
+        "n_components": 160,
+        "n_positives": 60,
+        "target_recall": 0.9,
+        "items_needed_for_target_recall": 154,
+        "review_minutes_for_target_recall": 64.17,
+        "precision_at_target_recall": 0.3506,
+        "false_positives_at_target_recall": 100,
+        "review_budget_min": 30.0,
+        "recall_at_matched_budget": 0.1,
+        "artifact_fp_rate_at_matched_budget": 0.66,
+        "subtype_recall_at_matched_budget": {
+          "standard_stroke": 0.25,
+          "tiny_real_mark": 0.0,
+          "thick_truncated_stroke": 0.05
+        },
+        "abstention_count": 0
+      },
+      "m1_skeleton_with_c1": {
+        "operator": "C2_M1_SkeletonPersistence",
+        "use_c1_features": true,
+        "n_components": 160,
+        "n_positives": 60,
+        "target_recall": 0.9,
+        "items_needed_for_target_recall": 57,
+        "review_minutes_for_target_recall": 23.75,
+        "precision_at_target_recall": 0.9474,
+        "false_positives_at_target_recall": 3,
+        "review_budget_min": 30.0,
+        "recall_at_matched_budget": 0.95,
+        "artifact_fp_rate_at_matched_budget": 0.15,
+        "subtype_recall_at_matched_budget": {
+          "standard_stroke": 1.0,
+          "tiny_real_mark": 0.85,
+          "thick_truncated_stroke": 1.0
+        },
+        "abstention_count": 0
+      },
+      "m1_skeleton_no_c1": {
+        "operator": "C2_M1_SkeletonPersistence",
+        "use_c1_features": false,
+        "n_components": 160,
+        "n_positives": 60,
+        "target_recall": 0.9,
+        "items_needed_for_target_recall": 75,
+        "review_minutes_for_target_recall": 31.25,
+        "precision_at_target_recall": 0.72,
+        "false_positives_at_target_recall": 21,
+        "review_budget_min": 30.0,
+        "recall_at_matched_budget": 0.8667,
+        "artifact_fp_rate_at_matched_budget": 0.2,
+        "subtype_recall_at_matched_budget": {
+          "standard_stroke": 1.0,
+          "tiny_real_mark": 0.7,
+          "thick_truncated_stroke": 0.9
+        },
+        "abstention_count": 0
+      },
+      "m2_barcode_with_c1": {
+        "operator": "C2_M2_BarcodeRibbon",
+        "use_c1_features": true,
+        "n_components": 160,
+        "n_positives": 60,
+        "target_recall": 0.9,
+        "items_needed_for_target_recall": 57,
+        "review_minutes_for_target_recall": 23.75,
+        "precision_at_target_recall": 0.9474,
+        "false_positives_at_target_recall": 3,
+        "review_budget_min": 30.0,
+        "recall_at_matched_budget": 0.9667,
+        "artifact_fp_rate_at_matched_budget": 0.14,
+        "subtype_recall_at_matched_budget": {
+          "standard_stroke": 1.0,
+          "tiny_real_mark": 0.9,
+          "thick_truncated_stroke": 1.0
+        },
+        "abstention_count": 20
+      },
+      "m2_barcode_no_c1": {
+        "operator": "C2_M2_BarcodeRibbon",
+        "use_c1_features": false,
+        "n_components": 160,
+        "n_positives": 60,
+        "target_recall": 0.9,
+        "items_needed_for_target_recall": 75,
+        "review_minutes_for_target_recall": 31.25,
+        "precision_at_target_recall": 0.72,
+        "false_positives_at_target_recall": 21,
+        "review_budget_min": 30.0,
+        "recall_at_matched_budget": 0.8667,
+        "artifact_fp_rate_at_matched_budget": 0.2,
+        "subtype_recall_at_matched_budget": {
+          "standard_stroke": 1.0,
+          "tiny_real_mark": 0.65,
+          "thick_truncated_stroke": 0.95
+        },
+        "abstention_count": 20
+      }
+    },
+    "pitch_9.362um": {
+      "base_p99": {
+        "operator": "C2_Base_PointwiseP99",
+        "use_c1_features": true,
+        "n_components": 160,
+        "n_positives": 60,
+        "target_recall": 0.9,
+        "items_needed_for_target_recall": 154,
+        "review_minutes_for_target_recall": 64.17,
+        "precision_at_target_recall": 0.3506,
+        "false_positives_at_target_recall": 100,
+        "review_budget_min": 30.0,
+        "recall_at_matched_budget": 0.0667,
+        "artifact_fp_rate_at_matched_budget": 0.68,
+        "subtype_recall_at_matched_budget": {
+          "standard_stroke": 0.15,
+          "tiny_real_mark": 0.0,
+          "thick_truncated_stroke": 0.05
+        },
+        "abstention_count": 0
+      },
+      "m1_skeleton_with_c1": {
+        "operator": "C2_M1_SkeletonPersistence",
+        "use_c1_features": true,
+        "n_components": 160,
+        "n_positives": 60,
+        "target_recall": 0.9,
+        "items_needed_for_target_recall": 57,
+        "review_minutes_for_target_recall": 23.75,
+        "precision_at_target_recall": 0.9474,
+        "false_positives_at_target_recall": 3,
+        "review_budget_min": 30.0,
+        "recall_at_matched_budget": 0.9833,
+        "artifact_fp_rate_at_matched_budget": 0.13,
+        "subtype_recall_at_matched_budget": {
+          "standard_stroke": 1.0,
+          "tiny_real_mark": 0.95,
+          "thick_truncated_stroke": 1.0
+        },
+        "abstention_count": 0
+      },
+      "m1_skeleton_no_c1": {
+        "operator": "C2_M1_SkeletonPersistence",
+        "use_c1_features": false,
+        "n_components": 160,
+        "n_positives": 60,
+        "target_recall": 0.9,
+        "items_needed_for_target_recall": 76,
+        "review_minutes_for_target_recall": 31.67,
+        "precision_at_target_recall": 0.7105,
+        "false_positives_at_target_recall": 22,
+        "review_budget_min": 30.0,
+        "recall_at_matched_budget": 0.8667,
+        "artifact_fp_rate_at_matched_budget": 0.2,
+        "subtype_recall_at_matched_budget": {
+          "standard_stroke": 1.0,
+          "tiny_real_mark": 0.65,
+          "thick_truncated_stroke": 0.95
+        },
+        "abstention_count": 0
+      },
+      "m2_barcode_with_c1": {
+        "operator": "C2_M2_BarcodeRibbon",
+        "use_c1_features": true,
+        "n_components": 160,
+        "n_positives": 60,
+        "target_recall": 0.9,
+        "items_needed_for_target_recall": 59,
+        "review_minutes_for_target_recall": 24.58,
+        "precision_at_target_recall": 0.9153,
+        "false_positives_at_target_recall": 5,
+        "review_budget_min": 30.0,
+        "recall_at_matched_budget": 0.9833,
+        "artifact_fp_rate_at_matched_budget": 0.13,
+        "subtype_recall_at_matched_budget": {
+          "standard_stroke": 1.0,
+          "tiny_real_mark": 0.95,
+          "thick_truncated_stroke": 1.0
+        },
+        "abstention_count": 15
+      },
+      "m2_barcode_no_c1": {
+        "operator": "C2_M2_BarcodeRibbon",
+        "use_c1_features": false,
+        "n_components": 160,
+        "n_positives": 60,
+        "target_recall": 0.9,
+        "items_needed_for_target_recall": 79,
+        "review_minutes_for_target_recall": 32.92,
+        "precision_at_target_recall": 0.6835,
+        "false_positives_at_target_recall": 25,
+        "review_budget_min": 30.0,
+        "recall_at_matched_budget": 0.85,
+        "artifact_fp_rate_at_matched_budget": 0.21,
+        "subtype_recall_at_matched_budget": {
+          "standard_stroke": 1.0,
+          "tiny_real_mark": 0.6,
+          "thick_truncated_stroke": 0.95
+        },
+        "abstention_count": 15
+      }
+    }
+  },
+  "streaming_benchmark": {
+    "measurement_type": "MEASURED_LOCAL_CPU_STREAMING_SYNTHETIC",
+    "seed": 42,
+    "total_wall_s": 8.8929,
+    "stage_wall_s": {
+      "T10_A1_triage_11probes": 0.9871,
+      "T10_A2_corridor_3planners": 3.8783,
+      "T10_A3_continuity_2surfaces": 0.2317,
+      "T10_A4_phase_audit": 0.1334,
+      "T10_C1_substrate_96tiles": 1.3377,
+      "T10_C2_morphology_160comps": 2.3234
+    },
+    "io_copy_s": 0.00123,
+    "sync_serialize_s": 0.00119,
+    "bytes_streamed_mb": 33.04,
+    "peak_python_heap_mb": 45.328,
+    "process_max_rss_mb": 211.9,
+    "within_10gb_budget": true,
+    "actual_cloud_cu": 0.0,
+    "yield_per_actual_cloud_cu": null,
+    "null_reason_cloud_cu": "local_run_zero_actual_cloud_cu_undefined"
+  }
+}

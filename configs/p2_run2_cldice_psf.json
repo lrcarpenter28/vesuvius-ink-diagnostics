@@ -1,0 +1,153 @@
+{
+  "out_dir": "/content/runs_p2/p2_run2_cldice_psf",
+  "seed": 42,
+  "mode": "flat",
+  "model_type": "vesuvius_unet_3d_stem_2d",
+  "in_channels": 3,
+  "model_config": {
+    "autoconfigure": true,
+    "stem_channels": 16,
+    "stem_type": "conv3d",
+    "stem_pool_mode": "antibleed_surface_lock_lse",
+    "stem_dropout": 0.10,
+    "recto_side": "neg",
+    "z_projection_mode": "none"
+  },
+  "targets": {
+    "ink": {
+      "out_channels": 1,
+      "activation": "none",
+      "z_projection_mode": "none"
+    }
+  },
+  "image_normalization": {
+    "mode": "eb_phys3"
+  },
+  "augmentation_preset": "native_9um_psf_pre_norm",
+  "augmentation_rotation_axes": [0],
+  "loss": {
+    "terms": [
+      {
+        "name": "AMbLSClDiceLoss",
+        "metric_name": "ambls_cldice",
+        "weight": 1.0,
+        "eps_pos": 0.05,
+        "eps_neg": 0.0,
+        "m_neg": 2.0,
+        "lam_hn": 0.35,
+        "hn_warmup_steps": 600,
+        "m_cap": 5.0,
+        "lam_cap": 0.05,
+        "halo_radius": 1,
+        "lam_cl": 0.25,
+        "skel_iters": 5,
+        "rim_pos_weight": 0.45,
+        "cl_warmup_start": 200,
+        "cl_warmup_end": 600
+      }
+    ]
+  },
+  "optimizer": "adamw",
+  "learning_rate": 0.0003,
+  "weight_decay": 0.01,
+  "scheduler": {
+    "name": "diffusers_cosine_warmup"
+  },
+  "warmup_steps": 300,
+  "grad_clip": 1.0,
+  "ema": {
+    "enabled": true,
+    "decay": 0.995,
+    "start_step": 600,
+    "update_every_steps": 1,
+    "validate": true,
+    "save_in_checkpoint": true
+  },
+  "patch_size": [17, 128, 128],
+  "patch_overlap": 0.5,
+  "patch_min_labeled_coverage": 0.02,
+  "flat_z_window_jitter": {
+    "enabled": true,
+    "window_depth": 17,
+    "max_offset": 2,
+    "probability": 1.0,
+    "padding": "forbidden"
+  },
+  "batch_size": 16,
+  "num_iterations": 3000,
+  "mixed_precision": "fp16",
+  "dataloader_workers": 2,
+  "pin_memory": true,
+  "val_every": 500,
+  "val_steps": 25,
+  "val_preview_batches": 1,
+  "save_every": 3000,
+  "save_iterations": [1800, 2100, 2400, 2700, 3000],
+  "best_checkpoint_metric": "ema_val_loss",
+  "best_checkpoint_min_step": 800,
+  "verify_finite_gradients_steps": 100,
+  "max_amp_overflow_events": 4,
+  "sampling_strategy": "scroll_segment_balanced",
+  "datasets": [
+    {
+      "segments_path": "/content/ink-dataset-iso8um/phercparis4",
+      "segments": ["w00_20231016151002"],
+      "surface_volume_paths": {
+        "w00_20231016151002": "/content/ink-dataset-iso8um/phercparis4/w00_20231016151002/w00_20231016151002.zarr"
+      },
+      "volume_scale": 0,
+      "split": "train",
+      "sampling_scroll": "phercparis4",
+      "is_pooled_highres": false
+    },
+    {
+      "segments_path": "/content/ink-dataset-p2/aligned21",
+      "segments": ["phercparis4-w01", "phercparis4-w05"],
+      "surface_volume_paths": {
+        "phercparis4-w01": "/content/ink-dataset-p2/aligned21/phercparis4-w01/surface-volume.zarr",
+        "phercparis4-w05": "/content/ink-dataset-p2/aligned21/phercparis4-w05/surface-volume.zarr"
+      },
+      "volume_scale": 0,
+      "split": "train",
+      "sampling_scroll": "phercparis4",
+      "is_pooled_highres": true
+    },
+    {
+      "segments_path": "/content/ink-dataset-p2/native9",
+      "segments": ["w035", "w040", "w041", "w044"],
+      "surface_volume_paths": {
+        "w035": "/content/ink-dataset-p2/native9/w035/surface-volume.zarr",
+        "w040": "/content/ink-dataset-p2/native9/w040/surface-volume.zarr",
+        "w041": "/content/ink-dataset-p2/native9/w041/surface-volume.zarr",
+        "w044": "/content/ink-dataset-p2/native9/w044/surface-volume.zarr"
+      },
+      "volume_scale": 0,
+      "split": "train",
+      "sampling_scroll": "0139",
+      "is_pooled_highres": false
+    },
+    {
+      "segments_path": "/content/ink-dataset-p2/aligned21",
+      "segments": ["pherc1667-w023", "pherc1667-w029"],
+      "surface_volume_paths": {
+        "pherc1667-w023": "/content/ink-dataset-p2/aligned21/pherc1667-w023/surface-volume.zarr",
+        "pherc1667-w029": "/content/ink-dataset-p2/aligned21/pherc1667-w029/surface-volume.zarr"
+      },
+      "volume_scale": 0,
+      "split": "train",
+      "sampling_scroll": "1667",
+      "is_pooled_highres": true
+    },
+    {
+      "segments_path": "/content/ink-dataset-iso8um/814",
+      "segments": ["814_46527_2um_try2"],
+      "surface_volume_paths": {
+        "814_46527_2um_try2": "/content/ink-dataset-iso8um/814/814_46527_2um_try2/814_46527_2um_try2.zarr"
+      },
+      "volume_scale": 2,
+      "split": "validation",
+      "sampling_scroll": "814",
+      "is_pooled_highres": true
+    }
+  ]
+}

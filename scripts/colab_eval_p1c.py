@@ -202,12 +202,23 @@ def stack_normalized_patches(patches: list[np.ndarray]) -> np.ndarray:
 
 
 def _select_checkpoint(run_dir: Path, kind: str) -> Path | None:
+    if run_dir.is_file():
+        return run_dir if kind == "final" else None
     if kind == "best":
-        for name in ("best_val_loss.pth", "best_val_balanced_accuracy.pth"):
+        for name in (
+            "best_ema_val_loss.pth",
+            "best_val_bce_unsmoothed.pth",
+            "best_val_loss.pth",
+            "best_val_balanced_accuracy.pth",
+        ):
             p = run_dir / name
             if p.exists():
                 return p
         return None
+    for swa_name in ("swa_peak.pth", "swa_recal.pth"):
+        swa = run_dir / swa_name
+        if swa.is_file():
+            return swa
     ckpts = sorted(run_dir.glob("ckpt_*.pth"))
     return ckpts[-1] if ckpts else None
 
@@ -221,9 +232,9 @@ def _detect_bce_label_smoothing(ckpt_path: Path) -> float:
     loss_cfg = cfg.get("loss") or {}
     terms = loss_cfg.get("terms") or []
     for term in terms:
-        if isinstance(term, dict) and term.get("name") == "AMbLSHardNegAndDiceLoss":
+        if isinstance(term, dict) and term.get("name") in {"AMbLSHardNegAndDiceLoss", "AMbLSClDiceLoss"}:
             return 0.0
-    if isinstance(loss_cfg, dict) and loss_cfg.get("name") == "AMbLSHardNegAndDiceLoss":
+    if isinstance(loss_cfg, dict) and loss_cfg.get("name") in {"AMbLSHardNegAndDiceLoss", "AMbLSClDiceLoss"}:
         return 0.0
     return float(loss_cfg.get("bce_label_smoothing", cfg.get("bce_label_smoothing", 0.0)))
 
@@ -284,11 +295,13 @@ def infer_roi_hann_at_scale(
     x_min = max(0, int(xs.min()) - patch_xy)
     x_max = min(loc_w, int(xs.max()) + patch_xy)
 
+    eff_stride = max(int(stride), patch_xy // 2)
+    eff_bs = 16 if patch_xy >= 192 else int(batch_size)
     coords: list[tuple[int, int]] = []
-    for ly0 in range(y_min, y_max, stride):
+    for ly0 in range(y_min, y_max, eff_stride):
         ly1 = min(loc_h, ly0 + patch_xy)
         cy0 = max(0, ly1 - patch_xy)
-        for lx0 in range(x_min, x_max, stride):
+        for lx0 in range(x_min, x_max, eff_stride):
             lx1 = min(loc_w, lx0 + patch_xy)
             cx0 = max(0, lx1 - patch_xy)
             if np.any(roi_bool[cy0 : cy0 + patch_xy, cx0 : cx0 + patch_xy]):
@@ -309,20 +322,20 @@ def infer_roi_hann_at_scale(
     vol_anchors = anchors if anchors is not None else volume_anchors_from_source(str(zarr_path))
     tau_air = float(getattr(vol_anchors, "tau_otsu", getattr(vol_anchors, "air_threshold_otsu", 50.0)))
     macro_void[y_min:y_max, x_min:x_max] = compute_macroscopic_void_mask(
-        sub_3d_u8, tau_air, patch_xy=patch_xy, air_threshold_scale=0.65, min_void_frac=0.25
+        sub_3d_u8, tau_air, patch_xy=128, air_threshold_scale=0.65, min_void_frac=0.25
     )
 
     model = configured.model.to(device).eval()
     amp_dtype = configured.amp_dtype
     with torch.no_grad():
-        for start in range(0, len(coords), batch_size):
-            batch_coords = coords[start : start + batch_size]
+        for start in range(0, len(coords), eff_bs):
+            batch_coords = coords[start : start + eff_bs]
             patches_list: list[np.ndarray] = []
             for cy0, cx0 in batch_coords:
                 gy0, gx0 = ry0 + cy0, rx0 + cx0
                 crop, _ = read_bbox_with_padding(
                     vol,
-                    (z0, gy0, gx0, z1, min(full_h, gy0 + patch_xy), min(full_w, gx0 + patch_xy)),
+                    (z0, gy0, gx0, z1, gy0 + patch_xy, gx0 + patch_xy),
                     fill_value=0,
                 )
                 norm = normalize_flat_patch(

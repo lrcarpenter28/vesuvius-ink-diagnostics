@@ -1,0 +1,47 @@
+# Round-10 Local `0-CU` Real-CT Development Stress Pilot (`B -> A -> D -> C` + Rust `vesuvius_fast`)
+
+- **Generated (UTC):** `2026-12-21T03:07:28.672125+00:00`
+- **Partition:** `DEVELOPMENT_HISTORICAL_EXPOSED_ONLY` (strictly development-only; withdrawn 85%-overlap control pair hard-excluded; zero one-use acceptance leakage)
+- **Compute Units Spent:** `0.00 CU` (local NVMe cached Wave-10 3D cubes; `[nih-g4-1]` untouched)
+- **Total Pilot Wall Time:** `1198.90 s`
+- **Locked Wave-10 `code_digest`:** `556f51052ca38fa8917f9c3bce173f648a84187a6cd6890e83e3b63d3f1c0323`
+- **Live Real-CT Rust-vs-Python `B3-2` Parity:** `True`
+
+## 1. Real-CT Kill-Criteria Scorecard (Reported Separately per Scan Domain)
+
+| Kill Criterion / Diagnostic | `PHerc0800 B04` (`8.640 µm`, 14 wraps) | `PHerc0813 B02` (`9.362 µm`, 27 wraps) | Governance Readout |
+|---|---:|---:|---|
+| **`10B §7.2` `A1-M1` False Invalid Rejections** | `0/8` | `0/8` | **PASS (`0` false rejections)** |
+| **`10B §7.4` `C1-M2` Mean Stencil Censoring (`< 30%`)** | `4.5%` (`n=46`) | `7.7%` (`n=629`) | **PASS** |
+| **`10A §8.4` `B2-2` CT Registration Rejection (`<= 50%`)** | `97.1%` (`n=68`) | `84.1%` (`n=69`) | **TRIGGERED — REAL-CT FINDING** |
+| **`10A §8.3` `B3-2` Prox -> Stencil -> Max-Contrib Sym** | `0.3127 -> 0.0047 -> 0.0019` | `0.4413 -> 0.0062 -> 0.0033` | Separation vs sampling sharing quantified |
+| **`10A §8.3` `B3-2` Median `r_all -> r_excl` (`delta_r`)** | `0.1446 -> 0.1854` (`0.0`) | `0.4308 -> 0.5268` (`-0.016`) | Receptive-field vs sampling bleed indicator |
+| **Live Real-CT Rust vs Python `B3-2` Parity** | `4 checked, max_diff=0.00e+00` | `4 checked, max_diff=0.00e+00` | **PASS (`100%` exact parity)** |
+| **`A3-M1` Median Run vs Pointwise Base (`mm`)** | `3.888` vs `11.586` | `0.0` vs `7.914` | Pointwise continuity bias quantified |
+| **`B4-2` Hard Vetoes Applied (`A6` / `A7`)** | `0` / `0` | `0` / `0` | **PASS (zero hard vetoes)** |
+| **`A5-M1` Cluster Skip Bound (`G=9` Wave-10 Bands)** | `U_0.95 = 28.31%` | `U_0.95 = 28.31%` | **Active skip remains UNAUTHORIZED (`n_eff < 299`)** |
+
+## 2. Detailed Real-CT Findings — `PHerc0800_B04` (`8.640 µm`)
+- **Wraps & Area:** `14` wraps, `9.3641 cm²` Rust triangulated area, `36` frozen components evaluated.
+- **`B1-2` 3D Geometry:** `{'n_components': 36, 'has_both_sides': 32, 'has_nonconsec_neighbor': 0, 'terminal_tracks': 4, 'unresolved_outer': 4, 'fold_back': 0, 'projection_collision': 30, 'track_swap': 2}`
+- **`B2-2` Registration Status Counts:** `{'weak_heldout_ct_correlation': 16, 'weak_peak_ct_correlation': 16, 'ambiguous_or_periodic_secondary_peak': 66, 'true_inverse_cycle_inconsistent': 20, 'unstable_split_tile_shift': 23, 'identifiable_ct_registration': 2}` (med `peak_zncc=0.288`, med `heldout_zncc=0.2837`, med `peak_margin=0.0125`, med `cycle_err_um=12.3`).
+- **`B4-2` Dispositions (`A6` No-C):** `{'unresolved_outer_interface': 4, 'ambiguous_contact': 30, 'supported_localization': 2}`
+- **`B4-2` Dispositions (`A7` With-C):** `{'unresolved_outer_interface': 4, 'ambiguous_contact': 30, 'supported_localization': 2}`
+- **`C1-M2` Real-CT Substrate Classes (`n=46`):** `{'mixed': 8, 'tear': 18, 'intact': 16, 'fold': 4}` (`observable_cavity=3`, `p95_censoring=0.0454`).
+- **`D1` Grouping:** `D1-0=13`, `D1-1=24`, `D1-2=29` (`dual_face_bundles=5`).
+- **`D2` Budget Sweep (`240 / 360 / 480 s`):** `[{'budget_sec': 240.0, 'd2_0_nominated': 1, 'd2_0_time_sec': 60.0, 'd2_1_nominated': 3, 'd2_1_time_sec': 180.0, 'd2_2_a6_nominated': 3, 'd2_2_a6_time_sec': 240.0, 'd2_2_a6_dual_face_nominated': 0, 'd2_2_a6_baseline_top1_retained': False, 'd2_2_a6_excluded_by_capacity': 1, 'd2_2_a7_nominated': 3, 'd2_2_a7_time_sec': 240.0, 'd2_2_a7_dual_face_nominated': 0, 'd2_2_a7_baseline_top1_retained': False}, {'budget_sec': 360.0, 'd2_0_nominated': 1, 'd2_0_time_sec': 60.0, 'd2_1_nominated': 3, 'd2_1_time_sec': 180.0, 'd2_2_a6_nominated': 3, 'd2_2_a6_time_sec': 260.0, 'd2_2_a6_dual_face_nominated': 1, 'd2_2_a6_baseline_top1_retained': False, 'd2_2_a6_excluded_by_capacity': 0, 'd2_2_a7_nominated': 3, 'd2_2_a7_time_sec': 260.0, 'd2_2_a7_dual_face_nominated': 1, 'd2_2_a7_baseline_top1_retained': False}, {'budget_sec': 480.0, 'd2_0_nominated': 1, 'd2_0_time_sec': 60.0, 'd2_1_nominated': 3, 'd2_1_time_sec': 180.0, 'd2_2_a6_nominated': 3, 'd2_2_a6_time_sec': 260.0, 'd2_2_a6_dual_face_nominated': 1, 'd2_2_a6_baseline_top1_retained': False, 'd2_2_a6_excluded_by_capacity': 0, 'd2_2_a7_nominated': 3, 'd2_2_a7_time_sec': 260.0, 'd2_2_a7_dual_face_nominated': 1, 'd2_2_a7_baseline_top1_retained': False}]`
+- **`A4` Real Shifted-Grid Seam Audit (`30 shifted cubes at realized relative XY phase (+36, -16) vx (see v2 errata)`):** `[{'wrap_id': 13, 'n_common_sub2_px': 276412, 'common_frac_of_orig': 0.9908, 'global_pearson_r': 0.9261, 'edge_diff_p95': 0.0735, 'interior_diff_p95': 0.1253, 'edge_flip_rate_016': 0.02305, 'interior_flip_rate_016': 0.04474, 'n_paired_blocks': 91, 'paired_edge_minus_interior_diff': -3e-05, 'paired_diff_ci95': [-0.00341, 0.00324]}, {'wrap_id': 6, 'n_common_sub2_px': 234906, 'common_frac_of_orig': 1.0, 'global_pearson_r': 0.8616, 'edge_diff_p95': 0.1041, 'interior_diff_p95': 0.1141, 'edge_flip_rate_016': 0.0531, 'interior_flip_rate_016': 0.04482, 'n_paired_blocks': 52, 'paired_edge_minus_interior_diff': -0.00127, 'paired_diff_ci95': [-0.00737, 0.00552]}, {'wrap_id': 12, 'n_common_sub2_px': 271670, 'common_frac_of_orig': 0.9949, 'global_pearson_r': 0.9019, 'edge_diff_p95': 0.0824, 'interior_diff_p95': 0.1195, 'edge_flip_rate_016': 0.02588, 'interior_flip_rate_016': 0.04193, 'n_paired_blocks': 84, 'paired_edge_minus_interior_diff': -0.00293, 'paired_diff_ci95': [-0.00721, 0.00071]}]`
+
+## 2. Detailed Real-CT Findings — `PHerc0813_B02` (`9.362 µm`)
+- **Wraps & Area:** `27` wraps, `45.8872 cm²` Rust triangulated area, `36` frozen components evaluated.
+- **`B1-2` 3D Geometry:** `{'n_components': 36, 'has_both_sides': 33, 'has_nonconsec_neighbor': 0, 'terminal_tracks': 2, 'unresolved_outer': 2, 'fold_back': 0, 'projection_collision': 25, 'track_swap': 3}`
+- **`B2-2` Registration Status Counts:** `{'identifiable_ct_registration': 11, 'ambiguous_or_periodic_secondary_peak': 58, 'true_inverse_cycle_inconsistent': 13, 'unstable_split_tile_shift': 14, 'weak_heldout_ct_correlation': 1}` (med `peak_zncc=0.4646`, med `heldout_zncc=0.4655`, med `peak_margin=0.0277`, med `cycle_err_um=5.62`).
+- **`B4-2` Dispositions (`A6` No-C):** `{'unresolved_outer_interface': 2, 'ambiguous_contact': 24, 'supported_localization': 10}`
+- **`B4-2` Dispositions (`A7` With-C):** `{'unresolved_outer_interface': 2, 'ambiguous_contact': 24, 'supported_localization': 10}`
+- **`C1-M2` Real-CT Substrate Classes (`n=629`):** `{'intact': 247, 'tear': 278, 'unknown': 23, 'mixed': 50, 'cavity': 30, 'fold': 1}` (`observable_cavity=80`, `p95_censoring=0.1394`).
+- **`D1` Grouping:** `D1-0=11`, `D1-1=17`, `D1-2=27` (`dual_face_bundles=7`).
+- **`D2` Budget Sweep (`240 / 360 / 480 s`):** `[{'budget_sec': 240.0, 'd2_0_nominated': 1, 'd2_0_time_sec': 60.0, 'd2_1_nominated': 3, 'd2_1_time_sec': 180.0, 'd2_2_a6_nominated': 2, 'd2_2_a6_time_sec': 220.0, 'd2_2_a6_dual_face_nominated': 2, 'd2_2_a6_baseline_top1_retained': True, 'd2_2_a6_excluded_by_capacity': 25, 'd2_2_a7_nominated': 2, 'd2_2_a7_time_sec': 220.0, 'd2_2_a7_dual_face_nominated': 2, 'd2_2_a7_baseline_top1_retained': True}, {'budget_sec': 360.0, 'd2_0_nominated': 1, 'd2_0_time_sec': 60.0, 'd2_1_nominated': 3, 'd2_1_time_sec': 180.0, 'd2_2_a6_nominated': 3, 'd2_2_a6_time_sec': 330.0, 'd2_2_a6_dual_face_nominated': 3, 'd2_2_a6_baseline_top1_retained': True, 'd2_2_a6_excluded_by_capacity': 0, 'd2_2_a7_nominated': 3, 'd2_2_a7_time_sec': 330.0, 'd2_2_a7_dual_face_nominated': 3, 'd2_2_a7_baseline_top1_retained': True}, {'budget_sec': 480.0, 'd2_0_nominated': 1, 'd2_0_time_sec': 60.0, 'd2_1_nominated': 3, 'd2_1_time_sec': 180.0, 'd2_2_a6_nominated': 3, 'd2_2_a6_time_sec': 330.0, 'd2_2_a6_dual_face_nominated': 3, 'd2_2_a6_baseline_top1_retained': True, 'd2_2_a6_excluded_by_capacity': 0, 'd2_2_a7_nominated': 3, 'd2_2_a7_time_sec': 330.0, 'd2_2_a7_dual_face_nominated': 3, 'd2_2_a7_baseline_top1_retained': True}]`
+- **`A4` Real Shifted-Grid Seam Audit (`20 shifted cubes (+96, -32) vx mixed with 15 (0, 0) gap-fill cubes (see v2 errata)`):** `[{'wrap_id': 25, 'n_common_sub2_px': 78800, 'common_frac_of_orig': 0.1676, 'global_pearson_r': 0.8551, 'edge_diff_p95': 0.1903, 'interior_diff_p95': 0.1737, 'edge_flip_rate_016': 0.06431, 'interior_flip_rate_016': 0.06375, 'n_paired_blocks': 48, 'paired_edge_minus_interior_diff': 0.00103, 'paired_diff_ci95': [-0.00945, 0.01442]}, {'wrap_id': 22, 'n_common_sub2_px': 84632, 'common_frac_of_orig': 0.1726, 'global_pearson_r': 0.7854, 'edge_diff_p95': 0.1984, 'interior_diff_p95': 0.1097, 'edge_flip_rate_016': 0.0886, 'interior_flip_rate_016': 0.03422, 'n_paired_blocks': 56, 'paired_edge_minus_interior_diff': 0.01365, 'paired_diff_ci95': [0.00509, 0.02226]}, {'wrap_id': 26, 'n_common_sub2_px': 74475, 'common_frac_of_orig': 0.1622, 'global_pearson_r': 0.5921, 'edge_diff_p95': 0.4147, 'interior_diff_p95': 0.1263, 'edge_flip_rate_016': 0.1499, 'interior_flip_rate_016': 0.07212, 'n_paired_blocks': 50, 'paired_edge_minus_interior_diff': 0.00737, 'paired_diff_ci95': [-0.00413, 0.01837]}]`
+
+## 3. Diagnostic Figure
+![Round-10 Real-CT Development Diagnostics](round10_realct_dev_diagnostics.png)

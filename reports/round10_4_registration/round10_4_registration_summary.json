@@ -1,0 +1,4583 @@
+{
+  "schema_version": "round10_4_registration_summary_v1",
+  "generated_utc": "2026-12-21T16:34:58.275988+00:00",
+  "partition": "DEVELOPMENT_HISTORICAL_EXPOSED_ONLY",
+  "cloud_cu_spent": 0.0,
+  "wall_s": 2360.59,
+  "peak_rss_mb": 4807.8,
+  "wave10_locked_code_digest": "556f51052ca38fa8917f9c3bce173f648a84187a6cd6890e83e3b63d3f1c0323",
+  "project_head": "2291886f3d941c284e7feb5d048ee635b80035ea",
+  "villa_head": "431ad96f5dd924a397c47aa257e92afa0ccd26b3",
+  "rust_status": {
+    "available": true,
+    "module_file": "C:\\projectVesuvius\\.venv\\Lib\\site-packages\\vesuvius_fast\\__init__.py",
+    "metadata": {
+      "rust_pkg_version": "0.1.0",
+      "abi3_min_python": "3.12",
+      "rayon_num_threads": 20,
+      "target_arch": "x86_64",
+      "target_os": "windows"
+    }
+  },
+  "global_invariants": {
+    "max_shared_fit_reserve_voxels_137": 0,
+    "max_outside_frame_points_137": 0
+  },
+  "replay_24_warps_three_paths": {
+    "seed": 42,
+    "n_patches": 24,
+    "total_target_px": 54038,
+    "total_observable_valid_px": 53826,
+    "max_inverse_residual_px": 9.976181955819615e-12,
+    "max_analytic_l_inf_row_sum_bound": 0.069672,
+    "analytic_contraction_proven_all": true,
+    "paths": {
+      "full_patch_reference::Raw_CT": {
+        "median_of_target_medians_um": 14.6809,
+        "postfilter_lt64_among_fit_pass": 0,
+        "integer_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 2,
+          "correct_n": 22,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 2,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 22
+        },
+        "subpixel_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 2,
+          "correct_n": 22,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 2,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 22
+        }
+      },
+      "full_patch_reference::MaskNorm_DoG": {
+        "median_of_target_medians_um": 14.8761,
+        "postfilter_lt64_among_fit_pass": 0,
+        "integer_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 2,
+          "correct_n": 22,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 1,
+          "wrong_kept_agreement": 1,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 22
+        },
+        "subpixel_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 2,
+          "correct_n": 22,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 2,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 22
+        }
+      },
+      "strict_target_only_flank::Raw_CT": {
+        "median_of_target_medians_um": 17.9667,
+        "postfilter_lt64_among_fit_pass": 0,
+        "integer_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 3,
+          "correct_n": 21,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 2,
+          "wrong_kept_agreement": 1,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 3,
+          "correct_kept_agreement": 18
+        },
+        "subpixel_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 3,
+          "correct_n": 21,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 2,
+          "wrong_kept_agreement": 1,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 2,
+          "correct_kept_agreement": 19
+        }
+      },
+      "strict_target_only_flank::MaskNorm_DoG": {
+        "median_of_target_medians_um": 19.5104,
+        "postfilter_lt64_among_fit_pass": 5,
+        "integer_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 3,
+          "correct_n": 21,
+          "wrong_absent_support": 2,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 1,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 3,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 2,
+          "correct_kept_agreement": 16
+        },
+        "subpixel_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 3,
+          "correct_n": 21,
+          "wrong_absent_support": 2,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 1,
+          "correct_absent_support": 3,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 2,
+          "correct_kept_agreement": 16
+        }
+      },
+      "full_context_buffered_flank::MaskNorm_DoG": {
+        "median_of_target_medians_um": 20.6131,
+        "postfilter_lt64_among_fit_pass": 0,
+        "integer_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 3,
+          "correct_n": 21,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 3,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 2,
+          "correct_kept_agreement": 19
+        },
+        "subpixel_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 3,
+          "correct_n": 21,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 3,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 2,
+          "correct_kept_agreement": 19
+        }
+      },
+      "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+        "median_of_target_medians_um": 20.3293,
+        "postfilter_lt64_among_fit_pass": 0,
+        "integer_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 3,
+          "correct_n": 21,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 2,
+          "wrong_kept_agreement": 1,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 3,
+          "correct_kept_agreement": 18
+        },
+        "subpixel_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 3,
+          "correct_n": 21,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 3,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 2,
+          "correct_kept_agreement": 19
+        }
+      },
+      "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+        "median_of_target_medians_um": 20.6131,
+        "postfilter_lt64_among_fit_pass": 0,
+        "integer_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 3,
+          "correct_n": 21,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 2,
+          "wrong_kept_agreement": 1,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 2,
+          "correct_kept_agreement": 19
+        },
+        "subpixel_local": {
+          "n": 24,
+          "early_refusal": 0,
+          "wrong_n": 3,
+          "correct_n": 21,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 3,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 2,
+          "correct_kept_agreement": 19
+        }
+      }
+    },
+    "key_missed_cases": {
+      "PHerc0813_B02_w04_cc1821": {
+        "full_patch_reference::Raw_CT": {
+          "fit_pass": true,
+          "err_um": 28.2897,
+          "wrong": true,
+          "postfilter_px": null,
+          "int_outcome": "agreement",
+          "sub_outcome": "contradiction"
+        },
+        "full_patch_reference::MaskNorm_DoG": {
+          "fit_pass": true,
+          "err_um": 27.915,
+          "wrong": true,
+          "postfilter_px": null,
+          "int_outcome": "agreement",
+          "sub_outcome": "contradiction"
+        },
+        "strict_target_only_flank::Raw_CT": {
+          "fit_pass": true,
+          "err_um": 30.979,
+          "wrong": true,
+          "postfilter_px": 181,
+          "int_outcome": "contradiction",
+          "sub_outcome": "contradiction"
+        },
+        "strict_target_only_flank::MaskNorm_DoG": {
+          "fit_pass": true,
+          "err_um": 32.7519,
+          "wrong": true,
+          "postfilter_px": 0,
+          "int_outcome": "absent_support",
+          "sub_outcome": "absent_support"
+        },
+        "full_context_buffered_flank::MaskNorm_DoG": {
+          "fit_pass": true,
+          "err_um": 33.026,
+          "wrong": true,
+          "postfilter_px": 181,
+          "int_outcome": "contradiction",
+          "sub_outcome": "contradiction"
+        },
+        "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+          "fit_pass": true,
+          "err_um": 33.9361,
+          "wrong": true,
+          "postfilter_px": 181,
+          "int_outcome": "contradiction",
+          "sub_outcome": "contradiction"
+        },
+        "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+          "fit_pass": true,
+          "err_um": 33.026,
+          "wrong": true,
+          "postfilter_px": 181,
+          "int_outcome": "contradiction",
+          "sub_outcome": "contradiction"
+        }
+      },
+      "PHerc0813_B02_w05_cc1801": {
+        "full_patch_reference::Raw_CT": {
+          "fit_pass": true,
+          "err_um": 27.806,
+          "wrong": true,
+          "postfilter_px": null,
+          "int_outcome": "agreement",
+          "sub_outcome": "contradiction"
+        },
+        "full_patch_reference::MaskNorm_DoG": {
+          "fit_pass": true,
+          "err_um": 26.968,
+          "wrong": true,
+          "postfilter_px": null,
+          "int_outcome": "contradiction",
+          "sub_outcome": "contradiction"
+        },
+        "strict_target_only_flank::Raw_CT": {
+          "fit_pass": true,
+          "err_um": 31.929,
+          "wrong": true,
+          "postfilter_px": 258,
+          "int_outcome": "agreement",
+          "sub_outcome": "contradiction"
+        },
+        "strict_target_only_flank::MaskNorm_DoG": {
+          "fit_pass": true,
+          "err_um": 32.6788,
+          "wrong": true,
+          "postfilter_px": 31,
+          "int_outcome": "absent_support",
+          "sub_outcome": "absent_support"
+        },
+        "full_context_buffered_flank::MaskNorm_DoG": {
+          "fit_pass": true,
+          "err_um": 30.1128,
+          "wrong": true,
+          "postfilter_px": 258,
+          "int_outcome": "contradiction",
+          "sub_outcome": "contradiction"
+        },
+        "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+          "fit_pass": true,
+          "err_um": 30.6962,
+          "wrong": true,
+          "postfilter_px": 258,
+          "int_outcome": "agreement",
+          "sub_outcome": "contradiction"
+        },
+        "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+          "fit_pass": true,
+          "err_um": 30.1128,
+          "wrong": true,
+          "postfilter_px": 258,
+          "int_outcome": "agreement",
+          "sub_outcome": "contradiction"
+        }
+      }
+    }
+  },
+  "family9_split_three_paths": {
+    "seed": 42,
+    "pitch_um": 8.64,
+    "unrelated_no_correspondence_n6": {
+      "full_patch_reference::Raw_CT": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 6,
+          "rejected_contradiction": 0,
+          "false_acceptance_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 6,
+          "rejected_contradiction": 0,
+          "false_acceptance_agreement": 0
+        }
+      },
+      "full_patch_reference::MaskNorm_DoG": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 5,
+          "rejected_contradiction": 1,
+          "false_acceptance_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 5,
+          "rejected_contradiction": 1,
+          "false_acceptance_agreement": 0
+        }
+      },
+      "strict_target_only_flank::Raw_CT": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 6,
+          "rejected_contradiction": 0,
+          "false_acceptance_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 6,
+          "rejected_contradiction": 0,
+          "false_acceptance_agreement": 0
+        }
+      },
+      "strict_target_only_flank::MaskNorm_DoG": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 5,
+          "rejected_contradiction": 1,
+          "false_acceptance_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 5,
+          "rejected_contradiction": 1,
+          "false_acceptance_agreement": 0
+        }
+      },
+      "full_context_buffered_flank::MaskNorm_DoG": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 5,
+          "rejected_contradiction": 1,
+          "false_acceptance_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 5,
+          "rejected_contradiction": 1,
+          "false_acceptance_agreement": 0
+        }
+      },
+      "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 6,
+          "rejected_contradiction": 0,
+          "false_acceptance_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 6,
+          "rejected_contradiction": 0,
+          "false_acceptance_agreement": 0
+        }
+      },
+      "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 6,
+          "rejected_contradiction": 0,
+          "false_acceptance_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "absent_support": 0,
+          "censored_boundary": 0,
+          "rejected_weak_evidence": 6,
+          "rejected_contradiction": 0,
+          "false_acceptance_agreement": 0
+        }
+      }
+    },
+    "discordant_shift_known_truth_n6": {
+      "full_patch_reference::Raw_CT": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        }
+      },
+      "full_patch_reference::MaskNorm_DoG": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        }
+      },
+      "strict_target_only_flank::Raw_CT": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        }
+      },
+      "strict_target_only_flank::MaskNorm_DoG": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        }
+      },
+      "full_context_buffered_flank::MaskNorm_DoG": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        }
+      },
+      "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        }
+      },
+      "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+        "int": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        },
+        "sub": {
+          "n": 6,
+          "early_refusal": 0,
+          "wrong_n": 6,
+          "correct_n": 0,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 6,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 0
+        }
+      }
+    },
+    "paired_correct_controls_n12": {
+      "full_patch_reference::Raw_CT": {
+        "int": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        },
+        "sub": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        }
+      },
+      "full_patch_reference::MaskNorm_DoG": {
+        "int": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        },
+        "sub": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        }
+      },
+      "strict_target_only_flank::Raw_CT": {
+        "int": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        },
+        "sub": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        }
+      },
+      "strict_target_only_flank::MaskNorm_DoG": {
+        "int": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        },
+        "sub": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        }
+      },
+      "full_context_buffered_flank::MaskNorm_DoG": {
+        "int": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        },
+        "sub": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        }
+      },
+      "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+        "int": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        },
+        "sub": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        }
+      },
+      "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+        "int": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        },
+        "sub": {
+          "n": 12,
+          "early_refusal": 0,
+          "wrong_n": 0,
+          "correct_n": 12,
+          "wrong_absent_support": 0,
+          "wrong_censored_boundary": 0,
+          "wrong_caught_or_blocked_weak_contra": 0,
+          "wrong_kept_agreement": 0,
+          "correct_absent_support": 0,
+          "correct_censored_boundary": 0,
+          "correct_caught_or_blocked_weak_contra": 0,
+          "correct_kept_agreement": 12
+        }
+      }
+    }
+  },
+  "seed42102_flank_only_128x128": {
+    "seed": 42102,
+    "canvas_size": 128,
+    "n_conditions_per_method": 256,
+    "table": {
+      "0um": {
+        "full_patch_reference::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "full_patch_reference::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "strict_target_only_flank::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "strict_target_only_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 32,
+            "wrong_n": 0,
+            "correct_n": 32,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 32
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 32,
+            "wrong_n": 0,
+            "correct_n": 32,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 32
+          }
+        },
+        "full_context_buffered_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+          "int": {
+            "n": 64,
+            "early_refusal": 48,
+            "wrong_n": 0,
+            "correct_n": 16,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 16
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 48,
+            "wrong_n": 0,
+            "correct_n": 16,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 16
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+          "int": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        }
+      },
+      "20um": {
+        "full_patch_reference::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 2,
+            "correct_kept_agreement": 62
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 63
+          }
+        },
+        "full_patch_reference::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 63
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "strict_target_only_flank::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 2,
+            "correct_kept_agreement": 62
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 63
+          }
+        },
+        "strict_target_only_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 32,
+            "wrong_n": 0,
+            "correct_n": 32,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 31
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 32,
+            "wrong_n": 0,
+            "correct_n": 32,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 32
+          }
+        },
+        "full_context_buffered_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+          "int": {
+            "n": 64,
+            "early_refusal": 48,
+            "wrong_n": 0,
+            "correct_n": 16,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 15
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 48,
+            "wrong_n": 0,
+            "correct_n": 16,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 16
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+          "int": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        }
+      },
+      "28um": {
+        "full_patch_reference::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 58,
+            "wrong_kept_agreement": 6,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_patch_reference::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 44,
+            "correct_n": 20,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 37,
+            "wrong_kept_agreement": 7,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 11,
+            "correct_kept_agreement": 9
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 44,
+            "correct_n": 20,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 40,
+            "wrong_kept_agreement": 4,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 5,
+            "correct_kept_agreement": 15
+          }
+        },
+        "strict_target_only_flank::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 59,
+            "wrong_kept_agreement": 5,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "strict_target_only_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 32,
+            "wrong_n": 32,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 30,
+            "wrong_kept_agreement": 2,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 32,
+            "wrong_n": 32,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 32,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+          "int": {
+            "n": 64,
+            "early_refusal": 48,
+            "wrong_n": 16,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 15,
+            "wrong_kept_agreement": 1,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 48,
+            "wrong_n": 16,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 16,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+          "int": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        }
+      },
+      "40um": {
+        "full_patch_reference::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_patch_reference::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "strict_target_only_flank::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "strict_target_only_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 32,
+            "wrong_n": 32,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 32,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 32,
+            "wrong_n": 32,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 32,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+          "int": {
+            "n": 64,
+            "early_refusal": 48,
+            "wrong_n": 16,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 16,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 48,
+            "wrong_n": 16,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 16,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+          "int": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 64,
+            "wrong_n": 0,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        }
+      }
+    }
+  },
+  "seed42102_flank_only_224x224": {
+    "seed": 42102,
+    "canvas_size": 224,
+    "n_conditions_per_method": 256,
+    "table": {
+      "0um": {
+        "full_patch_reference::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "full_patch_reference::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "strict_target_only_flank::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "strict_target_only_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "full_context_buffered_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        }
+      },
+      "20um": {
+        "full_patch_reference::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 2,
+            "correct_kept_agreement": 62
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 63
+          }
+        },
+        "full_patch_reference::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 63
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "strict_target_only_flank::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 2,
+            "correct_kept_agreement": 62
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 63
+          }
+        },
+        "strict_target_only_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 4,
+            "correct_kept_agreement": 60
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 63
+          }
+        },
+        "full_context_buffered_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 2,
+            "correct_kept_agreement": 62
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 64
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 2,
+            "correct_kept_agreement": 62
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 63
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 2,
+            "correct_kept_agreement": 62
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 0,
+            "correct_n": 64,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 0,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 1,
+            "correct_kept_agreement": 63
+          }
+        }
+      },
+      "28um": {
+        "full_patch_reference::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 55,
+            "wrong_kept_agreement": 9,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_patch_reference::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 54,
+            "wrong_kept_agreement": 10,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "strict_target_only_flank::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 56,
+            "wrong_kept_agreement": 8,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "strict_target_only_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 55,
+            "wrong_kept_agreement": 9,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 62,
+            "wrong_kept_agreement": 2,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 54,
+            "wrong_kept_agreement": 10,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 56,
+            "wrong_kept_agreement": 8,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 56,
+            "wrong_kept_agreement": 8,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        }
+      },
+      "40um": {
+        "full_patch_reference::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_patch_reference::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "strict_target_only_flank::Raw_CT": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "strict_target_only_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::MaskNorm_DoG": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        },
+        "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+          "int": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          },
+          "sub": {
+            "n": 64,
+            "early_refusal": 0,
+            "wrong_n": 64,
+            "correct_n": 0,
+            "wrong_absent_support": 0,
+            "wrong_censored_boundary": 0,
+            "wrong_caught_or_blocked_weak_contra": 64,
+            "wrong_kept_agreement": 0,
+            "correct_absent_support": 0,
+            "correct_censored_boundary": 0,
+            "correct_caught_or_blocked_weak_contra": 0,
+            "correct_kept_agreement": 0
+          }
+        }
+      }
+    }
+  },
+  "borrowed_context_unrelated_target_seed42104": {
+    "seed": 42104,
+    "canvas_size": 224,
+    "draws_per_cell": 16,
+    "cells": {
+      "p8p64_s14": {
+        "pitch_um": 8.64,
+        "target_side_px": 14,
+        "r_dog_px": 26,
+        "paired_true_match": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 16,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 16,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 0
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          }
+        },
+        "unrelated_target_matching_context": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 16,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 0,
+              "rejected_contradiction": 0,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 16,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 0,
+              "rejected_contradiction": 0,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          }
+        },
+        "unrelated_target_and_unrelated_context": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 16,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 0,
+              "rejected_contradiction": 0,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 16,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 0,
+              "rejected_contradiction": 0,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 13,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 2
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 13,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 2
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          }
+        }
+      },
+      "p8p64_s24": {
+        "pitch_um": 8.64,
+        "target_side_px": 24,
+        "r_dog_px": 26,
+        "paired_true_match": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          }
+        },
+        "unrelated_target_matching_context": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 10,
+              "rejected_contradiction": 4,
+              "false_acceptance_agreement": 2
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 10,
+              "rejected_contradiction": 4,
+              "false_acceptance_agreement": 2
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 10,
+              "rejected_contradiction": 4,
+              "false_acceptance_agreement": 2
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 10,
+              "rejected_contradiction": 4,
+              "false_acceptance_agreement": 2
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            }
+          }
+        },
+        "unrelated_target_and_unrelated_context": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 10,
+              "rejected_contradiction": 5,
+              "false_acceptance_agreement": 1
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 10,
+              "rejected_contradiction": 5,
+              "false_acceptance_agreement": 1
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 11,
+              "rejected_contradiction": 4,
+              "false_acceptance_agreement": 1
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 11,
+              "rejected_contradiction": 4,
+              "false_acceptance_agreement": 1
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 2
+            }
+          }
+        }
+      },
+      "p9p362_s14": {
+        "pitch_um": 9.362,
+        "target_side_px": 14,
+        "r_dog_px": 24,
+        "paired_true_match": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 16,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 16,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 0
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          }
+        },
+        "unrelated_target_matching_context": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 16,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 0,
+              "rejected_contradiction": 0,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 16,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 0,
+              "rejected_contradiction": 0,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 11,
+              "rejected_contradiction": 5,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 11,
+              "rejected_contradiction": 5,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          }
+        },
+        "unrelated_target_and_unrelated_context": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 16,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 0,
+              "rejected_contradiction": 0,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 16,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 0,
+              "rejected_contradiction": 0,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 4,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 12,
+              "rejected_contradiction": 4,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 14,
+              "rejected_contradiction": 2,
+              "false_acceptance_agreement": 0
+            }
+          }
+        }
+      },
+      "p9p362_s24": {
+        "pitch_um": 9.362,
+        "target_side_px": 24,
+        "r_dog_px": 24,
+        "paired_true_match": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "wrong_n": 0,
+              "correct_n": 16,
+              "wrong_absent_support": 0,
+              "wrong_censored_boundary": 0,
+              "wrong_caught_or_blocked_weak_contra": 0,
+              "wrong_kept_agreement": 0,
+              "correct_absent_support": 0,
+              "correct_censored_boundary": 0,
+              "correct_caught_or_blocked_weak_contra": 0,
+              "correct_kept_agreement": 16
+            }
+          }
+        },
+        "unrelated_target_matching_context": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            }
+          }
+        },
+        "unrelated_target_and_unrelated_context": {
+          "strict_target_only_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "strict_target_only_flank::Raw_CT": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::MaskNorm_DoG": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 16,
+              "rejected_contradiction": 0,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 16,
+              "rejected_contradiction": 0,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_on_same_context_masks": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            }
+          },
+          "full_context_buffered_flank::Raw_CT_at_same_DoG_proposal": {
+            "int": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            },
+            "sub": {
+              "n": 16,
+              "early_refusal": 0,
+              "absent_support": 0,
+              "censored_boundary": 0,
+              "rejected_weak_evidence": 15,
+              "rejected_contradiction": 1,
+              "false_acceptance_agreement": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "real_ct_137_side_summary": {
+    "PHerc0800_B04": {
+      "strict_target_only_locality": {
+        "Raw_CT": {
+          "n_indexed": 67,
+          "fit_two_dir_pass": 15,
+          "refusal_stages": {
+            "fit_forward_rejected": 51,
+            "fit_reverse_rejected": 1
+          },
+          "measurable_ge64": 15,
+          "support_statuses_among_pass": {
+            "measurable_ge64": 15
+          },
+          "filtered_lt64_among_pass": 0,
+          "filtered_zero_among_pass": 0,
+          "int_outcomes_among_measurable": {
+            "agreement": 10,
+            "contradiction": 4,
+            "weak_evidence": 1
+          },
+          "sub_outcomes_among_measurable": {
+            "agreement": 10,
+            "contradiction": 4,
+            "weak_evidence": 1
+          },
+          "sub_agreement_sides": 10,
+          "sub_agreement_both_neighbors_comps": 4,
+          "search_box_edge_peaks_among_measurable": 0,
+          "nan_support_edge_peaks_among_measurable": 0,
+          "peak_censored_among_measurable": 0,
+          "contradictions_on_censored_edge_sub": 0,
+          "med_target_zncc_among_measurable": 0.4031,
+          "med_joint_retained_frac_among_measurable": 1.0,
+          "target_view_sharing_among_measurable": {
+            "n_nonzero_direct_center": 15,
+            "med_direct_center_shared_voxels": 128.0,
+            "max_direct_center_shared_voxels": 3949,
+            "med_pointwise_shared_frac": 0.072,
+            "n_nonzero_filter_footprint": 0,
+            "med_filter_footprint_shared_voxels": null
+          }
+        },
+        "MaskNorm_DoG": {
+          "n_indexed": 67,
+          "fit_two_dir_pass": 24,
+          "refusal_stages": {
+            "fit_forward_rejected": 40,
+            "fit_reverse_rejected": 3
+          },
+          "measurable_ge64": 23,
+          "support_statuses_among_pass": {
+            "measurable_ge64": 23,
+            "lost_all_target_pixels_after_filtering": 1
+          },
+          "filtered_lt64_among_pass": 1,
+          "filtered_zero_among_pass": 1,
+          "int_outcomes_among_measurable": {
+            "agreement": 13,
+            "weak_evidence": 7,
+            "contradiction": 3
+          },
+          "sub_outcomes_among_measurable": {
+            "agreement": 12,
+            "weak_evidence": 7,
+            "contradiction": 4
+          },
+          "sub_agreement_sides": 12,
+          "sub_agreement_both_neighbors_comps": 2,
+          "search_box_edge_peaks_among_measurable": 4,
+          "nan_support_edge_peaks_among_measurable": 0,
+          "peak_censored_among_measurable": 4,
+          "contradictions_on_censored_edge_sub": 1,
+          "med_target_zncc_among_measurable": 0.3565,
+          "med_joint_retained_frac_among_measurable": 0.7056,
+          "target_view_sharing_among_measurable": {
+            "n_nonzero_direct_center": 21,
+            "med_direct_center_shared_voxels": 78.0,
+            "max_direct_center_shared_voxels": 5226,
+            "med_pointwise_shared_frac": 0.0682,
+            "n_nonzero_filter_footprint": 22,
+            "med_filter_footprint_shared_voxels": 186.0
+          }
+        }
+      },
+      "full_context_buffered_locality": {
+        "MaskNorm_DoG": {
+          "n_indexed": 67,
+          "fit_two_dir_pass": 22,
+          "refusal_stages": {
+            "fit_forward_rejected": 43,
+            "fit_reverse_rejected": 2
+          },
+          "measurable_ge64": 22,
+          "support_statuses_among_pass": {
+            "measurable_ge64": 22
+          },
+          "filtered_lt64_among_pass": 0,
+          "filtered_zero_among_pass": 0,
+          "int_outcomes_among_measurable": {
+            "agreement": 13,
+            "contradiction": 4,
+            "weak_evidence": 5
+          },
+          "sub_outcomes_among_measurable": {
+            "agreement": 13,
+            "contradiction": 4,
+            "weak_evidence": 5
+          },
+          "sub_agreement_sides": 13,
+          "sub_agreement_both_neighbors_comps": 4,
+          "search_box_edge_peaks_among_measurable": 3,
+          "nan_support_edge_peaks_among_measurable": 0,
+          "peak_censored_among_measurable": 3,
+          "contradictions_on_censored_edge_sub": 0,
+          "med_target_zncc_among_measurable": 0.3737,
+          "med_joint_retained_frac_among_measurable": 1.0,
+          "target_view_sharing_among_measurable": {
+            "n_nonzero_direct_center": 21,
+            "med_direct_center_shared_voxels": 147.0,
+            "max_direct_center_shared_voxels": 5305,
+            "med_pointwise_shared_frac": 0.0685,
+            "n_nonzero_filter_footprint": 22,
+            "med_filter_footprint_shared_voxels": 1667.0
+          }
+        },
+        "Raw_CT_on_same_context_masks": {
+          "n_indexed": 67,
+          "fit_two_dir_pass": 14,
+          "refusal_stages": {
+            "fit_forward_rejected": 50,
+            "fit_reverse_rejected": 3
+          },
+          "measurable_ge64": 14,
+          "support_statuses_among_pass": {
+            "measurable_ge64": 14
+          },
+          "filtered_lt64_among_pass": 0,
+          "filtered_zero_among_pass": 0,
+          "int_outcomes_among_measurable": {
+            "agreement": 10,
+            "contradiction": 4
+          },
+          "sub_outcomes_among_measurable": {
+            "contradiction": 5,
+            "agreement": 9
+          },
+          "sub_agreement_sides": 9,
+          "sub_agreement_both_neighbors_comps": 4,
+          "search_box_edge_peaks_among_measurable": 0,
+          "nan_support_edge_peaks_among_measurable": 0,
+          "peak_censored_among_measurable": 0,
+          "contradictions_on_censored_edge_sub": 0,
+          "med_target_zncc_among_measurable": 0.4472,
+          "med_joint_retained_frac_among_measurable": 1.0,
+          "target_view_sharing_among_measurable": {
+            "n_nonzero_direct_center": 14,
+            "med_direct_center_shared_voxels": 128.5,
+            "max_direct_center_shared_voxels": 3949,
+            "med_pointwise_shared_frac": 0.1071,
+            "n_nonzero_filter_footprint": 0,
+            "med_filter_footprint_shared_voxels": null
+          }
+        },
+        "Raw_CT_at_same_DoG_proposal": {
+          "n_indexed": 67,
+          "fit_two_dir_pass": 22,
+          "refusal_stages": {
+            "null": 45
+          },
+          "measurable_ge64": 22,
+          "support_statuses_among_pass": {
+            "measurable_ge64": 22
+          },
+          "filtered_lt64_among_pass": 0,
+          "filtered_zero_among_pass": 0,
+          "int_outcomes_among_measurable": {
+            "agreement": 12,
+            "contradiction": 5,
+            "weak_evidence": 5
+          },
+          "sub_outcomes_among_measurable": {
+            "agreement": 12,
+            "contradiction": 5,
+            "weak_evidence": 5
+          },
+          "sub_agreement_sides": 12,
+          "sub_agreement_both_neighbors_comps": 4,
+          "search_box_edge_peaks_among_measurable": 3,
+          "nan_support_edge_peaks_among_measurable": 0,
+          "peak_censored_among_measurable": 3,
+          "contradictions_on_censored_edge_sub": 0,
+          "med_target_zncc_among_measurable": 0.3644,
+          "med_joint_retained_frac_among_measurable": 1.0,
+          "target_view_sharing_among_measurable": {
+            "n_nonzero_direct_center": 21,
+            "med_direct_center_shared_voxels": 147.0,
+            "max_direct_center_shared_voxels": 5305,
+            "med_pointwise_shared_frac": 0.0685,
+            "n_nonzero_filter_footprint": 0,
+            "med_filter_footprint_shared_voxels": null
+          }
+        }
+      }
+    },
+    "PHerc0813_B02": {
+      "strict_target_only_locality": {
+        "Raw_CT": {
+          "n_indexed": 70,
+          "fit_two_dir_pass": 27,
+          "refusal_stages": {
+            "fit_forward_rejected": 42,
+            "fit_reverse_rejected": 1
+          },
+          "measurable_ge64": 27,
+          "support_statuses_among_pass": {
+            "measurable_ge64": 27
+          },
+          "filtered_lt64_among_pass": 0,
+          "filtered_zero_among_pass": 0,
+          "int_outcomes_among_measurable": {
+            "contradiction": 18,
+            "agreement": 8,
+            "weak_evidence": 1
+          },
+          "sub_outcomes_among_measurable": {
+            "contradiction": 20,
+            "agreement": 6,
+            "weak_evidence": 1
+          },
+          "sub_agreement_sides": 6,
+          "sub_agreement_both_neighbors_comps": 0,
+          "search_box_edge_peaks_among_measurable": 1,
+          "nan_support_edge_peaks_among_measurable": 0,
+          "peak_censored_among_measurable": 1,
+          "contradictions_on_censored_edge_sub": 1,
+          "med_target_zncc_among_measurable": 0.3946,
+          "med_joint_retained_frac_among_measurable": 1.0,
+          "target_view_sharing_among_measurable": {
+            "n_nonzero_direct_center": 27,
+            "med_direct_center_shared_voxels": 47.0,
+            "max_direct_center_shared_voxels": 128,
+            "med_pointwise_shared_frac": 0.0722,
+            "n_nonzero_filter_footprint": 0,
+            "med_filter_footprint_shared_voxels": null
+          }
+        },
+        "MaskNorm_DoG": {
+          "n_indexed": 70,
+          "fit_two_dir_pass": 36,
+          "refusal_stages": {
+            "fit_forward_rejected": 28,
+            "fit_reverse_rejected": 6
+          },
+          "measurable_ge64": 18,
+          "support_statuses_among_pass": {
+            "subthreshold_postfilter_target_lt64": 5,
+            "measurable_ge64": 18,
+            "lost_all_target_pixels_after_filtering": 13
+          },
+          "filtered_lt64_among_pass": 18,
+          "filtered_zero_among_pass": 13,
+          "int_outcomes_among_measurable": {
+            "contradiction": 11,
+            "agreement": 2,
+            "weak_evidence": 5
+          },
+          "sub_outcomes_among_measurable": {
+            "contradiction": 11,
+            "agreement": 2,
+            "weak_evidence": 5
+          },
+          "sub_agreement_sides": 2,
+          "sub_agreement_both_neighbors_comps": 0,
+          "search_box_edge_peaks_among_measurable": 5,
+          "nan_support_edge_peaks_among_measurable": 0,
+          "peak_censored_among_measurable": 5,
+          "contradictions_on_censored_edge_sub": 3,
+          "med_target_zncc_among_measurable": 0.3734,
+          "med_joint_retained_frac_among_measurable": 0.5165,
+          "target_view_sharing_among_measurable": {
+            "n_nonzero_direct_center": 15,
+            "med_direct_center_shared_voxels": 31.0,
+            "max_direct_center_shared_voxels": 240,
+            "med_pointwise_shared_frac": 0.0,
+            "n_nonzero_filter_footprint": 16,
+            "med_filter_footprint_shared_voxels": 44.0
+          }
+        }
+      },
+      "full_context_buffered_locality": {
+        "MaskNorm_DoG": {
+          "n_indexed": 70,
+          "fit_two_dir_pass": 28,
+          "refusal_stages": {
+            "fit_forward_rejected": 37,
+            "fit_reverse_rejected": 5
+          },
+          "measurable_ge64": 27,
+          "support_statuses_among_pass": {
+            "measurable_ge64": 27,
+            "subthreshold_postfilter_target_lt64": 1
+          },
+          "filtered_lt64_among_pass": 1,
+          "filtered_zero_among_pass": 0,
+          "int_outcomes_among_measurable": {
+            "contradiction": 15,
+            "agreement": 7,
+            "weak_evidence": 5
+          },
+          "sub_outcomes_among_measurable": {
+            "contradiction": 16,
+            "agreement": 6,
+            "weak_evidence": 5
+          },
+          "sub_agreement_sides": 6,
+          "sub_agreement_both_neighbors_comps": 0,
+          "search_box_edge_peaks_among_measurable": 2,
+          "nan_support_edge_peaks_among_measurable": 0,
+          "peak_censored_among_measurable": 2,
+          "contradictions_on_censored_edge_sub": 0,
+          "med_target_zncc_among_measurable": 0.4905,
+          "med_joint_retained_frac_among_measurable": 1.0,
+          "target_view_sharing_among_measurable": {
+            "n_nonzero_direct_center": 26,
+            "med_direct_center_shared_voxels": 57.0,
+            "max_direct_center_shared_voxels": 270,
+            "med_pointwise_shared_frac": 0.0149,
+            "n_nonzero_filter_footprint": 27,
+            "med_filter_footprint_shared_voxels": 569.0
+          }
+        },
+        "Raw_CT_on_same_context_masks": {
+          "n_indexed": 70,
+          "fit_two_dir_pass": 22,
+          "refusal_stages": {
+            "fit_forward_rejected": 43,
+            "fit_reverse_rejected": 5
+          },
+          "measurable_ge64": 22,
+          "support_statuses_among_pass": {
+            "measurable_ge64": 22
+          },
+          "filtered_lt64_among_pass": 0,
+          "filtered_zero_among_pass": 0,
+          "int_outcomes_among_measurable": {
+            "contradiction": 16,
+            "agreement": 4,
+            "weak_evidence": 2
+          },
+          "sub_outcomes_among_measurable": {
+            "contradiction": 16,
+            "agreement": 4,
+            "weak_evidence": 2
+          },
+          "sub_agreement_sides": 4,
+          "sub_agreement_both_neighbors_comps": 0,
+          "search_box_edge_peaks_among_measurable": 1,
+          "nan_support_edge_peaks_among_measurable": 0,
+          "peak_censored_among_measurable": 1,
+          "contradictions_on_censored_edge_sub": 1,
+          "med_target_zncc_among_measurable": 0.4104,
+          "med_joint_retained_frac_among_measurable": 1.0,
+          "target_view_sharing_among_measurable": {
+            "n_nonzero_direct_center": 22,
+            "med_direct_center_shared_voxels": 52.0,
+            "max_direct_center_shared_voxels": 128,
+            "med_pointwise_shared_frac": 0.0527,
+            "n_nonzero_filter_footprint": 0,
+            "med_filter_footprint_shared_voxels": null
+          }
+        },
+        "Raw_CT_at_same_DoG_proposal": {
+          "n_indexed": 70,
+          "fit_two_dir_pass": 28,
+          "refusal_stages": {
+            "null": 42
+          },
+          "measurable_ge64": 27,
+          "support_statuses_among_pass": {
+            "measurable_ge64": 27,
+            "subthreshold_postfilter_target_lt64": 1
+          },
+          "filtered_lt64_among_pass": 1,
+          "filtered_zero_among_pass": 0,
+          "int_outcomes_among_measurable": {
+            "contradiction": 16,
+            "agreement": 5,
+            "weak_evidence": 6
+          },
+          "sub_outcomes_among_measurable": {
+            "contradiction": 16,
+            "agreement": 5,
+            "weak_evidence": 6
+          },
+          "sub_agreement_sides": 5,
+          "sub_agreement_both_neighbors_comps": 0,
+          "search_box_edge_peaks_among_measurable": 4,
+          "nan_support_edge_peaks_among_measurable": 0,
+          "peak_censored_among_measurable": 4,
+          "contradictions_on_censored_edge_sub": 1,
+          "med_target_zncc_among_measurable": 0.3652,
+          "med_joint_retained_frac_among_measurable": 1.0,
+          "target_view_sharing_among_measurable": {
+            "n_nonzero_direct_center": 26,
+            "med_direct_center_shared_voxels": 57.0,
+            "max_direct_center_shared_voxels": 270,
+            "med_pointwise_shared_frac": 0.0149,
+            "n_nonzero_filter_footprint": 0,
+            "med_filter_footprint_shared_voxels": null
+          }
+        }
+      }
+    }
+  },
+  "b02_eligible_comps_recheck": [
+    {
+      "component_id": "PHerc0813_B02_w01_cc0046",
+      "side": "plus_side",
+      "frozen_v2_status": "preserved_eligible_ambiguous_development",
+      "orig_px": 331,
+      "strict_dog_fit_pass": true,
+      "strict_dog_postfilter_px": 0,
+      "full_ctx_dog_fit_pass": true,
+      "full_ctx_dog_postfilter_px": 331,
+      "full_ctx_dog_joint_px": 331,
+      "full_ctx_dog_sub_outcome": "contradiction",
+      "full_ctx_dog_zncc": 0.515516,
+      "full_ctx_raw_at_dog_sub_outcome": "contradiction"
+    },
+    {
+      "component_id": "PHerc0813_B02_w01_cc0046",
+      "side": "minus_side",
+      "frozen_v2_status": "preserved_eligible_ambiguous_development",
+      "orig_px": 331,
+      "strict_dog_fit_pass": true,
+      "strict_dog_postfilter_px": 0,
+      "full_ctx_dog_fit_pass": false,
+      "full_ctx_dog_postfilter_px": 0,
+      "full_ctx_dog_joint_px": 0,
+      "full_ctx_dog_sub_outcome": "early_refusal",
+      "full_ctx_dog_zncc": null,
+      "full_ctx_raw_at_dog_sub_outcome": "early_refusal"
+    },
+    {
+      "component_id": "PHerc0813_B02_w02_cc0054",
+      "side": "plus_side",
+      "frozen_v2_status": "preserved_eligible_ambiguous_development",
+      "orig_px": 249,
+      "strict_dog_fit_pass": true,
+      "strict_dog_postfilter_px": 0,
+      "full_ctx_dog_fit_pass": false,
+      "full_ctx_dog_postfilter_px": 0,
+      "full_ctx_dog_joint_px": 0,
+      "full_ctx_dog_sub_outcome": "early_refusal",
+      "full_ctx_dog_zncc": null,
+      "full_ctx_raw_at_dog_sub_outcome": "early_refusal"
+    },
+    {
+      "component_id": "PHerc0813_B02_w02_cc0054",
+      "side": "minus_side",
+      "frozen_v2_status": "preserved_eligible_ambiguous_development",
+      "orig_px": 249,
+      "strict_dog_fit_pass": true,
+      "strict_dog_postfilter_px": 0,
+      "full_ctx_dog_fit_pass": false,
+      "full_ctx_dog_postfilter_px": 0,
+      "full_ctx_dog_joint_px": 0,
+      "full_ctx_dog_sub_outcome": "early_refusal",
+      "full_ctx_dog_zncc": null,
+      "full_ctx_raw_at_dog_sub_outcome": "early_refusal"
+    }
+  ]
+}

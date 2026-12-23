@@ -1,0 +1,50 @@
+{
+  "generated_utc": "2026-12-21T00:35:00+00:00",
+  "public_safe_no_coordinates": true,
+  "colab_cu_spent": 0.0,
+  "locked_wave10_code_digest": "556f51052ca38fa8917f9c3bce173f648a84187a6cd6890e83e3b63d3f1c0323",
+  "shuffle_seed": 20261221,
+  "protocol": "2-reviewer blinded Stage-A raw-CT adjudication followed by unsealed Stage-B support/3D-overlap and Stage-C prediction/shift verification",
+  "reviewers": [
+    "Gemini Browser Reader (independent unexposed)",
+    "Claude / Gaal Reader (independent unexposed, zoomed crops)"
+  ],
+  "inter_rater_concordance": {
+    "n_sites": 10,
+    "sheet_continuity_exact_agreement": 0.5,
+    "neighbor_contact_exact_agreement": 0.8,
+    "neighbor_contact_close_vs_separated_agreement": 0.9,
+    "mineral_high_z_exact_agreement": 0.7,
+    "mineral_high_z_hard_contradictions": 0,
+    "central_feature_binary_candidate_or_uncertain_vs_nonfeature_agreement": 0.8,
+    "only_sites_flagged_candidate_or_uncertain_by_both": [
+      "PHerc0800_B04_W13_secondary_12mm_candidate",
+      "PHerc0800_B04_W5_patch_candidate"
+    ]
+  },
+  "headline_outcomes": {
+    "any_unread_letter_established": false,
+    "gt_carbon_ink_raw_ct_visibility": "Verified GT positive (PHerc1447 w058) and GT negative were both scored FIBER_OR_FOLD_ONLY by both blinded reviewers, confirming authentic 8.64 um carbon ink is radiometrically isodense in raw CT while Stage-A raw CT accurately identifies cavities, fused folds, torn rims, and high-Z crusts.",
+    "pherc0800_b04_w12_w13_copy_pair": "CONFIRMED_FUSED_MULTIWRAP_COPY_ARTIFACT (30.4 um sep, 39.7% shared +-3 vx voxels, registered NCC 0.7481, 2/2 Stage-A FIBER_OR_FOLD_ONLY).",
+    "pherc0800_b04_w6_and_w5_pair": "REJECTED_COUPLED_TORN_FLAKE_DELAMINATION (W6 diagonal rim forms exact serrated upper-right boundary of W5 bright patch at 42.6-46.4 um separation; escaped Wave-10 T9-B due to one-sided neighbor check and 2D arclength prefix misalignment).",
+    "pherc0813_b02_w25_wedge_candidate": "REJECTED_PRESSED_W24_W25_FIBER_STEP_FLAKE (gap-filled black wedge is quiet intact papyrus CT=104.7 / p99=0.3048; activation shares 44.72% of +-3 vx voxels with pressed inner neighbor W24 at 32.5 um with W24 p99=0.909 > W25 0.871; escaped Wave-10 T9-B because only li+1=W26 was checked).",
+    "pherc0800_b04_w13_secondary_12mm": "UNRESOLVED_SINGLE_SHEET_HIGH_ATTENUATION_CRUST_OR_INTERFACE_LAMINA (r_shift=0.9794, 0% central W12 overlap, unindexed outer tissue present in raw CT, but 1-2 vx saturated raw-CT band above an air gap + solid ~1.0 x 0.8 mm amorphous blob morphology unlike isodense carbon ink)."
+  },
+  "round10_coscientist_problem_mapping": {
+    "priority_order": [
+      "10-B",
+      "10-A",
+      "10-D",
+      "10-C"
+    ],
+    "10-B_two_sided_3d_source_sharing_and_crust_veto": "Directly motivated by W25-W24 one-sided neighbor miss, W6-W5 2D prefix-misaligned coupled torn flake, and W13 1-2 vx raw-CT-saturated interface crust above void vs PHerc1447 isodense carbon ink.",
+    "10-A_usable_continuity_per_cu_and_empty_band_guard": "Directly motivated by PHerc0813 B00 empty-slice rank-1 failure (42/42 T9-A shadow skips), max_xy_cells=14 dropping 31-37 corridor cells (creating W25's 30.45% wedge), and SITE_01 proving cube obs=1.00 != papyrus tissue continuity.",
+    "10-D_multi_component_nomination_and_coupled_event_grouping": "Directly motivated by grouping coupled cross-wrap events (W5+W6, W12+W13, W24+W25) into single review units and nominating independent secondary components (W13 12.2 mm) without losing them to primary zoom selection.",
+    "10-C_3d_stratum_repair_and_skeleton_morphology": "Directly motivated by 0/798 fold_crest labels despite crushed/fused folds (SITE_02, SITE_05) and p99 over-ranking solid amorphous crusts/flakes over thin stroke skeletons."
+  },
+  "stage_a_v2_display_fixes": [
+    "Remove per-scan um/vx conversions from panel titles to prevent scan-pitch grouping.",
+    "Mark (s, nu) and (z, nu) cut lines explicitly on nu=0 and render equal or explicitly declared smooth trilinear aspect.",
+    "Render 4.0 x 4.0 mm subpanels at native <= 8.6 um/px (>= 465 px/subpanel) and label exact nu offsets (-8,-6,-4,-2,-1,0,+1,+2,+4,+6,+8 vx)."
+  ]
+}

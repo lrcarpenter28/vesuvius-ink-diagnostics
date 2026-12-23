@@ -1,0 +1,27 @@
+When does CT patch alignment hold inside a small target?
+
+Design a CT-only test of a frozen displacement proposed from the tissue surrounding a target. Can the target itself support that displacement, contradict it, or provide insufficient evidence? Give each decision a reason and a calibrated score or interval. Distinguish a poorly measured correspondence from two nearby papyrus surfaces that share no physical landmark. Show when those possibilities are observationally indistinguishable.
+
+Why this matters
+
+A convincing patch match can pass forward and reverse checks while missing the target. In a synthetic test, the target and its surroundings differed in displacement by 28 µm. Across 64 correlated conditions, an integer local peak check after difference-of-Gaussians filtering accepted 7 of 44 wrong proposals and blocked 11 of 20 correct ones. Quadratic subpixel refinement reduced those counts to 4 and 5. These conditions reused 16 textures. Do not tune to them.
+
+Define a wrong proposal by median physical error above 25 µm on the observable target landmarks with known correspondence. This tolerance is synthetic. Score no-correspondence cases separately. Never assign them a fictitious displacement.
+
+Methods to compare
+
+Use two sampled surfaces in one 3D CT volume, with positions, tangents, normals, validity masks, interpolation weights, intensities and a fixed target mask. Compare three controls on identical proposals — patch decision alone, integer local peak and quadratic subpixel peak. Test masked zero-mean normalized cross-correlation on raw CT and mask-normalized difference of Gaussians at 12 and 75 µm. Local controls flag missing correlation, correlation below 0.15 or a peak more than 25 µm from the proposal.
+
+Develop at least three alternatives, including a simple statistical control, a constrained local deformation model and an explicit test for ambiguity or absent correspondence. For each, state its assumptions, null hypothesis, physical error metric and a result that would falsify it. Keep any refined displacement separate from the verdict on the original proposal.
+
+Prevent leakage
+
+Fit and select both directions using only surrounding tissue. Trace every positive bilinear and trilinear contribution through both sheets, filter support and searched shifts in a common voxel frame. Require disjoint fitting and target inputs. Separately test if voxels shared by both target views cause spurious agreement. Account for local peak search and correlated texture. A reserved region containing no target pixels cannot validate the target. Abstain when independent support is inadequate.
+
+Decisive experiment
+
+Pair correct and incorrect cases with identical surrounding texture and noise. Include unrelated targets, repeated fibers, weak texture, gaps, folds, unequal sampling, subpixel shifts, rotations and warps. Cross direction with texture independently. Vary target size, shape and displacement around the tolerance at pitches of 8.640 and 9.362 µm. Verify forward truth by solving y − d(y) = x when B(y) samples A(y − d(y)). Report inverse residuals and lost support.
+
+Group all variants of each source together. Freeze rules before testing on fresh source groups and texture families. At matched acceptance coverage, report wrong accepts per attempt and per acceptance, false accepts on unrelated targets, correct proposals blocked, abstentions by reason, median and p95 error, and uncertainty across source groups. Show risk versus coverage and give denominators. Identify when abstention is the only defensible answer.
+
+Rank the methods. Give the smallest test separating the top two, NumPy/SciPy code or precise pseudocode, a seeded generator, unit tests, runtime and memory estimates, and per-target audit fields. Separate measured results from predictions. Use synthetic data only. No private inputs, neural training, threshold changes, paid compute or downstream attribution decisions.

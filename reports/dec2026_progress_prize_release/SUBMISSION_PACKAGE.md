@@ -34,22 +34,22 @@ This open-source contribution delivers four tightly coupled engineering and scie
 
 ## 2. Vesuvius Discord Announcement Draft (`#ink-detection` / `#show-and-tell`)
 
-> **Leakage-Free Ink Validation, Upstream PR `#2996` Bugfix & Isotropic Multi-Scroll Radiometry/AMbLS-HN Toolkit (Open Source / MIT)**
+> **Leakage-Free Ink Validation, PR `#2996` Bugfix & Isotropic Radiometry / `AMbLS-HN` Toolkit (MIT)**
 >
-> Hey everyone! Sharing an open-source diagnostic & training toolkit we built around `ScrollPrize/villa` while benchmarking cross-scroll ink transfer across `PHerc. Paris. 4`, `PHerc. 0139`, and unseen `PHerc. 0814`:
+> Sharing our open-source diagnostic & training toolkit for `ScrollPrize/villa` across `PHerc. Paris. 4`, `PHerc. 0139`, and unseen `PHerc. 0814`:
 >
-> 1. **Upstream Bugfix PR (`ScrollPrize/villa#2996`)**: Caught a bitwise `~` bug in both flat patch finders (`patch_finding_default.py` / `patch_finding_subtiling.py`) where `~uint8(1) == 254` leaked **100% (`2,975/2,975`)** of pure-validation windows on `0139/w016` into training (and threw `TypeError` on `float32` masks). Fixed down to `0/2,975` leaks — `villa-review` reproduced it and recommended merging!
-> 2. **Zero-Leakage Embargo Splitter + 3D Macro-Void Eval**: An $O(N)$ connected-component splitter enforcing a `>= 256 px` spatial moat (`0.00%` CT voxel overlap, zero split letters) plus automatic blank-papyrus hard-negative blocks and a 17-slice Z-mean macroscopic crack/void metric (`25.76%` true cracks vs `98.7%` false flags from single-slice 2D Otsu).
-> 3. **Isotropic `7.91–9.60 µm` Multi-Scroll Ablation (`Runs 0..5`)**: Fixed the `4×` physical scale mismatch (`w00` at L0 `7.91 µm` vs `0139`/`0814` at L2 `8.0–9.6 µm`) and benchmarked `scroll_anchored`, `EB-Dual`, `EB-Phys3`, `SurfaceLock-Attn-Z`/`LogSumExp-Z`, and `AMbLS-HN` loss against stock `robust_mad + 0.5` label smoothing:
->    - Eliminating symmetric `0.5` smoothing via `AMbLS-HN` + `scroll_anchored` lifted Embargoed Intra-Scroll AUPRC **`+19.2%` rel (`0.627 -> 0.747`)**, unseen `PHerc. 0814` AUPRC **`+10.8%` rel (`0.315 -> 0.349`)**, and crushed blank-papyrus FPR@0.5 by **`-89.4%` (`81.2% -> 8.6%`)** with zero late-training FPR doubling.
->    - Adding `600`-step `lam_hn` warmup + lean `16`-channel `surface_lock_lse` + `Dropout2d` + `AdamW`/EMA on `EB-Dual` (`Run 4`) and `EB-Phys3` (`Run 5`) pushed Embargoed Intra-Scroll AUPRC to **`0.788`** (`+21.5%` rel vs baseline; `w00` L0 `0.805`), lifted unseen `PHerc. 0814` to **`0.356` AUPRC** (`Run 4`) / **`0.523` AUROC** (`Run 5`), boosted 3D Macro-Void AUPRC to **`0.555`**, raised fractured `0139/w029` AUPRC **`+77%` (`0.291 -> 0.515`, F1 `0.544`)** on `EB-Phys3`, and held blank-papyrus FPR@0.5 at **`5.0%`** (`-93.8%` vs baseline) with `0` AMP overflows.
-> 4. **Fast 2-Minute Colab Pro+ Python 3.14 Wheel Cache**: Drops `volume-cartographer`/`vc-reader`/`vc-object-store` Colab installs from ~3.5 hours to ~2 minutes with headless HF sync.
+> 1. **Upstream Bugfix PR (`ScrollPrize/villa#2996`)**: Fixed bitwise `~` on non-boolean `validation_mask` arrays in both flat patch finders (`~uint8(1)==254`), which leaked **100% (`2,975/2,975`)** of pure-val windows on `0139/w016` into training and crashed on `float32`. Now `0/2,975` leaks; `villa-review` recommended merging.
+> 2. **Embargo Splitter + 3D Macro-Void Eval**: `O(N)` component splitter with `>=256 px` spatial moat (`0.00%` CT overlap, `0` split letters), blank-papyrus hard-neg blocks (`282k px`), and 17-slice Z-mean crack/void metric (`25.76%` true voids vs `98.7%` 2D Otsu false flags).
+> 3. **Isotropic `7.91–9.60 µm` 6-Run Ablation (`Runs 0..5`)**: Scale-matched `w00` L0 (`7.91 µm`), `0139` L2 (`9.60 µm`), and unseen `0814` L2 (`8.00 µm`) comparing `scroll_anchored`, `EB-Dual`, `EB-Phys3`, `surface_lock_lse`, and `AMbLS-HN` vs `robust_mad + 0.5` smoothing:
+>    - **Run 4 (`EB-Dual` + `surface_lock_lse` + `AMbLS-HN` 600-step warmup + `AdamW`/EMA)**: Embargoed Intra-Scroll AUPRC **`+21.5%` (`0.648->0.788`; `w00` `0.805`)**, unseen `0814` AUPRC **`+12.1%` (`0.318->0.356`)**, 3D Macro-Void AUPRC **`0.555`**, blank-papyrus FPR@0.5 **`-93.8%` (`81.2%->5.0%`)**.
+>    - **Run 5 (`EB-Phys3`, Paganin `-d²/dz²`)**: #1 unseen `0814` AUROC (**`0.523`**) and cracked `0139/w029` AUPRC (**`+77%`, `0.291->0.515`**, F1 `0.544`).
+> 4. **2-Min Colab Py3.14 Wheel Bootstrap**: Cuts `volume-cartographer`/`vc-reader` setup from ~3.5h to ~2m.
 >
-> Repo (MIT): https://github.com/lrcarpenter28/vesuvius-ink-diagnostics
+> Code (MIT): https://github.com/lrcarpenter28/vesuvius-ink-diagnostics
 > Upstream PR: https://github.com/ScrollPrize/villa/pull/2996
-> Weights & eval logs (CC-BY-NC 4.0): https://huggingface.co/bedraggler/vesuvius-dec2026-progress-prize
+> Weights & logs (CC-BY-NC 4.0): https://huggingface.co/bedraggler/vesuvius-dec2026-progress-prize
 >
-> Feedback and edge cases very welcome!
+> Feedback welcome!
 
 ---
 
@@ -60,7 +60,7 @@ This open-source contribution delivers four tightly coupled engineering and scie
 - **Public GitHub Repository URL (MIT License):** `https://github.com/lrcarpenter28/vesuvius-ink-diagnostics`
 - **Upstream PR Link:** `https://github.com/ScrollPrize/villa/pull/2996`
 - **Public Hugging Face Artifacts URL (CC-BY-NC 4.0):** `https://huggingface.co/bedraggler/vesuvius-dec2026-progress-prize` *(selective mirror of finalized Dec 2026 Progress Prize Runs 0..5 weights, eval JSONs, figures & abstract only; working repo `bedraggler/vesuvius-p1-ink-ablation` stays strictly private)*
-- **Discord Thread Link:** `<DISCORD_POST_URL>` *(fill immediately after posting the draft above)*
+- **Discord Thread Link:** `https://discord.com/channels/1079907749569237093/1162822163171119194/threads/1581792373824823406` (message permalink: `https://discord.com/channels/1079907749569237093/1581792373824823406/1581792373824823406`)
 - **Datasets Verified On (Public Open Data):** `PHerc. Paris. 4 / w00_20231016151002` (Level 0 `7.91 µm`), `PHerc. 0139 / w016_2025010815` & `w029_202601261946` (Level 2 `9.60 µm`), unseen `PHerc. 0814 / 814_46527_2um_try2` (Level 2 `8.00 µm`), plus 10 anonymous S3 OME-Zarr volumes profiled in Phase 1A (`s3://vesuvius-challenge-open-data/`).
 - **Reproduction Summary:** `uv sync && uv run pytest -v` passes all local unit, embargo-leakage, S3 streaming, and CUDA smoke tests; `patches/01` + `03` + `04` pass `442+` upstream `vesuvius/tests/ink_detection` tests on Python 3.14; all 6 runs reproduce end-to-end via `tools/colab_api.py` + `scripts/colab_run_p1c_wave2.sh` / `colab_run_p1c_wave3.sh`.
 

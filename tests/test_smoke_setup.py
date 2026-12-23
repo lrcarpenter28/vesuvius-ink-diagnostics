@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -18,10 +19,13 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.smoke_test_s3_zarr import DEFAULT_S3_ZARR_URI, stream_slice_stats
 from tools.colab_api import (
+    _discover_existing_jupyter_ids,
     build_colab_command,
+    build_colab_subprocess_env,
     build_detached_launch_python,
     build_detached_wrapper_script,
     build_poll_python,
+    select_adoptable_assignment,
 )
 
 
@@ -151,6 +155,88 @@ def test_colab_api_cli_and_detached_runner_generation() -> None:
     cmd = build_colab_command(["stop", "--all"], public_api=True)
     assert "--public-api" in cmd
     assert cmd.index("--public-api") < cmd.index("stop")
+
+
+def test_colab_api_adopt_handoff_and_antispam_guards(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("COLAB_CLI_ASSIGN_RETRIES", raising=False)
+    monkeypatch.delenv("COLAB_CLI_RETRY_BACKOFF", raising=False)
+    monkeypatch.delenv("COLAB_CLI_REQUEST_TIMEOUT", raising=False)
+    env = build_colab_subprocess_env()
+    assert env["COLAB_CLI_ASSIGN_RETRIES"] == "1"
+    assert env["COLAB_CLI_RETRY_BACKOFF"] == "5"
+    assert env["COLAB_CLI_REQUEST_TIMEOUT"] == "60"
+
+    wrapper = build_detached_wrapper_script(remote_job_script="/content/train.sh", max_minutes=60)
+    launcher_py = build_detached_launch_python(wrapper)
+    assert "pathlib.Path('/content/job_status.json').unlink(missing_ok=True)" in launcher_py
+
+    def _mk(ep: str, acc: str, shp: str = "STANDARD", var: str = "GPU"):
+        return SimpleNamespace(
+            endpoint=ep,
+            accelerator=SimpleNamespace(value=acc),
+            machine_shape=SimpleNamespace(name=shp),
+            variant=SimpleNamespace(name=var),
+        )
+
+    claimed = {"ep-l4": "nih-sweep2", "ep-t4": "nih-sweep1"}
+    all_rt = [
+        _mk("ep-l4", "L4"),
+        _mk("ep-t4", "T4"),
+        _mk("ep-a100", "A100", "HIGH_RAM"),
+        _mk("ep-g4", "G4"),
+        _mk("ep-h100", "H100"),
+    ]
+    picked = select_adoptable_assignment(all_rt, claimed, session="vesuvius-w8")
+    assert picked.endpoint == "ep-h100"
+    assert select_adoptable_assignment(all_rt[:4], claimed, session="vesuvius-w8").endpoint == "ep-g4"
+    assert select_adoptable_assignment(all_rt, claimed, session="vesuvius-w8", gpu="A100").endpoint == "ep-a100"
+
+    with pytest.raises(ValueError, match="nih-sweep2"):
+        select_adoptable_assignment(all_rt, claimed, session="vesuvius-w8", endpoint="ep-l4")
+
+    with pytest.raises(LookupError):
+        select_adoptable_assignment(all_rt[:2], claimed, session="vesuvius-w8")
+
+    dry_proc = subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "tools" / "colab_api.py"),
+            "launch",
+            "--dry-run",
+            "--reuse-session",
+            "--session",
+            "vesuvius-w8",
+            "--script",
+            str(REPO_ROOT / "scripts" / "colab_run_phase4_wave8.sh"),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert dry_proc.returncode == 0, dry_proc.stderr
+    assert json.loads(dry_proc.stdout)["new_cmd"] is None
+
+    for sub in ("adopt", "handoff"):
+        hp = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "tools" / "colab_api.py"), sub, "--help"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert hp.returncode == 0, f"{sub} --help failed: {hp.stderr}"
+
+    import requests
+
+    def _fake_get(url: str, headers=None, timeout=None):
+        if url.endswith("/api/sessions"):
+            return SimpleNamespace(
+                ok=True,
+                json=lambda: [{"id": "sess-ui-1", "kernel": {"id": "kern-ui-1"}}],
+            )
+        return SimpleNamespace(ok=False, json=lambda: [])
+
+    monkeypatch.setattr(requests, "get", _fake_get)
+    assert _discover_existing_jupyter_ids("https://example.colab.dev", "tok") == ("kern-ui-1", "sess-ui-1")
 
 
 def test_live_anonymous_s3_ome_zarr_v3_streaming() -> None:

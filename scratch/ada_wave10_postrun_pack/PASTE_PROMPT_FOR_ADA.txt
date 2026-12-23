@@ -1,0 +1,17 @@
+Ada, Wave 10 (Job 1 + Job 2) finished cleanly on Colab G4 Blackwell with zero errors and 41.18 CU spent total (within 0.9% of your 40.81 CU zero-skip forecast)! We patched every HOLD blocker from your pre-launch audit at 0 CU first (66/66 pytest passing, exact 32-cube RTX 3080 reference parity under fusion_v2_b20_3reader, two-job state machine, lower-2/3 CT-only geometry, 4+1 realized-embargo bands, shadow void gate, target-only T9-B, descriptive fixed 3x3 mm LOBO T9-D, and strict z_frac/privacy hygiene). One cross-platform catch during Job 1 startup: dinovol_teacher_backbone.pt differs in torch.save zip headers between Windows Python 3.12 and Linux Python 3.14, so we switched its check to fetch_weights.py's exact sorted-tensor BACKBONE_DIGEST (e18b358f...).
+
+Headline results:
+- Job 1 (pinned disjoint lower-2/3 PHerc1447 w058 control, 20/20 valid cubes, 5.16 min): PASS — AUROC = 0.9114, AP = 0.8228, FPR@R70 = 0.0608, Recall@tau_ref_r70 = 0.9285, HardNeg FPR = 0.3790, Artifact-Neg FPR = 0.4233, coverage = 100.0%, p3d_bytes_mutated = 0.
+- Job 2 (PHerc0813 + PHerc0800 lower-2/3 4+1 unread discovery, 166.29 min, 0 discovery/EVT flags, 0/431 T9-A shadow skips):
+  * PHerc0813: 4/5 valid bands (B00 adaptive NO_DATA with 42/42 AtlasMiniH split failures; B01-B04 valid; 25.16 mm / 110.95 cm^2). Primary zoom B02 W25 (T9-B=0.6780, CHAMP p99=0.8083, H7C-3 p99=0.6206, NCC_2D=0.3446, T9-F fr99=0.0046/inc99=0.0000); runner-up B04 W9 (T9-B=0.5296, CHAMP p99=0.4160, NCC_2D=0.3588).
+  * PHerc0800: 5/5 valid bands (29.03 mm / 72.01 cm^2). Uniform lower sentinel B04 crushed all 4 adaptive bands (T9-B=0.8110 vs 0.2169-0.2820) with obs=1.00 across 10-14 mm. Primary zoom B04 W12 (T9-B=0.8110, CHAMP p99=0.6709, H7C-3 p99=0.5434, NCC_2D=0.4384, T9-F fr99=0.0146/inc99=0.0024); runner-up B01 W7 (T9-B=0.2820, CHAMP p99=0.4127, NCC_2D=0.4294).
+
+Our warm G4 VM was wiped clean and handed off unclaimed to a parallel project, and all 19 Wave-10 artifacts are backed up privately. Nothing is being pushed publicly before Jan 1, 2027.
+
+Attached are 4 coordinate-free files:
+1. ADA_WAVE10_RESULTS_AND_ROUND10_BRAINSTORM.md (full debrief, 5 empirical findings from inspecting all 14 rendered plates, and 4 brainstorming questions for a potential Co-Scientist Round 10 commission)
+2. p4_wave10_job1_control_public.json
+3. p4_wave10_multiband_pilot_public.json
+4. p4_wave10_stage0_parity_verification.json
+
+Please review these findings and give us your candid critique + concrete recommendations on the 4 brainstorming questions in Section 5 — especially: (1) our 0-CU orthogonal S3 CT follow-up on PHerc0813 B02 W25 (fracture-rim vs truncated ink) and PHerc0800 B04 W5/W6/W13 (wrap-localized spots shadowed behind W12/W13 fold-bleed), (2) how to rank and sharpen T10-A..D if we commission Co-Scientist Round 10 (Scale-0 lamina-separability micro-probe + 2-cube-thick obs~1.0 corridors, ROI-local shift-tolerant bleed veto + fracture-rim guard, stroke-topology tile statistic + real fold_crest detector, multi-wrap disjoint nomination + recalibrated lane thresholds), (3) whether to keep neural weights frozen at 0 CU, and (4) Wave-11 sampling design (deepen PHerc0800/PHerc0813 vs expand to new unread scrolls, plus whether LOBO should remain strictly descriptive).

@@ -1,0 +1,95 @@
+{
+  "schema_version": "round10_6_proposed_validation_design_v1",
+  "status": "PROPOSED_UNSCORED_AWAITING_FREEZE_WITH_COSCIENTIST_RETURN",
+  "partition_when_executed": "FUTURE_FRESH_SYNTHETIC_VALIDATION_ONCE",
+  "reserved_seed_sequence_root": 1070000,
+  "disjoint_from_all_dev_namespaces": [
+    1060000,
+    10601,
+    10602,
+    10603,
+    10604
+  ],
+  "source_unit": {
+    "n_independent_continuous_parents": 24,
+    "master_carrier_pitch_um": 2.0,
+    "master_half_extent_um": 820.0,
+    "shared_latent_geometry_across_resampling_and_reversal": true,
+    "texture_families_balanced": [
+      "F3_voronoi_cellular",
+      "F4_bandpass_warped",
+      "F5_periodic_ribbed",
+      "F6_low_snr_faint"
+    ]
+  },
+  "within_parent_factorial_crossing": {
+    "pitches_um": [
+      8.64,
+      9.362
+    ],
+    "directions": [
+      "A_to_B",
+      "B_to_A"
+    ],
+    "overlap_geometries": [
+      "flat_subvoxel_dz0p25",
+      "tilted_partial_overlap",
+      "asymmetric_pinch_fold",
+      "separated_dz2p50"
+    ],
+    "rotation_signs": [
+      -1,
+      1
+    ],
+    "shear_signs": [
+      -1,
+      1
+    ],
+    "target_radii_um_decoupled_from_scenario": [
+      65.0,
+      95.0,
+      120.0
+    ],
+    "variants_per_cell": [
+      "CORRECT",
+      "WRONG",
+      "NO_CORRESPONDENCE",
+      "PURE_NOISE_NULL"
+    ],
+    "noise_modes_per_immutable_scene": [
+      "common_noise_volume",
+      "independent_second_noise",
+      "shared_signal_only"
+    ],
+    "invariance_gates": [
+      "zero_fit_buffered_target_overlap",
+      "zero_fit_ring_overlap",
+      "zero_ring_target_overlap",
+      "zero_geometry_or_truth_drift_across_noise_modes",
+      "direction_matched_ring_audit"
+    ]
+  },
+  "primary_error_endpoints_and_pre_freeze_gates": {
+    "primary_unit_of_inference": "independent_continuous_parent_source (N = 24)",
+    "separate_reported_rates": [
+      "wrong_false_support_rate (refused attempts retained in denominator with IDs)",
+      "unrelated_false_support_rate",
+      "pure_noise_false_support_rate",
+      "errors_per_acceptance (1 - precision)",
+      "correct_retention_rate (stratified by overlap_geom)",
+      "false_contradiction_rate (zero censored contradictions, zero unrelated/noise contradictions)",
+      "nominal_95pct_ci_coverage_on_identical_frozen_landmarks (stratified by failure mode & decision)",
+      "native_support_only_matched_coverage (marking infeasible quotas explicitly; never accepting abstentions)"
+    ],
+    "resampling_protocol": "10,000 paired whole-parent-source cluster bootstrap replicates with in-replicate native-only re-ranking",
+    "candidate_promotion_gates_to_freeze_before_scoring": {
+      "flat_subvoxel_dz0p25_mixed_unrelated_false_support": "0% (strictly 0)",
+      "pure_noise_common_volume_false_support": "0% (strictly 0)",
+      "errors_per_acceptance_upper_target": "<= 0.03 (precision >= 97%)",
+      "separated_dz2p50_correct_retention_min": ">= 0.80",
+      "partial_overlap_correct_retention_min": ">= 0.60",
+      "censored_and_straddle_contradictions": "0 (hard invariant)"
+    },
+    "governance_note": "If the only way to control shared-input false supports is abstaining on nearly all partial-overlap and real-CT cases, keep sheet attribution UNKNOWN rather than tuning thresholds on validation."
+  }
+}

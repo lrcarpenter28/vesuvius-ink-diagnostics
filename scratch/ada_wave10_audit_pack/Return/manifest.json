@@ -1,0 +1,274 @@
+{
+  "experiment": "wave10_prelaunch_audit",
+  "date_local": "2026-12-20",
+  "decision": "HOLD",
+  "colab_cu": 0.0,
+  "project_head": "2291886f3d941c284e7feb5d048ee635b80035ea",
+  "villa_head": "431ad96f5dd924a397c47aa257e92afa0ccd26b3",
+  "incrop_head": "1d6c2bb2cb91495ec5f2242e9f1d2ca6633c406d",
+  "local_source_sha256": {
+    "reports/phase4_wave10_staging/ADA_WAVE10_PRELAUNCH_AUDIT_NOTE.md": "6fea61d4205aa992455cc9f4e172e446a8d6d9801b60fa815126cdbb12d34744",
+    "scripts/colab_run_phase4_wave10.sh": "83d37ffbf68e90afda25fea0679c9a842eb98b69befea5d4fa95b1a3ad5baa5d",
+    "reports/phase4_coscientist_turn9/p4_turn9_stage0_real_ct_gate.json": "a48f8d3649cedb70f846a3b36a1954d58ebde4678a883cf2b61698a99f644ef6",
+    "scripts/run_phase4_wave10_multiband_pilot.py": "aadc551e52558ed632e21d582e379ea51864573eb62e00625b99fd98f9eadd2e",
+    "reports/phase4_coscientist_turn9/TURN9_TOURNAMENT_AND_STAGE0_REPORT.md": "c787d30b1c44f793183e8aa412db67a3aeb12a6475291dbaa4f9ee9401d7a51e",
+    "src/vesuvius_lab/turn9a_operators.py": "f97a434302d07c7abc13415004047f2be4b344eef70d845f9df24215f3900be3",
+    "src/vesuvius_lab/turn9b_operators.py": "54c01831697853bc5ab80ff2445ce46008477d8e57cd7b6861c1165358fa1f76",
+    "scripts/eval_phase4_turn9_stage0_zero_cu_gate.py": "b20033d32207f4d6be217a94bd3f4fc02506101eb937947bd87d889c9db80721",
+    "scripts/eval_phase4_wave7b_stage1.py": "f07b668934ed42f0dc7a000e14c893fe107da44b2605bbab577e516751a4781a",
+    "src/vesuvius_lab/phase3_3d_scout.py": "2d0fdd91a8c455cc692c77cfc4f2b2b9e0e9fc76f6883be122ea277399fdf2e7",
+    "scripts/run_phase4_wave8_discovery_funnel.py": "ce4f5fac1a597925aad9036ce698f0fee60a7d6a2918c5a1eb8a60402169d4d1",
+    "scripts/scout_gp_reserved_z_s3.py": "6fa0999fd2b9ef133783d06b3a2758bc743908fb676adb2a51279b517d762288",
+    "scripts/train_phase4_wave7b_neural.py": "fc69a8fb3618e280de0d8b43d66b475a96f66ea902f1ef60026ae152cc33ecc9",
+    "scripts/train_phase4_wave8_neural.py": "32a2db6946d6dcf10598d8a88df140f63e081cbca5bef0603582c24dbc08cf94",
+    "src/vesuvius_lab/turn5_operators.py": "13616ec2e1311a8418abb8c0820181fb2a4749bcf3f8c43c8178390057259bcb",
+    "src/vesuvius_lab/turn7_operators.py": "331da5ab3f900e41ed41f5082295d4b3f215d9db3ca03a70bdad13b824b2eb24",
+    "src/vesuvius_lab/wave3_pipeline.py": "c0c14bf75295a0ac40fb4c39a777765721f8c6f03d4abb9e2f008e8fcf78fb69",
+    "tests/test_phase4_wave10_pilot.py": "bb43d9e7dba54a9b823698f09cf1a06bba6c486346b18f071d1df692d43acbec",
+    "tests/test_phase3_3d_scout.py": "fe8284d7304b2f3e34e298cba8423d72dd0184f370d53ce938bfc5041fa7de63",
+    "tests/test_phase4_turn9a_operators.py": "3313f4b17e1e9942b30be26b7bdb32a88e79f0c65a0e537da9925940617c44e2",
+    "tests/test_phase4_turn9b_operators.py": "92cfbd167633722287f0f7629bd656a4c2b01c78504442d5951414edf74df64a"
+  },
+  "available_local_weight_sha256_for_preflight_only": {
+    "data/phase4_wave7_ckpts/t3_2b_fast_conv3d/best_ema.pth": "ac068f672871525bb8b5dab9399beb0d4d91397507f0b21a74e92cc9b0c30c75",
+    "data/phase4_wave7_ckpts/t3_2_flat_physical256/swa_final.pth": "10ff0bf614df9773e7040298fd13658f4857b46931dad61a83a412981019cd86",
+    "data/phase4_wave7b_runs/t3_3_adapter/swa_final.pth": "4dec0bea3eb710b9d70bd1d08bfcb8a09e6eaaf853edfa0ec16a1d0fd69ecb85",
+    "data/benchmarks_p2/incrop-3d-ink/weights/atlas-mini-h.safetensors": "d08057e3e56edddb9e074e906c6e3e8c666eb333bdb0698c87c338f118b91926",
+    "data/benchmarks_p2/incrop-3d-ink/weights/dinovol_teacher_backbone.pt": "b04457ce7e856624c1c4cf6bd1f21cd38845c70019ab88f71582599ad4e220d2",
+    "data/benchmarks_p2/incrop-3d-ink/weights/reader-v3.pth": "ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
+  },
+  "python": "3.12.16 (main, Dec 11 2026, 14:20:29) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.11.0+cu128",
+    "pytest": "9.2.0",
+    "matplotlib": "3.11.2"
+  },
+  "seeds": {
+    "lobo": 42,
+    "morphology": 902,
+    "planner": "deterministic 16-point decreasing sixth power",
+    "cache": "fixed inputs"
+  },
+  "working_dir": "C:/projectVesuvius",
+  "powershell_original_commands": [
+    "$repo='C:/projectVesuvius'; $py=\"$repo/.venv/Scripts/python.exe\"; $env:UV_CACHE_DIR='C:\\workspace\\Vesuvius-private\\Wave10\\reports\\wave10_prelaunch_audit\\uv'; $env:PYTHONDONTWRITEBYTECODE=\"1\"; $env:PYTHONPATH=\"$repo/src;$repo/scripts\"; $env:HF_HUB_OFFLINE='1'; $env:WANDB_MODE='disabled'; $env:MPLBACKEND='Agg'; $env:MPLCONFIGDIR='C:\\workspace\\Vesuvius-private\\Wave10\\reports\\wave10_prelaunch_audit\\mpl'; uv run --offline --no-sync python -B -m pytest -q -p no:cacheprovider tests/test_phase4_wave10_pilot.py tests/test_phase3_3d_scout.py tests/test_phase4_turn9a_operators.py tests/test_phase4_turn9b_operators.py --tb=short",
+    "$repo='C:/projectVesuvius'; $py=\"$repo/.venv/Scripts/python.exe\"; $env:PYTHONPATH=\"$repo/src;$repo/scripts\"; $env:HF_HUB_OFFLINE='1'; $env:HF_HUB_DISABLE_TELEMETRY='1'; $env:WANDB_MODE='disabled'; $env:MPLBACKEND='Agg'; $env:MPLCONFIGDIR='C:\\workspace\\Vesuvius-private\\Wave10\\reports\\wave10_prelaunch_audit\\mpl'; & $py -B 'C:\\workspace\\Vesuvius-private\\Wave10\\reports\\wave10_prelaunch_audit\\check_cache.py'",
+    "$repo='C:/projectVesuvius'; $py=\"$repo/.venv/Scripts/python.exe\"; $env:PYTHONPATH=\"$repo/src;$repo/scripts\"; $env:HF_HUB_OFFLINE='1'; $env:HF_HUB_DISABLE_TELEMETRY='1'; $env:WANDB_MODE='disabled'; $env:MPLBACKEND='Agg'; $env:MPLCONFIGDIR='C:\\workspace\\Vesuvius-private\\Wave10\\reports\\wave10_prelaunch_audit\\mpl'; & $py -B 'C:\\workspace\\Vesuvius-private\\Wave10\\reports\\wave10_prelaunch_audit\\probe.py'",
+    "$repo='C:/projectVesuvius'; $py=\"$repo/.venv/Scripts/python.exe\"; $env:PYTHONPATH=\"$repo/src;$repo/scripts\"; $env:HF_HUB_OFFLINE='1'; $env:HF_HUB_DISABLE_TELEMETRY='1'; $env:WANDB_MODE='disabled'; $env:MPLBACKEND='Agg'; $env:MPLCONFIGDIR='C:\\workspace\\Vesuvius-private\\Wave10\\reports\\wave10_prelaunch_audit\\mpl'; & $py -B 'C:\\workspace\\Vesuvius-private\\Wave10\\reports\\wave10_prelaunch_audit\\check_stack.py'"
+  ],
+  "provenance": [
+    "git rev-parse HEAD",
+    "git -C external/villa rev-parse HEAD",
+    "git -C data/benchmarks_p2/incrop-3d-ink rev-parse HEAD"
+  ],
+  "replay": "Extract in a new folder. Change the three diagnostic script paths in the commands to the extracted copies. Run from the project root with the original local dependencies and inputs. The full original GPU gate was not rerun.",
+  "results": {
+    "pytest_passed": 60,
+    "pytest_seconds": 42.31,
+    "probe": {
+      "launcher_python_heredoc_compiles": true,
+      "empty_qa_passed": true,
+      "single_blob": {
+        "p99": 0.8,
+        "frac05": 0.02
+      },
+      "nan_triggers_lt035": false,
+      "rounded_034999": 0.35,
+      "roles_reaching_sentinel_after_failed_control_resume": [
+        "unread"
+      ],
+      "lobo": {
+        "single": {
+          "n_disjoint_null_blocks": 24,
+          "strata_block_counts": {
+            "weave": 24
+          },
+          "small_strata_pooled_fallback": [
+            "tear_rim",
+            "fold_crest"
+          ],
+          "single_band_radial_split_null": true,
+          "insufficient_calibration": true,
+          "n_flagged_primary_by": 1
+        },
+        "duplicate_ids": {
+          "n_disjoint_null_blocks": 20,
+          "strata_block_counts": {
+            "weave": 20
+          },
+          "small_strata_pooled_fallback": [
+            "tear_rim",
+            "fold_crest"
+          ],
+          "single_band_radial_split_null": false,
+          "insufficient_calibration": true,
+          "n_flagged_primary_by": 1
+        },
+        "tear_only": {
+          "n_disjoint_null_blocks": 40,
+          "strata_block_counts": {
+            "tear_rim": 20,
+            "weave": 20
+          },
+          "small_strata_pooled_fallback": [
+            "weave",
+            "fold_crest"
+          ],
+          "single_band_radial_split_null": false,
+          "insufficient_calibration": true,
+          "n_flagged_primary_by": 1
+        },
+        "under12": {
+          "n_disjoint_null_blocks": 20,
+          "strata_block_counts": {
+            "weave": 20
+          },
+          "small_strata_pooled_fallback": [
+            "tear_rim",
+            "fold_crest"
+          ],
+          "single_band_radial_split_null": false,
+          "insufficient_calibration": true,
+          "n_flagged_primary_by": 1
+        }
+      },
+      "nan": {
+        "p": 0.004608,
+        "flagged": 1,
+        "insufficient": true
+      },
+      "one": {
+        "p": 0.004608,
+        "flagged": 0,
+        "insufficient": true
+      },
+      "two": {
+        "p": 0.004608,
+        "flagged": 2,
+        "insufficient": true
+      },
+      "BY": {
+        "6": {
+          "n_single": 293,
+          "raw_288": 0.05086505190311419,
+          "raw_216": 0.06774193548387097,
+          "ties_needed_216": 2
+        },
+        "72": {
+          "n_single": 6999,
+          "raw_288": 1.2109976853182816,
+          "raw_216": 1.6128033689261907,
+          "ties_needed_216": 33
+        },
+        "60": {
+          "n_single": 5615,
+          "raw_288": 0.9715993936924022,
+          "raw_216": 1.2939733860696048,
+          "ties_needed_216": 26
+        }
+      },
+      "upper95_iid_zero_of22": 0.12730543165483876,
+      "chance_no_audit_of13_iid": 0.2541865828329001,
+      "pair": {
+        "maxima": [
+          0.0,
+          0.807094156742096
+        ],
+        "best_index": 1.0,
+        "score": 0.924975,
+        "lane": "PRIORITY_PROSE"
+      },
+      "plan": {
+        "PHerc0813": {
+          "planned": 7,
+          "taken": 5,
+          "min_modeled_gap_mm": 0.215326,
+          "min_mid_spacing_voxels": 663
+        },
+        "PHerc0800": {
+          "planned": 7,
+          "taken": 5,
+          "min_modeled_gap_mm": 0.48384000000000005,
+          "min_mid_spacing_voxels": 696
+        }
+      },
+      "empty_H8": "max() iterable argument is empty"
+    },
+    "cache": {
+      "PHerc1447": {
+        "n": 16,
+        "changed_cubes": 16,
+        "n_valid": 16839765,
+        "changed": 16839630,
+        "avg_abs": 0.1393619457389853,
+        "mean_of_cube_mae": 0.14073393961502617,
+        "max_abs": 0.390625,
+        "disk_42_GiB_proxy": 14.451698161661625
+      },
+      "PHerc0841": {
+        "n": 16,
+        "changed_cubes": 16,
+        "n_valid": 15424599,
+        "changed": 15424471,
+        "avg_abs": 0.15054435913477973,
+        "mean_of_cube_mae": 0.15112011562172623,
+        "max_abs": 0.38885992765426636,
+        "disk_42_GiB_proxy": 16.58002457767725
+      }
+    },
+    "stack": {
+      "base": "f182f60bde294c50583515b7a1e97e44386af848",
+      "applied": [
+        "01_fix_patch_finding_boolean_mask.patch",
+        "03_feat_coscientist_wave2_stack.patch",
+        "04_feat_wave3_warmup_lse_regularization.patch",
+        "05_feat_phase2_warmup_gate_swa_zflip.patch",
+        "06_feat_phase2_coscientist_antibleed_so2_cldice.patch",
+        "07_feat_phase2_stage2c_so2_inorm_hybrid_aug.patch"
+      ],
+      "patch_sha256": {
+        "01_fix_patch_finding_boolean_mask.patch": "03e691c4532ad7c1489ec40f0107b2682e86738429617a5374dc304c42e8d382",
+        "03_feat_coscientist_wave2_stack.patch": "0b9eef6df103797a1fbe81f7cb6e07e5230eed769b3c5771d4b6edae8786a3c6",
+        "04_feat_wave3_warmup_lse_regularization.patch": "31c316936adf875560eaf1d1d6f7886bf2db3574bb5a750c8bb7f17785066daf",
+        "05_feat_phase2_warmup_gate_swa_zflip.patch": "dc79ea8727bc9530f738795e1cee99e0ac9e24f04a998a5f9263f29f66a304e6",
+        "06_feat_phase2_coscientist_antibleed_so2_cldice.patch": "b3aa00e36e0d5d81e9e0a2c1eb1c8842cccec2c64ffb54eb42ebf6f4d2c3c182",
+        "07_feat_phase2_stage2c_so2_inorm_hybrid_aug.patch": "d99a0c1f478a64d6d17d907b1f0fec55ee68fc5cee072d7601587645d62b3f87"
+      },
+      "touched": 15,
+      "different_from_villa_head": [
+        "vesuvius/src/vesuvius/ink_detection/config.py",
+        "vesuvius/src/vesuvius/ink_detection/coscientist_ops.py",
+        "vesuvius/src/vesuvius/ink_detection/data/augmentations.py",
+        "vesuvius/src/vesuvius/ink_detection/data/dataset.py",
+        "vesuvius/src/vesuvius/ink_detection/data/normalization.py",
+        "vesuvius/src/vesuvius/ink_detection/inference/infer.py",
+        "vesuvius/src/vesuvius/ink_detection/models/hybrid_3d2d.py",
+        "vesuvius/src/vesuvius/ink_detection/models/model.py",
+        "vesuvius/src/vesuvius/ink_detection/phase2_ops.py",
+        "vesuvius/src/vesuvius/ink_detection/training/losses.py",
+        "vesuvius/src/vesuvius/ink_detection/training/train.py",
+        "vesuvius/tests/ink_detection/test_config_foundation.py"
+      ]
+    }
+  },
+  "reviewed_files": [
+    "reports/phase4_wave10_staging/ADA_WAVE10_PRELAUNCH_AUDIT_NOTE.md",
+    "scripts/colab_run_phase4_wave10.sh",
+    "reports/phase4_coscientist_turn9/p4_turn9_stage0_real_ct_gate.json",
+    "scripts/run_phase4_wave10_multiband_pilot.py",
+    "reports/phase4_coscientist_turn9/TURN9_TOURNAMENT_AND_STAGE0_REPORT.md",
+    "src/vesuvius_lab/turn9a_operators.py",
+    "src/vesuvius_lab/turn9b_operators.py"
+  ],
+  "files_sha256": {
+    "Wave10_Prelaunch_Audit.md": "f8fc0990ad84b1da08d6445f028d7b5aeac2e859d7e875c2022cccf084d03142",
+    "check_cache.py": "9e52dcd69627650d40dba9636507eb22ee9be00776eec700fb5478e01141849f",
+    "cache.json": "1c037734eafdfd688fa2d48f752de4d9ae98537c929de864a1155fa6925af429",
+    "probe.py": "1e2802e2d43b26300a54074797cb161922c41bfa287b7964d56efefa823c81f3",
+    "probe.json": "fbec16689803e4d742afe083fa12aaa77c716b585cd0bd7e0db2faa927e97c00",
+    "check_stack.py": "cef6a6fe0d18458c4db56e45e864cefdef66927bf0cf5549c4304f87b88c51eb",
+    "stack.json": "f1c57354001c24a040bd6eb7c8d572205d43b293b721509c63d806bf40e496ce"
+  }
+}

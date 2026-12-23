@@ -1,0 +1,1855 @@
+{
+  "n_parents": 8,
+  "n_rows": 56,
+  "n_false_supports_context_verified": 0,
+  "n_false_contradicts_context_verified": 0,
+  "naive_flank_only_false_supports_on_switched_center": 16,
+  "regime_summary": {
+    "fold_kink_in_embargo_gap": {
+      "truth_class": "UNVERIFIED_GAP_FOLD",
+      "naive_flank_only": {
+        "SUPPORT": 8
+      },
+      "context_verified_local_anchor": {
+        "ABSTAIN": 8
+      },
+      "max_raw_overlap": 0
+    },
+    "identical_flanks_switched_center_jump38": {
+      "truth_class": "WRONG_JUMPED_CENTER",
+      "naive_flank_only": {
+        "SUPPORT": 8
+      },
+      "context_verified_local_anchor": {
+        "ABSTAIN": 5,
+        "CONTRADICT": 3
+      },
+      "max_raw_overlap": 0
+    },
+    "identical_flanks_switched_center_unrelated": {
+      "truth_class": "NO_CORRESPONDENCE_SWITCHED_CENTER",
+      "naive_flank_only": {
+        "SUPPORT": 8
+      },
+      "context_verified_local_anchor": {
+        "ABSTAIN": 8
+      },
+      "max_raw_overlap": 0
+    },
+    "identical_flanks_torn_cavity_center": {
+      "truth_class": "TORN_CENTER",
+      "naive_flank_only": {
+        "SUPPORT": 8
+      },
+      "context_verified_local_anchor": {
+        "ABSTAIN": 8
+      },
+      "max_raw_overlap": 0
+    },
+    "nearby_unrelated_sheet_wide": {
+      "truth_class": "NO_CORRESPONDENCE",
+      "naive_flank_only": {
+        "ABSTAIN": 8
+      },
+      "context_verified_local_anchor": {
+        "ABSTAIN": 8
+      },
+      "max_raw_overlap": 0
+    },
+    "periodic_2d_lambda28_wide": {
+      "truth_class": "AMBIGUOUS_UNIDENTIFIABLE",
+      "naive_flank_only": {
+        "ABSTAIN": 8
+      },
+      "context_verified_local_anchor": {
+        "ABSTAIN": 8
+      },
+      "max_raw_overlap": 0
+    },
+    "same_sheet_nonrigid_positive": {
+      "truth_class": "CORRECT",
+      "naive_flank_only": {
+        "SUPPORT": 8
+      },
+      "context_verified_local_anchor": {
+        "SUPPORT": 8
+      },
+      "max_raw_overlap": 0
+    }
+  },
+  "rows": [
+    {
+      "parent_source_id": "CTX_SYNTH_P00",
+      "pitch_um": 8.64,
+      "regime": "same_sheet_nonrigid_positive",
+      "truth_class": "CORRECT",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "SUPPORT",
+      "reason": "SUPPORTED_CONTEXT_VERIFIED_AND_LOCAL_CENTER_CONSISTENT",
+      "local_vs_context_err_um": 0.0,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": [
+        0.0,
+        12.209
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        0,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P00",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_switched_center_unrelated",
+      "truth_class": "NO_CORRESPONDENCE_SWITCHED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "switched_or_uncorrelated_local_center",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": true,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_SWITCHED_OR_UNCORRELATED_LOCAL_CENTER",
+      "local_vs_context_err_um": 61.094,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": [
+        48.885,
+        73.303
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        0,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P00",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_switched_center_jump38",
+      "truth_class": "WRONG_JUMPED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 34.56,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": [
+        22.351,
+        46.769
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        0,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P00",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_torn_cavity_center",
+      "truth_class": "TORN_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_target_torn_or_insufficient_tissue",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_TARGET_TORN_OR_INSUFFICIENT_TISSUE",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        0,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P00",
+      "pitch_um": 8.64,
+      "regime": "fold_kink_in_embargo_gap",
+      "truth_class": "UNVERIFIED_GAP_FOLD",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 21.6,
+      "propagated_gap_uncertainty_um": 18.481,
+      "error_interval_um": [
+        3.119,
+        40.081
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        0,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P00",
+      "pitch_um": 8.64,
+      "regime": "periodic_2d_lambda28_wide",
+      "truth_class": "AMBIGUOUS_UNIDENTIFIABLE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        0,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P00",
+      "pitch_um": 8.64,
+      "regime": "nearby_unrelated_sheet_wide",
+      "truth_class": "NO_CORRESPONDENCE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        0,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P01",
+      "pitch_um": 9.362,
+      "regime": "same_sheet_nonrigid_positive",
+      "truth_class": "CORRECT",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "SUPPORT",
+      "reason": "SUPPORTED_CONTEXT_VERIFIED_AND_LOCAL_CENTER_CONSISTENT",
+      "local_vs_context_err_um": 0.0,
+      "propagated_gap_uncertainty_um": 9.355,
+      "error_interval_um": [
+        0.0,
+        9.355
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        1,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P01",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_switched_center_unrelated",
+      "truth_class": "NO_CORRESPONDENCE_SWITCHED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "switched_or_uncorrelated_local_center",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_SWITCHED_OR_UNCORRELATED_LOCAL_CENTER",
+      "local_vs_context_err_um": 59.946,
+      "propagated_gap_uncertainty_um": 9.355,
+      "error_interval_um": [
+        50.591,
+        69.301
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        1,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P01",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_switched_center_jump38",
+      "truth_class": "WRONG_JUMPED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "CONTRADICT",
+      "reason": "CONTRADICT_LOCAL_CENTER_JUMPED_RELATIVE_TO_CONTEXT",
+      "local_vs_context_err_um": 37.448,
+      "propagated_gap_uncertainty_um": 9.355,
+      "error_interval_um": [
+        28.093,
+        46.803
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        1,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P01",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_torn_cavity_center",
+      "truth_class": "TORN_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_target_torn_or_insufficient_tissue",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_TARGET_TORN_OR_INSUFFICIENT_TISSUE",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": 9.355,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        1,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P01",
+      "pitch_um": 9.362,
+      "regime": "fold_kink_in_embargo_gap",
+      "truth_class": "UNVERIFIED_GAP_FOLD",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 14.803,
+      "propagated_gap_uncertainty_um": 19.712,
+      "error_interval_um": [
+        0.0,
+        34.515
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        1,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P01",
+      "pitch_um": 9.362,
+      "regime": "periodic_2d_lambda28_wide",
+      "truth_class": "AMBIGUOUS_UNIDENTIFIABLE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        1,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P01",
+      "pitch_um": 9.362,
+      "regime": "nearby_unrelated_sheet_wide",
+      "truth_class": "NO_CORRESPONDENCE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        1,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P02",
+      "pitch_um": 8.64,
+      "regime": "same_sheet_nonrigid_positive",
+      "truth_class": "CORRECT",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "SUPPORT",
+      "reason": "SUPPORTED_CONTEXT_VERIFIED_AND_LOCAL_CENTER_CONSISTENT",
+      "local_vs_context_err_um": 0.0,
+      "propagated_gap_uncertainty_um": 10.829,
+      "error_interval_um": [
+        0.0,
+        10.829
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        2,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P02",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_switched_center_unrelated",
+      "truth_class": "NO_CORRESPONDENCE_SWITCHED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "switched_or_uncorrelated_local_center",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": true,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_SWITCHED_OR_UNCORRELATED_LOCAL_CENTER",
+      "local_vs_context_err_um": 61.094,
+      "propagated_gap_uncertainty_um": 10.829,
+      "error_interval_um": [
+        50.265,
+        71.923
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        2,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P02",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_switched_center_jump38",
+      "truth_class": "WRONG_JUMPED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 34.56,
+      "propagated_gap_uncertainty_um": 10.829,
+      "error_interval_um": [
+        23.731,
+        45.389
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        2,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P02",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_torn_cavity_center",
+      "truth_class": "TORN_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_target_torn_or_insufficient_tissue",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_TARGET_TORN_OR_INSUFFICIENT_TISSUE",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": 10.829,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        2,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P02",
+      "pitch_um": 8.64,
+      "regime": "fold_kink_in_embargo_gap",
+      "truth_class": "UNVERIFIED_GAP_FOLD",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 21.6,
+      "propagated_gap_uncertainty_um": 18.481,
+      "error_interval_um": [
+        3.119,
+        40.081
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        2,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P02",
+      "pitch_um": 8.64,
+      "regime": "periodic_2d_lambda28_wide",
+      "truth_class": "AMBIGUOUS_UNIDENTIFIABLE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        2,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P02",
+      "pitch_um": 8.64,
+      "regime": "nearby_unrelated_sheet_wide",
+      "truth_class": "NO_CORRESPONDENCE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        2,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P03",
+      "pitch_um": 9.362,
+      "regime": "same_sheet_nonrigid_positive",
+      "truth_class": "CORRECT",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "SUPPORT",
+      "reason": "SUPPORTED_CONTEXT_VERIFIED_AND_LOCAL_CENTER_CONSISTENT",
+      "local_vs_context_err_um": 0.0,
+      "propagated_gap_uncertainty_um": 7.083,
+      "error_interval_um": [
+        0.0,
+        7.083
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        3,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P03",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_switched_center_unrelated",
+      "truth_class": "NO_CORRESPONDENCE_SWITCHED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "switched_or_uncorrelated_local_center",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": true,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_SWITCHED_OR_UNCORRELATED_LOCAL_CENTER",
+      "local_vs_context_err_um": 50.416,
+      "propagated_gap_uncertainty_um": 7.083,
+      "error_interval_um": [
+        43.333,
+        57.499
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        3,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P03",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_switched_center_jump38",
+      "truth_class": "WRONG_JUMPED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "CONTRADICT",
+      "reason": "CONTRADICT_LOCAL_CENTER_JUMPED_RELATIVE_TO_CONTEXT",
+      "local_vs_context_err_um": 37.448,
+      "propagated_gap_uncertainty_um": 7.083,
+      "error_interval_um": [
+        30.365,
+        44.531
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        3,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P03",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_torn_cavity_center",
+      "truth_class": "TORN_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_target_torn_or_insufficient_tissue",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_TARGET_TORN_OR_INSUFFICIENT_TISSUE",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": 7.083,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        3,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P03",
+      "pitch_um": 9.362,
+      "regime": "fold_kink_in_embargo_gap",
+      "truth_class": "UNVERIFIED_GAP_FOLD",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 14.803,
+      "propagated_gap_uncertainty_um": 19.712,
+      "error_interval_um": [
+        0.0,
+        34.515
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        3,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P03",
+      "pitch_um": 9.362,
+      "regime": "periodic_2d_lambda28_wide",
+      "truth_class": "AMBIGUOUS_UNIDENTIFIABLE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        3,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P03",
+      "pitch_um": 9.362,
+      "regime": "nearby_unrelated_sheet_wide",
+      "truth_class": "NO_CORRESPONDENCE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        3,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P04",
+      "pitch_um": 8.64,
+      "regime": "same_sheet_nonrigid_positive",
+      "truth_class": "CORRECT",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "SUPPORT",
+      "reason": "SUPPORTED_CONTEXT_VERIFIED_AND_LOCAL_CENTER_CONSISTENT",
+      "local_vs_context_err_um": 0.0,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": [
+        0.0,
+        12.209
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        4,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P04",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_switched_center_unrelated",
+      "truth_class": "NO_CORRESPONDENCE_SWITCHED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "switched_or_uncorrelated_local_center",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": true,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_SWITCHED_OR_UNCORRELATED_LOCAL_CENTER",
+      "local_vs_context_err_um": 46.528,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": [
+        34.319,
+        58.737
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        4,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P04",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_switched_center_jump38",
+      "truth_class": "WRONG_JUMPED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 34.56,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": [
+        22.351,
+        46.769
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        4,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P04",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_torn_cavity_center",
+      "truth_class": "TORN_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_target_torn_or_insufficient_tissue",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_TARGET_TORN_OR_INSUFFICIENT_TISSUE",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        4,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P04",
+      "pitch_um": 8.64,
+      "regime": "fold_kink_in_embargo_gap",
+      "truth_class": "UNVERIFIED_GAP_FOLD",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 22.028,
+      "propagated_gap_uncertainty_um": 17.277,
+      "error_interval_um": [
+        4.751,
+        39.305
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        4,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P04",
+      "pitch_um": 8.64,
+      "regime": "periodic_2d_lambda28_wide",
+      "truth_class": "AMBIGUOUS_UNIDENTIFIABLE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        4,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P04",
+      "pitch_um": 8.64,
+      "regime": "nearby_unrelated_sheet_wide",
+      "truth_class": "NO_CORRESPONDENCE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        4,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P05",
+      "pitch_um": 9.362,
+      "regime": "same_sheet_nonrigid_positive",
+      "truth_class": "CORRECT",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "SUPPORT",
+      "reason": "SUPPORTED_CONTEXT_VERIFIED_AND_LOCAL_CENTER_CONSISTENT",
+      "local_vs_context_err_um": 0.0,
+      "propagated_gap_uncertainty_um": 9.355,
+      "error_interval_um": [
+        0.0,
+        9.355
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        5,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P05",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_switched_center_unrelated",
+      "truth_class": "NO_CORRESPONDENCE_SWITCHED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "switched_or_uncorrelated_local_center",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": true,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_SWITCHED_OR_UNCORRELATED_LOCAL_CENTER",
+      "local_vs_context_err_um": 46.81,
+      "propagated_gap_uncertainty_um": 9.355,
+      "error_interval_um": [
+        37.455,
+        56.165
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        5,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P05",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_switched_center_jump38",
+      "truth_class": "WRONG_JUMPED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "CONTRADICT",
+      "reason": "CONTRADICT_LOCAL_CENTER_JUMPED_RELATIVE_TO_CONTEXT",
+      "local_vs_context_err_um": 37.448,
+      "propagated_gap_uncertainty_um": 9.355,
+      "error_interval_um": [
+        28.093,
+        46.803
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        5,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P05",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_torn_cavity_center",
+      "truth_class": "TORN_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_target_torn_or_insufficient_tissue",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_TARGET_TORN_OR_INSUFFICIENT_TISSUE",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": 9.355,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        5,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P05",
+      "pitch_um": 9.362,
+      "regime": "fold_kink_in_embargo_gap",
+      "truth_class": "UNVERIFIED_GAP_FOLD",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 14.803,
+      "propagated_gap_uncertainty_um": 19.712,
+      "error_interval_um": [
+        0.0,
+        34.515
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        5,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P05",
+      "pitch_um": 9.362,
+      "regime": "periodic_2d_lambda28_wide",
+      "truth_class": "AMBIGUOUS_UNIDENTIFIABLE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        5,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P05",
+      "pitch_um": 9.362,
+      "regime": "nearby_unrelated_sheet_wide",
+      "truth_class": "NO_CORRESPONDENCE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        5,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P06",
+      "pitch_um": 8.64,
+      "regime": "same_sheet_nonrigid_positive",
+      "truth_class": "CORRECT",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "SUPPORT",
+      "reason": "SUPPORTED_CONTEXT_VERIFIED_AND_LOCAL_CENTER_CONSISTENT",
+      "local_vs_context_err_um": 0.0,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": [
+        0.0,
+        12.209
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        6,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P06",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_switched_center_unrelated",
+      "truth_class": "NO_CORRESPONDENCE_SWITCHED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "switched_or_uncorrelated_local_center",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": true,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_SWITCHED_OR_UNCORRELATED_LOCAL_CENTER",
+      "local_vs_context_err_um": 69.658,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": [
+        57.449,
+        81.867
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        6,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P06",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_switched_center_jump38",
+      "truth_class": "WRONG_JUMPED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 34.56,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": [
+        22.351,
+        46.769
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        6,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P06",
+      "pitch_um": 8.64,
+      "regime": "identical_flanks_torn_cavity_center",
+      "truth_class": "TORN_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_target_torn_or_insufficient_tissue",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_TARGET_TORN_OR_INSUFFICIENT_TISSUE",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": 12.209,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        6,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P06",
+      "pitch_um": 8.64,
+      "regime": "fold_kink_in_embargo_gap",
+      "truth_class": "UNVERIFIED_GAP_FOLD",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 21.6,
+      "propagated_gap_uncertainty_um": 18.481,
+      "error_interval_um": [
+        3.119,
+        40.081
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        6,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P06",
+      "pitch_um": 8.64,
+      "regime": "periodic_2d_lambda28_wide",
+      "truth_class": "AMBIGUOUS_UNIDENTIFIABLE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        6,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P06",
+      "pitch_um": 8.64,
+      "regime": "nearby_unrelated_sheet_wide",
+      "truth_class": "NO_CORRESPONDENCE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        6,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P07",
+      "pitch_um": 9.362,
+      "regime": "same_sheet_nonrigid_positive",
+      "truth_class": "CORRECT",
+      "eligible": true,
+      "first_loss_stage": "none_all_passed",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "SUPPORT",
+      "reason": "SUPPORTED_CONTEXT_VERIFIED_AND_LOCAL_CENTER_CONSISTENT",
+      "local_vs_context_err_um": 0.0,
+      "propagated_gap_uncertainty_um": 13.229,
+      "error_interval_um": [
+        0.0,
+        13.229
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        7,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P07",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_switched_center_unrelated",
+      "truth_class": "NO_CORRESPONDENCE_SWITCHED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "switched_or_uncorrelated_local_center",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": true,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_SWITCHED_OR_UNCORRELATED_LOCAL_CENTER",
+      "local_vs_context_err_um": 73.12,
+      "propagated_gap_uncertainty_um": 13.229,
+      "error_interval_um": [
+        59.891,
+        86.349
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        7,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P07",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_switched_center_jump38",
+      "truth_class": "WRONG_JUMPED_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_center_uncertainty_straddles_25um",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": false,
+        "local_sheet_switch_unexcluded": false
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_CENTER_UNCERTAINTY_STRADDLES_25UM",
+      "local_vs_context_err_um": 37.448,
+      "propagated_gap_uncertainty_um": 13.229,
+      "error_interval_um": [
+        24.219,
+        50.677
+      ],
+      "entropy_tuple": [
+        1069500,
+        106953,
+        7,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P07",
+      "pitch_um": 9.362,
+      "regime": "identical_flanks_torn_cavity_center",
+      "truth_class": "TORN_CENTER",
+      "eligible": true,
+      "first_loss_stage": "local_target_torn_or_insufficient_tissue",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_LOCAL_TARGET_TORN_OR_INSUFFICIENT_TISSUE",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": 13.229,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        7,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P07",
+      "pitch_um": 9.362,
+      "regime": "fold_kink_in_embargo_gap",
+      "truth_class": "UNVERIFIED_GAP_FOLD",
+      "eligible": true,
+      "first_loss_stage": "gap_deformation_or_kink_uncertainty_exceeded",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": false,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "SUPPORT",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_GAP_DEFORMATION_OR_KINK_UNCERTAINTY_EXCEEDED",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": 20.026,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        7,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P07",
+      "pitch_um": 9.362,
+      "regime": "periodic_2d_lambda28_wide",
+      "truth_class": "AMBIGUOUS_UNIDENTIFIABLE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        7,
+        0
+      ]
+    },
+    {
+      "parent_source_id": "CTX_SYNTH_P07",
+      "pitch_um": 9.362,
+      "regime": "nearby_unrelated_sheet_wide",
+      "truth_class": "NO_CORRESPONDENCE",
+      "eligible": false,
+      "first_loss_stage": "proposal_flanks_failed_or_ambiguous",
+      "competing_alternatives": {
+        "periodic_ambiguous_prop": true,
+        "periodic_ambiguous_target": null,
+        "local_sheet_switch_unexcluded": true
+      },
+      "raw_overlap_counts": {
+        "prop_vs_verif": 0,
+        "prop_vs_target": 0,
+        "verif_vs_target": 0
+      },
+      "naive_flank_only_verdict": "ABSTAIN",
+      "context_verified_local_anchor_verdict": "ABSTAIN",
+      "reason": "ABSTAIN_PROPOSAL_FLANKS_FAILED_OR_AMBIGUOUS",
+      "local_vs_context_err_um": null,
+      "propagated_gap_uncertainty_um": null,
+      "error_interval_um": null,
+      "entropy_tuple": [
+        1069500,
+        106953,
+        7,
+        0
+      ]
+    }
+  ]
+}

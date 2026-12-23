@@ -21,8 +21,18 @@ from huggingface_hub import CommitOperationAdd, CommitOperationCopy, HfApi
 
 DEFAULT_SRC_REPO = "bedraggler/vesuvius-p1-ink-ablation"
 DEFAULT_DST_REPO = "bedraggler/vesuvius-dec2026-progress-prize"
+JAN2027_DST_REPO = "bedraggler/vesuvius-jan2027-progress-prize"
 DEFAULT_GITHUB_URL = "https://github.com/lrcarpenter28/vesuvius-ink-diagnostics"
 UPSTREAM_PR_URL = "https://github.com/ScrollPrize/villa/pull/2996"
+
+BLOCKED_PREFIXES: tuple[str, ...] = (
+    "wheels/",
+    "phase2_cache/",
+    "phase1b_ablation/",
+    "first_letters/",
+    "title/",
+    "phase3_private_scout/",
+)
 
 DEC2026_ALLOWLIST_PATTERNS: tuple[str, ...] = (
     # Wave 2 (Runs 0..3) finalized checkpoints, logs, and eval artifacts
@@ -63,13 +73,70 @@ LOCAL_RELEASE_FIGURES: tuple[tuple[str, str], ...] = (
     ),
 )
 
+JAN2027_ALLOWLIST_PATTERNS: tuple[str, ...] = (
+    # Phase 2 Wave 1 (Stage 2A + Stage 2B: P2-0, P2-1, P2-2 — 25 files, 9 checkpoints)
+    "phase2_wave1/stage2a_zero_retrain_eval.json",
+    "phase2_wave1/staging_phase2_manifest.json",
+    "phase2_wave1/upstream_pytest_p2_wave1.txt",
+    "phase2_wave1/p2_wave1_eval_summary.json",
+    "phase2_wave1/p2_wave1_0841_1447_visuals.png",
+    "phase2_wave1/p2_wave1_p1c_continuity.json",
+    "phase2_wave1/p2_wave1_p1c_continuity.png",
+    "phase2_wave1/p2_run[0-2]_*/best_ema_val_loss.pth",
+    "phase2_wave1/p2_run[0-2]_*/swa_recal.pth",
+    "phase2_wave1/p2_run[0-2]_*/ckpt_003000.pth",
+    "phase2_wave1/p2_run[0-2]_*/best_checkpoint.json",
+    "phase2_wave1/p2_run[0-2]_*/gradient_health.json",
+    "phase2_wave1/p2_run[0-2]_*/validation_metrics.jsonl",
+    # Phase 2 Wave 2 (Stage 2C: P2-3 SteerableSO2 EB-Phys3 + P2-4 EB-Dual — 18 files, 6 checkpoints)
+    "phase2_wave2/stage2c_step1000_diagnostic.json",
+    "phase2_wave2/upstream_pytest_p2_wave2.txt",
+    "phase2_wave2/p2_wave2_eval_summary.json",
+    "phase2_wave2/p2_wave2_0841_1447_visuals.png",
+    "phase2_wave2/p2_wave2_p1c_continuity.json",
+    "phase2_wave2/p2_wave2_p1c_continuity.png",
+    "phase2_wave2/p2_run[3-4]_*/best_ema_val_loss.pth",
+    "phase2_wave2/p2_run[3-4]_*/swa_peak.pth",
+    "phase2_wave2/p2_run[3-4]_*/ckpt_002400.pth",
+    "phase2_wave2/p2_run[3-4]_*/best_checkpoint.json",
+    "phase2_wave2/p2_run[3-4]_*/gradient_health.json",
+    "phase2_wave2/p2_run[3-4]_*/validation_metrics.jsonl",
+)
+
+JAN2027_LOCAL_RELEASE_FIGURES: tuple[tuple[str, str], ...] = (
+    (
+        "reports/jan2027_progress_prize_release/figures/phase2_operator_diagnostics.png",
+        "figures/phase2_operator_diagnostics.png",
+    ),
+    (
+        "reports/jan2027_progress_prize_release/figures/p2_wave1_0841_1447_visuals.png",
+        "figures/p2_wave1_0841_1447_visuals.png",
+    ),
+    (
+        "reports/jan2027_progress_prize_release/figures/p2_wave2_0841_1447_visuals.png",
+        "figures/p2_wave2_0841_1447_visuals.png",
+    ),
+    (
+        "reports/jan2027_progress_prize_release/figures/p2_wave2_p1c_continuity.png",
+        "figures/p2_wave2_p1c_continuity.png",
+    ),
+)
+
 
 def is_allowed_dec2026_artifact(rel_path: str) -> bool:
     """Return True iff `rel_path` matches the finalized Dec 2026 Progress Prize allowlist."""
     norm = rel_path.replace("\\", "/").lstrip("/")
-    if not norm or norm.startswith(("wheels/", "phase1b_ablation/", "first_letters/", "title/")):
+    if not norm or norm.startswith(BLOCKED_PREFIXES):
         return False
     return any(fnmatch.fnmatchcase(norm, pat) for pat in DEC2026_ALLOWLIST_PATTERNS)
+
+
+def is_allowed_jan2027_artifact(rel_path: str) -> bool:
+    """Return True iff `rel_path` matches the finalized Jan 2027 Phase 2 Progress Prize allowlist."""
+    norm = rel_path.replace("\\", "/").lstrip("/")
+    if not norm or norm.startswith(BLOCKED_PREFIXES):
+        return False
+    return any(fnmatch.fnmatchcase(norm, pat) for pat in JAN2027_ALLOWLIST_PATTERNS)
 
 
 def build_dec2026_model_card(
@@ -193,14 +260,127 @@ ckpt_path = hf_hub_download(
 """
 
 
-def mirror_dec2026_progress_prize(
-    src_repo_id: str = DEFAULT_SRC_REPO,
-    dst_repo_id: str = DEFAULT_DST_REPO,
+def build_jan2027_model_card(
     github_url: str = DEFAULT_GITHUB_URL,
+    hf_repo_id: str = JAN2027_DST_REPO,
+) -> str:
+    """Build the CC-BY-NC 4.0 Hugging Face model card and January 2027 Phase 2 Progress Prize abstract."""
+    return f"""---
+license: cc-by-nc-4.0
+library_name: pytorch
+tags:
+  - vesuvius-challenge
+  - ink-detection
+  - computed-tomography
+  - papyrology
+  - herculaneum-scrolls
+  - medical-imaging-3d
+  - steerable-cnn
+---
+
+# Vesuvius Challenge — January 2027 Monthly Progress Prize Weights & 5-Suite Evaluation Artifacts (Phase 2)
+
+**Author / Team Lead:** Aaron Thomas Carpenter  
+**Code Repository (MIT License):** [{github_url}]({github_url})  
+**Upstream Companion Bugfix PR:** [`ScrollPrize/villa#2996`]({UPSTREAM_PR_URL})  
+**Upstream Base Commit:** `ScrollPrize/villa@f182f60bde294c50583515b7a1e97e44386af848`  
+**Artifact License:** `CC-BY-NC 4.0` (derived model weights, evaluation JSONs, and diagnostic figures)
+
+---
+
+## Abstract
+
+This repository mirrors **only** the finalized, submitted **January 31, 2027 Monthly Progress Prize** Phase 2 checkpoints (`P2-0..P2-4`, 15 `.pth` weights across Wave 1 & Wave 2), 5-suite evaluation JSONs, Step-1,000 vs. SWA diagnostic logs, Python 3.14 upstream pytest verifications (`445 passed, 8 skipped`), and comparison figures for our Phase 2 cross-scroll & 3D-crop ink-detection toolkit built around [`ScrollPrize/villa`](https://github.com/ScrollPrize/villa).
+
+Key verified contributions:
+
+1. **Zero-Retrain $Q_4^{{\\text{{FFT}}}}$ Fiber-Axis Alignment (`FiberAxisCanonicalizer`) & Native `ConfiguredModel.patch_size` Fix:**  
+   Bandpass 4-fold Fourier weave alignment boosts pretrained `reader-v3` across all 3 held-out `PHerc. 0841` units with zero retraining (`mean ROC-AUC 0.8320 -> 0.8395 [+0.0075]`, **`mean clDice_cv 0.5334 -> 0.6225 [+8.91 pp]`**, `0841_agA +14.53 pp clDice`) and `0.0000` regression on aligned `PHerc. 1447`. Fixing scalar `int` `ConfiguredModel.patch_size` resolution restores `reader-v3`'s native `384x384` evaluation context (`0841` `0.8524`, `1447` `0.8161`, Track-A `256^3` `0.7700 / 0.8204`) and corrects `@OBCD` spread orientation on `1447_w058`.
+2. **Native-9 µm Multi-Scroll Corpus Expansion (`P2-0`, 9 Segments `Z >= 21`, `7,389` Patches) & Cosine-Tail SWA Proof:**  
+   Lifted trained `0841` mean AUC **`+0.1390` (`0.5230 -> 0.6620`, `0841_agA = 0.7407`)** and `1447` mean AUC **`+0.0730` (`0.5305 -> 0.6035`)** over Wave 3 while eliminating papyrus-fiber false-positive haze, and proved cosine-tail checkpoints beat early Step-1,000 `val_loss` minima by `+0.037..+0.073` cross-scroll AUC.
+3. **$C_8$ `SteerableSO2Stem3D` (`InstanceNorm`, Polar-Origin Fix `6.5e-6` Error) + `EB-Phys3`/`EB-Dual` + `AMbLSClDiceLoss` (`P2-3`, `P2-4`):**  
+   Eliminated cross-scroll BN validation drift (`ema_val_loss 1.0155 -> 0.9172`), achieved a **statistically significant `PHerc. 1447` win** (`p2_run3_final2400`: **`1447_w058 = 0.6334` [`+0.0329` vs `P2-0`, paired 512-px 95% CI `[+0.0063, +0.0553]`]**, `1447` mean **`0.6297`**, Track-A `PHerc1447` **`3D-AUC = 0.6287` [`+0.0436`]**), lifted complementary ensemble `p2_ens_34_final2400` to **`0841_w00 = 0.6424` (`clDice 0.3650`, `+8.61 pp`)**, vaulted unseen `PHerc. 0814` to **`0.6859` AUROC (`+11.49 pp`) / `0.5147` AUPRC (`+11.16 pp`)**, raised 3D Macro-Void AUROC to **`0.6394` (`+6.42 pp`)**, and cut Blank-Papyrus `FPR@0.5` **`-99.8%` (`0.02222 -> 0.000046`)**.
+4. **Decoupled `band_hessian` 3D Anti-Bleed Backprojection & 13-Scroll 3D Ink Compliance Auditor:**  
+   Side-by-side on identical `atlas-mini-h-allowed` 2D probabilities, `band_hessian` cuts `elai_air_spill` **43%–53%** (`0.3309 -> 0.1886`, half of `reader-v3`'s `0.3764`) and `hessian_air_spill` **-66%** (`H_sheet 0.754 -> 0.903`) while retaining **97.5%** of `3D-AUC`. `prize_3d_compliance.py` enforces S3-verified `floor(2*Z/3)` top-1/3 Z holdouts across all 13 Grand Prize 8–9 µm scrolls, `<= 2.5 mm` crop extents, and `#2946`/`jeff-sub8` contamination guards.
+
+---
+
+## Phase 2 (Stage 2A / 2B / 2C) Headline 5-Suite Results
+
+| Model / Variant | `0841_w00` AUC / `clDice` | `0841` Mean AUC | `1447_w058` AUC (95% CI vs `P2-0`) | `1447` Mean AUC | Track-A `PHerc1447` 3D-AUC / `air_spill` / `H_sheet` | Unseen `PHerc. 0814` AUROC / AUPRC | Blank Papyrus `FPR@0.5` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `reader_v3` (`384^2` ref) | `0.8899` / `0.7192` | `0.8524` | `0.8585` (`[+0.2132, +0.3047]`) | `0.8161` | `0.7700` / `0.3764` / `0.7523` | n/a | n/a |
+| `p2_run0_control` (`swa_recal`) | `0.6281` / `0.2789` | **`0.6620`** | `0.6005` (ref) | `0.6035` | `0.5851` / `0.4933` / `0.7560` | `0.5710` / `0.4031` | `2.22%` |
+| `p2_run3_so2_phys3` (`swa_peak`, std / `band_hessian`) | `0.6282` / `0.3297` | `0.6397` | `0.6208` (`[-0.0014, +0.0392]`) | `0.6154` | `0.6174` / `0.3309` / `0.7537` (`0.6007` / **`0.1886`** / **`0.9029`**) | `0.6693` / `0.5134` | `0.139%` |
+| **`p2_run3_final2400`** (`ckpt_002400`) | `0.6369` / `0.3332` | `0.6452` | **`0.6334`** (**`[+0.0063, +0.0553]`**) | **`0.6297`** | **`0.6287`** / `0.3658` / `0.7554` | n/a | n/a |
+| **`p2_run4_so2_ebdual`** (`best_ema` / `swa_peak` / `final2400`) | `0.6254` / `0.3272` | `0.6428` | `0.6017` (`[-0.0151, +0.0209]`) | `0.6023` | `0.5648` / `0.3657` / `0.7540` | **`0.6859`** / **`0.5147`** | **`0.0046%`** |
+| **`p2_ens_34_final2400`** (`P2-3 + P2-4`) | **`0.6424`** / **`0.3650`** | `0.6535` | `0.6268` (**`[+0.0063, +0.0475]`**) | `0.6275` | `0.6028` / `0.3656` / `0.7547` (`0.5871` / `0.1995` / `0.9024`) | n/a | n/a |
+
+![Phase 2 Wave 2 Unseen 0814 Continuity](figures/p2_wave2_p1c_continuity.png)
+
+---
+
+## Mirrored Artifact Structure
+
+```text
+{hf_repo_id}/
+├── README.md                                        # This CC-BY-NC 4.0 abstract & model card
+├── figures/
+│   ├── phase2_operator_diagnostics.png              # 4-panel mathematical operator verification
+│   ├── p2_wave1_0841_1447_visuals.png               # Wave 1 papyrus-haze elimination crops
+│   ├── p2_wave2_0841_1447_visuals.png               # Stage 2C 0841/1447 comparison crops
+│   └── p2_wave2_p1c_continuity.png                  # Stage 2C 4-scroll continuity panel (+11 pp 0814)
+├── phase2_wave1/                                    # Stage 2A + Stage 2B (P2-0..P2-2: 9 ckpts, JSONs, logs)
+└── phase2_wave2/                                    # Stage 2C (P2-3, P2-4: 6 ckpts, Step-1k diag, 5-suite JSONs)
+```
+
+---
+
+## Reproduction & Usage
+
+Full patch series (`patches/01..07`), configs (`configs/p2_run{{0..4}}_*.json`), steerable/anti-bleed operators (`src/vesuvius_lab/phase2_operators.py`, `crop3d_adapter.py`), 13-scroll compliance auditor (`src/vesuvius_lab/prize_3d_compliance.py`), and 5-suite evaluator (`scripts/colab_eval_phase2.py`) live in the MIT-licensed companion repository:
+
+```bash
+git clone {github_url}.git
+cd vesuvius-ink-diagnostics
+uv sync
+uv run pytest -v
+```
+
+To download the top-performing cosine-tail checkpoint (`p2_run3_so2_phys3/ckpt_002400.pth`):
+
+```python
+from huggingface_hub import hf_hub_download
+
+ckpt_path = hf_hub_download(
+    repo_id="{hf_repo_id}",
+    filename="phase2_wave2/p2_run3_so2_phys3/ckpt_002400.pth",
+)
+```
+
+---
+
+## Attribution & Disclosure Policy
+- **Author:** Aaron Thomas Carpenter (mathematical/physical operator hypotheses commissioned via Google Labs Co-Scientist Science Workbench and vendored/fixed with full provenance in `src/vesuvius_lab/phase2_operators.py`).
+- **Upstream Codebase:** [`ScrollPrize/villa`](https://github.com/ScrollPrize/villa) (MIT License).
+- **Selective Mirror Policy:** Only finalized Monthly Progress Prize weights and evaluation artifacts are mirrored here (`CC-BY-NC 4.0`). Internal wheel caches, dataset tarballs (`phase2_cache/`), scratch runs, and any First Letters / Title scouting remain strictly private.
+"""
+
+
+def _mirror_release(
+    *,
+    release: str,
+    src_repo_id: str,
+    dst_repo_id: str,
+    github_url: str,
+    allow_fn,
+    expected_pth_count: int,
+    local_figures: tuple[tuple[str, str], ...],
+    model_card: str,
+    commit_message: str,
     workspace_root: Path | None = None,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    """Server-side mirror finalized Dec 2026 Progress Prize deliverables into a dedicated public HF repo."""
     root = workspace_root or Path(__file__).resolve().parents[1]
     api = HfApi()
 
@@ -214,25 +394,25 @@ def mirror_dec2026_progress_prize(
     skipped_files: list[str] = []
     total_bytes = 0
     for sibling in sorted(src_info.siblings, key=lambda s: s.rfilename):
-        if is_allowed_dec2026_artifact(sibling.rfilename):
+        if allow_fn(sibling.rfilename):
             selected_files.append(sibling.rfilename)
             total_bytes += int(sibling.size or 0)
         else:
             skipped_files.append(sibling.rfilename)
 
     selected_pth = [f for f in selected_files if f.endswith(".pth")]
-    if len(selected_pth) != 12:
+    if len(selected_pth) != expected_pth_count:
         raise RuntimeError(
-            f"Expected exactly 12 finalized Run 0..5 checkpoints (.pth), found {len(selected_pth)}: {selected_pth}"
+            f"Expected exactly {expected_pth_count} finalized {release} checkpoints (.pth), "
+            f"found {len(selected_pth)}: {selected_pth}"
         )
 
-    missing_figs = [src for src, _ in LOCAL_RELEASE_FIGURES if not (root / src).is_file()]
+    missing_figs = [src for src, _ in local_figures if not (root / src).is_file()]
     if missing_figs:
         raise FileNotFoundError(f"Missing required release figures: {missing_figs}")
 
-    model_card = build_dec2026_model_card(github_url=github_url, hf_repo_id=dst_repo_id)
-
     summary: dict[str, Any] = {
+        "release": release,
         "src_repo_id": src_repo_id,
         "src_repo_private": bool(src_info.private),
         "dst_repo_id": dst_repo_id,
@@ -242,7 +422,7 @@ def mirror_dec2026_progress_prize(
         "selected_total_mb": round(total_bytes / 1e6, 2),
         "skipped_count": len(skipped_files),
         "selected_files": selected_files,
-        "local_figures": [dst for _, dst in LOCAL_RELEASE_FIGURES],
+        "local_figures": [dst for _, dst in local_figures],
     }
 
     if dry_run:
@@ -265,7 +445,7 @@ def mirror_dec2026_progress_prize(
             path_or_fileobj=model_card.encode("utf-8"),
         )
     )
-    for local_rel, dst_rel in LOCAL_RELEASE_FIGURES:
+    for local_rel, dst_rel in local_figures:
         operations.append(
             CommitOperationAdd(
                 path_in_repo=dst_rel,
@@ -277,27 +457,90 @@ def mirror_dec2026_progress_prize(
         repo_id=dst_repo_id,
         repo_type="model",
         operations=operations,
-        commit_message="Mirror finalized December 2026 Vesuvius Progress Prize weights (Runs 0..5), eval logs, figures & CC-BY-NC 4.0 abstract",
+        commit_message=commit_message,
     )
     summary["commit_url"] = getattr(commit_info, "commit_url", None)
     summary["commit_oid"] = getattr(commit_info, "oid", None)
     return summary
 
 
+def mirror_dec2026_progress_prize(
+    src_repo_id: str = DEFAULT_SRC_REPO,
+    dst_repo_id: str = DEFAULT_DST_REPO,
+    github_url: str = DEFAULT_GITHUB_URL,
+    workspace_root: Path | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Server-side mirror finalized Dec 2026 Progress Prize deliverables into a dedicated public HF repo."""
+    return _mirror_release(
+        release="dec2026",
+        src_repo_id=src_repo_id,
+        dst_repo_id=dst_repo_id,
+        github_url=github_url,
+        allow_fn=is_allowed_dec2026_artifact,
+        expected_pth_count=12,
+        local_figures=LOCAL_RELEASE_FIGURES,
+        model_card=build_dec2026_model_card(github_url=github_url, hf_repo_id=dst_repo_id),
+        commit_message=(
+            "Mirror finalized December 2026 Vesuvius Progress Prize weights (Runs 0..5), "
+            "eval logs, figures & CC-BY-NC 4.0 abstract"
+        ),
+        workspace_root=workspace_root,
+        dry_run=dry_run,
+    )
+
+
+def mirror_jan2027_progress_prize(
+    src_repo_id: str = DEFAULT_SRC_REPO,
+    dst_repo_id: str = JAN2027_DST_REPO,
+    github_url: str = DEFAULT_GITHUB_URL,
+    workspace_root: Path | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Server-side mirror finalized Jan 2027 Phase 2 Progress Prize deliverables into a dedicated public HF repo."""
+    return _mirror_release(
+        release="jan2027",
+        src_repo_id=src_repo_id,
+        dst_repo_id=dst_repo_id,
+        github_url=github_url,
+        allow_fn=is_allowed_jan2027_artifact,
+        expected_pth_count=15,
+        local_figures=JAN2027_LOCAL_RELEASE_FIGURES,
+        model_card=build_jan2027_model_card(github_url=github_url, hf_repo_id=dst_repo_id),
+        commit_message=(
+            "Mirror finalized January 2027 Vesuvius Progress Prize Phase 2 weights (P2-0..P2-4), "
+            "5-suite eval logs, figures & CC-BY-NC 4.0 abstract"
+        ),
+        workspace_root=workspace_root,
+        dry_run=dry_run,
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--release", choices=("dec2026", "jan2027"), default="dec2026")
     parser.add_argument("--src-repo", default=DEFAULT_SRC_REPO)
-    parser.add_argument("--dst-repo", default=DEFAULT_DST_REPO)
+    parser.add_argument("--dst-repo", default=None)
     parser.add_argument("--github-url", default=DEFAULT_GITHUB_URL)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    result = mirror_dec2026_progress_prize(
-        src_repo_id=args.src_repo,
-        dst_repo_id=args.dst_repo,
-        github_url=args.github_url,
-        dry_run=args.dry_run,
-    )
+    if args.release == "jan2027":
+        dst = args.dst_repo or JAN2027_DST_REPO
+        result = mirror_jan2027_progress_prize(
+            src_repo_id=args.src_repo,
+            dst_repo_id=dst,
+            github_url=args.github_url,
+            dry_run=args.dry_run,
+        )
+    else:
+        dst = args.dst_repo or DEFAULT_DST_REPO
+        result = mirror_dec2026_progress_prize(
+            src_repo_id=args.src_repo,
+            dst_repo_id=dst,
+            github_url=args.github_url,
+            dry_run=args.dry_run,
+        )
     print(json.dumps(result, indent=2))
 
 

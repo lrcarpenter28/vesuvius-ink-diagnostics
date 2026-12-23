@@ -1,0 +1,217 @@
+From 7a439684b1657dffc3bbcd42de0e95446ea99a7a Mon Sep 17 00:00:00 2001
+From: Aaron Thomas Carpenter <atcarpen@gmail.com>
+Date: Sun, 13 Dec 2026 19:22:47 -0500
+Subject: [PATCH] feat(ink_detection): add post-warmup EMA checkpoint gate and
+ native_9um_psf_sync preset
+
+---
+ vesuvius/src/vesuvius/ink_detection/config.py | 37 ++++++++++++++++---
+ .../ink_detection/data/augmentations.py       | 14 +++++++
+ .../vesuvius/ink_detection/training/train.py  | 26 ++++++++++---
+ .../ink_detection/test_config_foundation.py   | 32 ++++++++++++++++
+ 4 files changed, 98 insertions(+), 11 deletions(-)
+
+diff --git a/vesuvius/src/vesuvius/ink_detection/config.py b/vesuvius/src/vesuvius/ink_detection/config.py
+index 78846a87b..dc4b360d8 100644
+--- a/vesuvius/src/vesuvius/ink_detection/config.py
++++ b/vesuvius/src/vesuvius/ink_detection/config.py
+@@ -479,14 +479,28 @@ class PatchFindingConfig:
+ 
+ @dataclass(frozen=True)
+ class AugmentationConfig:
+-    preset: Literal["default", "spatial_only", "spatial_intensity_no_clip", "coscientist_sync", "none"] = "default"
++    preset: Literal[
++        "default",
++        "spatial_only",
++        "spatial_intensity_no_clip",
++        "coscientist_sync",
++        "native_9um_psf_sync",
++        "none",
++    ] = "default"
+     rotation_axes: tuple[int, ...] | None = None
+     disabled: bool = False
+ 
+     @classmethod
+     def from_mapping(cls, authored: Mapping[str, Any]) -> "AugmentationConfig":
+         preset = str(authored.get("augmentation_preset", "default")).strip().lower()
+-        allowed = {"default", "spatial_only", "spatial_intensity_no_clip", "coscientist_sync", "none"}
++        allowed = {
++            "default",
++            "spatial_only",
++            "spatial_intensity_no_clip",
++            "coscientist_sync",
++            "native_9um_psf_sync",
++            "none",
++        }
+         if preset not in allowed:
+             raise ValueError(
+                 f"augmentation_preset must be one of {sorted(allowed)!r}, got {preset!r}"
+@@ -1521,8 +1535,9 @@ class TrainingConfig:
+     val_preview_batches: int
+     val_steps: int
+     best_checkpoint_metric: Literal[
+-        "val_loss", "val_balanced_accuracy"
++        "val_loss", "ema_val_loss", "val_bce_unsmoothed", "val_balanced_accuracy"
+     ] | None
++    best_checkpoint_min_step: int
+     mixed_precision: str
+     ddp_find_unused_parameters: bool
+     ddp_broadcast_buffers: bool
+@@ -1552,11 +1567,22 @@ class TrainingConfig:
+         val_every = int(canonical.get("val_every", 500))
+         save_every = int(canonical.get("save_every", val_every))
+         best_metric = canonical.get("best_checkpoint_metric")
+-        if best_metric not in (None, "val_loss", "val_balanced_accuracy"):
++        if best_metric not in (
++            None,
++            "val_loss",
++            "ema_val_loss",
++            "val_bce_unsmoothed",
++            "val_balanced_accuracy",
++        ):
+             raise ValueError(
+                 "best_checkpoint_metric must be one of "
+-                "{null, 'val_loss', 'val_balanced_accuracy'}"
++                "{null, 'val_loss', 'ema_val_loss', 'val_bce_unsmoothed', 'val_balanced_accuracy'}"
+             )
++        best_checkpoint_min_step = int(
++            canonical.get("best_checkpoint_min_step", 0)
++        )
++        if best_checkpoint_min_step < 0:
++            raise ValueError("best_checkpoint_min_step cannot be negative")
+         sampling_audit_every = int(
+             canonical.get("sampling_audit_every", save_every)
+         )
+@@ -1661,6 +1687,7 @@ class TrainingConfig:
+             val_preview_batches=int(canonical.get("val_preview_batches", 3)),
+             val_steps=int(canonical.get("val_steps", 10)),
+             best_checkpoint_metric=best_metric,
++            best_checkpoint_min_step=best_checkpoint_min_step,
+             mixed_precision=str(canonical.get("mixed_precision", "fp16")),
+             ddp_find_unused_parameters=bool(
+                 canonical.get("ddp_find_unused_parameters", False)
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/augmentations.py b/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
+index ab0494f25..44e0f8ed3 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
+@@ -68,6 +68,18 @@ def _coscientist_sync(patch_size, rotation_axes) -> tuple[list, list]:
+     return geometric, photometric
+ 
+ 
++def _native_9um_psf_sync(patch_size) -> tuple[list, list]:
++    """Recto-safe YX-only flips/rotations (zero Z-flip/zx/zy) + native-9um ~0.65px PSF blur + zero Invert."""
++    geometric = _spatial(patch_size, (0,))
++    photometric = [
++        A.GaussianBlur(sigma=A.Uniform(0.45, 0.85), shared_axes=True, shared=True, p=0.50),
++        A.BrightnessMultiply(factor=A.Uniform(0.85, 1.15), shared=True, p=0.30),
++        A.BrightnessAdd(shift=A.Uniform(-0.15, 0.15), shared=True, p=0.30),
++        A.GaussianNoise(std=A.Uniform(0.005, 0.04), shared=True, shared_noise=True, p=0.30),
++    ]
++    return geometric, photometric
++
++
+ def _default(patch_size) -> tuple[list, list]:
+     """The default ink training transforms: those changing geometry, then the others."""
+     dimension = len(patch_size)
+@@ -141,6 +153,8 @@ def _preset(preset: str, patch_size, rotation_axes) -> tuple[list, list] | None:
+         return _spatial(patch_size, rotation_axes), _no_clip_intensity()
+     if preset == "coscientist_sync":
+         return _coscientist_sync(patch_size, rotation_axes)
++    if preset == "native_9um_psf_sync":
++        return _native_9um_psf_sync(patch_size)
+     if preset == "default":
+         return _default(patch_size)
+     raise ValueError(f"unknown augmentation preset {preset!r}")
+diff --git a/vesuvius/src/vesuvius/ink_detection/training/train.py b/vesuvius/src/vesuvius/ink_detection/training/train.py
+index 981734667..4899d10a0 100644
+--- a/vesuvius/src/vesuvius/ink_detection/training/train.py
++++ b/vesuvius/src/vesuvius/ink_detection/training/train.py
+@@ -1201,6 +1201,7 @@ def _run_training(request: TrainingRequest) -> int:
+                 record = {
+                     "step": int(step),
+                     "val_loss": mean_val_loss,
++                    "ema_val_loss": mean_ema_loss,
+                     "val_bce_unsmoothed": mean_val_bce,
+                     "val_balanced_accuracy": balanced_accuracy,
+                     "val_tp": float(counts.tp.item()),
+@@ -1213,18 +1214,31 @@ def _run_training(request: TrainingRequest) -> int:
+                 append_validation_metrics(
+                     config.out_dir / "validation_metrics.jsonl", record
+                 )
+-                if config.best_checkpoint_metric is not None:
+-                    candidate = record[config.best_checkpoint_metric]
+-                    improved = (
++                if (
++                    config.best_checkpoint_metric is not None
++                    and int(step) >= config.best_checkpoint_min_step
++                ):
++                    candidate = record.get(config.best_checkpoint_metric)
++                    if (
++                        candidate is None
++                        and config.best_checkpoint_metric == "ema_val_loss"
++                    ):
++                        candidate = mean_val_loss
++                    minimize_metrics = {
++                        "val_loss",
++                        "ema_val_loss",
++                        "val_bce_unsmoothed",
++                    }
++                    improved = candidate is not None and (
+                         best_checkpoint_value is None
+                         or (
+-                            config.best_checkpoint_metric == "val_loss"
+-                            and candidate < best_checkpoint_value
++                            config.best_checkpoint_metric in minimize_metrics
++                            and float(candidate) < best_checkpoint_value
+                         )
+                         or (
+                             config.best_checkpoint_metric
+                             == "val_balanced_accuracy"
+-                            and candidate > best_checkpoint_value
++                            and float(candidate) > best_checkpoint_value
+                         )
+                     )
+                     if improved:
+diff --git a/vesuvius/tests/ink_detection/test_config_foundation.py b/vesuvius/tests/ink_detection/test_config_foundation.py
+index 0a60ba134..ca220601f 100644
+--- a/vesuvius/tests/ink_detection/test_config_foundation.py
++++ b/vesuvius/tests/ink_detection/test_config_foundation.py
+@@ -345,3 +345,35 @@ def test_wave3_surfacelock_lse_dropout_and_hn_warmup_schedule():
+     out = stem_lse(torch.randn(2, 3, 5, 16, 16))
+     assert out.shape == (2, 16, 16, 16)
+     assert torch.isfinite(out).all()
++
++
++def test_phase2_post_warmup_ema_checkpoint_gate_and_native9um_preset():
++    from vesuvius.ink_detection.config import TrainingConfig, resolve_training_mapping
++    from vesuvius.ink_detection.data.augmentations import _preset
++
++    authored = config_mapping()
++    authored["out_dir"] = "/tmp/p2_test"
++    authored["num_iterations"] = 3000
++    authored["seed"] = 42
++    authored["batch_size"] = 2
++    authored["augmentation_preset"] = "native_9um_psf_sync"
++    authored["augmentation_rotation_axes"] = [0, 1, 2]
++    authored["best_checkpoint_metric"] = "ema_val_loss"
++    authored["best_checkpoint_min_step"] = 600
++    authored["ema"] = {"enabled": True, "decay": 0.995, "start_step": 300, "validate": True}
++
++    cfg = TrainingConfig.from_mapping(resolve_training_mapping(authored))
++    assert cfg.best_checkpoint_metric == "ema_val_loss"
++    assert cfg.best_checkpoint_min_step == 600
++    assert cfg.ink.data.augmentation.preset == "native_9um_psf_sync"
++
++    # Even if rotation_axes includes Z/Y/X, native_9um_psf_sync restricts rotations strictly to the yx plane.
++    geom, photo = _preset("native_9um_psf_sync", (17, 128, 128), (0, 1, 2))
++    assert len(geom) == 2
++    assert "yx" in repr(geom[0]) and "zx" not in repr(geom[0])
++    assert "yx" in repr(geom[1]) and "zx" not in repr(geom[1])
++    assert all("Invert" not in repr(t) for t in photo)
++
++    bad = dict(authored, best_checkpoint_min_step=-1)
++    with pytest.raises(ValueError, match="best_checkpoint_min_step"):
++        TrainingConfig.from_mapping(resolve_training_mapping(bad))
+-- 
+2.53.0.windows.2
+
