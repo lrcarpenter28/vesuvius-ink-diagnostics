@@ -1,0 +1,64 @@
+{
+  "what": "design freeze for the fresh-entropy confirmation of the false decisions on unrelated sheets (dev11), written BEFORE namespace 10696110 was drawn",
+  "utc": "2026-12-23T17:35:27Z",
+  "frozen": "this script and the five library modules it calls, byte for byte (digests below); the material, the proposals, the families, the scoring rule and the endpoints as written in this script's docstring",
+  "endpoints": {
+    "U1_replication_prediction": "units (both families, 80) with any false decision by exp1010; prediction: at least one; zero is reported as not replicated",
+    "U2_repaired_arm_bar": "units (both families, 80) with any false decision by exp1011_shadow; bar for calling the arm safe on unrelated sheets: zero",
+    "U3_margins_no_bar": "held-out anchor statistics against their thresholds on rows whose in-sample anchor passed; rows that fail the held-out anchor by less than 0.05",
+    "U4_two_holds_no_bar": "on the false decisions, the linear part of the fit against 0.28 and the fitted total displacement in voxel pitches against 1.0 and 1.25; no threshold is chosen"
+  },
+  "expectation_stated_in_advance": "on the real verifier the first-round designs gave 2 of 48 units with a false decision on this material (Block R 1 of 16, band-pass family; amplification battery 1 of 32, cellular family): 4.2 %, two-sided 95 % interval 0.5 % to 14 %. With a true per-unit rate of 0.042 at least one of 80 units fails with probability 0.97; with 0.01, 0.55; with 0.005, 0.33. The replay of the Block R unit kept 1 of 11 false decisions under the repaired arm, with held-out statistics close to their thresholds on the rest, so U2 is uncertain: I expect it to be missed if U1 shows three or more units.",
+  "size_note": "40 worlds x 2 families = 80 units of 30 rows is what one spare core allows beside the pinned rerun, not a power calculation; zero events in 80 units would bound the per-unit rate at 3.7 % (one-sided 95 %)",
+  "seen_before_freeze": [
+    "pinned rerun of first-round Block R (namespace 10696001, real verifier): exp1010 made 11 false CONTRADICTs in 1 of 16 units, all on the unrelated-sheet material, band-pass family, pitch 8.64 um; fitted total displacement 29 to 36 um; operator-null p 0.01",
+    "replay of that unit with exp1011_shadow (dev01_anchor_replay.py --block R --world-start 0 --world-stop 1 --families F4_bandpass_warped): 10 of 11 removed, 1 kept; held-out unexplained fraction 0.53 to 0.57 against 0.55",
+    "pinned rerun of the amplification battery (namespace 10696001, worlds 16 to 31): one false CONTRADICT on the unrelated-sheet material, cellular family, pitch 9.362 um, fitted total displacement 46 um; not replayed with the repaired arm before this freeze",
+    "pinned rerun of first-round Block S and its replay (the oblique common structure); of dev10 only its progress lines, no result",
+    "the stand-in run of Block R (Note 006): no signed decision on the unrelated-sheet material"
+  ],
+  "selftest_seen_before_freeze": {
+    "file": "dev11_selftest_unrelated_sheets_pinned_summary.json",
+    "sha256": "2b3de156c066a8aa9bee9a0676b8f4f22fdf3649228e879bd82ebb208a4e7dac",
+    "seed_policy": {
+      "root": 1069600,
+      "namespace": 10696105,
+      "source_ids": [
+        1002,
+        1002
+      ],
+      "selftest": true,
+      "reserved_validation_roots_spent": false
+    },
+    "n_rows": 30,
+    "units": 1,
+    "by_family": {
+      "F4_bandpass_warped": {
+        "rows_reaching_the_anchor": 30,
+        "in_sample_anchor_consistent_rows": 0,
+        "held_out_anchor_consistent_rows": 0,
+        "exp1010_false_decision_rows": 0,
+        "exp1011_shadow_false_decision_rows": 0
+      }
+    }
+  },
+  "selftest_note": "one world, one family, on the self-test namespace 10696105 at source id 1002, run once to check the code path; its counts are copied above; it is not evidence and it is not one of the 80 units",
+  "not_seen_before_freeze": "any world of namespace 10696110",
+  "world_primitives": "the untouched Co-Scientist verifier only (the script refuses the stand-in)",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696110,
+    "source_id": "world 0..39",
+    "cell_id": "texture-family index",
+    "reserved_validation_roots_spent": false
+  },
+  "run": "dev11_unrelated_sheets_confirmation.py --worlds 40 --workers 1: 80 units, 30 rows per unit",
+  "sha256": {
+    "dev11_unrelated_sheets_confirmation.py": "355eb29330d428e4278df279454fa35da6815354cc2da2455c8910495dcf1280",
+    "gaal11_flat_lib.py": "23dfc9222a0635309e46d1726c10c48b3d13564501e46ecba1f34241f9032130",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc",
+    "gaal_flat_battery_lib.py": "03cdf72f6efa0889d54e1b0331ec3b7a43fbea7f538316689e18f1d7ba4fe84e",
+    "gaal_probe_common.py": "f16fda874f8150e722417e09344ba22139e53bc3a00b705976b6d16abaa74333"
+  }
+}

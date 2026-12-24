@@ -1,0 +1,48 @@
+[   193.6s] unit 1/32 done (1, 'F3_voronoi_cellular')
+[   227.1s] unit 2/32 done (1, 'F4_bandpass_warped')
+[   229.9s] unit 3/32 done (2, 'F4_bandpass_warped')
+[   233.7s] unit 4/32 done (2, 'F3_voronoi_cellular')
+[   251.4s] unit 5/32 done (0, 'F3_voronoi_cellular')
+[   257.5s] unit 6/32 done (0, 'F4_bandpass_warped')
+[   372.7s] unit 7/32 done (3, 'F3_voronoi_cellular')
+[   439.8s] unit 8/32 done (3, 'F4_bandpass_warped')
+[   452.1s] unit 9/32 done (5, 'F3_voronoi_cellular')
+[   476.5s] unit 10/32 done (4, 'F4_bandpass_warped')
+[   495.7s] unit 11/32 done (4, 'F3_voronoi_cellular')
+[   501.8s] unit 12/32 done (5, 'F4_bandpass_warped')
+[   636.7s] unit 13/32 done (6, 'F3_voronoi_cellular')
+[   662.8s] unit 14/32 done (7, 'F3_voronoi_cellular')
+[   665.5s] unit 15/32 done (7, 'F4_bandpass_warped')
+[   712.3s] unit 16/32 done (6, 'F4_bandpass_warped')
+[   766.6s] unit 17/32 done (8, 'F3_voronoi_cellular')
+[   776.9s] unit 18/32 done (8, 'F4_bandpass_warped')
+[   856.1s] unit 19/32 done (9, 'F3_voronoi_cellular')
+[   910.5s] unit 20/32 done (9, 'F4_bandpass_warped')
+[   924.9s] unit 21/32 done (10, 'F3_voronoi_cellular')
+[   986.5s] unit 22/32 done (10, 'F4_bandpass_warped')
+[   987.3s] unit 23/32 done (11, 'F3_voronoi_cellular')
+[  1021.5s] unit 24/32 done (11, 'F4_bandpass_warped')
+[  1136.5s] unit 25/32 done (12, 'F3_voronoi_cellular')
+[  1170.0s] unit 26/32 done (13, 'F3_voronoi_cellular')
+[  1188.7s] unit 27/32 done (12, 'F4_bandpass_warped')
+[  1231.4s] unit 28/32 done (13, 'F4_bandpass_warped')
+[  1259.8s] unit 29/32 done (14, 'F3_voronoi_cellular')
+[  1265.8s] unit 30/32 done (14, 'F4_bandpass_warped')
+[  1345.7s] unit 31/32 done (15, 'F3_voronoi_cellular')
+[  1380.8s] unit 32/32 done (15, 'F4_bandpass_warped')
+n_rows 2048 units 32 elapsed_s 1381.0 failed []
+P1 {'units_with_any_false_decision_by_exp1011_shadow': 0, 'false_rows': 0, 'bar_zero_met': True, 'unit_rate_upper95_clopper_pearson': 0.0894}
+P2 {'units_with_any_false_decision_by_exp1010': 2, 'false_rows': 8, 'prediction_at_least_one_unit_met': True, 'unit_rate_upper95_clopper_pearson': 0.1839, 'false_rows_by_verdict': {'SUPPORT': 6, 'CONTRADICT': 2}, 'false_rows_by_truth_class': {'NO_CORRESPONDENCE': 8}, 'false_rows_by_mode': {'N1N2': 4, 'NX': 4}, 'false_rows_by_noise': {'white': 8}, 'false_rows_by_proposal': {'offset_0um': 6, 'offset_34um': 2}, 'false_rows_by_family': {'F4_bandpass_warped': 2, 'F3_voronoi_cellular': 6}, 'units_listed': ['world 1 F4', 'world 9 F3']}
+    P2 false row {'world': 1, 'family': 'F4_bandpass_warped', 'pitch_um': 9.362, 'geometry': 'asymmetric_pinch_fold', 'noise_model': 'white', 'direction': 'A_to_B', 'proposal_label': 'offset_0um', 'mode': 'N1N2', 'verdict': 'SUPPORT', 'x11_verdict': 'ABSTAIN', 'x11_reason': 'ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED', 'anchor_unexpl_frac': 0.4808, 'cvq_unexpl_frac': None}
+    P2 false row {'world': 1, 'family': 'F4_bandpass_warped', 'pitch_um': 9.362, 'geometry': 'asymmetric_pinch_fold', 'noise_model': 'white', 'direction': 'A_to_B', 'proposal_label': 'offset_0um', 'mode': 'NX', 'verdict': 'SUPPORT', 'x11_verdict': 'ABSTAIN', 'x11_reason': 'ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED', 'anchor_unexpl_frac': 0.4905, 'cvq_unexpl_frac': None}
+    P2 false row {'world': 9, 'family': 'F3_voronoi_cellular', 'pitch_um': 9.362, 'geometry': 'asymmetric_pinch_fold', 'noise_model': 'white', 'direction': 'A_to_B', 'proposal_label': 'offset_0um', 'mode': 'N1N2', 'verdict': 'SUPPORT', 'x11_verdict': 'ABSTAIN', 'x11_reason': 'ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED', 'anchor_unexpl_frac': 0.2974, 'cvq_unexpl_frac': 1.0964}
+    P2 false row {'world': 9, 'family': 'F3_voronoi_cellular', 'pitch_um': 9.362, 'geometry': 'asymmetric_pinch_fold', 'noise_model': 'white', 'direction': 'A_to_B', 'proposal_label': 'offset_0um', 'mode': 'NX', 'verdict': 'SUPPORT', 'x11_verdict': 'ABSTAIN', 'x11_reason': 'ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED', 'anchor_unexpl_frac': 0.2953, 'cvq_unexpl_frac': 1.0998}
+    P2 false row {'world': 9, 'family': 'F3_voronoi_cellular', 'pitch_um': 9.362, 'geometry': 'asymmetric_pinch_fold', 'noise_model': 'white', 'direction': 'A_to_B', 'proposal_label': 'offset_34um', 'mode': 'N1N2', 'verdict': 'CONTRADICT', 'x11_verdict': 'ABSTAIN', 'x11_reason': 'ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED', 'anchor_unexpl_frac': 0.3352, 'cvq_unexpl_frac': None}
+    P2 false row {'world': 9, 'family': 'F3_voronoi_cellular', 'pitch_um': 9.362, 'geometry': 'asymmetric_pinch_fold', 'noise_model': 'white', 'direction': 'A_to_B', 'proposal_label': 'offset_34um', 'mode': 'NX', 'verdict': 'CONTRADICT', 'x11_verdict': 'ABSTAIN', 'x11_reason': 'ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED', 'anchor_unexpl_frac': 0.3338, 'cvq_unexpl_frac': None}
+    P2 false row {'world': 9, 'family': 'F3_voronoi_cellular', 'pitch_um': 9.362, 'geometry': 'asymmetric_pinch_fold', 'noise_model': 'white', 'direction': 'B_to_A', 'proposal_label': 'offset_0um', 'mode': 'N1N2', 'verdict': 'SUPPORT', 'x11_verdict': 'ABSTAIN', 'x11_reason': 'ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED', 'anchor_unexpl_frac': 0.5172, 'cvq_unexpl_frac': None}
+    P2 false row {'world': 9, 'family': 'F3_voronoi_cellular', 'pitch_um': 9.362, 'geometry': 'asymmetric_pinch_fold', 'noise_model': 'white', 'direction': 'B_to_A', 'proposal_label': 'offset_0um', 'mode': 'NX', 'verdict': 'SUPPORT', 'x11_verdict': 'ABSTAIN', 'x11_reason': 'ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED', 'anchor_unexpl_frac': 0.516, 'cvq_unexpl_frac': None}
+P3 {'shadow_reason_on_exp1010_false_rows': {'ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED': 8}, 'exp1010_correct_decisions_on_true_shift': 769, 'kept_by_exp1011_shadow': 766, 'fraction_kept': 0.9961, 'exp1010_wrong_sign_on_true_shift': 0, 'exp1011_wrong_sign_on_true_shift': 0}
+N1N2 {'rows': 1024, 'landmark_loss_exits': 1, 'exp1010_decisions': 396, 'exp1010_false_rows': 4, 'exp1010_units_with_any_false': 2, 'exp1011_decisions': 390, 'exp1011_false_rows': 0, 'exp1011_units_with_any_false': 0}
+NX {'rows': 1024, 'landmark_loss_exits': 0, 'exp1010_decisions': 381, 'exp1010_false_rows': 4, 'exp1010_units_with_any_false': 2, 'exp1011_decisions': 376, 'exp1011_false_rows': 0, 'exp1011_units_with_any_false': 0}
+fold_fit_exceptions_total 0 evaluator exceptions 0
+dev03b_package_confirmation_pinned_summary.json sha256 6cc93eceba358d3fbdb9eacd43c2dbda49bdc1813f96b9250bdebb972ede4f0d

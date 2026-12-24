@@ -1,0 +1,312 @@
+{
+  "script": "pinned_blockM_replay_unit",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "spec": {
+    "spec_id": "gaal_exp1011_shadow_v2p1",
+    "split_through": "centroid of the original eligible landmarks (`uv_origin_phys`)",
+    "guard_halfwidth_pitches": 1.25,
+    "fold_fit": "committed `_compute_common_coord_dual_channel_fit_and_ci_v108`, target restricted to the training landmarks, n_boot = 0",
+    "quadrant_training_set": "landmarks at least one guard half-width on the far side of either split line (the other three quadrants)",
+    "anchor_thresholds": "committed `FROZEN_ROUND10_10_CONFIG` values, unchanged",
+    "pooled_min_joint_pixels": "committed (64), with the committed strict majority, over the held-out landmarks together",
+    "primary_rule": "CVQ: four valid leave-one-quadrant-out fits AND pooled held-out anchor CONSISTENT",
+    "secondary_rules": [
+      "CVA1: pooled held-out anchor CONSISTENT for the two half-disk folds split along u",
+      "CVA2: the same for the u-split AND the v-split",
+      "CVF4: committed anchor CONSISTENT on each of the four held-out half-disks (support floor 32)"
+    ],
+    "split_axes": [
+      "u",
+      "v"
+    ],
+    "per_fold_min_joint_pixels": 32,
+    "linear_bound_frobenius": 0.28,
+    "linear_bound_tolerance": 1e-09,
+    "linear_bound_near_fraction": 0.9,
+    "shadow_rule": "a signed exp1010 decision is kept only if the fit did not end on the linear bound and the primary rule passes",
+    "fold_fit_exception_policy": "any exception raised by a fold fit makes that fold invalid (fail closed); the event is recorded",
+    "secondary_half_splits_computed": "only when requested (`secondary=True`); they never enter the verdict"
+  },
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": "first-round Block M namespace reused on purpose (replay)",
+    "entropy_tuple": [
+      1069600,
+      10696008,
+      0,
+      0
+    ],
+    "reserved_validation_roots_spent": false
+  },
+  "unit": {
+    "block": "M",
+    "world": 0,
+    "family": "F3_voronoi_cellular",
+    "pitch_um": 8.64
+  },
+  "n_rows": 120,
+  "elapsed_s": 503.93,
+  "rows_csv": "pinned_blockM_replay_unit_w0_F3_rows.csv",
+  "rows_csv_sha256": "af90668c69a848ad0eff18acd8f080f9d4362584877e176d029a5182a1be1080",
+  "exp1010_reproduces_the_rerun": {
+    "rows_joined": 120,
+    "mismatches": 0,
+    "first_mismatches": []
+  },
+  "exp1010": {
+    "false_decision_rows": 0,
+    "by_verdict": {},
+    "correct_decisions": 21
+  },
+  "exp1011_shadow": {
+    "false_decision_rows": 0,
+    "by_verdict": {},
+    "correct_decisions": 18,
+    "reason_given_on_the_exp1010_false_rows": {},
+    "correct_decisions_of_exp1010_removed": 3
+  },
+  "false_decision_rows_of_exp1010": [],
+  "frozen_paired_summary": {
+    "n_rows": 120,
+    "n_independent_units": 1,
+    "exp1010": {
+      "signed_decisions": 21,
+      "false_decisions_rows": 0,
+      "units_with_any_false_decision": 0,
+      "unit_rate_upper95_clopper_pearson": 0.95,
+      "correct_decisions_on_true_shift_rows": 21,
+      "false_decisions_on_true_shift_rows": 0,
+      "false_decisions_without_correspondence": 0
+    },
+    "exp1011_shadow": {
+      "signed_decisions": 18,
+      "false_decisions_rows": 0,
+      "units_with_any_false_decision": 0,
+      "unit_rate_upper95_clopper_pearson": 0.95,
+      "correct_decisions_on_true_shift_rows": 18,
+      "false_decisions_on_true_shift_rows": 0,
+      "false_decisions_without_correspondence": 0
+    },
+    "correct_decisions_kept_fraction": 0.8571,
+    "decisions_removed_by_reason": {
+      "correct|ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED": 3
+    },
+    "anchor_without_correspondence": {
+      "rows_reaching_anchor": 0,
+      "in_sample_anchor_consistent": 0,
+      "heldout_CVQ_consistent": 0,
+      "heldout_CVQ_consistent_among_in_sample_consistent": 0,
+      "crossfit_unavailable_among_in_sample_consistent": 0,
+      "halves_CVA2_consistent_among_in_sample_consistent": 0,
+      "halves_CVF4_consistent_among_in_sample_consistent": 0,
+      "in_sample_unexpl_frac": null,
+      "heldout_unexpl_frac": null,
+      "in_sample_odd_corr": null,
+      "heldout_odd_corr": null
+    },
+    "anchor_true_shift_rows": {
+      "rows_reaching_anchor": 120,
+      "in_sample_anchor_consistent": 36,
+      "heldout_CVQ_consistent": 31,
+      "heldout_CVQ_consistent_among_in_sample_consistent": 31,
+      "crossfit_unavailable_among_in_sample_consistent": 0,
+      "halves_CVA2_consistent_among_in_sample_consistent": 0,
+      "halves_CVF4_consistent_among_in_sample_consistent": 0,
+      "in_sample_unexpl_frac": {
+        "n": 120,
+        "min": 0.1737,
+        "q10": 0.3497,
+        "median": 0.7888,
+        "q90": 0.9127,
+        "max": 0.9292
+      },
+      "heldout_unexpl_frac": {
+        "n": 120,
+        "min": 0.1452,
+        "q10": 0.2892,
+        "median": 0.7172,
+        "q90": 0.9952,
+        "max": 1.088
+      },
+      "in_sample_odd_corr": {
+        "n": 120,
+        "min": 0.3096,
+        "q10": 0.3465,
+        "median": 0.5276,
+        "q90": 0.8482,
+        "max": 0.8892
+      },
+      "heldout_odd_corr": {
+        "n": 120,
+        "min": 0.2889,
+        "q10": 0.4263,
+        "median": 0.5542,
+        "q90": 0.8339,
+        "max": 0.9067
+      }
+    },
+    "linear_bound": {
+      "rows_with_fit_on_bound": 0,
+      "of_which_exp1010_signed_decisions": 0,
+      "of_which_exp1010_false_decisions": 0,
+      "rows_near_bound": 0
+    },
+    "exceptions": {
+      "frozen_evaluator_raised_rows": 0,
+      "frozen_evaluator_raised_first": null,
+      "rows_with_a_fold_fit_exception": 0,
+      "fold_fit_exceptions_total": 0,
+      "of_which_on_rows_where_exp1010_decided": 0,
+      "examples": []
+    },
+    "by": {
+      "family": {
+        "F3_voronoi_cellular": {
+          "rows": 120,
+          "exp1010_decisions": 21,
+          "exp1010_false": 0,
+          "exp1011_decisions": 18,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        }
+      },
+      "stratum": {
+        "plain": {
+          "rows": 120,
+          "exp1010_decisions": 21,
+          "exp1010_false": 0,
+          "exp1011_decisions": 18,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        }
+      },
+      "pitch_um": {
+        "8.64": {
+          "rows": 120,
+          "exp1010_decisions": 21,
+          "exp1010_false": 0,
+          "exp1011_decisions": 18,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        }
+      },
+      "material": {
+        "mix_true18_staticcommon0.2": {
+          "rows": 12,
+          "exp1010_decisions": 6,
+          "exp1010_false": 0,
+          "exp1011_decisions": 6,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        },
+        "mix_true18_staticcommon0.35": {
+          "rows": 12,
+          "exp1010_decisions": 8,
+          "exp1010_false": 0,
+          "exp1011_decisions": 5,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        },
+        "mix_true18_staticcommon0.5": {
+          "rows": 12,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        },
+        "mix_true18_staticcommon0.65": {
+          "rows": 12,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        },
+        "mix_true18_staticcommon0.8": {
+          "rows": 12,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        },
+        "mix_true40_staticcommon0.2": {
+          "rows": 12,
+          "exp1010_decisions": 7,
+          "exp1010_false": 0,
+          "exp1011_decisions": 7,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        },
+        "mix_true40_staticcommon0.35": {
+          "rows": 12,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        },
+        "mix_true40_staticcommon0.5": {
+          "rows": 12,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        },
+        "mix_true40_staticcommon0.65": {
+          "rows": 12,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        },
+        "mix_true40_staticcommon0.8": {
+          "rows": 12,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        }
+      }
+    },
+    "false_decision_rows_exp1010": [],
+    "false_decision_rows_exp1011_shadow": []
+  }
+}

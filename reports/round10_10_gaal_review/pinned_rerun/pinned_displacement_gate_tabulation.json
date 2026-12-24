@@ -1,0 +1,937 @@
+{
+  "script": "pinned_displacement_gate_tabulation",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "gates_voxel_pitches": [
+    1.0,
+    1.25
+  ],
+  "status": "descriptive, written after the rows were seen; the gate is not implemented, the counts are of decisions whose recorded in-sample fitted displacement is below the value",
+  "displacement_used": "anchor_median_total_shift_um divided by the voxel pitch (the in-sample physical anchor's median total shift), for both arms",
+  "batteries": {
+    "T_true_shifts": {
+      "rows": 1152,
+      "exp1010": {
+        "correct_decisions": {
+          "decisions": 477,
+          "with_a_fitted_displacement": 477,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            0.617,
+            1.772,
+            2.946
+          ],
+          "below_1vx": 34,
+          "below_1.25vx": 68
+        },
+        "false_decisions": {
+          "decisions": 0,
+          "with_a_fitted_displacement": 0,
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {
+          "9um_pitch8.64": {
+            "true_shift_voxel_pitches": 1.042,
+            "decisions": 29,
+            "with_a_fitted_displacement": 29,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.914,
+              1.009,
+              1.116
+            ],
+            "below_1vx": 12,
+            "below_1.25vx": 29
+          },
+          "9um_pitch9.362": {
+            "true_shift_voxel_pitches": 0.961,
+            "decisions": 23,
+            "with_a_fitted_displacement": 23,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.617,
+              0.963,
+              1.271
+            ],
+            "below_1vx": 13,
+            "below_1.25vx": 20
+          },
+          "12um_pitch8.64": {
+            "true_shift_voxel_pitches": 1.389,
+            "decisions": 51,
+            "with_a_fitted_displacement": 51,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.251,
+              1.393,
+              1.48
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "12um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.282,
+            "decisions": 42,
+            "with_a_fitted_displacement": 42,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.943,
+              1.278,
+              1.637
+            ],
+            "below_1vx": 9,
+            "below_1.25vx": 19
+          },
+          "15um_pitch8.64": {
+            "true_shift_voxel_pitches": 1.736,
+            "decisions": 62,
+            "with_a_fitted_displacement": 62,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.578,
+              1.729,
+              1.839
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "15um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.602,
+            "decisions": 49,
+            "with_a_fitted_displacement": 49,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.277,
+              1.583,
+              1.988
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 61,
+            "with_a_fitted_displacement": 61,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.926,
+              2.066,
+              2.197
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 49,
+            "with_a_fitted_displacement": 49,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.592,
+              1.885,
+              2.322
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "24um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.778,
+            "decisions": 62,
+            "with_a_fitted_displacement": 62,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              2.607,
+              2.754,
+              2.875
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "24um_pitch9.362": {
+            "true_shift_voxel_pitches": 2.564,
+            "decisions": 49,
+            "with_a_fitted_displacement": 49,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              2.209,
+              2.527,
+              2.946
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      }
+    },
+    "R_unrelated_and_static_common": {
+      "rows": 2528,
+      "exp1010": {
+        "correct_decisions": {
+          "decisions": 408,
+          "with_a_fitted_displacement": 408,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            1.653,
+            2.056,
+            2.284
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "false_decisions": {
+          "decisions": 11,
+          "with_a_fitted_displacement": 11,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            3.412,
+            3.96,
+            4.153
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 216,
+            "with_a_fitted_displacement": 216,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.957,
+              2.07,
+              2.217
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 192,
+            "with_a_fitted_displacement": 192,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.653,
+              1.977,
+              2.284
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      }
+    },
+    "S_sheared_common": {
+      "rows": 1680,
+      "exp1010": {
+        "correct_decisions": {
+          "decisions": 0,
+          "with_a_fitted_displacement": 0,
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "false_decisions": {
+          "decisions": 12,
+          "with_a_fitted_displacement": 12,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            2.801,
+            2.957,
+            4.035
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {}
+      }
+    },
+    "amplification": {
+      "rows": 1344,
+      "exp1010": {
+        "correct_decisions": {
+          "decisions": 0,
+          "with_a_fitted_displacement": 0,
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "false_decisions": {
+          "decisions": 1,
+          "with_a_fitted_displacement": 1,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            4.91,
+            4.91,
+            4.91
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {}
+      }
+    },
+    "M_mixtures": {
+      "rows": 1440,
+      "exp1010": {
+        "correct_decisions": {
+          "decisions": 350,
+          "with_a_fitted_displacement": 350,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            0.906,
+            1.841,
+            5.145
+          ],
+          "below_1vx": 9,
+          "below_1.25vx": 48
+        },
+        "false_decisions": {
+          "decisions": 3,
+          "with_a_fitted_displacement": 3,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            1.754,
+            1.76,
+            1.762
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 136,
+            "with_a_fitted_displacement": 136,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.93,
+              1.518,
+              2.051
+            ],
+            "below_1vx": 4,
+            "below_1.25vx": 25
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 59,
+            "with_a_fitted_displacement": 59,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.906,
+              1.425,
+              2.031
+            ],
+            "below_1vx": 5,
+            "below_1.25vx": 23
+          },
+          "40um_pitch8.64": {
+            "true_shift_voxel_pitches": 4.63,
+            "decisions": 82,
+            "with_a_fitted_displacement": 82,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              3.031,
+              4.283,
+              5.145
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "40um_pitch9.362": {
+            "true_shift_voxel_pitches": 4.273,
+            "decisions": 73,
+            "with_a_fitted_displacement": 73,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              3.121,
+              4.0,
+              4.807
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      }
+    },
+    "dev02_anchor_confirmation": {
+      "rows": 9408,
+      "exp1010": {
+        "correct_decisions": {
+          "decisions": 1906,
+          "with_a_fitted_displacement": 1906,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            1.45,
+            2.063,
+            2.425
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "false_decisions": {
+          "decisions": 0,
+          "with_a_fitted_displacement": 0,
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 1060,
+            "with_a_fitted_displacement": 1060,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.892,
+              2.081,
+              2.425
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 846,
+            "with_a_fitted_displacement": 846,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.45,
+              1.989,
+              2.339
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      },
+      "exp1011_shadow": {
+        "correct_decisions": {
+          "decisions": 1889,
+          "with_a_fitted_displacement": 1889,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            1.45,
+            2.065,
+            2.425
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "false_decisions": {
+          "decisions": 0,
+          "with_a_fitted_displacement": 0,
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 1056,
+            "with_a_fitted_displacement": 1056,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.892,
+              2.082,
+              2.425
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 833,
+            "with_a_fitted_displacement": 833,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.45,
+              1.996,
+              2.339
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      }
+    },
+    "dev10_oblique_structure": {
+      "rows": 2816,
+      "exp1010": {
+        "correct_decisions": {
+          "decisions": 142,
+          "with_a_fitted_displacement": 142,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            1.56,
+            2.055,
+            2.238
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "false_decisions": {
+          "decisions": 98,
+          "with_a_fitted_displacement": 98,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            0.927,
+            2.47,
+            4.676
+          ],
+          "below_1vx": 4,
+          "below_1.25vx": 10
+        },
+        "correct_decisions_by_true_shift": {
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 84,
+            "with_a_fitted_displacement": 84,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.936,
+              2.063,
+              2.202
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 58,
+            "with_a_fitted_displacement": 58,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.56,
+              2.036,
+              2.238
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      },
+      "exp1011_shadow": {
+        "correct_decisions": {
+          "decisions": 142,
+          "with_a_fitted_displacement": 142,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            1.56,
+            2.055,
+            2.238
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "false_decisions": {
+          "decisions": 51,
+          "with_a_fitted_displacement": 51,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            1.436,
+            2.829,
+            4.676
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 84,
+            "with_a_fitted_displacement": 84,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.936,
+              2.063,
+              2.202
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 58,
+            "with_a_fitted_displacement": 58,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.56,
+              2.036,
+              2.238
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      }
+    },
+    "dev11_unrelated_sheets": {
+      "rows": 2400,
+      "exp1010": {
+        "correct_decisions": {
+          "decisions": 0,
+          "with_a_fitted_displacement": 0,
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "false_decisions": {
+          "decisions": 9,
+          "with_a_fitted_displacement": 9,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            4.459,
+            4.698,
+            9.992
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {}
+      },
+      "exp1011_shadow": {
+        "correct_decisions": {
+          "decisions": 0,
+          "with_a_fitted_displacement": 0,
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "false_decisions": {
+          "decisions": 3,
+          "with_a_fitted_displacement": 3,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            4.459,
+            4.52,
+            9.992
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {}
+      }
+    },
+    "dev13_mixtures": {
+      "rows": 3840,
+      "exp1010": {
+        "correct_decisions": {
+          "decisions": 809,
+          "with_a_fitted_displacement": 809,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            0.741,
+            1.857,
+            5.431
+          ],
+          "below_1vx": 19,
+          "below_1.25vx": 116
+        },
+        "false_decisions": {
+          "decisions": 1,
+          "with_a_fitted_displacement": 1,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            1.66,
+            1.66,
+            1.66
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 317,
+            "with_a_fitted_displacement": 317,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.868,
+              1.536,
+              2.364
+            ],
+            "below_1vx": 11,
+            "below_1.25vx": 73
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 146,
+            "with_a_fitted_displacement": 146,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.741,
+              1.404,
+              2.083
+            ],
+            "below_1vx": 8,
+            "below_1.25vx": 43
+          },
+          "40um_pitch8.64": {
+            "true_shift_voxel_pitches": 4.63,
+            "decisions": 218,
+            "with_a_fitted_displacement": 218,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              3.252,
+              4.583,
+              5.333
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "40um_pitch9.362": {
+            "true_shift_voxel_pitches": 4.273,
+            "decisions": 128,
+            "with_a_fitted_displacement": 128,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              2.963,
+              4.069,
+              5.431
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      },
+      "exp1011_shadow": {
+        "correct_decisions": {
+          "decisions": 495,
+          "with_a_fitted_displacement": 495,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            0.819,
+            2.126,
+            5.331
+          ],
+          "below_1vx": 1,
+          "below_1.25vx": 38
+        },
+        "false_decisions": {
+          "decisions": 0,
+          "with_a_fitted_displacement": 0,
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 175,
+            "with_a_fitted_displacement": 175,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.086,
+              1.644,
+              2.364
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 18
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 82,
+            "with_a_fitted_displacement": 82,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.819,
+              1.535,
+              2.083
+            ],
+            "below_1vx": 1,
+            "below_1.25vx": 20
+          },
+          "40um_pitch8.64": {
+            "true_shift_voxel_pitches": 4.63,
+            "decisions": 157,
+            "with_a_fitted_displacement": 157,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              3.252,
+              4.585,
+              5.331
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "40um_pitch9.362": {
+            "true_shift_voxel_pitches": 4.273,
+            "decisions": 81,
+            "with_a_fitted_displacement": 81,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              2.963,
+              4.055,
+              4.83
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      }
+    },
+    "M_mixtures_replay_both_arms": {
+      "rows": 1440,
+      "unit_files": 12,
+      "exp1010": {
+        "correct_decisions": {
+          "decisions": 350,
+          "with_a_fitted_displacement": 350,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            0.906,
+            1.841,
+            5.145
+          ],
+          "below_1vx": 9,
+          "below_1.25vx": 48
+        },
+        "false_decisions": {
+          "decisions": 3,
+          "with_a_fitted_displacement": 3,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            1.754,
+            1.76,
+            1.762
+          ],
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 136,
+            "with_a_fitted_displacement": 136,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.93,
+              1.518,
+              2.051
+            ],
+            "below_1vx": 4,
+            "below_1.25vx": 25
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 59,
+            "with_a_fitted_displacement": 59,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.906,
+              1.425,
+              2.031
+            ],
+            "below_1vx": 5,
+            "below_1.25vx": 23
+          },
+          "40um_pitch8.64": {
+            "true_shift_voxel_pitches": 4.63,
+            "decisions": 82,
+            "with_a_fitted_displacement": 82,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              3.031,
+              4.283,
+              5.145
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "40um_pitch9.362": {
+            "true_shift_voxel_pitches": 4.273,
+            "decisions": 73,
+            "with_a_fitted_displacement": 73,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              3.121,
+              4.0,
+              4.807
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      },
+      "exp1011_shadow": {
+        "correct_decisions": {
+          "decisions": 218,
+          "with_a_fitted_displacement": 218,
+          "fitted_displacement_voxel_pitches_min_median_max": [
+            0.906,
+            1.988,
+            5.145
+          ],
+          "below_1vx": 4,
+          "below_1.25vx": 9
+        },
+        "false_decisions": {
+          "decisions": 0,
+          "with_a_fitted_displacement": 0,
+          "below_1vx": 0,
+          "below_1.25vx": 0
+        },
+        "correct_decisions_by_true_shift": {
+          "18um_pitch8.64": {
+            "true_shift_voxel_pitches": 2.083,
+            "decisions": 83,
+            "with_a_fitted_displacement": 83,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              1.279,
+              1.653,
+              2.051
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "18um_pitch9.362": {
+            "true_shift_voxel_pitches": 1.923,
+            "decisions": 33,
+            "with_a_fitted_displacement": 33,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              0.906,
+              1.536,
+              1.908
+            ],
+            "below_1vx": 4,
+            "below_1.25vx": 9
+          },
+          "40um_pitch8.64": {
+            "true_shift_voxel_pitches": 4.63,
+            "decisions": 59,
+            "with_a_fitted_displacement": 59,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              3.112,
+              4.088,
+              5.145
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          },
+          "40um_pitch9.362": {
+            "true_shift_voxel_pitches": 4.273,
+            "decisions": 43,
+            "with_a_fitted_displacement": 43,
+            "fitted_displacement_voxel_pitches_min_median_max": [
+              3.121,
+              4.334,
+              4.618
+            ],
+            "below_1vx": 0,
+            "below_1.25vx": 0
+          }
+        }
+      }
+    }
+  },
+  "inputs": {
+    "probe01_blockT_rows.csv": "29ef3f9fece04e82c84d9b7e1f36eeda8360a25fc5ab7393f642ed87770691b2",
+    "probe01_blockR_rows.csv": "1df0083e77ae63d12ff8fd66bb97ec3e30e33a1d9b0c72309f25299caa58392d",
+    "probe01_blockS_rows.csv": "197878e93df5520e15fc56a35bce06e01fea43b96fd2a7aeff98455e552e67bb",
+    "probe06_static_common_amplification_rows.csv": "f023e239a65d5d0f758e955105594cc86fbdfd9404adde6aafdb7a855a7882ff",
+    "probe03_blockM_rows.csv": "0c41fc67d1334180f0f84a41c4262f5e0cd782635048322e2cffe87f30914a90",
+    "dev02_anchor_confirmation_pinned_rows.csv": "4a9334e59ceb73632da232f425f81166396703681b0e036e2a08513deb27299e",
+    "dev10_oblique_structure_pinned_rows.csv": "1d7ad096f507e20889bb57df0b118bfbbc98e235cbbb32cc79a9daff06423c39",
+    "dev11_unrelated_sheets_pinned_rows.csv": "48944c2826451f5970c6a03bb7bd5a5324ca5b053e8ddfc4a6dfa17a7298f6b5",
+    "dev13_mixture_pinned_rows.csv": "a449ac6671863a0ae5f41bb08aa895ef0d5bfc19af3e31263be2929fa5a5f513"
+  },
+  "all_batteries_pooled": {
+    "exp1010_correct": {
+      "decisions": 4092,
+      "with_a_fitted_displacement": 4092,
+      "fitted_displacement_voxel_pitches_min_median_max": [
+        0.617,
+        2.045,
+        5.431
+      ],
+      "below_1vx": 62,
+      "below_1.25vx": 232
+    },
+    "exp1010_false": {
+      "decisions": 135,
+      "with_a_fitted_displacement": 135,
+      "fitted_displacement_voxel_pitches_min_median_max": [
+        0.927,
+        2.814,
+        9.992
+      ],
+      "below_1vx": 4,
+      "below_1.25vx": 10
+    },
+    "exp1011_shadow_correct": {
+      "decisions": 2744,
+      "with_a_fitted_displacement": 2744,
+      "fitted_displacement_voxel_pitches_min_median_max": [
+        0.819,
+        2.064,
+        5.331
+      ],
+      "below_1vx": 5,
+      "below_1.25vx": 47
+    },
+    "exp1011_shadow_false": {
+      "decisions": 54,
+      "with_a_fitted_displacement": 54,
+      "fitted_displacement_voxel_pitches_min_median_max": [
+        1.436,
+        3.08,
+        9.992
+      ],
+      "below_1vx": 0,
+      "below_1.25vx": 0
+    }
+  },
+  "note_on_pooling": "exp1010 is pooled over the first-round row files and the paired-format batteries; the shadow arm over the paired-format batteries and the Block M replay units (whose exp1010 decisions are already counted from the first-round file)"
+}

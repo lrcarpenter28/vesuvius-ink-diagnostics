@@ -1,0 +1,682 @@
+{
+  "script": "pinned_interval_coverage_tabulation",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "status": "descriptive; written after the rows were seen; no rule and no threshold; rows within a unit are correlated",
+  "committed_reference": "round10_10_registration_summary.json reports for exp1010 on the committed battery: error interval 201/201 decided and 320/320 eligible; non-rigid interval the same",
+  "first_round": {
+    "standin": {
+      "T_true_shifts": {
+        "file": "probe01_blockT_rows.csv",
+        "sha256": "3433fcc9a77de3497756b613f0a2a07a850fa0d8e3471949a5d3800e3440f823",
+        "true_shift_rows": 1152,
+        "error_interval_against_grid_truth": {
+          "eligible_rows": 949,
+          "eligible_covered": 949,
+          "decided_rows": 378,
+          "decided_covered": 378,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 13,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        },
+        "nonrigid_interval_against_grid_truth": {
+          "eligible_rows": 942,
+          "eligible_covered": 942,
+          "decided_rows": 378,
+          "decided_covered": 378,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 13,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        },
+        "nonrigid_interval_against_designed_residual": {
+          "eligible_rows": 942,
+          "eligible_covered": 942,
+          "decided_rows": 378,
+          "decided_covered": 378,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 13,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        }
+      },
+      "R_true_shift_rows": {
+        "file": "probe01_blockR_rows.csv",
+        "sha256": "e9977e4404a985e68116429b6adedfe1f8509cd8e26edae61694448fcbcfbc3a",
+        "true_shift_rows": 608,
+        "error_interval_against_grid_truth": {
+          "eligible_rows": 471,
+          "eligible_covered": 471,
+          "decided_rows": 289,
+          "decided_covered": 289,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 12,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        },
+        "nonrigid_interval_against_grid_truth": {
+          "eligible_rows": 468,
+          "eligible_covered": 468,
+          "decided_rows": 289,
+          "decided_covered": 289,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 12,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        },
+        "nonrigid_interval_against_designed_residual": {
+          "eligible_rows": 468,
+          "eligible_covered": 468,
+          "decided_rows": 289,
+          "decided_covered": 289,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 12,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        }
+      },
+      "M_shift_beside_static_common": {
+        "file": "probe03_blockM_rows.csv",
+        "sha256": "d74c2aa13baadae9e3483f28238d51495fc5a55d43262c0bcaacbb2d292e57d4",
+        "true_shift_rows": 1440,
+        "error_interval_against_grid_truth": {
+          "eligible_rows": 1348,
+          "eligible_covered": 741,
+          "decided_rows": 240,
+          "decided_covered": 216,
+          "decided_missed": 24,
+          "decided_coverage": 0.9,
+          "units_with_a_decision": 9,
+          "units_with_a_missed_decided_interval": 7,
+          "missed_low_side_truth_below_interval": 20,
+          "missed_high_side_truth_above_interval": 4,
+          "missed_by_verdict": {
+            "SUPPORT": 17,
+            "CONTRADICT": 7
+          }
+        },
+        "nonrigid_interval_against_grid_truth": {
+          "eligible_rows": 1340,
+          "eligible_covered": 834,
+          "decided_rows": 240,
+          "decided_covered": 218,
+          "decided_missed": 22,
+          "decided_coverage": 0.9083,
+          "units_with_a_decision": 9,
+          "units_with_a_missed_decided_interval": 6,
+          "missed_low_side_truth_below_interval": 18,
+          "missed_high_side_truth_above_interval": 4,
+          "missed_by_verdict": {
+            "SUPPORT": 16,
+            "CONTRADICT": 6
+          }
+        },
+        "nonrigid_interval_against_designed_residual": {
+          "eligible_rows": 1340,
+          "eligible_covered": 841,
+          "decided_rows": 240,
+          "decided_covered": 219,
+          "decided_missed": 21,
+          "decided_coverage": 0.9125,
+          "units_with_a_decision": 9,
+          "units_with_a_missed_decided_interval": 6,
+          "missed_low_side_truth_below_interval": 16,
+          "missed_high_side_truth_above_interval": 5,
+          "missed_by_verdict": {
+            "SUPPORT": 15,
+            "CONTRADICT": 6
+          }
+        }
+      }
+    },
+    "pinned": {
+      "T_true_shifts": {
+        "file": "probe01_blockT_rows.csv",
+        "sha256": "29ef3f9fece04e82c84d9b7e1f36eeda8360a25fc5ab7393f642ed87770691b2",
+        "true_shift_rows": 1152,
+        "error_interval_against_grid_truth": {
+          "eligible_rows": 1128,
+          "eligible_covered": 1128,
+          "decided_rows": 477,
+          "decided_covered": 477,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 16,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        },
+        "nonrigid_interval_against_grid_truth": {
+          "eligible_rows": 1128,
+          "eligible_covered": 1128,
+          "decided_rows": 477,
+          "decided_covered": 477,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 16,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        },
+        "nonrigid_interval_against_designed_residual": {
+          "eligible_rows": 1128,
+          "eligible_covered": 1128,
+          "decided_rows": 477,
+          "decided_covered": 477,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 16,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        }
+      },
+      "R_true_shift_rows": {
+        "file": "probe01_blockR_rows.csv",
+        "sha256": "1df0083e77ae63d12ff8fd66bb97ec3e30e33a1d9b0c72309f25299caa58392d",
+        "true_shift_rows": 608,
+        "error_interval_against_grid_truth": {
+          "eligible_rows": 608,
+          "eligible_covered": 608,
+          "decided_rows": 408,
+          "decided_covered": 408,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 16,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        },
+        "nonrigid_interval_against_grid_truth": {
+          "eligible_rows": 608,
+          "eligible_covered": 608,
+          "decided_rows": 408,
+          "decided_covered": 408,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 16,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        },
+        "nonrigid_interval_against_designed_residual": {
+          "eligible_rows": 608,
+          "eligible_covered": 608,
+          "decided_rows": 408,
+          "decided_covered": 408,
+          "decided_missed": 0,
+          "decided_coverage": 1.0,
+          "units_with_a_decision": 16,
+          "units_with_a_missed_decided_interval": 0,
+          "missed_low_side_truth_below_interval": 0,
+          "missed_high_side_truth_above_interval": 0,
+          "missed_by_verdict": {
+            "SUPPORT": 0,
+            "CONTRADICT": 0
+          }
+        }
+      },
+      "M_shift_beside_static_common": {
+        "file": "probe03_blockM_rows.csv",
+        "sha256": "0c41fc67d1334180f0f84a41c4262f5e0cd782635048322e2cffe87f30914a90",
+        "true_shift_rows": 1440,
+        "error_interval_against_grid_truth": {
+          "eligible_rows": 1440,
+          "eligible_covered": 947,
+          "decided_rows": 353,
+          "decided_covered": 335,
+          "decided_missed": 18,
+          "decided_coverage": 0.949,
+          "units_with_a_decision": 12,
+          "units_with_a_missed_decided_interval": 7,
+          "missed_low_side_truth_below_interval": 14,
+          "missed_high_side_truth_above_interval": 4,
+          "missed_by_verdict": {
+            "SUPPORT": 15,
+            "CONTRADICT": 3
+          }
+        },
+        "nonrigid_interval_against_grid_truth": {
+          "eligible_rows": 1440,
+          "eligible_covered": 950,
+          "decided_rows": 353,
+          "decided_covered": 335,
+          "decided_missed": 18,
+          "decided_coverage": 0.949,
+          "units_with_a_decision": 12,
+          "units_with_a_missed_decided_interval": 7,
+          "missed_low_side_truth_below_interval": 14,
+          "missed_high_side_truth_above_interval": 4,
+          "missed_by_verdict": {
+            "SUPPORT": 15,
+            "CONTRADICT": 3
+          }
+        },
+        "nonrigid_interval_against_designed_residual": {
+          "eligible_rows": 1440,
+          "eligible_covered": 951,
+          "decided_rows": 353,
+          "decided_covered": 329,
+          "decided_missed": 24,
+          "decided_coverage": 0.932,
+          "units_with_a_decision": 12,
+          "units_with_a_missed_decided_interval": 8,
+          "missed_low_side_truth_below_interval": 16,
+          "missed_high_side_truth_above_interval": 8,
+          "missed_by_verdict": {
+            "SUPPORT": 13,
+            "CONTRADICT": 11
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "standin|dev02_true_shift_rows": {
+      "files": {
+        "dev02_anchor_confirmation_standin_rows.csv": "932a3a71e755fc2e9484ce5b34ed6f58051fa54804c5bcf634e1538d366876f6"
+      },
+      "true_shift_rows": 3648,
+      "exp1010_nonrigid_interval_against_grid_truth": {
+        "eligible_rows": 2551,
+        "eligible_covered": 2551,
+        "decided_rows": 1582,
+        "decided_covered": 1582,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 69,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      },
+      "exp1010_nonrigid_interval_against_designed_residual": {
+        "eligible_rows": 2551,
+        "eligible_covered": 2551,
+        "decided_rows": 1582,
+        "decided_covered": 1582,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 69,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      },
+      "decisions_kept_by_the_repaired_arm": {
+        "eligible_rows": 1550,
+        "eligible_covered": 1550,
+        "decided_rows": 1550,
+        "decided_covered": 1550,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 68,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      },
+      "decisions_removed_by_the_repaired_arm": {
+        "eligible_rows": 32,
+        "eligible_covered": 32,
+        "decided_rows": 32,
+        "decided_covered": 32,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 5,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      }
+    },
+    "pinned|dev02_true_shift_rows": {
+      "files": {
+        "dev02_anchor_confirmation_pinned_rows.csv": "4a9334e59ceb73632da232f425f81166396703681b0e036e2a08513deb27299e"
+      },
+      "true_shift_rows": 3648,
+      "exp1010_nonrigid_interval_against_grid_truth": {
+        "eligible_rows": 3307,
+        "eligible_covered": 3307,
+        "decided_rows": 1906,
+        "decided_covered": 1906,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 80,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      },
+      "exp1010_nonrigid_interval_against_designed_residual": {
+        "eligible_rows": 3307,
+        "eligible_covered": 3307,
+        "decided_rows": 1906,
+        "decided_covered": 1906,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 80,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      },
+      "decisions_kept_by_the_repaired_arm": {
+        "eligible_rows": 1889,
+        "eligible_covered": 1889,
+        "decided_rows": 1889,
+        "decided_covered": 1889,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 79,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      },
+      "decisions_removed_by_the_repaired_arm": {
+        "eligible_rows": 17,
+        "eligible_covered": 17,
+        "decided_rows": 17,
+        "decided_covered": 17,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 3,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      }
+    },
+    "pinned|dev10_known_shift_control": {
+      "files": {
+        "dev10_oblique_structure_pinned_rows.csv": "1d7ad096f507e20889bb57df0b118bfbbc98e235cbbb32cc79a9daff06423c39"
+      },
+      "true_shift_rows": 192,
+      "exp1010_nonrigid_interval_against_grid_truth": {
+        "eligible_rows": 192,
+        "eligible_covered": 192,
+        "decided_rows": 142,
+        "decided_covered": 142,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 32,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      },
+      "exp1010_nonrigid_interval_against_designed_residual": {
+        "eligible_rows": 192,
+        "eligible_covered": 192,
+        "decided_rows": 142,
+        "decided_covered": 142,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 32,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      },
+      "decisions_kept_by_the_repaired_arm": {
+        "eligible_rows": 142,
+        "eligible_covered": 142,
+        "decided_rows": 142,
+        "decided_covered": 142,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 32,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      },
+      "decisions_removed_by_the_repaired_arm": null
+    },
+    "pinned|blockM_replay": {
+      "files": {
+        "n_files": 12
+      },
+      "true_shift_rows": 1440,
+      "exp1010_nonrigid_interval_against_grid_truth": {
+        "eligible_rows": 1440,
+        "eligible_covered": 950,
+        "decided_rows": 353,
+        "decided_covered": 335,
+        "decided_missed": 18,
+        "decided_coverage": 0.949,
+        "units_with_a_decision": 12,
+        "units_with_a_missed_decided_interval": 7,
+        "missed_low_side_truth_below_interval": 14,
+        "missed_high_side_truth_above_interval": 4,
+        "missed_by_verdict": {
+          "SUPPORT": 15,
+          "CONTRADICT": 3
+        }
+      },
+      "exp1010_nonrigid_interval_against_designed_residual": {
+        "eligible_rows": 1440,
+        "eligible_covered": 951,
+        "decided_rows": 353,
+        "decided_covered": 329,
+        "decided_missed": 24,
+        "decided_coverage": 0.932,
+        "units_with_a_decision": 12,
+        "units_with_a_missed_decided_interval": 8,
+        "missed_low_side_truth_below_interval": 16,
+        "missed_high_side_truth_above_interval": 8,
+        "missed_by_verdict": {
+          "SUPPORT": 13,
+          "CONTRADICT": 11
+        }
+      },
+      "decisions_kept_by_the_repaired_arm": {
+        "eligible_rows": 218,
+        "eligible_covered": 218,
+        "decided_rows": 218,
+        "decided_covered": 218,
+        "decided_missed": 0,
+        "decided_coverage": 1.0,
+        "units_with_a_decision": 12,
+        "units_with_a_missed_decided_interval": 0,
+        "missed_low_side_truth_below_interval": 0,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 0,
+          "CONTRADICT": 0
+        }
+      },
+      "decisions_removed_by_the_repaired_arm": {
+        "eligible_rows": 135,
+        "eligible_covered": 117,
+        "decided_rows": 135,
+        "decided_covered": 117,
+        "decided_missed": 18,
+        "decided_coverage": 0.8667,
+        "units_with_a_decision": 11,
+        "units_with_a_missed_decided_interval": 7,
+        "missed_low_side_truth_below_interval": 14,
+        "missed_high_side_truth_above_interval": 4,
+        "missed_by_verdict": {
+          "SUPPORT": 15,
+          "CONTRADICT": 3
+        }
+      }
+    },
+    "pinned|dev13_mixture_confirmation": {
+      "files": {
+        "dev13_mixture_pinned_rows.csv": "a449ac6671863a0ae5f41bb08aa895ef0d5bfc19af3e31263be2929fa5a5f513"
+      },
+      "true_shift_rows": 3840,
+      "exp1010_nonrigid_interval_against_grid_truth": {
+        "eligible_rows": 3840,
+        "eligible_covered": 2337,
+        "decided_rows": 810,
+        "decided_covered": 763,
+        "decided_missed": 47,
+        "decided_coverage": 0.942,
+        "units_with_a_decision": 32,
+        "units_with_a_missed_decided_interval": 16,
+        "missed_low_side_truth_below_interval": 32,
+        "missed_high_side_truth_above_interval": 15,
+        "missed_by_verdict": {
+          "SUPPORT": 30,
+          "CONTRADICT": 17
+        }
+      },
+      "exp1010_nonrigid_interval_against_designed_residual": {
+        "eligible_rows": 3840,
+        "eligible_covered": 2361,
+        "decided_rows": 810,
+        "decided_covered": 761,
+        "decided_missed": 49,
+        "decided_coverage": 0.9395,
+        "units_with_a_decision": 32,
+        "units_with_a_missed_decided_interval": 19,
+        "missed_low_side_truth_below_interval": 34,
+        "missed_high_side_truth_above_interval": 15,
+        "missed_by_verdict": {
+          "SUPPORT": 32,
+          "CONTRADICT": 17
+        }
+      },
+      "decisions_kept_by_the_repaired_arm": {
+        "eligible_rows": 495,
+        "eligible_covered": 485,
+        "decided_rows": 495,
+        "decided_covered": 485,
+        "decided_missed": 10,
+        "decided_coverage": 0.9798,
+        "units_with_a_decision": 31,
+        "units_with_a_missed_decided_interval": 6,
+        "missed_low_side_truth_below_interval": 10,
+        "missed_high_side_truth_above_interval": 0,
+        "missed_by_verdict": {
+          "SUPPORT": 9,
+          "CONTRADICT": 1
+        }
+      },
+      "decisions_removed_by_the_repaired_arm": {
+        "eligible_rows": 315,
+        "eligible_covered": 278,
+        "decided_rows": 315,
+        "decided_covered": 278,
+        "decided_missed": 37,
+        "decided_coverage": 0.8825,
+        "units_with_a_decision": 32,
+        "units_with_a_missed_decided_interval": 13,
+        "missed_low_side_truth_below_interval": 22,
+        "missed_high_side_truth_above_interval": 15,
+        "missed_by_verdict": {
+          "SUPPORT": 21,
+          "CONTRADICT": 16
+        }
+      }
+    }
+  }
+}

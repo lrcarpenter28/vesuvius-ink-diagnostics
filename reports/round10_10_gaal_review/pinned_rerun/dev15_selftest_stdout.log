@@ -1,0 +1,16 @@
+2026-12-23T23:42:46Z dev15 self-test starts (second attempt; the first stopped on a wrong case count in the mirror check, before any evaluation)
+[    31.1s] unit 1/1 done world 1008
+n_rows 68
+n_units 1
+elapsed_s 31.32
+mirror_check {'units_checked': 1, 'cases_per_unit': 34, 'what': 'the mirror at contrast 1.0 and noise 0.45 is bit-identical to gaal11_flat_lib.fresh_world on the same tuple, volume by volume'}
+W1_exp1010_no_bar {'units_with_any_false_decision': 0, 'of_units': 1, 'on_unrelated_sheets': 0, 'on_the_known_shift': 0, 'false_decision_rows': 0}
+W2_repaired_arm_bar_zero {'units_with_any_false_decision': 0, 'of_units': 1, 'false_decision_rows': 0, 'bar_zero_met': True, 'unit_rate_upper95_clopper_pearson': 0.95}
+W3_yield_on_the_known_shift {'exp1010': {'signed_decisions': 0, 'share_of_rows_decided': 0.0, 'correct_decisions': 0, 'false_decision_rows': 0, 'units_with_any_decision': 0}, 'exp1011_shadow': {'signed_decisions': 0, 'share_of_rows_decided': 0.0, 'correct_decisions': 0, 'false_decision_rows': 0, 'units_with_any_decision': 0}, 'rows': 38, 'dev14_same_family_at_full_contrast': {'signed_decisions': 405, 'rows': 608, 'share': 0.6661}}
+W4_fit_and_interval {'fitted_displacement_um_on_rows_with_an_anchor_fit': None, 'rows_fitted_outside_12_to_24_um': 0, 'rows_reaching_the_anchor': 0, 'exp1010_interval_on_decided_rows': {'decided_with_an_interval': 0, 'interval_contains_the_realised_truth': 0, 'missed': 0, 'units_with_a_miss': 0}, 'repaired_arm_interval_on_decided_rows': {'decided_with_an_interval': 0, 'interval_contains_the_realised_truth': 0, 'missed': 0, 'units_with_a_miss': 0}}
+W5_exceptions {'frozen_evaluator_raised_rows': 0, 'rows_with_a_fold_fit_exception': 0}
+W6_gates_on_the_unrelated_sheets {'rows': 30, 'rows_with_an_operator_null_p_value': 0, 'rows_rejecting_at_0p05': 0, 'share_rejecting': None, 'units_with_any_rejection': 0, 'rows_reaching_the_anchor': 0, 'in_sample_anchor_passes': 0, 'units_with_any_in_sample_pass': 0, 'held_out_anchor_also_passes': 0, 'units_with_any_held_out_pass': 0, 'exp1010_reasons': {'ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS': 30}, 'repaired_arm_reasons': {'ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS': 30}}
+reasons_on_the_known_shift {'exp1010': {'ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS': 38}, 'repaired_arm': {'ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS': 38}}
+units_failed_to_run []
+dev15_selftest_weak_texture_pinned_summary.json sha256 41211daae90b8a73fe1217851fc89b2f1f29e3444b1f2dd65d596a1a1f5ad9b2
+exit 0

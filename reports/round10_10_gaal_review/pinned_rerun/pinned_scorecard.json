@@ -1,0 +1,810 @@
+{
+  "script": "pinned_scorecard",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "inputs": {
+    "standin_headline_sha256": "94a47718ff5fb3eabe2cb061c7cc6a63cac24898636143cf1c2a769f6f7494e6",
+    "pinned_headline_sha256": "b59482565f885b7f1075b1c77eb8f7decb76b183537d9ae26190270be1a6c210"
+  },
+  "bars": [
+    {
+      "step": "2",
+      "battery": "dev02 anchor confirmation",
+      "bar_as_written": "E1: zero units with a false decision by the repaired arm (`exp1011_shadow`)",
+      "standin": {
+        "value": "0 of 96",
+        "met": true
+      },
+      "pinned": {
+        "value": "0 of 96",
+        "met": true
+      }
+    },
+    {
+      "step": "2",
+      "battery": "dev02 anchor confirmation",
+      "bar_as_written": "E2: at least 0.90 of the correct decisions of `exp1010` kept",
+      "standin": {
+        "value": {
+          "k": 1550,
+          "n": 1582,
+          "fraction": 0.97977,
+          "ci95_two_sided": [
+            0.97156,
+            0.98612
+          ],
+          "upper95_one_sided": 0.98524
+        },
+        "met": true
+      },
+      "pinned": {
+        "value": {
+          "k": 1889,
+          "n": 1906,
+          "fraction": 0.99108,
+          "ci95_two_sided": [
+            0.98576,
+            0.9948
+          ],
+          "upper95_one_sided": 0.99431
+        },
+        "met": true
+      }
+    },
+    {
+      "step": "2",
+      "battery": "dev05 linear bound",
+      "bar_as_written": "L1: flag raised on at least 0.95 of fits whose required correction exceeds the bound",
+      "standin": {
+        "value": {
+          "rows_reaching_fit": 111,
+          "flag_raised": 99,
+          "fraction": 0.8919
+        },
+        "met": false
+      },
+      "pinned": {
+        "value": {
+          "rows_reaching_fit": 128,
+          "flag_raised": 117,
+          "fraction": 0.9141
+        },
+        "met": false
+      }
+    },
+    {
+      "step": "2",
+      "battery": "dev05 linear bound",
+      "bar_as_written": "L2: flag raised on at most 0.05 of fits whose required correction is below 0.9 of the bound",
+      "standin": {
+        "value": {
+          "rows_reaching_fit": 475,
+          "flag_raised": 0,
+          "fraction": 0.0
+        },
+        "met": true
+      },
+      "pinned": {
+        "value": {
+          "rows_reaching_fit": 544,
+          "flag_raised": 0,
+          "fraction": 0.0
+        },
+        "met": true
+      }
+    },
+    {
+      "step": "3",
+      "battery": "dev03 lattice cross",
+      "bar_as_written": "Q1 identity: on the flat chart exactly on the lattice the minimal repair equals the committed code in every verdict, reason and number",
+      "standin": {
+        "value": {
+          "pairs": 256,
+          "pairs_with_a_different_verdict_or_reason": 0,
+          "pairs_with_any_different_number": 0
+        },
+        "met": true
+      },
+      "pinned": {
+        "value": {
+          "pairs": 256,
+          "pairs_with_a_different_verdict_or_reason": 0,
+          "pairs_with_any_different_number": 0
+        },
+        "met": true
+      }
+    },
+    {
+      "step": "3",
+      "battery": "dev03 lattice cross",
+      "bar_as_written": "Q2 invariance (a question, no numeric bar): half-way between voxels, do the repairs reproduce the signed decisions the committed code makes near the lattice",
+      "standin": {
+        "value": {
+          "HALF_VOXEL|FROZEN": {
+            "pairs": 512,
+            "same_verdict": 367,
+            "near_lattice_committed_decisions": 145,
+            "decisions_in_this_cell": 0,
+            "same_signed_decision_in_both": 0
+          },
+          "HALF_VOXEL|N1N2": {
+            "pairs": 512,
+            "same_verdict": 465,
+            "near_lattice_committed_decisions": 145,
+            "decisions_in_this_cell": 188,
+            "same_signed_decision_in_both": 143
+          },
+          "HALF_VOXEL|NX": {
+            "pairs": 512,
+            "same_verdict": 447,
+            "near_lattice_committed_decisions": 145,
+            "decisions_in_this_cell": 206,
+            "same_signed_decision_in_both": 143
+          }
+        },
+        "met": null
+      },
+      "pinned": {
+        "value": {
+          "HALF_VOXEL|FROZEN": {
+            "pairs": 512,
+            "same_verdict": 329,
+            "near_lattice_committed_decisions": 183,
+            "decisions_in_this_cell": 0,
+            "same_signed_decision_in_both": 0
+          },
+          "HALF_VOXEL|N1N2": {
+            "pairs": 512,
+            "same_verdict": 479,
+            "near_lattice_committed_decisions": 183,
+            "decisions_in_this_cell": 180,
+            "same_signed_decision_in_both": 165
+          },
+          "HALF_VOXEL|NX": {
+            "pairs": 512,
+            "same_verdict": 476,
+            "near_lattice_committed_decisions": 183,
+            "decisions_in_this_cell": 177,
+            "same_signed_decision_in_both": 162
+          }
+        },
+        "met": null
+      }
+    },
+    {
+      "step": "3",
+      "battery": "dev03 lattice cross",
+      "bar_as_written": "Q3 safety (a question, scored as zero units): units with a false decision, `exp1010` in any estimate mode",
+      "standin": {
+        "value": "4 of 16",
+        "met": false
+      },
+      "pinned": {
+        "value": "0 of 16",
+        "met": true
+      }
+    },
+    {
+      "step": "3",
+      "battery": "dev03 lattice cross",
+      "bar_as_written": "Q3 safety (a question, scored as zero units): units with a false decision, `exp1011_shadow`",
+      "standin": {
+        "value": "0 of 16",
+        "met": true
+      },
+      "pinned": {
+        "value": "0 of 16",
+        "met": true
+      }
+    },
+    {
+      "step": "3",
+      "battery": "dev03b package confirmation",
+      "bar_as_written": "P1: zero units with a false decision by the repaired arm under a repaired estimate",
+      "standin": {
+        "value": "1 of 32",
+        "met": false
+      },
+      "pinned": {
+        "value": "0 of 32",
+        "met": true
+      }
+    },
+    {
+      "step": "3",
+      "battery": "dev03b package confirmation",
+      "bar_as_written": "P2 (a prediction): `exp1010` under the same estimates makes a false decision in at least one unit",
+      "standin": {
+        "value": "7 of 32",
+        "met": true
+      },
+      "pinned": {
+        "value": "2 of 32",
+        "met": true
+      }
+    },
+    {
+      "step": "4",
+      "battery": "dev04 context controls",
+      "bar_as_written": "zero units with a false decision, candidate `V3s`",
+      "standin": {
+        "value": "6 of 48 units (6 rows)",
+        "met": false
+      },
+      "pinned": {
+        "value": "0 of 48 units (0 rows)",
+        "met": true
+      }
+    },
+    {
+      "step": "4",
+      "battery": "dev04b context follow-up",
+      "bar_as_written": "zero units with a false decision, candidate `V5`",
+      "standin": {
+        "value": "4 of 48 units (4 rows)",
+        "met": false
+      },
+      "pinned": {
+        "value": "2 of 48 units (2 rows)",
+        "met": false
+      }
+    },
+    {
+      "step": "4",
+      "battery": "dev04c context confirmation",
+      "bar_as_written": "G1: zero units with a false decision, primary candidate `V9`",
+      "standin": {
+        "value": "4 of 48",
+        "met": false
+      },
+      "pinned": {
+        "value": "0 of 48",
+        "met": true
+      }
+    },
+    {
+      "step": "4",
+      "battery": "dev04c context confirmation",
+      "bar_as_written": "G2: at least 0.90 of the committed verifier's correct decisions kept by `V9`",
+      "standin": {
+        "value": 0.967,
+        "met": true
+      },
+      "pinned": {
+        "value": 0.9821,
+        "met": true
+      }
+    },
+    {
+      "step": "5",
+      "battery": "dev06 simplified rehearsal",
+      "bar_as_written": "R1 stop rule of the committed design: zero of 24 parents with a false decision, committed estimate, `exp1010`",
+      "standin": {
+        "value": 0,
+        "met": true
+      },
+      "pinned": {
+        "value": 0,
+        "met": true
+      }
+    },
+    {
+      "step": "5",
+      "battery": "dev06 simplified rehearsal",
+      "bar_as_written": "R2/R3 retention floors of the committed design (0.25, pooled and at each pitch), committed estimate, `exp1010`",
+      "standin": {
+        "value": {
+          "pooled_correct_core_support": 0.25,
+          "pooled_wrong_core_contradict": 0.3125,
+          "pooled_both_meet_0p25": true,
+          "by_pitch": {
+            "8.64": {
+              "correct_core_support": 0.3958,
+              "wrong_core_contradict": 0.5,
+              "both_meet_0p25": true
+            },
+            "9.362": {
+              "correct_core_support": 0.1042,
+              "wrong_core_contradict": 0.125,
+              "both_meet_0p25": false
+            }
+          }
+        },
+        "met": false
+      },
+      "pinned": {
+        "value": {
+          "pooled_correct_core_support": 0.3438,
+          "pooled_wrong_core_contradict": 0.3958,
+          "pooled_both_meet_0p25": true,
+          "by_pitch": {
+            "8.64": {
+              "correct_core_support": 0.6458,
+              "wrong_core_contradict": 0.7917,
+              "both_meet_0p25": true
+            },
+            "9.362": {
+              "correct_core_support": 0.0417,
+              "wrong_core_contradict": 0.0,
+              "both_meet_0p25": false
+            }
+          }
+        },
+        "met": false
+      }
+    },
+    {
+      "step": "5",
+      "battery": "dev06 simplified rehearsal",
+      "bar_as_written": "R1 stop rule, minimal repaired estimate, `exp1010`",
+      "standin": {
+        "value": 1,
+        "met": false
+      },
+      "pinned": {
+        "value": 0,
+        "met": true
+      }
+    },
+    {
+      "step": "5",
+      "battery": "dev06 simplified rehearsal",
+      "bar_as_written": "R1 stop rule, consistent repaired estimate, `exp1010`",
+      "standin": {
+        "value": 1,
+        "met": false
+      },
+      "pinned": {
+        "value": 0,
+        "met": true
+      }
+    },
+    {
+      "step": "5",
+      "battery": "dev06 simplified rehearsal",
+      "bar_as_written": "R1 stop rule, minimal repaired estimate, repaired arm",
+      "standin": {
+        "value": 0,
+        "met": true
+      },
+      "pinned": {
+        "value": 0,
+        "met": true
+      }
+    },
+    {
+      "step": "5",
+      "battery": "dev06 simplified rehearsal",
+      "bar_as_written": "R2/R3 retention floors, minimal repaired estimate, repaired arm",
+      "standin": {
+        "value": {
+          "pooled_correct_core_support": 0.4896,
+          "pooled_wrong_core_contradict": 0.4375,
+          "pooled_both_meet_0p25": true,
+          "by_pitch": {
+            "8.64": {
+              "correct_core_support": 0.5417,
+              "wrong_core_contradict": 0.5417,
+              "both_meet_0p25": true
+            },
+            "9.362": {
+              "correct_core_support": 0.4375,
+              "wrong_core_contradict": 0.3333,
+              "both_meet_0p25": true
+            }
+          }
+        },
+        "met": true
+      },
+      "pinned": {
+        "value": {
+          "pooled_correct_core_support": 0.5,
+          "pooled_wrong_core_contradict": 0.6042,
+          "pooled_both_meet_0p25": true,
+          "by_pitch": {
+            "8.64": {
+              "correct_core_support": 0.6458,
+              "wrong_core_contradict": 0.8333,
+              "both_meet_0p25": true
+            },
+            "9.362": {
+              "correct_core_support": 0.3542,
+              "wrong_core_contradict": 0.375,
+              "both_meet_0p25": true
+            }
+          }
+        },
+        "met": true
+      }
+    },
+    {
+      "step": "5",
+      "battery": "dev06 simplified rehearsal",
+      "bar_as_written": "R1 stop rule, consistent repaired estimate, repaired arm",
+      "standin": {
+        "value": 0,
+        "met": true
+      },
+      "pinned": {
+        "value": 0,
+        "met": true
+      }
+    },
+    {
+      "step": "5",
+      "battery": "dev06 simplified rehearsal",
+      "bar_as_written": "R2/R3 retention floors, consistent repaired estimate, repaired arm",
+      "standin": {
+        "value": {
+          "pooled_correct_core_support": 0.5312,
+          "pooled_wrong_core_contradict": 0.4792,
+          "pooled_both_meet_0p25": true,
+          "by_pitch": {
+            "8.64": {
+              "correct_core_support": 0.625,
+              "wrong_core_contradict": 0.625,
+              "both_meet_0p25": true
+            },
+            "9.362": {
+              "correct_core_support": 0.4375,
+              "wrong_core_contradict": 0.3333,
+              "both_meet_0p25": true
+            }
+          }
+        },
+        "met": true
+      },
+      "pinned": {
+        "value": {
+          "pooled_correct_core_support": 0.5,
+          "pooled_wrong_core_contradict": 0.6042,
+          "pooled_both_meet_0p25": true,
+          "by_pitch": {
+            "8.64": {
+              "correct_core_support": 0.6458,
+              "wrong_core_contradict": 0.8333,
+              "both_meet_0p25": true
+            },
+            "9.362": {
+              "correct_core_support": 0.3542,
+              "wrong_core_contradict": 0.375,
+              "both_meet_0p25": true
+            }
+          }
+        },
+        "met": true
+      }
+    }
+  ],
+  "bars_whose_outcome_differs_between_standin_and_pinned": [
+    {
+      "step": "3",
+      "battery": "dev03 lattice cross",
+      "bar_as_written": "Q3 safety (a question, scored as zero units): units with a false decision, `exp1010` in any estimate mode",
+      "standin_met": false,
+      "pinned_met": true
+    },
+    {
+      "step": "3",
+      "battery": "dev03b package confirmation",
+      "bar_as_written": "P1: zero units with a false decision by the repaired arm under a repaired estimate",
+      "standin_met": false,
+      "pinned_met": true
+    },
+    {
+      "step": "4",
+      "battery": "dev04 context controls",
+      "bar_as_written": "zero units with a false decision, candidate `V3s`",
+      "standin_met": false,
+      "pinned_met": true
+    },
+    {
+      "step": "4",
+      "battery": "dev04c context confirmation",
+      "bar_as_written": "G1: zero units with a false decision, primary candidate `V9`",
+      "standin_met": false,
+      "pinned_met": true
+    },
+    {
+      "step": "5",
+      "battery": "dev06 simplified rehearsal",
+      "bar_as_written": "R1 stop rule, minimal repaired estimate, `exp1010`",
+      "standin_met": false,
+      "pinned_met": true
+    },
+    {
+      "step": "5",
+      "battery": "dev06 simplified rehearsal",
+      "bar_as_written": "R1 stop rule, consistent repaired estimate, `exp1010`",
+      "standin_met": false,
+      "pinned_met": true
+    }
+  ],
+  "bars_not_available_on_pinned": [],
+  "first_round_files": {
+    "probe01_block_S": {
+      "file": "probe01_blockS_summary.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": {
+        "world_primitives": "untouched_coscientist_verifier",
+        "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+        "is_standin": false
+      }
+    },
+    "probe01_block_T": {
+      "file": "probe01_blockT_summary.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": {
+        "world_primitives": "untouched_coscientist_verifier",
+        "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+        "is_standin": false
+      }
+    },
+    "probe01_block_R": {
+      "file": "probe01_blockR_summary.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": {
+        "world_primitives": "untouched_coscientist_verifier",
+        "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+        "is_standin": false
+      }
+    },
+    "probe06_amplification": {
+      "file": "probe06_static_common_amplification_summary.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": {
+        "world_primitives": "untouched_coscientist_verifier",
+        "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+        "is_standin": false
+      }
+    },
+    "pooled_fresh_world_tabulation": {
+      "file": "gaal_pooled_fresh_world_tabulation.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": null
+    },
+    "probe03_block_M": {
+      "file": "probe03_blockM_summary.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": {
+        "world_primitives": "untouched_coscientist_verifier",
+        "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+        "is_standin": false
+      }
+    },
+    "probe05_affine_proposals": {
+      "file": "probe05_affine_proposals.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": {
+        "world_primitives": "untouched_coscientist_verifier",
+        "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+        "is_standin": false
+      }
+    },
+    "probe02_context_verifier_F3": {
+      "file": "probe02_context_verifier_F3.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": {
+        "world_primitives": "untouched_coscientist_verifier",
+        "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+        "is_standin": false
+      }
+    },
+    "probe02_context_verifier_F4": {
+      "file": "probe02_context_verifier_F4.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": {
+        "world_primitives": "untouched_coscientist_verifier",
+        "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+        "is_standin": false
+      }
+    },
+    "probe04_lattice_phase": {
+      "file": "probe04_station1_lattice_phase.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": {
+        "world_primitives": "untouched_coscientist_verifier",
+        "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+        "is_standin": false
+      }
+    },
+    "probe08_pinch_fold_vs_lattice_phase": {
+      "file": "probe08_pinch_fold_vs_lattice_phase.json",
+      "standin_present": true,
+      "pinned_present": true,
+      "pinned_world_primitives": {
+        "world_primitives": "untouched_coscientist_verifier",
+        "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+        "is_standin": false
+      }
+    }
+  },
+  "timings": [
+    {
+      "id": "probe01_block_S",
+      "pinned_wall_s": 465.6,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 436.37,
+      "ratio": 1.07
+    },
+    {
+      "id": "probe01_block_T",
+      "pinned_wall_s": 694.3,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 525.43,
+      "ratio": 1.32
+    },
+    {
+      "id": "probe01_block_R",
+      "pinned_wall_s": 1598.8,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 1007.55,
+      "ratio": 1.59
+    },
+    {
+      "id": "probe06_amplification",
+      "pinned_wall_s": 875.9,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 545.44,
+      "ratio": 1.61
+    },
+    {
+      "id": "pooled_fresh_world_tabulation",
+      "pinned_wall_s": 1.7,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": null,
+      "ratio": null
+    },
+    {
+      "id": "probe03_block_M",
+      "pinned_wall_s": 1240.9,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 1042.72,
+      "ratio": 1.19
+    },
+    {
+      "id": "probe05_affine_proposals",
+      "pinned_wall_s": 384.3,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 231.92,
+      "ratio": 1.66
+    },
+    {
+      "id": "probe02_context_verifier_F3",
+      "pinned_wall_s": 3238.4,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 38.83,
+      "ratio": 83.4
+    },
+    {
+      "id": "probe02_context_verifier_F4",
+      "pinned_wall_s": 37.6,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 34.27,
+      "ratio": 1.1
+    },
+    {
+      "id": "probe04_lattice_phase",
+      "pinned_wall_s": 442.2,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 406.31,
+      "ratio": 1.09
+    },
+    {
+      "id": "probe08_pinch_fold_vs_lattice_phase",
+      "pinned_wall_s": 637.3,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 542.5,
+      "ratio": 1.17
+    },
+    {
+      "id": "dev02_anchor_confirmation",
+      "pinned_wall_s": 4326.6,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 3409.29,
+      "ratio": 1.27
+    },
+    {
+      "id": "dev05_linear_bound",
+      "pinned_wall_s": 396.6,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 940.02,
+      "ratio": 0.42
+    },
+    {
+      "id": "dev03_lattice_estimator",
+      "pinned_wall_s": 82.0,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 94.86,
+      "ratio": 0.86
+    },
+    {
+      "id": "dev03_lattice_cross",
+      "pinned_wall_s": 2040.0,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": null,
+      "ratio": null
+    },
+    {
+      "id": "dev03b_package_confirmation",
+      "pinned_wall_s": 1382.9,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 1182.9,
+      "ratio": 1.17
+    },
+    {
+      "id": "dev04_context_controls",
+      "pinned_wall_s": 1967.4,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 629.89,
+      "ratio": 3.12
+    },
+    {
+      "id": "dev04b_context_followup",
+      "pinned_wall_s": 4496.3,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 893.91,
+      "ratio": 5.03
+    },
+    {
+      "id": "dev04c_context_confirmation",
+      "pinned_wall_s": 4181.0,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 1258.01,
+      "ratio": 3.32
+    },
+    {
+      "id": "dev06_eight_cell_rehearsal",
+      "pinned_wall_s": 604.8,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": 1922.0,
+      "ratio": 0.31
+    },
+    {
+      "id": "dev03c_replay_package_false_support",
+      "pinned_wall_s": 1.8,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": null,
+      "ratio": null
+    },
+    {
+      "id": "dev06b_replay_unrelated_anchor",
+      "pinned_wall_s": 24.3,
+      "pinned_exit_code": 0,
+      "standin_battery_elapsed_s": null,
+      "ratio": null
+    }
+  ],
+  "pinned_wall_s_total": 29120.7,
+  "pinned_steps_finished": 22,
+  "flat_table": {
+    "file": "pinned_vs_standin_flat.csv",
+    "rows": 10119,
+    "rows_that_differ": 6408
+  },
+  "note": "the pinned runs draw the same entropy tuples as the stand-in runs but through a different texture generator, so they are new worlds on frozen designs, not replays"
+}

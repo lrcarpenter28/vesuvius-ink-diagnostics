@@ -1,0 +1,219 @@
+{
+  "script": "dev12_station_span_counterfactual",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "status": "counterfactual diagnostic on the evaluator's station count, in-process only; replay of dev10 worlds; not a repair, not a candidate",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696109,
+    "note": "replay of worlds already drawn by dev10; no new draw",
+    "reserved_validation_roots_spent": false
+  },
+  "prediction": {
+    "P1": "oblique material: wherever the anchor statistics exist for two settings in one unit and slope, the median fitted displacement is smaller with fewer stations",
+    "P2": "known 18 um shift: the median fitted displacement differs by less than 1 um between any two settings",
+    "written": "before the first run of this script, after the dev10 rows had been seen"
+  },
+  "units": [
+    [
+      1,
+      "F3_voronoi_cellular"
+    ]
+  ],
+  "settings_extra_outer_stations": [
+    1,
+    2,
+    3
+  ],
+  "frozen_setting": 3,
+  "n_rows": 15,
+  "elapsed_s": 39.96,
+  "rows_csv": "dev12_smoke_station_span_counterfactual_rows.csv",
+  "rows_csv_sha256": "6b81c9470ba94b13f08ed9e215007a265b39eab2bf0193ee9134c4d0ab0ae26f",
+  "frozen_setting_reproduces_dev10": {
+    "rows_joined": 5,
+    "mismatches": 0,
+    "first_mismatches": []
+  },
+  "P1_oblique_smaller_with_fewer_stations": {
+    "pairs_compared": 3,
+    "pairs_in_the_predicted_direction": 3,
+    "met": true
+  },
+  "P2_known_shift_unchanged": {
+    "pairs_compared": 3,
+    "largest_difference_um": 1.222,
+    "met": false
+  },
+  "pooled_by_material_and_setting": {
+    "known_shift_valid18_w0.55": {
+      "1": {
+        "rows": 2,
+        "rows_with_anchor_statistics": 2,
+        "anchor_consistent_rows": 2,
+        "decisions": 0,
+        "median_fitted_displacement_um": 18.3507,
+        "median_over_slope_vx": null,
+        "median_predicted_weighted_span_vx": 6.745
+      },
+      "2": {
+        "rows": 2,
+        "rows_with_anchor_statistics": 2,
+        "anchor_consistent_rows": 2,
+        "decisions": 1,
+        "median_fitted_displacement_um": 17.4828,
+        "median_over_slope_vx": null,
+        "median_predicted_weighted_span_vx": 7.744
+      },
+      "3": {
+        "rows": 2,
+        "rows_with_anchor_statistics": 2,
+        "anchor_consistent_rows": 2,
+        "decisions": 1,
+        "median_fitted_displacement_um": 17.1287,
+        "median_over_slope_vx": null,
+        "median_predicted_weighted_span_vx": 8.555
+      }
+    },
+    "oblique_common80_var_s3": {
+      "1": {
+        "rows": 3,
+        "rows_with_anchor_statistics": 3,
+        "anchor_consistent_rows": 3,
+        "decisions": 0,
+        "median_fitted_displacement_um": 20.1311,
+        "median_over_slope_vx": 6.71,
+        "median_predicted_weighted_span_vx": 7.105
+      },
+      "2": {
+        "rows": 3,
+        "rows_with_anchor_statistics": 3,
+        "anchor_consistent_rows": 3,
+        "decisions": 0,
+        "median_fitted_displacement_um": 27.3151,
+        "median_over_slope_vx": 9.105,
+        "median_predicted_weighted_span_vx": 9.477
+      },
+      "3": {
+        "rows": 3,
+        "rows_with_anchor_statistics": 3,
+        "anchor_consistent_rows": 3,
+        "decisions": 1,
+        "median_fitted_displacement_um": 29.2011,
+        "median_over_slope_vx": 9.734,
+        "median_predicted_weighted_span_vx": 10.443
+      }
+    }
+  },
+  "by_unit_material_setting": {
+    "1|F3_voronoi_cellular|known_shift_valid18_w0.55": {
+      "1": {
+        "rows": 2,
+        "rows_with_anchor_statistics": 2,
+        "anchor_consistent_rows": 2,
+        "decisions": 0,
+        "exceptions": 0,
+        "median_fitted_displacement_um": 18.3507,
+        "median_over_slope_vx": null,
+        "median_predicted_weighted_span_vx": 6.745,
+        "median_unexplained": 0.0,
+        "n_outer_stations": [
+          2
+        ]
+      },
+      "2": {
+        "rows": 2,
+        "rows_with_anchor_statistics": 2,
+        "anchor_consistent_rows": 2,
+        "decisions": 1,
+        "exceptions": 0,
+        "median_fitted_displacement_um": 17.4828,
+        "median_over_slope_vx": null,
+        "median_predicted_weighted_span_vx": 7.744,
+        "median_unexplained": 0.1013,
+        "n_outer_stations": [
+          3
+        ]
+      },
+      "3": {
+        "rows": 2,
+        "rows_with_anchor_statistics": 2,
+        "anchor_consistent_rows": 2,
+        "decisions": 1,
+        "exceptions": 0,
+        "median_fitted_displacement_um": 17.1287,
+        "median_over_slope_vx": null,
+        "median_predicted_weighted_span_vx": 8.555,
+        "median_unexplained": 0.1522,
+        "n_outer_stations": [
+          4
+        ]
+      }
+    },
+    "1|F3_voronoi_cellular|oblique_common80_var_s3": {
+      "1": {
+        "rows": 3,
+        "rows_with_anchor_statistics": 3,
+        "anchor_consistent_rows": 3,
+        "decisions": 0,
+        "exceptions": 0,
+        "median_fitted_displacement_um": 20.1311,
+        "median_over_slope_vx": 6.71,
+        "median_predicted_weighted_span_vx": 7.105,
+        "median_unexplained": 0.2754,
+        "n_outer_stations": [
+          2
+        ]
+      },
+      "2": {
+        "rows": 3,
+        "rows_with_anchor_statistics": 3,
+        "anchor_consistent_rows": 3,
+        "decisions": 0,
+        "exceptions": 0,
+        "median_fitted_displacement_um": 27.3151,
+        "median_over_slope_vx": 9.105,
+        "median_predicted_weighted_span_vx": 9.477,
+        "median_unexplained": 0.2516,
+        "n_outer_stations": [
+          3
+        ]
+      },
+      "3": {
+        "rows": 3,
+        "rows_with_anchor_statistics": 3,
+        "anchor_consistent_rows": 3,
+        "decisions": 1,
+        "exceptions": 0,
+        "median_fitted_displacement_um": 29.2011,
+        "median_over_slope_vx": 9.734,
+        "median_predicted_weighted_span_vx": 10.443,
+        "median_unexplained": 0.2968,
+        "n_outer_stations": [
+          4
+        ]
+      }
+    }
+  },
+  "exceptions": 0,
+  "smoke": true
+}

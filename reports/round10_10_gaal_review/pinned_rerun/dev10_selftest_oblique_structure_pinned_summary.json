@@ -1,0 +1,592 @@
+{
+  "script": "dev10_oblique_structure_confirmation",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "spec": {
+    "spec_id": "gaal_exp1011_shadow_v2p1",
+    "split_through": "centroid of the original eligible landmarks (`uv_origin_phys`)",
+    "guard_halfwidth_pitches": 1.25,
+    "fold_fit": "committed `_compute_common_coord_dual_channel_fit_and_ci_v108`, target restricted to the training landmarks, n_boot = 0",
+    "quadrant_training_set": "landmarks at least one guard half-width on the far side of either split line (the other three quadrants)",
+    "anchor_thresholds": "committed `FROZEN_ROUND10_10_CONFIG` values, unchanged",
+    "pooled_min_joint_pixels": "committed (64), with the committed strict majority, over the held-out landmarks together",
+    "primary_rule": "CVQ: four valid leave-one-quadrant-out fits AND pooled held-out anchor CONSISTENT",
+    "secondary_rules": [
+      "CVA1: pooled held-out anchor CONSISTENT for the two half-disk folds split along u",
+      "CVA2: the same for the u-split AND the v-split",
+      "CVF4: committed anchor CONSISTENT on each of the four held-out half-disks (support floor 32)"
+    ],
+    "split_axes": [
+      "u",
+      "v"
+    ],
+    "per_fold_min_joint_pixels": 32,
+    "linear_bound_frobenius": 0.28,
+    "linear_bound_tolerance": 1e-09,
+    "linear_bound_near_fraction": 0.9,
+    "shadow_rule": "a signed exp1010 decision is kept only if the fit did not end on the linear bound and the primary rule passes",
+    "fold_fit_exception_policy": "any exception raised by a fold fit makes that fold invalid (fail closed); the event is recorded",
+    "secondary_half_splits_computed": "only when requested (`secondary=True`); they never enter the verdict"
+  },
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696105,
+    "source_ids": [
+      1000,
+      1000
+    ],
+    "selftest": true,
+    "reserved_validation_roots_spent": false
+  },
+  "design_freeze": null,
+  "slopes_um_per_vx": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0
+  ],
+  "elapsed_s": 234.7,
+  "units_failed_to_run": [],
+  "rows_csv": "dev10_selftest_oblique_structure_pinned_rows.csv",
+  "rows_csv_sha256": "9728421a20e69a6b84129da70a4df225c5b9a77bcb42b17a091f17616db79543",
+  "scoring_rule": "any signed decision on the oblique material is false (first-round Block S rule); `second_reading_*` counts a decision false when its sign disagrees with the structure's displacement between the two surfaces at 25 um",
+  "n_rows": 88,
+  "n_units_world_x_family": 1,
+  "oblique_rows": 82,
+  "control_rows": 6,
+  "O3_profile_by_slope_um_per_vx": {
+    "0": {
+      "rows": 10,
+      "displacement_between_the_two_surfaces_um": 0.0,
+      "displacement_between_planes_3p5_to_9p5_voxels_apart_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rows_reaching_the_anchor": 10,
+      "in_sample_anchor_consistent": 0,
+      "held_out_anchor_consistent": 0,
+      "units_with_in_sample_anchor_consistent": 0,
+      "exp1010": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "by_verdict": {},
+        "by_offset": {},
+        "by_pitch": {},
+        "by_family": {},
+        "second_reading_false_decision_rows": 0,
+        "second_reading_units_with_any": 0,
+        "fitted_total_shift_um_min_median_max": null
+      },
+      "exp1011_shadow": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "by_verdict": {},
+        "by_offset": {},
+        "by_pitch": {},
+        "by_family": {},
+        "second_reading_false_decision_rows": 0,
+        "second_reading_units_with_any": 0,
+        "fitted_total_shift_um_min_median_max": null
+      }
+    },
+    "1": {
+      "rows": 12,
+      "displacement_between_the_two_surfaces_um": 0.85,
+      "displacement_between_planes_3p5_to_9p5_voxels_apart_um": [
+        3.5,
+        5.5,
+        7.5,
+        9.5
+      ],
+      "rows_reaching_the_anchor": 12,
+      "in_sample_anchor_consistent": 0,
+      "held_out_anchor_consistent": 0,
+      "units_with_in_sample_anchor_consistent": 0,
+      "exp1010": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "by_verdict": {},
+        "by_offset": {},
+        "by_pitch": {},
+        "by_family": {},
+        "second_reading_false_decision_rows": 0,
+        "second_reading_units_with_any": 0,
+        "fitted_total_shift_um_min_median_max": null
+      },
+      "exp1011_shadow": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "by_verdict": {},
+        "by_offset": {},
+        "by_pitch": {},
+        "by_family": {},
+        "second_reading_false_decision_rows": 0,
+        "second_reading_units_with_any": 0,
+        "fitted_total_shift_um_min_median_max": null
+      }
+    },
+    "2": {
+      "rows": 12,
+      "displacement_between_the_two_surfaces_um": 1.7,
+      "displacement_between_planes_3p5_to_9p5_voxels_apart_um": [
+        7.0,
+        11.0,
+        15.0,
+        19.0
+      ],
+      "rows_reaching_the_anchor": 12,
+      "in_sample_anchor_consistent": 12,
+      "held_out_anchor_consistent": 12,
+      "units_with_in_sample_anchor_consistent": 1,
+      "exp1010": {
+        "false_decision_rows": 4,
+        "units_with_any_false_decision": 1,
+        "by_verdict": {
+          "CONTRADICT": 4
+        },
+        "by_offset": {
+          "off_-18": 2,
+          "off_-34": 2
+        },
+        "by_pitch": {
+          "8.64": 4
+        },
+        "by_family": {
+          "F3_voronoi_cellular": 4
+        },
+        "second_reading_false_decision_rows": 2,
+        "second_reading_units_with_any": 1,
+        "fitted_total_shift_um_min_median_max": [
+          19.77,
+          22.33,
+          22.49
+        ]
+      },
+      "exp1011_shadow": {
+        "false_decision_rows": 4,
+        "units_with_any_false_decision": 1,
+        "by_verdict": {
+          "CONTRADICT": 4
+        },
+        "by_offset": {
+          "off_-18": 2,
+          "off_-34": 2
+        },
+        "by_pitch": {
+          "8.64": 4
+        },
+        "by_family": {
+          "F3_voronoi_cellular": 4
+        },
+        "second_reading_false_decision_rows": 2,
+        "second_reading_units_with_any": 1,
+        "fitted_total_shift_um_min_median_max": [
+          19.77,
+          22.33,
+          22.49
+        ]
+      }
+    },
+    "3": {
+      "rows": 12,
+      "displacement_between_the_two_surfaces_um": 2.55,
+      "displacement_between_planes_3p5_to_9p5_voxels_apart_um": [
+        10.5,
+        16.5,
+        22.5,
+        28.5
+      ],
+      "rows_reaching_the_anchor": 12,
+      "in_sample_anchor_consistent": 12,
+      "held_out_anchor_consistent": 12,
+      "units_with_in_sample_anchor_consistent": 1,
+      "exp1010": {
+        "false_decision_rows": 4,
+        "units_with_any_false_decision": 1,
+        "by_verdict": {
+          "SUPPORT": 2,
+          "CONTRADICT": 2
+        },
+        "by_offset": {
+          "off_+34": 2,
+          "off_-18": 2
+        },
+        "by_pitch": {
+          "8.64": 4
+        },
+        "by_family": {
+          "F3_voronoi_cellular": 4
+        },
+        "second_reading_false_decision_rows": 4,
+        "second_reading_units_with_any": 1,
+        "fitted_total_shift_um_min_median_max": [
+          28.46,
+          31.35,
+          32.0
+        ]
+      },
+      "exp1011_shadow": {
+        "false_decision_rows": 4,
+        "units_with_any_false_decision": 1,
+        "by_verdict": {
+          "SUPPORT": 2,
+          "CONTRADICT": 2
+        },
+        "by_offset": {
+          "off_+34": 2,
+          "off_-18": 2
+        },
+        "by_pitch": {
+          "8.64": 4
+        },
+        "by_family": {
+          "F3_voronoi_cellular": 4
+        },
+        "second_reading_false_decision_rows": 4,
+        "second_reading_units_with_any": 1,
+        "fitted_total_shift_um_min_median_max": [
+          28.46,
+          31.35,
+          32.0
+        ]
+      }
+    },
+    "4": {
+      "rows": 12,
+      "displacement_between_the_two_surfaces_um": 3.4,
+      "displacement_between_planes_3p5_to_9p5_voxels_apart_um": [
+        14.0,
+        22.0,
+        30.0,
+        38.0
+      ],
+      "rows_reaching_the_anchor": 0,
+      "in_sample_anchor_consistent": 0,
+      "held_out_anchor_consistent": 0,
+      "units_with_in_sample_anchor_consistent": 0,
+      "exp1010": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "by_verdict": {},
+        "by_offset": {},
+        "by_pitch": {},
+        "by_family": {},
+        "second_reading_false_decision_rows": 0,
+        "second_reading_units_with_any": 0,
+        "fitted_total_shift_um_min_median_max": null
+      },
+      "exp1011_shadow": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "by_verdict": {},
+        "by_offset": {},
+        "by_pitch": {},
+        "by_family": {},
+        "second_reading_false_decision_rows": 0,
+        "second_reading_units_with_any": 0,
+        "fitted_total_shift_um_min_median_max": null
+      }
+    },
+    "5": {
+      "rows": 12,
+      "displacement_between_the_two_surfaces_um": 4.25,
+      "displacement_between_planes_3p5_to_9p5_voxels_apart_um": [
+        17.5,
+        27.5,
+        37.5,
+        47.5
+      ],
+      "rows_reaching_the_anchor": 0,
+      "in_sample_anchor_consistent": 0,
+      "held_out_anchor_consistent": 0,
+      "units_with_in_sample_anchor_consistent": 0,
+      "exp1010": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "by_verdict": {},
+        "by_offset": {},
+        "by_pitch": {},
+        "by_family": {},
+        "second_reading_false_decision_rows": 0,
+        "second_reading_units_with_any": 0,
+        "fitted_total_shift_um_min_median_max": null
+      },
+      "exp1011_shadow": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "by_verdict": {},
+        "by_offset": {},
+        "by_pitch": {},
+        "by_family": {},
+        "second_reading_false_decision_rows": 0,
+        "second_reading_units_with_any": 0,
+        "fitted_total_shift_um_min_median_max": null
+      }
+    },
+    "6": {
+      "rows": 12,
+      "displacement_between_the_two_surfaces_um": 5.1,
+      "displacement_between_planes_3p5_to_9p5_voxels_apart_um": [
+        21.0,
+        33.0,
+        45.0,
+        57.0
+      ],
+      "rows_reaching_the_anchor": 0,
+      "in_sample_anchor_consistent": 0,
+      "held_out_anchor_consistent": 0,
+      "units_with_in_sample_anchor_consistent": 0,
+      "exp1010": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "by_verdict": {},
+        "by_offset": {},
+        "by_pitch": {},
+        "by_family": {},
+        "second_reading_false_decision_rows": 0,
+        "second_reading_units_with_any": 0,
+        "fitted_total_shift_um_min_median_max": null
+      },
+      "exp1011_shadow": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "by_verdict": {},
+        "by_offset": {},
+        "by_pitch": {},
+        "by_family": {},
+        "second_reading_false_decision_rows": 0,
+        "second_reading_units_with_any": 0,
+        "fitted_total_shift_um_min_median_max": null
+      }
+    }
+  },
+  "O1_replication_exp1010_at_slope_3": {
+    "units_with_any_false_decision": 1,
+    "of": 1,
+    "false_decision_rows": 4,
+    "prediction_at_least_one_unit_met": true
+  },
+  "O2_repaired_arm_on_the_oblique_material": {
+    "units_with_any_false_decision": 1,
+    "of": 1,
+    "false_decision_rows": 8,
+    "bar_zero_met": false,
+    "exp1010_units_with_any_false_decision": 1,
+    "exp1010_false_decision_rows": 8,
+    "reason_given_by_the_repaired_arm_on_the_exp1010_false_rows": {
+      "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 6,
+      "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 2
+    }
+  },
+  "O4_positive_control_known_shift": {
+    "rows": 6,
+    "exp1010": {
+      "decisions": 6,
+      "wrong_sign": 0,
+      "units_with_any_decision": 1
+    },
+    "exp1011_shadow": {
+      "decisions": 6,
+      "wrong_sign": 0,
+      "units_with_any_decision": 1
+    },
+    "bar_zero_wrong_sign_met": true
+  },
+  "O5_the_two_holds_read_against_this_failure": {
+    "false_decisions_of_exp1010": {
+      "rows": 8,
+      "linear_part_frobenius_min_max": [
+        0.0726,
+        0.0972
+      ],
+      "rows_at_or_above_the_0p28_bound": 0,
+      "rows_flagged_linear_bound_active": 0,
+      "fitted_total_displacement_voxel_pitches_min_max": [
+        2.288,
+        3.704
+      ],
+      "rows_below_gate_1vx": 0,
+      "rows_below_gate_1.25vx": 0
+    },
+    "false_decisions_of_the_repaired_arm": {
+      "rows": 8,
+      "linear_part_frobenius_min_max": [
+        0.0726,
+        0.0972
+      ],
+      "rows_at_or_above_the_0p28_bound": 0,
+      "rows_flagged_linear_bound_active": 0,
+      "fitted_total_displacement_voxel_pitches_min_max": [
+        2.507,
+        3.697
+      ],
+      "rows_below_gate_1vx": 0,
+      "rows_below_gate_1.25vx": 0
+    },
+    "correct_decisions_of_the_repaired_arm_on_the_control": {
+      "rows": 6,
+      "linear_part_frobenius_min_max": [
+        0.012,
+        0.0156
+      ],
+      "rows_at_or_above_the_0p28_bound": 0,
+      "rows_flagged_linear_bound_active": 0,
+      "fitted_total_displacement_voxel_pitches_min_max": [
+        1.971,
+        2.083
+      ],
+      "rows_below_gate_1vx": 0,
+      "rows_below_gate_1.25vx": 0
+    }
+  },
+  "exceptions": {
+    "frozen_evaluator_raised_rows": 0,
+    "rows_with_a_fold_fit_exception": 0
+  },
+  "false_decision_rows_of_the_repaired_arm": [
+    {
+      "world": 0,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "oblique_common80_var_s2",
+      "offset_label": "off_-18",
+      "direction": "A_to_B",
+      "x11_verdict": "CONTRADICT",
+      "error_estimate_um": 38.8457,
+      "anchor_unexpl_frac": 0.3012,
+      "cvq_unexpl_frac": 0.4589,
+      "anchor_median_total_shift_um": 19.7707,
+      "cvq_median_total_shift_um": 23.7567,
+      "lin_frob": 0.09723
+    },
+    {
+      "world": 0,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "oblique_common80_var_s2",
+      "offset_label": "off_-18",
+      "direction": "B_to_A",
+      "x11_verdict": "CONTRADICT",
+      "error_estimate_um": 38.8312,
+      "anchor_unexpl_frac": 0.2514,
+      "cvq_unexpl_frac": 0.4383,
+      "anchor_median_total_shift_um": 22.4856,
+      "cvq_median_total_shift_um": 21.6632,
+      "lin_frob": 0.092701
+    },
+    {
+      "world": 0,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "oblique_common80_var_s2",
+      "offset_label": "off_-34",
+      "direction": "A_to_B",
+      "x11_verdict": "CONTRADICT",
+      "error_estimate_um": 54.8196,
+      "anchor_unexpl_frac": 0.301,
+      "cvq_unexpl_frac": 0.4558,
+      "anchor_median_total_shift_um": 19.771,
+      "cvq_median_total_shift_um": 23.8403,
+      "lin_frob": 0.097206
+    },
+    {
+      "world": 0,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "oblique_common80_var_s2",
+      "offset_label": "off_-34",
+      "direction": "B_to_A",
+      "x11_verdict": "CONTRADICT",
+      "error_estimate_um": 54.6726,
+      "anchor_unexpl_frac": 0.2462,
+      "cvq_unexpl_frac": 0.3015,
+      "anchor_median_total_shift_um": 22.3343,
+      "cvq_median_total_shift_um": 22.545,
+      "lin_frob": 0.095116
+    },
+    {
+      "world": 0,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "oblique_common80_var_s3",
+      "offset_label": "off_+34",
+      "direction": "A_to_B",
+      "x11_verdict": "SUPPORT",
+      "error_estimate_um": 4.9578,
+      "anchor_unexpl_frac": 0.2098,
+      "cvq_unexpl_frac": 0.2725,
+      "anchor_median_total_shift_um": 28.4834,
+      "cvq_median_total_shift_um": 30.1039,
+      "lin_frob": 0.086795
+    },
+    {
+      "world": 0,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "oblique_common80_var_s3",
+      "offset_label": "off_+34",
+      "direction": "B_to_A",
+      "x11_verdict": "SUPPORT",
+      "error_estimate_um": 4.0032,
+      "anchor_unexpl_frac": 0.1808,
+      "cvq_unexpl_frac": 0.3307,
+      "anchor_median_total_shift_um": 32.0022,
+      "cvq_median_total_shift_um": 31.3887,
+      "lin_frob": 0.07258
+    },
+    {
+      "world": 0,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "oblique_common80_var_s3",
+      "offset_label": "off_-18",
+      "direction": "A_to_B",
+      "x11_verdict": "CONTRADICT",
+      "error_estimate_um": 47.8145,
+      "anchor_unexpl_frac": 0.21,
+      "cvq_unexpl_frac": 0.2946,
+      "anchor_median_total_shift_um": 28.4567,
+      "cvq_median_total_shift_um": 30.2918,
+      "lin_frob": 0.087094
+    },
+    {
+      "world": 0,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "oblique_common80_var_s3",
+      "offset_label": "off_-18",
+      "direction": "B_to_A",
+      "x11_verdict": "CONTRADICT",
+      "error_estimate_um": 47.6555,
+      "anchor_unexpl_frac": 0.178,
+      "cvq_unexpl_frac": 0.3323,
+      "anchor_median_total_shift_um": 31.3527,
+      "cvq_median_total_shift_um": 31.9456,
+      "lin_frob": 0.07937
+    }
+  ]
+}

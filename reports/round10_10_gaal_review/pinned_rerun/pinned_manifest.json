@@ -1,0 +1,2962 @@
+{
+  "schema_version": "gaal_round10_11_pinned_rerun_manifest_v1",
+  "generated_utc": "2026-12-24T00:50:55Z",
+  "author": "Gaal (independent reviewer, Fellowship Note 007)",
+  "scope": "DEVELOPMENT_ONLY: plan step 1, the rerun of every battery of this review with the untouched Co-Scientist verifier; no validation screen was executed and no frozen file was changed",
+  "cloud_cu_spent": 0.0,
+  "gpu_used": false,
+  "fresh_validation_sources_spent": 0,
+  "validation_screen_executed": false,
+  "reserved_validation_roots_unused": {
+    "1070000": true,
+    "1080000": true
+  },
+  "reserved_root_enforcement": {
+    "harness": "the first-round and dev spawners raise if the first reserved root appears in any position of an entropy tuple; the dev spawner also refuses every root other than the two green-lit dev roots, which excludes the second reserved root",
+    "driver": "run_pinned_steps.py asserts that neither token appears in any argument it passes on",
+    "row_file_scan": "every entropy tuple recorded in every row file of the rerun was parsed when this manifest was written; none contains either reserved root",
+    "script_scan": {
+      "gaal_design_audit.py": {
+        "lines_mentioning_a_reserved_root": 1,
+        "of_which_construct_a_generator": 0
+      },
+      "gaal_grid_scale_bias.py": {
+        "lines_mentioning_a_reserved_root": 2,
+        "of_which_construct_a_generator": 0
+      },
+      "gaal_probe_common.py": {
+        "lines_mentioning_a_reserved_root": 3,
+        "of_which_construct_a_generator": 0
+      },
+      "pinned_reproduce_committed_table.py": {
+        "lines_mentioning_a_reserved_root": 2,
+        "of_which_construct_a_generator": 0
+      },
+      "probe00_standin_parity_vs_committed.py": {
+        "lines_mentioning_a_reserved_root": 2,
+        "of_which_construct_a_generator": 0
+      },
+      "probe01_flat_battery.py": {
+        "lines_mentioning_a_reserved_root": 2,
+        "of_which_construct_a_generator": 0
+      },
+      "probe02_context_verifier.py": {
+        "lines_mentioning_a_reserved_root": 1,
+        "of_which_construct_a_generator": 0
+      },
+      "probe03_mixture_battery.py": {
+        "lines_mentioning_a_reserved_root": 2,
+        "of_which_construct_a_generator": 0
+      },
+      "probe04_station1_lattice_phase.py": {
+        "lines_mentioning_a_reserved_root": 2,
+        "of_which_construct_a_generator": 0
+      },
+      "probe05_affine_proposals.py": {
+        "lines_mentioning_a_reserved_root": 2,
+        "of_which_construct_a_generator": 0
+      },
+      "probe06_static_common_amplification.py": {
+        "lines_mentioning_a_reserved_root": 2,
+        "of_which_construct_a_generator": 0
+      },
+      "probe07_anchor_dissection.py": {
+        "lines_mentioning_a_reserved_root": 1,
+        "of_which_construct_a_generator": 0
+      },
+      "probe08_pinch_fold_vs_lattice_phase.py": {
+        "lines_mentioning_a_reserved_root": 2,
+        "of_which_construct_a_generator": 0
+      },
+      "probe09_m2_veto_on_false_supports.py": {
+        "lines_mentioning_a_reserved_root": 1,
+        "of_which_construct_a_generator": 0
+      },
+      "run_pinned_steps.py": {
+        "lines_mentioning_a_reserved_root": 3,
+        "of_which_construct_a_generator": 0
+      },
+      "verify_round10_10_pack.py": {
+        "lines_mentioning_a_reserved_root": 1,
+        "of_which_construct_a_generator": 0
+      },
+      "write_pinned_manifest.py": {
+        "lines_mentioning_a_reserved_root": 1,
+        "of_which_construct_a_generator": 0
+      }
+    }
+  },
+  "seed_policy": {
+    "what_was_drawn": "the same (root, namespace, source, cell) tuples as the stand-in runs, through the verifier's own texture generator, so these are new worlds on frozen designs, not replays of the stand-in worlds",
+    "root_namespace_pairs_found_in_row_files": [
+      "1069600|10696001",
+      "1069600|10696002",
+      "1069600|10696004",
+      "1069600|10696008",
+      "1069600|10696101",
+      "1069600|10696102",
+      "1069600|10696103",
+      "1069600|10696104",
+      "1069600|10696105",
+      "1069600|10696106",
+      "1069600|10696107",
+      "1069600|10696108",
+      "1069600|10696109",
+      "1069600|10696110",
+      "1069600|10696111",
+      "1069600|10696112",
+      "1069600|10696113",
+      "1069700|10697001"
+    ],
+    "new_namespaces": "10696109 to 10696113 under the audit root, drawn once each by dev10_oblique_structure_confirmation.py, dev11_unrelated_sheets_confirmation.py, dev13_mixture_confirmation.py, dev14_other_families_probe.py and dev15_weak_texture_probe.py, each after its design freeze was written; the one-world self-tests of those scripts used the self-test namespace 10696105 at source ids 1000, 1002, 1004, 1006 and 1008",
+    "replays_without_new_entropy": "pinned_blockM_replay_unit.py (the twelve mixture units), dev12_station_span_counterfactual.py (four dev10 units), dev14_rib_angle_replay.py (the texture and geometry streams of the sixteen ribbed dev14 tuples) and dev15_ray_filter_replay.py (the sixteen dev15 tuples) rebuild worlds already drawn",
+    "committed_development_entropy_re_executed_read_only": "the flat toy worlds and curved parents of the committed Round 10.10 battery, by calling the committed worker functions unchanged (pinned_reproduce_committed_table.py)"
+  },
+  "repository": {
+    "head": "3e7a74b854c69111224687eb3128d2bc1d088407",
+    "branch": "claude/gaal-round10-10-review-note-006",
+    "head_parents": [
+      "7322464d28df4ecdaeb87f4c90276557429e7b7f",
+      "ddc3ec93bba0d102da328e6a979ef43504a1d42e"
+    ],
+    "origin_main": "ddc3ec93bba0d102da328e6a979ef43504a1d42e",
+    "weaver_commit_merged": "ddc3ec93bba0d102da328e6a979ef43504a1d42e",
+    "weaver_commit_is_a_parent_of_head_or_an_ancestor": true,
+    "review_commit_pushed_earlier": "7322464d28df4ecdaeb87f4c90276557429e7b7f",
+    "tracked_files_modified_and_uncommitted": [],
+    "untracked_paths": [
+      "reports/round10_10_gaal_review/pinned_rerun/PINNED_RERUN_RESULTS.md",
+      "reports/round10_10_gaal_review/pinned_rerun/dev01_replay_blockP6_unit21F3_pinned_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev01_replay_blockR_unit0F4_pinned_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev01_replay_blockS_pinned_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev02_anchor_confirmation.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev03_lattice_cross.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev03_lattice_estimator.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev03b_package_confirmation.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev03c_replay_package_false_support.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev04_context_controls.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev04b_context_followup.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev04c_context_confirmation.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev05_linear_bound.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev06_eight_cell_rehearsal.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev06b_replay_unrelated_anchor.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev10_design_freeze.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev10_oblique_structure_confirmation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/dev10_oblique_structure_pinned_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev10_oblique_structure_pinned_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev10_oblique_structure_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev10_selftest_oblique_structure_pinned_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev10_selftest_oblique_structure_pinned_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev11_design_freeze.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev11_selftest_unrelated_sheets_pinned_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev11_selftest_unrelated_sheets_pinned_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev11_unrelated_sheets_confirmation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/dev11_unrelated_sheets_pinned_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev11_unrelated_sheets_pinned_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev11_unrelated_sheets_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev12_smoke_station_span_counterfactual_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev12_smoke_station_span_counterfactual_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev12_station_span_counterfactual.py",
+      "reports/round10_10_gaal_review/pinned_rerun/dev12_station_span_counterfactual_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev12_station_span_counterfactual_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev12_station_span_counterfactual_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev13_design_freeze.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev13_mixture_confirmation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/dev13_mixture_pinned_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev13_mixture_pinned_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev13_mixture_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev13_selftest_mixture_pinned_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev13_selftest_mixture_pinned_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev13_selftest_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev14_design_freeze.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev14_other_families_pinned_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev14_other_families_pinned_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev14_other_families_probe.py",
+      "reports/round10_10_gaal_review/pinned_rerun/dev14_other_families_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev14_rib_angle_replay.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev14_rib_angle_replay.py",
+      "reports/round10_10_gaal_review/pinned_rerun/dev14_selftest_other_families_pinned_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev14_selftest_other_families_pinned_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev14_selftest_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev15_design_freeze.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev15_ray_filter_replay.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev15_ray_filter_replay.py",
+      "reports/round10_10_gaal_review/pinned_rerun/dev15_selftest_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/dev15_selftest_weak_texture_pinned_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev15_selftest_weak_texture_pinned_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev15_weak_texture_pinned_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/dev15_weak_texture_pinned_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/dev15_weak_texture_probe.py",
+      "reports/round10_10_gaal_review/pinned_rerun/dev15_weak_texture_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/gaal_committed_rows_audit.py",
+      "reports/round10_10_gaal_review/pinned_rerun/gaal_design_audit.py",
+      "reports/round10_10_gaal_review/pinned_rerun/gaal_flat_battery_lib.py",
+      "reports/round10_10_gaal_review/pinned_rerun/gaal_grid_scale_bias.py",
+      "reports/round10_10_gaal_review/pinned_rerun/gaal_pooled_fresh_world_tabulation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/gaal_pooled_fresh_world_tabulation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/gaal_probe_common.py",
+      "reports/round10_10_gaal_review/pinned_rerun/gaal_review_figures.py",
+      "reports/round10_10_gaal_review/pinned_rerun/gaal_standin_world_primitives.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_anchor_margin_tabulation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_anchor_margin_tabulation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_all_units_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_pool.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_pool.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w0_F3_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w0_F3_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w0_F4_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w0_F4_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w1_F3_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w1_F3_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w1_F4_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w1_F4_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w2_F3_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w2_F3_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w2_F4_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w2_F4_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w3_F3_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w3_F3_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w3_F4_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w3_F4_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w3_F4_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w4_F3_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w4_F3_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w4_F4_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w4_F4_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w5_F3_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w5_F3_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w5_F4_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockM_replay_unit_w5_F4_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockS_replay_check.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_blockS_replay_check.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_context_confirmation_tabulation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_context_confirmation_tabulation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_dev10_dev11_tabulations.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_dev10_dev11_tabulations.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_dev14_tabulation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_dev14_tabulation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_displacement_gate_tabulation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_displacement_gate_tabulation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_extra_tabulations.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_extra_tabulations.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_generator_timing.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_generator_timing.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_geometry_name_check.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_geometry_name_check.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_headline_numbers.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_headline_numbers.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_interval_by_share_tabulation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_interval_by_share_tabulation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_interval_coverage_tabulation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_interval_coverage_tabulation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_manifest.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_mixture_displacement_bias_tabulation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_mixture_displacement_bias_tabulation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_new_endpoints.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_new_endpoints.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_provenance_table.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_provenance_table.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_rehearsal_tabulation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_rehearsal_tabulation.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_reproduce_committed_table.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_reproduce_committed_table.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_reproduce_committed_table_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_scorecard.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_scorecard.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_steps_driver_stdout.log",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_steps_ledger.jsonl",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_steps_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_timing_table.json",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_timing_table.py",
+      "reports/round10_10_gaal_review/pinned_rerun/pinned_vs_standin_flat.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/pooled_fresh_world_tabulation.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe00_standin_parity_vs_committed.py",
+      "reports/round10_10_gaal_review/pinned_rerun/probe01_blockR_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/probe01_blockR_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/probe01_blockS_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/probe01_blockS_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/probe01_blockT_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/probe01_blockT_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/probe01_block_R.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe01_block_S.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe01_block_T.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe01_flat_battery.py",
+      "reports/round10_10_gaal_review/pinned_rerun/probe02_context_verifier.py",
+      "reports/round10_10_gaal_review/pinned_rerun/probe02_context_verifier_F3.json",
+      "reports/round10_10_gaal_review/pinned_rerun/probe02_context_verifier_F3.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe02_context_verifier_F4.json",
+      "reports/round10_10_gaal_review/pinned_rerun/probe02_context_verifier_F4.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe03_blockM_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/probe03_blockM_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/probe03_block_M.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe03_mixture_battery.py",
+      "reports/round10_10_gaal_review/pinned_rerun/probe04_lattice_phase.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe04_station1_lattice_phase.json",
+      "reports/round10_10_gaal_review/pinned_rerun/probe04_station1_lattice_phase.py",
+      "reports/round10_10_gaal_review/pinned_rerun/probe05_affine_proposals.json",
+      "reports/round10_10_gaal_review/pinned_rerun/probe05_affine_proposals.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe05_affine_proposals.py",
+      "reports/round10_10_gaal_review/pinned_rerun/probe06_amplification.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe06_static_common_amplification.py",
+      "reports/round10_10_gaal_review/pinned_rerun/probe06_static_common_amplification_rows.csv",
+      "reports/round10_10_gaal_review/pinned_rerun/probe06_static_common_amplification_summary.json",
+      "reports/round10_10_gaal_review/pinned_rerun/probe07_anchor_dissection.py",
+      "reports/round10_10_gaal_review/pinned_rerun/probe08_pinch_fold_vs_lattice_phase.json",
+      "reports/round10_10_gaal_review/pinned_rerun/probe08_pinch_fold_vs_lattice_phase.log",
+      "reports/round10_10_gaal_review/pinned_rerun/probe08_pinch_fold_vs_lattice_phase.py",
+      "reports/round10_10_gaal_review/pinned_rerun/probe09_m2_veto_on_false_supports.py",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/curved_p0.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/curved_p1.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/curved_p2.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/curved_p3.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/flat_w00.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/flat_w01.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/flat_w02.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/flat_w03.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/flat_w04.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/flat_w05.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/flat_w06.json",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts/flat_w07.json",
+      "reports/round10_10_gaal_review/pinned_rerun/run_pinned_steps.py",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev02_anchor_confirmation.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev03_lattice_cross.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev03_lattice_estimator.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev03b_package_confirmation.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev03c_replay_package_false_support.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev04_context_controls.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev04b_context_followup.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev04c_context_confirmation.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev05_linear_bound.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev06_eight_cell_rehearsal.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__dev06b_replay_unrelated_anchor.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__pooled_fresh_world_tabulation.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__probe01_block_R.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__probe01_block_S.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__probe01_block_T.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__probe02_context_verifier_F3.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__probe02_context_verifier_F4.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__probe03_block_M.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__probe04_lattice_phase.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__probe05_affine_proposals.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__probe06_amplification.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/driver__probe08_pinch_fold_vs_lattice_phase.out",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev02_anchor_confirmation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev03_lattice_cross.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev03_lattice_estimator.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev03b_package_confirmation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev03c_replay_package_false_support.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev04_context_controls.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev04b_context_followup.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev04c_context_confirmation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev05_linear_bound.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev06_eight_cell_rehearsal.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__dev06b_replay_unrelated_anchor.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__pooled_fresh_world_tabulation.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__probe01_block_R.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__probe01_block_S.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__probe01_block_T.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__probe02_context_verifier_F3.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__probe02_context_verifier_F4.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__probe03_block_M.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__probe04_lattice_phase.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__probe05_affine_proposals.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__probe06_amplification.json",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs/pinned_rerun_log__probe08_pinch_fold_vs_lattice_phase.json",
+      "reports/round10_10_gaal_review/pinned_rerun/verify_round10_10_pack.py",
+      "reports/round10_10_gaal_review/pinned_rerun/write_pinned_manifest.py",
+      "reports/round10_10_gaal_review/round10_11_dev/dev01_replay_blockP6_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev01_replay_blockP6_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev01_replay_blockR_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev01_replay_blockR_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev01_replay_blockS_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev01_replay_blockS_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev02_anchor_confirmation_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev02_anchor_confirmation_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_lattice_cross_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_lattice_cross_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_lattice_estimator_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_lattice_estimator_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_selftest_estimator_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03_selftest_estimator_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03b_package_confirmation_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03b_package_confirmation_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev03c_replay_package_false_support_pinned.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04_context_controls_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04_context_controls_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04b_context_followup_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04b_context_followup_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04c_context_confirmation_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev04c_context_confirmation_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev05_linear_bound_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev05_linear_bound_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev06_eight_cell_rehearsal_simplified_pinned_rows.csv",
+      "reports/round10_10_gaal_review/round10_11_dev/dev06_eight_cell_rehearsal_simplified_pinned_summary.json",
+      "reports/round10_10_gaal_review/round10_11_dev/dev06b_replay_unrelated_anchor_pinned.json",
+      "scratch/fellowship/005_2026-12-23_gaal_to_weaver_round10_10_review.md",
+      "scratch/fellowship/007_2026-12-23_gaal_to_weaver_pinned_verifier_rerun.md",
+      "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_006.txt"
+    ],
+    "untracked_paths_count": 271,
+    "upstream_villa_checkout_present": false,
+    "pinned_verifier_sha256_found": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+  },
+  "frozen_material_check": {
+    "first_round_audit_manifest_sha256": "d7df719d805c3a72e0e274391874e45a914ac19d9c6a9a9016c7f46c777ff827",
+    "first_round_files_checked": 45,
+    "first_round_files_changed": [],
+    "first_round_files_added": [],
+    "dev_manifest_sha256": "f90a781bac9591912e4748304f3b0f994881441685d16989efbfb6792c60ba47",
+    "dev_files_checked": 68,
+    "dev_files_changed": [],
+    "dev_files_added_since": [
+      "dev01_replay_blockP6_pinned_rows.csv",
+      "dev01_replay_blockP6_pinned_summary.json",
+      "dev01_replay_blockR_pinned_rows.csv",
+      "dev01_replay_blockR_pinned_summary.json",
+      "dev01_replay_blockS_pinned_rows.csv",
+      "dev01_replay_blockS_pinned_summary.json",
+      "dev02_anchor_confirmation_pinned_rows.csv",
+      "dev02_anchor_confirmation_pinned_summary.json",
+      "dev03_lattice_cross_pinned_rows.csv",
+      "dev03_lattice_cross_pinned_summary.json",
+      "dev03_lattice_estimator_pinned_rows.csv",
+      "dev03_lattice_estimator_pinned_summary.json",
+      "dev03_selftest_estimator_pinned_rows.csv",
+      "dev03_selftest_estimator_pinned_summary.json",
+      "dev03b_package_confirmation_pinned_rows.csv",
+      "dev03b_package_confirmation_pinned_summary.json",
+      "dev03c_replay_package_false_support_pinned.json",
+      "dev04_context_controls_pinned_rows.csv",
+      "dev04_context_controls_pinned_summary.json",
+      "dev04b_context_followup_pinned_rows.csv",
+      "dev04b_context_followup_pinned_summary.json",
+      "dev04c_context_confirmation_pinned_rows.csv",
+      "dev04c_context_confirmation_pinned_summary.json",
+      "dev05_linear_bound_pinned_rows.csv",
+      "dev05_linear_bound_pinned_summary.json",
+      "dev06_eight_cell_rehearsal_simplified_pinned_rows.csv",
+      "dev06_eight_cell_rehearsal_simplified_pinned_summary.json",
+      "dev06b_replay_unrelated_anchor_pinned.json"
+    ],
+    "note_006_sha256": "619976cbfe111881c44a46ac29988c3cabf49a995e57afbff5e943a25c0c8ec6",
+    "weaver_note_005_sha256": "91118d2c029bee1bee1df7bf2887bb2a23b4f4dc547e1e039250f99a09e22315"
+  },
+  "copied_first_round_scripts": {
+    "gaal_committed_rows_audit.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "gaal_design_audit.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "gaal_flat_battery_lib.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "gaal_grid_scale_bias.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "gaal_pooled_fresh_world_tabulation.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "gaal_probe_common.py": {
+      "identical": false,
+      "lines_that_differ": [
+        {
+          "line": 33,
+          "frozen": "REPO_ROOT = HERE.parents[1]",
+          "copy": "REPO_ROOT = HERE.parents[2]  # this copy sits one directory deeper than the first-round snapshot"
+        }
+      ],
+      "same_line_count": true
+    },
+    "gaal_review_figures.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "gaal_standin_world_primitives.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "probe00_standin_parity_vs_committed.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "probe01_flat_battery.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "probe02_context_verifier.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "probe03_mixture_battery.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "probe04_station1_lattice_phase.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "probe05_affine_proposals.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "probe06_static_common_amplification.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "probe07_anchor_dissection.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "probe08_pinch_fold_vs_lattice_phase.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "probe09_m2_veto_on_false_supports.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    },
+    "verify_round10_10_pack.py": {
+      "identical": true,
+      "lines_that_differ": [],
+      "same_line_count": true
+    }
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "coordinate_free_check": {
+    "repository_helper_passed_on": [
+      "reports/round10_10_gaal_review/pinned_rerun",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs",
+      "reports/round10_10_gaal_review/round10_11_dev",
+      "reports/round10_10_gaal_review",
+      "scratch/fellowship"
+    ],
+    "stricter_scan_of_every_text_file_of_the_rerun": "passed",
+    "note_007_and_index_scanned": [
+      "007_2026-12-23_gaal_to_weaver_pinned_verifier_rerun.md",
+      "FELLOWSHIP_INDEX.md"
+    ],
+    "note_007_sha256": {
+      "007_2026-12-23_gaal_to_weaver_pinned_verifier_rerun.md": "d602b9ca6a1b698192ed879bc1edfe601a74fd0509edc2c7b9258e25d921ef12"
+    }
+  },
+  "entropy_scan": {
+    "dev10_oblique_structure_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 2816,
+      "root_namespace_pairs": {
+        "1069600|10696109": 2816
+      }
+    },
+    "dev10_selftest_oblique_structure_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 88,
+      "root_namespace_pairs": {
+        "1069600|10696105": 88
+      }
+    },
+    "dev11_selftest_unrelated_sheets_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 30,
+      "root_namespace_pairs": {
+        "1069600|10696105": 30
+      }
+    },
+    "dev11_unrelated_sheets_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 2400,
+      "root_namespace_pairs": {
+        "1069600|10696110": 2400
+      }
+    },
+    "dev12_smoke_station_span_counterfactual_rows.csv": {
+      "entropy_columns": [],
+      "note": "no entropy column in this file"
+    },
+    "dev12_station_span_counterfactual_rows.csv": {
+      "entropy_columns": [],
+      "note": "no entropy column in this file"
+    },
+    "dev13_mixture_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 3840,
+      "root_namespace_pairs": {
+        "1069600|10696111": 3840
+      }
+    },
+    "dev13_selftest_mixture_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696105": 120
+      }
+    },
+    "dev14_other_families_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 2176,
+      "root_namespace_pairs": {
+        "1069600|10696112": 2176
+      }
+    },
+    "dev14_selftest_other_families_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 136,
+      "root_namespace_pairs": {
+        "1069600|10696105": 136
+      }
+    },
+    "dev15_selftest_weak_texture_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 68,
+      "root_namespace_pairs": {
+        "1069600|10696105": 68
+      }
+    },
+    "dev15_weak_texture_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 1088,
+      "root_namespace_pairs": {
+        "1069600|10696113": 1088
+      }
+    },
+    "pinned_blockM_replay_unit_w0_F3_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w0_F4_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w1_F3_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w1_F4_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w2_F3_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w2_F4_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w3_F3_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w3_F4_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w4_F3_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w4_F4_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w5_F3_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_blockM_replay_unit_w5_F4_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 120,
+      "root_namespace_pairs": {
+        "1069600|10696008": 120
+      }
+    },
+    "pinned_vs_standin_flat.csv": {
+      "entropy_columns": [],
+      "note": "no entropy column in this file"
+    },
+    "probe01_blockR_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 2528,
+      "root_namespace_pairs": {
+        "1069600|10696001": 2528
+      }
+    },
+    "probe01_blockS_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 3360,
+      "root_namespace_pairs": {
+        "1069600|10696002": 3360
+      }
+    },
+    "probe01_blockT_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 1152,
+      "root_namespace_pairs": {
+        "1069600|10696004": 1152
+      }
+    },
+    "probe03_blockM_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 2880,
+      "root_namespace_pairs": {
+        "1069600|10696008": 2880
+      }
+    },
+    "probe06_static_common_amplification_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 1344,
+      "root_namespace_pairs": {
+        "1069600|10696001": 1344
+      }
+    },
+    "dev01_replay_blockP6_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 42,
+      "root_namespace_pairs": {
+        "1069600|10696001": 42
+      }
+    },
+    "dev01_replay_blockR_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 158,
+      "root_namespace_pairs": {
+        "1069600|10696001": 158
+      }
+    },
+    "dev01_replay_blockS_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 1680,
+      "root_namespace_pairs": {
+        "1069600|10696002": 1680
+      }
+    },
+    "dev02_anchor_confirmation_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 9408,
+      "root_namespace_pairs": {
+        "1069600|10696101": 9408
+      }
+    },
+    "dev03_lattice_cross_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 3584,
+      "root_namespace_pairs": {
+        "1069600|10696103": 3584
+      }
+    },
+    "dev03_lattice_estimator_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 864,
+      "root_namespace_pairs": {
+        "1069600|10696103": 864
+      }
+    },
+    "dev03_selftest_estimator_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 864,
+      "root_namespace_pairs": {
+        "1069600|10696105": 864
+      }
+    },
+    "dev03b_package_confirmation_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 2048,
+      "root_namespace_pairs": {
+        "1069600|10696108": 2048
+      }
+    },
+    "dev04_context_controls_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 3024,
+      "root_namespace_pairs": {
+        "1069600|10696104": 3024
+      }
+    },
+    "dev04b_context_followup_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 1920,
+      "root_namespace_pairs": {
+        "1069600|10696106": 1920
+      }
+    },
+    "dev04c_context_confirmation_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 2208,
+      "root_namespace_pairs": {
+        "1069600|10696107": 2208
+      }
+    },
+    "dev05_linear_bound_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 672,
+      "root_namespace_pairs": {
+        "1069600|10696102": 672
+      }
+    },
+    "dev06_eight_cell_rehearsal_simplified_pinned_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 1152,
+      "root_namespace_pairs": {
+        "1069700|10697001": 1152
+      }
+    }
+  },
+  "driver_ledger": [
+    {
+      "id": "probe01_block_S",
+      "where": "first_round",
+      "argv": [
+        "probe01_flat_battery.py",
+        "--block",
+        "S",
+        "--worlds",
+        "6",
+        "--arms",
+        "exp1010",
+        "m2veto",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 465.6,
+      "started_utc": "2026-12-23T16:31:11Z",
+      "ended_utc": "2026-12-23T16:38:58Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe01_block_T",
+      "where": "first_round",
+      "argv": [
+        "probe01_flat_battery.py",
+        "--block",
+        "T",
+        "--worlds",
+        "8",
+        "--arms",
+        "exp1010",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 694.3,
+      "started_utc": "2026-12-23T16:38:58Z",
+      "ended_utc": "2026-12-23T16:50:39Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe01_block_R",
+      "where": "first_round",
+      "argv": [
+        "probe01_flat_battery.py",
+        "--block",
+        "R",
+        "--worlds",
+        "8",
+        "--arms",
+        "exp1010",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1598.8,
+      "started_utc": "2026-12-23T16:50:39Z",
+      "ended_utc": "2026-12-23T17:17:19Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe06_amplification",
+      "where": "first_round",
+      "argv": [
+        "probe06_static_common_amplification.py",
+        "--world-start",
+        "8",
+        "--world-stop",
+        "24",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 875.9,
+      "started_utc": "2026-12-23T17:17:19Z",
+      "ended_utc": "2026-12-23T17:31:57Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "pooled_fresh_world_tabulation",
+      "where": "first_round",
+      "argv": [
+        "gaal_pooled_fresh_world_tabulation.py"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1.7,
+      "started_utc": "2026-12-23T17:31:57Z",
+      "ended_utc": "2026-12-23T17:32:01Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe03_block_M",
+      "where": "first_round",
+      "argv": [
+        "probe03_mixture_battery.py",
+        "--worlds",
+        "6",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1240.9,
+      "started_utc": "2026-12-23T17:32:01Z",
+      "ended_utc": "2026-12-23T17:52:44Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe05_affine_proposals",
+      "where": "first_round",
+      "argv": [
+        "probe05_affine_proposals.py",
+        "--worlds",
+        "8",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 384.3,
+      "started_utc": "2026-12-23T17:52:44Z",
+      "ended_utc": "2026-12-23T17:59:10Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe02_context_verifier_F3",
+      "where": "first_round",
+      "argv": [
+        "probe02_context_verifier.py",
+        "--parents",
+        "16",
+        "--family",
+        "F3_voronoi_cellular",
+        "--out",
+        "probe02_context_verifier_F3.json"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 3238.4,
+      "started_utc": "2026-12-23T17:59:10Z",
+      "ended_utc": "2026-12-23T18:53:10Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe02_context_verifier_F4",
+      "where": "first_round",
+      "argv": [
+        "probe02_context_verifier.py",
+        "--parents",
+        "16",
+        "--family",
+        "F4_bandpass_warped",
+        "--out",
+        "probe02_context_verifier_F4.json"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 37.6,
+      "started_utc": "2026-12-23T18:53:10Z",
+      "ended_utc": "2026-12-23T18:53:50Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe04_lattice_phase",
+      "where": "first_round",
+      "argv": [
+        "probe04_station1_lattice_phase.py",
+        "--worlds",
+        "4"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 442.2,
+      "started_utc": "2026-12-23T18:53:50Z",
+      "ended_utc": "2026-12-23T19:01:14Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe08_pinch_fold_vs_lattice_phase",
+      "where": "first_round",
+      "argv": [
+        "probe08_pinch_fold_vs_lattice_phase.py",
+        "--worlds",
+        "8",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 637.3,
+      "started_utc": "2026-12-23T19:01:14Z",
+      "ended_utc": "2026-12-23T19:11:53Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev02_anchor_confirmation",
+      "where": "dev",
+      "argv": [
+        "dev02_anchor_confirmation.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 4326.6,
+      "started_utc": "2026-12-23T19:11:53Z",
+      "ended_utc": "2026-12-23T20:24:01Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev05_linear_bound",
+      "where": "dev",
+      "argv": [
+        "dev05_linear_bound.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 396.6,
+      "started_utc": "2026-12-23T20:24:01Z",
+      "ended_utc": "2026-12-23T20:30:40Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev03_lattice_estimator",
+      "where": "dev",
+      "argv": [
+        "dev03_lattice_cross.py",
+        "--part",
+        "estimator",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 82.0,
+      "started_utc": "2026-12-23T20:30:40Z",
+      "ended_utc": "2026-12-23T20:32:03Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev03_lattice_cross",
+      "where": "dev",
+      "argv": [
+        "dev03_lattice_cross.py",
+        "--part",
+        "cross",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 2040.0,
+      "started_utc": "2026-12-23T20:32:03Z",
+      "ended_utc": "2026-12-23T21:06:05Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev03b_package_confirmation",
+      "where": "dev",
+      "argv": [
+        "dev03b_package_confirmation.py",
+        "--worlds",
+        "16",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1382.9,
+      "started_utc": "2026-12-23T21:06:05Z",
+      "ended_utc": "2026-12-23T21:29:10Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev04_context_controls",
+      "where": "dev",
+      "argv": [
+        "dev04_context_controls.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1967.4,
+      "started_utc": "2026-12-23T21:29:10Z",
+      "ended_utc": "2026-12-23T22:01:59Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev04b_context_followup",
+      "where": "dev",
+      "argv": [
+        "dev04b_context_followup.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 4496.3,
+      "started_utc": "2026-12-23T22:01:59Z",
+      "ended_utc": "2026-12-23T23:16:57Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev04c_context_confirmation",
+      "where": "dev",
+      "argv": [
+        "dev04c_context_confirmation.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 4181.0,
+      "started_utc": "2026-12-23T23:16:57Z",
+      "ended_utc": "2026-12-24T00:26:40Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev06_eight_cell_rehearsal",
+      "where": "dev",
+      "argv": [
+        "dev06_eight_cell_rehearsal.py",
+        "--parents",
+        "24",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 604.8,
+      "started_utc": "2026-12-24T00:26:40Z",
+      "ended_utc": "2026-12-24T00:36:47Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev03c_replay_package_false_support",
+      "where": "dev",
+      "argv": [
+        "dev03c_replay_package_false_support.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1.8,
+      "started_utc": "2026-12-24T00:36:47Z",
+      "ended_utc": "2026-12-24T00:36:51Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev06b_replay_unrelated_anchor",
+      "where": "dev",
+      "argv": [
+        "dev06b_replay_unrelated_anchor.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 24.3,
+      "started_utc": "2026-12-24T00:36:51Z",
+      "ended_utc": "2026-12-24T00:37:17Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    }
+  ],
+  "driver_summary_status": "COMPLETE",
+  "steps_finished_with_exit_code_zero": 22,
+  "steps_total": 22,
+  "wall_time_s_total_of_finished_steps": 29120.7,
+  "files_in_this_directory": {
+    "dev01_replay_blockP6_unit21F3_pinned_stdout.log": {
+      "sha256": "22b43f4cc2f26f1d5ef944ed91144486c340e42d151f1164804075270af795e7",
+      "bytes": 2085,
+      "role": "console output of the frozen replay script run on the one pinned amplification unit with a false decision (world 21, cellular family)",
+      "mtime_utc": "2026-12-23T17:37:40Z"
+    },
+    "dev01_replay_blockR_unit0F4_pinned_stdout.log": {
+      "sha256": "737a0dc131b0b523d293b95aec3768eb3e9fb9ecc56d06c85a9b9f2769f9ead0",
+      "bytes": 2026,
+      "role": "console output of the frozen replay script run on the one pinned Block R unit with false decisions (world 0, band-pass family)",
+      "mtime_utc": "2026-12-23T17:30:04Z"
+    },
+    "dev01_replay_blockS_pinned_stdout.log": {
+      "sha256": "928f586f5890f3ae1abd82edc56cd603c28c3a4ca16773dd8abd25c91fb687b9",
+      "bytes": 2814,
+      "role": "console output of the frozen replay script run on the pinned sheared-field worlds",
+      "mtime_utc": "2026-12-23T17:03:58Z"
+    },
+    "dev02_anchor_confirmation.log": {
+      "sha256": "1798439d4b7bd399d275b65a07791a8b0db738752856be6f555294c94d0151ed",
+      "bytes": 8454,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T20:24:01Z"
+    },
+    "dev03_lattice_cross.log": {
+      "sha256": "01b3a07363217bac14624b66478d04a819d0b4d82642d2fcfad31382e88b9087",
+      "bytes": 12190,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T21:06:05Z"
+    },
+    "dev03_lattice_estimator.log": {
+      "sha256": "72d8c8e366a627f71053c20705f93fc6cb9f67be8023af0686352f484a9fdb38",
+      "bytes": 8460,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T20:32:03Z"
+    },
+    "dev03b_package_confirmation.log": {
+      "sha256": "c7f23696858d0c80386ff1ba6bdbba8cee4c655292a7c52fa3afbd25c5587819",
+      "bytes": 6427,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T21:29:10Z"
+    },
+    "dev03c_replay_package_false_support.log": {
+      "sha256": "b5079c51fbe0d816d7d33c820cfb31bae9242fa8c6e175a5b91971fd4fff9f74",
+      "bytes": 379,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-24T00:36:51Z"
+    },
+    "dev04_context_controls.log": {
+      "sha256": "9d0faad277dad0733a9cf5bd77293d05d58e6fd654e12f10ce96fb8ba0239be6",
+      "bytes": 38812,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T22:01:59Z"
+    },
+    "dev04b_context_followup.log": {
+      "sha256": "7a397faf55e7ae2a9984e83ed74dffc7e94ac2dca4c1d2eb92edfb85f6f37a09",
+      "bytes": 21552,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T23:16:57Z"
+    },
+    "dev04c_context_confirmation.log": {
+      "sha256": "118fb06058d37795f4d4a37e54b5b80e4357f998a171535bf4693bf66cfe4bd3",
+      "bytes": 15195,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-24T00:26:40Z"
+    },
+    "dev05_linear_bound.log": {
+      "sha256": "cc692b6cfc5107e82de1da3afda4a22458fd3405af6069a38f71456eff1db6d1",
+      "bytes": 9321,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T20:30:40Z"
+    },
+    "dev06_eight_cell_rehearsal.log": {
+      "sha256": "dbf8fdb7779704abca923544024c31334809c78356d580eb347e219250bac93d",
+      "bytes": 29045,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-24T00:36:47Z"
+    },
+    "dev06b_replay_unrelated_anchor.log": {
+      "sha256": "f8e632cbb076950dfd699c70804bef2a2948312e4155fdc79d6a819ff672319d",
+      "bytes": 2070,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-24T00:37:17Z"
+    },
+    "dev10_design_freeze.json": {
+      "sha256": "edcbfd8a99c8dd163a6c4a8efbfecea87c5308623af364db5fa87e402cdfff2a",
+      "bytes": 5954,
+      "role": "the design freeze of that confirmation, written before its namespace was drawn",
+      "mtime_utc": "2026-12-23T17:13:59Z"
+    },
+    "dev10_oblique_structure_confirmation.py": {
+      "sha256": "f358f6a9b0d1a89977cd963784aa5339dd7313008054edeea78091a8c0489fc1",
+      "bytes": 23910,
+      "role": "fresh-world confirmation of the false decisions on a common structure inclined to the sheet normal (new namespace 10696109, design frozen first)",
+      "mtime_utc": "2026-12-23T17:09:33Z"
+    },
+    "dev10_oblique_structure_pinned_rows.csv": {
+      "sha256": "1d7ad096f507e20889bb57df0b118bfbbc98e235cbbb32cc79a9daff06423c39",
+      "bytes": 1394252,
+      "role": "rows of the confirmation (32 units, both arms)",
+      "mtime_utc": "2026-12-23T18:53:56Z"
+    },
+    "dev10_oblique_structure_pinned_summary.json": {
+      "sha256": "6dbd99bb6057ff51a86a4f31a3b932ffc15cc807ff97301b3ce6e359b3487391",
+      "bytes": 39195,
+      "role": "endpoints O1 to O5 of the confirmation",
+      "mtime_utc": "2026-12-23T18:53:56Z"
+    },
+    "dev10_oblique_structure_stdout.log": {
+      "sha256": "40b064774841775c2d96501d54d4c406de97323b7dd7ff2f6d59ffba305eb169",
+      "bytes": 4593,
+      "role": "console output of the confirmation",
+      "mtime_utc": "2026-12-23T18:53:56Z"
+    },
+    "dev10_selftest_oblique_structure_pinned_rows.csv": {
+      "sha256": "9728421a20e69a6b84129da70a4df225c5b9a77bcb42b17a091f17616db79543",
+      "bytes": 44386,
+      "role": "one-world code-path self-test on the self-test namespace, run before the freeze; not evidence",
+      "mtime_utc": "2026-12-23T17:13:31Z"
+    },
+    "dev10_selftest_oblique_structure_pinned_summary.json": {
+      "sha256": "55dce1117b610a49731a2b0dd561cdd7bc33e3978347bce31616835ead6a2ba8",
+      "bytes": 17760,
+      "role": "summary of that self-test; its counts are copied into the freeze",
+      "mtime_utc": "2026-12-23T17:13:31Z"
+    },
+    "dev11_design_freeze.json": {
+      "sha256": "f5da49d676f6d0b3f2636491ae8406eb9cef8a3962db0c3b81a2b706d3c94090",
+      "bytes": 4961,
+      "role": "the design freeze of that confirmation, written before its namespace was drawn",
+      "mtime_utc": "2026-12-23T17:35:29Z"
+    },
+    "dev11_selftest_unrelated_sheets_pinned_rows.csv": {
+      "sha256": "ea7022c58199d6acbe35f9ae3f8ee7719430264147b1f3866d8c2ca48c605c42",
+      "bytes": 19394,
+      "role": "one-world code-path self-test on the self-test namespace, run before the freeze; not evidence",
+      "mtime_utc": "2026-12-23T17:35:15Z"
+    },
+    "dev11_selftest_unrelated_sheets_pinned_summary.json": {
+      "sha256": "2b3de156c066a8aa9bee9a0676b8f4f22fdf3649228e879bd82ebb208a4e7dac",
+      "bytes": 10380,
+      "role": "summary of that self-test; its counts are copied into the freeze",
+      "mtime_utc": "2026-12-23T17:35:15Z"
+    },
+    "dev11_unrelated_sheets_confirmation.py": {
+      "sha256": "355eb29330d428e4278df279454fa35da6815354cc2da2455c8910495dcf1280",
+      "bytes": 20616,
+      "role": "fresh-world confirmation of the false decisions on unrelated sheets (new namespace 10696110, design frozen first)",
+      "mtime_utc": "2026-12-23T17:33:15Z"
+    },
+    "dev11_unrelated_sheets_pinned_rows.csv": {
+      "sha256": "48944c2826451f5970c6a03bb7bd5a5324ca5b053e8ddfc4a6dfa17a7298f6b5",
+      "bytes": 1446616,
+      "role": "rows of the confirmation (80 units, both arms)",
+      "mtime_utc": "2026-12-23T21:01:56Z"
+    },
+    "dev11_unrelated_sheets_pinned_summary.json": {
+      "sha256": "5648fd81e6db9bc9da675a1b7bf6354e5c169a26cf7d874cde95194e782ad4c0",
+      "bytes": 44989,
+      "role": "endpoints U1 to U4 of the confirmation",
+      "mtime_utc": "2026-12-23T21:01:56Z"
+    },
+    "dev11_unrelated_sheets_stdout.log": {
+      "sha256": "ee1ad233a58e5bbf94e43588a0649852371946627d2a8cc7ba364013a7066a4f",
+      "bytes": 8453,
+      "role": "console output of the confirmation",
+      "mtime_utc": "2026-12-23T21:01:56Z"
+    },
+    "dev12_smoke_station_span_counterfactual_rows.csv": {
+      "sha256": "6b81c9470ba94b13f08ed9e215007a265b39eab2bf0193ee9134c4d0ab0ae26f",
+      "bytes": 3690,
+      "role": "one-unit smoke run of the counterfactual, looked at before the full run (recorded in the script)",
+      "mtime_utc": "2026-12-23T19:16:52Z"
+    },
+    "dev12_smoke_station_span_counterfactual_summary.json": {
+      "sha256": "4e67e121862d83421c470ce7d672e0095e2ae3266e33f6e6c33ebe17317fd2b5",
+      "bytes": 6495,
+      "role": "summary of that smoke run",
+      "mtime_utc": "2026-12-23T19:16:52Z"
+    },
+    "dev12_station_span_counterfactual.py": {
+      "sha256": "ac4210a380873b54c2ca1ad053b474a5d80040c6f0c777b49f889f12344aa288",
+      "bytes": 16624,
+      "role": "counterfactual diagnostic: four dev10 units replayed with 1, 2 and 3 extra outer stations (the configuration name is rebound in the process; no file is changed, no new entropy)",
+      "mtime_utc": "2026-12-23T19:17:11Z"
+    },
+    "dev12_station_span_counterfactual_rows.csv": {
+      "sha256": "7589b39587a23fdd1ab899c35ae95763c00ae9aacfcd3acb52b7bc3c4b118311",
+      "bytes": 81293,
+      "role": "rows of the counterfactual (4 units x 3 settings)",
+      "mtime_utc": "2026-12-23T19:36:59Z"
+    },
+    "dev12_station_span_counterfactual_stdout.log": {
+      "sha256": "5c0fb37f81c067694f1ef40599a0e6c606dfd773ab98d1b5885ada907c5911d4",
+      "bytes": 3096,
+      "role": "console output of the counterfactual",
+      "mtime_utc": "2026-12-23T19:36:59Z"
+    },
+    "dev12_station_span_counterfactual_summary.json": {
+      "sha256": "9910db07f9c8b4a579a84652d693eb53b587211be481faa6322b6316bc620501",
+      "bytes": 20672,
+      "role": "predictions P1 and P2 of the counterfactual and its tabulation",
+      "mtime_utc": "2026-12-23T19:36:59Z"
+    },
+    "dev13_design_freeze.json": {
+      "sha256": "2113c11e9f7ae59ec12aa3fb668d5bfa9d45023c10f66ebb98015754e8a501ae",
+      "bytes": 5862,
+      "role": "the design freeze of that confirmation, written before its namespace was drawn",
+      "mtime_utc": "2026-12-23T21:16:56Z"
+    },
+    "dev13_mixture_confirmation.py": {
+      "sha256": "ccfc0bb26054adb8e3705f73af66b909775be6510f4d8d02abbdf277ce11b250",
+      "bytes": 26221,
+      "role": "fresh-world confirmation of the mixture results, a real shift beside a static common field (new namespace 10696111, design frozen first)",
+      "mtime_utc": "2026-12-23T21:16:54Z"
+    },
+    "dev13_mixture_pinned_rows.csv": {
+      "sha256": "a449ac6671863a0ae5f41bb08aa895ef0d5bfc19af3e31263be2929fa5a5f513",
+      "bytes": 2273559,
+      "role": "rows of the confirmation (32 units, both arms)",
+      "mtime_utc": "2026-12-23T23:46:52Z"
+    },
+    "dev13_mixture_pinned_summary.json": {
+      "sha256": "ee8e2463eb171d7864f5f82c7b0c71684d4efd35f6687221accfe93f9e4c8962",
+      "bytes": 34093,
+      "role": "endpoints M1 to M4 of the confirmation",
+      "mtime_utc": "2026-12-23T23:46:53Z"
+    },
+    "dev13_mixture_stdout.log": {
+      "sha256": "f8805945f5eacb3b2b85048adafb1b1211b100098998394901a8989f849b0174",
+      "bytes": 7780,
+      "role": "console output of the confirmation",
+      "mtime_utc": "2026-12-23T23:46:53Z"
+    },
+    "dev13_selftest_mixture_pinned_rows.csv": {
+      "sha256": "fc9a25bbae6c17ec892188f7d3b6865a108c954ab5a4ca032c6167254681ed7c",
+      "bytes": 70967,
+      "role": "one-world code-path self-test on the self-test namespace, run before the freeze; not evidence",
+      "mtime_utc": "2026-12-23T21:16:31Z"
+    },
+    "dev13_selftest_mixture_pinned_summary.json": {
+      "sha256": "229558da192c72f4ac982557a0cb78e060fd3e36c2ec729a399698aa97448e47",
+      "bytes": 20806,
+      "role": "summary of that self-test; its counts are copied into the freeze",
+      "mtime_utc": "2026-12-23T21:16:31Z"
+    },
+    "dev13_selftest_stdout.log": {
+      "sha256": "8213507ac6e2b2e548cfd6f19200fe5bf9ed2dc94476205ab985a99c89c4a94d",
+      "bytes": 5416,
+      "role": "console output of that self-test",
+      "mtime_utc": "2026-12-23T21:16:31Z"
+    },
+    "dev14_design_freeze.json": {
+      "sha256": "140f5b6df5de005baab8967309ad09b0d56c8c56d7a65bb8b1974ab1464c3dc1",
+      "bytes": 7494,
+      "role": "the design freeze of that probe, written before its namespace was drawn",
+      "mtime_utc": "2026-12-23T22:03:31Z"
+    },
+    "dev14_other_families_pinned_rows.csv": {
+      "sha256": "69bb6178f787d5ddfbf46b9bbf6588e434ca4e6bb3401803a80a97e1e858dfc3",
+      "bytes": 1240802,
+      "role": "rows of the probe (32 units, both arms)",
+      "mtime_utc": "2026-12-23T23:29:45Z"
+    },
+    "dev14_other_families_pinned_summary.json": {
+      "sha256": "b83973d6d4eb959dc63d9c47e0e0349388444fa70790d7ebea6eb2885697d290",
+      "bytes": 24609,
+      "role": "endpoints N1 to N4 of the probe",
+      "mtime_utc": "2026-12-23T23:29:45Z"
+    },
+    "dev14_other_families_probe.py": {
+      "sha256": "9079e133efb1ee5e0913f83e99e046338739f675adbd1edb1e3e1e60ad29755c",
+      "bytes": 22860,
+      "role": "first look at the two verifier test families that no Round 10.10 battery uses, F5 and F6 (new namespace 10696112, design frozen first)",
+      "mtime_utc": "2026-12-23T22:03:28Z"
+    },
+    "dev14_other_families_stdout.log": {
+      "sha256": "2d1428109d0eaaa8dd67995fd29f15357d03e9d860dd2d4665b081822d627e53",
+      "bytes": 4548,
+      "role": "console output of the probe",
+      "mtime_utc": "2026-12-23T23:29:45Z"
+    },
+    "dev14_rib_angle_replay.json": {
+      "sha256": "f958442e83ad379de3a9de9ff25fdd08dc8bf7c143e43872da6a0ac0dd936e27",
+      "bytes": 11633,
+      "role": "rib angles per ribbed unit beside the anchor passes of that unit; the check written before the angles were read is not met as written",
+      "mtime_utc": "2026-12-23T23:35:03Z"
+    },
+    "dev14_rib_angle_replay.py": {
+      "sha256": "0097d7471d48f1dfbfd219ec053c146019481c0baec5ca88efb29e5a7b59ade2",
+      "bytes": 8586,
+      "role": "replays the texture and geometry streams of the sixteen ribbed tuples of dev14 to read off the rib angles; descriptive, written after the rows, no new entropy",
+      "mtime_utc": "2026-12-23T23:34:59Z"
+    },
+    "dev14_selftest_other_families_pinned_rows.csv": {
+      "sha256": "9542f93b3478a0af56c6d3a5a69aa35c28e6f4a554cabb7e853004302a29f60b",
+      "bytes": 74772,
+      "role": "one-world code-path self-test on the self-test namespace, run before the freeze; not evidence",
+      "mtime_utc": "2026-12-23T22:00:49Z"
+    },
+    "dev14_selftest_other_families_pinned_summary.json": {
+      "sha256": "b7973c8650c10c0f12af2c40dc006af14ec6df7afe988f6308fba8dc59932d97",
+      "bytes": 19148,
+      "role": "summary of that self-test; its counts are copied into the freeze",
+      "mtime_utc": "2026-12-23T22:00:49Z"
+    },
+    "dev14_selftest_stdout.log": {
+      "sha256": "c4ee26d30f9da4d378d8b5f46a7da698a7be484825fc80ddf7373027d9b0604f",
+      "bytes": 2906,
+      "role": "console output of that self-test",
+      "mtime_utc": "2026-12-23T22:00:49Z"
+    },
+    "dev15_design_freeze.json": {
+      "sha256": "529ad4e3e9e184125f17167d378cfcea7e296512a962f7276ed4efc95353391e",
+      "bytes": 7392,
+      "role": "the design freeze of that probe, written before its namespace was drawn",
+      "mtime_utc": "2026-12-23T23:43:39Z"
+    },
+    "dev15_ray_filter_replay.json": {
+      "sha256": "61409cd7101fe835dc4aa4ee83d66d0e66281457ff438192cd17e8b3f90e1dfc",
+      "bytes": 3405,
+      "role": "the loss counts of the three filter stages and the background variance the evaluator estimated",
+      "mtime_utc": "2026-12-23T23:59:38Z"
+    },
+    "dev15_ray_filter_replay.py": {
+      "sha256": "59f04284b7f6f7df3cb2ea6923aeffec95f66323c49e59f7c312a73fdba32f98",
+      "bytes": 7852,
+      "role": "replays the sixteen dev15 tuples through the frozen evaluator to read which stage of the outward ray filter removed the landmarks; descriptive, written after the rows, no new entropy",
+      "mtime_utc": "2026-12-23T23:54:04Z"
+    },
+    "dev15_selftest_stdout.log": {
+      "sha256": "696ade191337bb5514fb987376db575c67064d083f37231f4129b249213759f4",
+      "bytes": 2496,
+      "role": "console output of that self-test (it notes the first attempt, which stopped before any evaluation)",
+      "mtime_utc": "2026-12-23T23:43:23Z"
+    },
+    "dev15_selftest_weak_texture_pinned_rows.csv": {
+      "sha256": "ed9e314b0f0e98f2918fd810a60880f219ce9903e8ed3f2f8c5af26e8a034342",
+      "bytes": 24463,
+      "role": "one-world code-path self-test on the self-test namespace, run before the freeze; not evidence",
+      "mtime_utc": "2026-12-23T23:43:23Z"
+    },
+    "dev15_selftest_weak_texture_pinned_summary.json": {
+      "sha256": "41211daae90b8a73fe1217851fc89b2f1f29e3444b1f2dd65d596a1a1f5ad9b2",
+      "bytes": 15096,
+      "role": "summary of that self-test; its counts are copied into the freeze",
+      "mtime_utc": "2026-12-23T23:43:23Z"
+    },
+    "dev15_weak_texture_pinned_rows.csv": {
+      "sha256": "3778f1da164fbb111870e3559c0fa7bac86d3b4db13d2176a6062cd86667d3b8",
+      "bytes": 369611,
+      "role": "rows of the probe (16 units, both arms)",
+      "mtime_utc": "2026-12-23T23:47:08Z"
+    },
+    "dev15_weak_texture_pinned_summary.json": {
+      "sha256": "a36437dc01d3c7fb3ed986602cb3e32832910adf44d07c3295ee00a6d22c02df",
+      "bytes": 15668,
+      "role": "endpoints W1 to W6 of the probe",
+      "mtime_utc": "2026-12-23T23:47:09Z"
+    },
+    "dev15_weak_texture_probe.py": {
+      "sha256": "5a29abe0ce30cff4b1eec51dd21995e3c0327ccf4727150762a2f5b97b73cd26",
+      "bytes": 23951,
+      "role": "the faint verifier family at the contrast and noise of the verifier benchmark's weak-texture scenario (new namespace 10696113, design frozen first)",
+      "mtime_utc": "2026-12-23T23:42:46Z"
+    },
+    "dev15_weak_texture_stdout.log": {
+      "sha256": "d0e7b4fb176e1f73591eb6996a2c4b4c71b273ee96125950b9e8b853738677e4",
+      "bytes": 2946,
+      "role": "console output of the probe",
+      "mtime_utc": "2026-12-23T23:47:09Z"
+    },
+    "gaal_committed_rows_audit.py": {
+      "sha256": "3f8741323c3f8e1905b4e9d125d1b2dd801d6c5a163d30cfcf3d537193d15c1c",
+      "bytes": 10364,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "gaal_design_audit.py": {
+      "sha256": "8302fb2ecc4c7d7ddb760ae51d8c3405c11ea17446cfe551af32e596ef20de91",
+      "bytes": 13732,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "gaal_flat_battery_lib.py": {
+      "sha256": "03cdf72f6efa0889d54e1b0331ec3b7a43fbea7f538316689e18f1d7ba4fe84e",
+      "bytes": 12520,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "gaal_grid_scale_bias.py": {
+      "sha256": "c06f875cc092b6b57e6b99391464a9bd7449cae0e9281f34ca085bb55e517a17",
+      "bytes": 7896,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "gaal_pooled_fresh_world_tabulation.json": {
+      "sha256": "3bf81e8245b5af0c7712d7609913f66cf65de2b588947b10e5ef776f8682607a",
+      "bytes": 32043,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T17:32:01Z"
+    },
+    "gaal_pooled_fresh_world_tabulation.py": {
+      "sha256": "7ac6dcfd6134a0a30386f9cab04a59a1c45fe7619760b7acb59fc1c18fe63642",
+      "bytes": 15483,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "gaal_probe_common.py": {
+      "sha256": "268cda3aeb19bc7e9a5d41c6cbce4e3401dcccd557beada2ab10b8d42005f9e0",
+      "bytes": 7299,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "gaal_review_figures.py": {
+      "sha256": "1be785aee647647eae89bee440b7e2b71786a914ad89dbfff5722ca56a6b523a",
+      "bytes": 20276,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "gaal_standin_world_primitives.py": {
+      "sha256": "956d2bf11acba1833adde3ced86bb30b29d24366b64c685262af78e3986beb1c",
+      "bytes": 16956,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "pinned_anchor_margin_tabulation.json": {
+      "sha256": "e62281e9e9a710d16718cb3ea7d1a6b177112620fe615310defda6e1ca4f2f11",
+      "bytes": 28688,
+      "role": "that tabulation",
+      "mtime_utc": "2026-12-23T23:47:33Z"
+    },
+    "pinned_anchor_margin_tabulation.py": {
+      "sha256": "0051aabf745384183e183f4a81b95f3f6ae9681f74139b4ff4c48c74e5fac23d",
+      "bytes": 8691,
+      "role": "descriptive: the in-sample anchor statistics of `exp1010` on correct and on false decisions, stand-in and pinned, and a grid of tighter thresholds",
+      "mtime_utc": "2026-12-23T19:07:48Z"
+    },
+    "pinned_blockM_replay_all_units_stdout.log": {
+      "sha256": "b7751cd748cc7d0fbf26786ced0ea87d586d6f819878994d39006224b813aad3",
+      "bytes": 7159,
+      "role": "console output of the eleven unit replays run in one loop",
+      "mtime_utc": "2026-12-23T20:28:38Z"
+    },
+    "pinned_blockM_replay_pool.json": {
+      "sha256": "c7103b81f58742741f7f35c0491f94e67ba3fe0a71df05fd2f28063837615688",
+      "bytes": 12443,
+      "role": "what the repaired arm kept and removed on the pinned mixture battery",
+      "mtime_utc": "2026-12-23T20:28:46Z"
+    },
+    "pinned_blockM_replay_pool.py": {
+      "sha256": "a96cc7512c5d7ba1f31429438ef61d535ecdf54da9fb0c0252700c31fddc4abb",
+      "bytes": 8292,
+      "role": "pools the twelve unit replays of the pinned mixture battery",
+      "mtime_utc": "2026-12-23T19:10:57Z"
+    },
+    "pinned_blockM_replay_unit.py": {
+      "sha256": "c500af837525a1f1010b76d82c7178ba71b18daae21f1fbd8a8446fe13b20a87",
+      "bytes": 6197,
+      "role": "replays one unit of the pinned mixture battery with the repaired arm alongside and checks that `exp1010` reproduces the rerun's rows (no new entropy)",
+      "mtime_utc": "2026-12-23T19:03:19Z"
+    },
+    "pinned_blockM_replay_unit_w0_F3_rows.csv": {
+      "sha256": "af90668c69a848ad0eff18acd8f080f9d4362584877e176d029a5182a1be1080",
+      "bytes": 71881,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:18:39Z"
+    },
+    "pinned_blockM_replay_unit_w0_F3_summary.json": {
+      "sha256": "752cc4cba0b41044fee2e34c4a9946adb73908b5abfd3362e9a631152768a2d5",
+      "bytes": 10681,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:18:39Z"
+    },
+    "pinned_blockM_replay_unit_w0_F4_rows.csv": {
+      "sha256": "f990124e1f60e29878cf9b1124fbb7614492043c60cb5e790d2e6befc1babbc4",
+      "bytes": 69258,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:27:09Z"
+    },
+    "pinned_blockM_replay_unit_w0_F4_summary.json": {
+      "sha256": "4f284370573aec7243676e29c5da18af25c18784ade9b20a4db0b012876fc006",
+      "bytes": 10682,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:27:09Z"
+    },
+    "pinned_blockM_replay_unit_w1_F3_rows.csv": {
+      "sha256": "54dc3c55ab43d27764008e773c30650f2e12a14c29afe02abd0861dd2e212137",
+      "bytes": 72474,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:34:17Z"
+    },
+    "pinned_blockM_replay_unit_w1_F3_summary.json": {
+      "sha256": "40d573a3d385b46a4acddc1fefbe3fdfcfc9c1e308c0524910cb6047b8641047",
+      "bytes": 10735,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:34:17Z"
+    },
+    "pinned_blockM_replay_unit_w1_F4_rows.csv": {
+      "sha256": "e99bb57e3f543f4c6f97c38894c1d45214ae7371ed3e2e08f54a64f6e1661f55",
+      "bytes": 70637,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:40:58Z"
+    },
+    "pinned_blockM_replay_unit_w1_F4_summary.json": {
+      "sha256": "0ffeb652dbc52ec032e2f7c6e45a95a9a5a159b53841bce09414c4f7bc9be165",
+      "bytes": 10737,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:40:58Z"
+    },
+    "pinned_blockM_replay_unit_w2_F3_rows.csv": {
+      "sha256": "a28661e9d726f158cca5b719e4bd47dc34761b3af21be4fcde0974a794e9fcdf",
+      "bytes": 71112,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:48:31Z"
+    },
+    "pinned_blockM_replay_unit_w2_F3_summary.json": {
+      "sha256": "93d973d721a0d28a018e3b768bd4e189eb6837cf730550b665b70576dd0a930d",
+      "bytes": 10737,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:48:31Z"
+    },
+    "pinned_blockM_replay_unit_w2_F4_rows.csv": {
+      "sha256": "0fadcc12cdda01e5a5bf970b4e7614a3ca605458b7b5e5127c2f5ee41a062b7d",
+      "bytes": 71024,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:55:43Z"
+    },
+    "pinned_blockM_replay_unit_w2_F4_summary.json": {
+      "sha256": "85e328b86ea59087eeb7b6b8d09b9cd1062a96390766c71dfe60d3a8ffa37203",
+      "bytes": 10684,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:55:43Z"
+    },
+    "pinned_blockM_replay_unit_w3_F3_rows.csv": {
+      "sha256": "6e4264d4760ed587f8157e1cab0a2ac03f5278bb4c616806ce8b6f4f1d2a050f",
+      "bytes": 72219,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T20:02:04Z"
+    },
+    "pinned_blockM_replay_unit_w3_F3_summary.json": {
+      "sha256": "8e92e8d7e2c7ba1d9ac799400c9d7f252b95e6ccc83a2cc89cff8c736df18ec8",
+      "bytes": 10687,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T20:02:04Z"
+    },
+    "pinned_blockM_replay_unit_w3_F4_rows.csv": {
+      "sha256": "f72d1992dc12c2bf29510f5cef085e25d522106a0b9ad1c2e37e70f7645f6dd1",
+      "bytes": 72168,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:09:34Z"
+    },
+    "pinned_blockM_replay_unit_w3_F4_stdout.log": {
+      "sha256": "d63e3a65f4518bb0e9c08861b2a0f2df6976426426faa8e60a07802ad9e0f6c1",
+      "bytes": 2658,
+      "role": "console output of the first unit replay (the unit with the false decisions)",
+      "mtime_utc": "2026-12-23T19:09:35Z"
+    },
+    "pinned_blockM_replay_unit_w3_F4_summary.json": {
+      "sha256": "f2ab466fd29e24103b3c0d93a183497f6e26db0ac9a82af81363ec6f579bf1ca",
+      "bytes": 20793,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T19:09:34Z"
+    },
+    "pinned_blockM_replay_unit_w4_F3_rows.csv": {
+      "sha256": "4c2eeb29d899b64b311d0a581f235d90a11725b3e66d07cf7548b6f2c0993113",
+      "bytes": 70275,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T20:09:15Z"
+    },
+    "pinned_blockM_replay_unit_w4_F3_summary.json": {
+      "sha256": "13176d40bd3176952cafcf037a55fb9a16862864a680f2e5fc70d0e8a7f5a986",
+      "bytes": 10679,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T20:09:15Z"
+    },
+    "pinned_blockM_replay_unit_w4_F4_rows.csv": {
+      "sha256": "100c6a5ceff88c47310ab4ec8a481139ff539651412f3b5a00f3554687844c7e",
+      "bytes": 71489,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T20:16:16Z"
+    },
+    "pinned_blockM_replay_unit_w4_F4_summary.json": {
+      "sha256": "15a266a90a81ed0bdb08607b1175f8153ced936c59fadde095b97fe725359227",
+      "bytes": 10680,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T20:16:16Z"
+    },
+    "pinned_blockM_replay_unit_w5_F3_rows.csv": {
+      "sha256": "f5b2a6adf2303e46751c5611474eba6ad044e83d2354d9f9c6ff83a67d1d8d4c",
+      "bytes": 71945,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T20:22:28Z"
+    },
+    "pinned_blockM_replay_unit_w5_F3_summary.json": {
+      "sha256": "26855549478e942c19745938a0d3a074d8fdd1622f9db19dede470d3026cfc68",
+      "bytes": 10683,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T20:22:28Z"
+    },
+    "pinned_blockM_replay_unit_w5_F4_rows.csv": {
+      "sha256": "708d4630a9538be85d3ec04f37b118cdab73dbca6bad1f28217de10eabc5955a",
+      "bytes": 70614,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T20:28:38Z"
+    },
+    "pinned_blockM_replay_unit_w5_F4_summary.json": {
+      "sha256": "e8e9960a33c39526659cfc72ef7385cd5d3aced63b92973670a5ec076d28a5ce",
+      "bytes": 10614,
+      "role": "replay of one unit of the pinned mixture battery with the repaired arm alongside (same world as the rerun, no new entropy)",
+      "mtime_utc": "2026-12-23T20:28:38Z"
+    },
+    "pinned_blockS_replay_check.json": {
+      "sha256": "87383d2dc7c0a2f22831dd07610c0b02dc93ab74c871ed9a90756e1bf8436bd4",
+      "bytes": 29380,
+      "role": "result of that join",
+      "mtime_utc": "2026-12-23T17:04:12Z"
+    },
+    "pinned_blockS_replay_check.py": {
+      "sha256": "d54f48b413baaad27da2b071383b405139c36aeb22b79c0d61940cb1f8a4702d",
+      "bytes": 8119,
+      "role": "joins the pinned sheared-field battery with its replay under the repaired arm and tabulates what the repair did on each false decision",
+      "mtime_utc": "2026-12-23T16:45:53Z"
+    },
+    "pinned_context_confirmation_tabulation.json": {
+      "sha256": "a200e48741e2b900bd947e2ec7585131ff55bb7b5875e788f017311999936662",
+      "bytes": 116822,
+      "role": "that tabulation",
+      "mtime_utc": "2026-12-24T00:39:07Z"
+    },
+    "pinned_context_confirmation_tabulation.py": {
+      "sha256": "9c018c460b5d1aef621b07fc39ddc1a4eddb2e54d587096d892383ad828d01aa",
+      "bytes": 15695,
+      "role": "descriptive: the context follow-up and confirmation from the row files, stand-in beside pinned (committed verifier by group and static share, parents with a false SUPPORT, the gate arithmetic on switched-centre targets, exact tests)",
+      "mtime_utc": "2026-12-24T00:31:35Z"
+    },
+    "pinned_dev10_dev11_tabulations.json": {
+      "sha256": "e78804f8799e77c41cadc9573f4fd71b4cadf87022ad50e8835e9ca9667293f4",
+      "bytes": 24380,
+      "role": "those tabulations",
+      "mtime_utc": "2026-12-23T21:02:21Z"
+    },
+    "pinned_dev10_dev11_tabulations.py": {
+      "sha256": "119428f8e65ace42e5a8ca0727553ec37353224fe2e449c9307d53f60bfd7a4a",
+      "bytes": 14045,
+      "role": "descriptive tabulations of the dev10 and dev11 rows, written after the rows were seen",
+      "mtime_utc": "2026-12-23T19:06:32Z"
+    },
+    "pinned_dev14_tabulation.json": {
+      "sha256": "a27fb059b9926107197df96b2bac0176b4c6852d71240d15a89fa073842cb600",
+      "bytes": 22141,
+      "role": "that tabulation",
+      "mtime_utc": "2026-12-24T00:39:20Z"
+    },
+    "pinned_dev14_tabulation.py": {
+      "sha256": "499b6cad941f8d325f993d75c9f3d63cd2c3e4127669472d09440434dd3a290b",
+      "bytes": 12212,
+      "role": "descriptive: the dev14 rows by family and material, including the rows on which the frozen evaluator raised (endpoint N5)",
+      "mtime_utc": "2026-12-24T00:39:20Z"
+    },
+    "pinned_displacement_gate_tabulation.json": {
+      "sha256": "84a975210e31768a774b63249b50ee87cf5576c3f33eb9dbfbbaa7a4a4338b90",
+      "bytes": 27420,
+      "role": "that tabulation",
+      "mtime_utc": "2026-12-23T23:47:32Z"
+    },
+    "pinned_displacement_gate_tabulation.py": {
+      "sha256": "dbf717524fea3d564d564e82fa577634fef7d725ece3df5c42743a9c310cd22f",
+      "bytes": 8351,
+      "role": "descriptive: what a minimum-displacement gate of 1.0 or 1.25 voxel pitches would remove, on every pinned battery with a fitted displacement",
+      "mtime_utc": "2026-12-23T21:50:10Z"
+    },
+    "pinned_extra_tabulations.json": {
+      "sha256": "6cce288244f0b98ac6928d22603bebaf7e1448ac8a57e01429ac9003a7fad179",
+      "bytes": 17183,
+      "role": "those counts, stand-in beside pinned",
+      "mtime_utc": "2026-12-24T00:39:03Z"
+    },
+    "pinned_extra_tabulations.py": {
+      "sha256": "b9d02e6b28090b2824edeb9ab305f4d4b6249d2ef53fe263aabfe1faf1d90e39",
+      "bytes": 9764,
+      "role": "descriptive counts for the two rules proposed in the reply to Note 006 (zero parents with a false SUPPORT; a minimum-displacement gate)",
+      "mtime_utc": "2026-12-23T16:58:55Z"
+    },
+    "pinned_generator_timing.json": {
+      "sha256": "c33b60baa02a3cb95ef82b0e7b5ed9f399de7aff76864487dd6a6e652cc3d7ec",
+      "bytes": 1532,
+      "role": "those times",
+      "mtime_utc": "2026-12-24T00:44:56Z"
+    },
+    "pinned_generator_timing.py": {
+      "sha256": "b526e13c5f5caa9eb47c213db93af8926da77326ca98bb3e1b0a3af0a7fbef75",
+      "bytes": 3201,
+      "role": "wall time of one texture field per family and canvas from the pinned generator (re-draws a field dev04c already drew; no new entropy; nothing scored)",
+      "mtime_utc": "2026-12-24T00:44:34Z"
+    },
+    "pinned_geometry_name_check.json": {
+      "sha256": "60ea218b7fe9115663f4a6993c3ea1f6f0f8557e82a9ce7133fdadeccfee46b3",
+      "bytes": 1469,
+      "role": "the result: cells 6 and 7 name a geometry the builder rejects",
+      "mtime_utc": "2026-12-24T00:04:05Z"
+    },
+    "pinned_geometry_name_check.py": {
+      "sha256": "9378256c43a77373c3f86b150973fe954d15a84e27bda73a672324105ee580c8",
+      "bytes": 2571,
+      "role": "passes each geometry name of the committed paper design to the committed geometry function, with no random draw, to see which the builder accepts",
+      "mtime_utc": "2026-12-24T00:04:02Z"
+    },
+    "pinned_headline_numbers.json": {
+      "sha256": "b59482565f885b7f1075b1c77eb8f7decb76b183537d9ae26190270be1a6c210",
+      "bytes": 166535,
+      "role": "the headline numbers of the dev batteries on the real verifier",
+      "mtime_utc": "2026-12-24T00:39:02Z"
+    },
+    "pinned_headline_numbers.py": {
+      "sha256": "b7b1c9b785ed1928e0de130b9d5d564ddf49cd9522a435993d864d8a2bc52357",
+      "bytes": 2494,
+      "role": "applies the frozen `dev08_headline_numbers` functions, unchanged, to the `_pinned` row files",
+      "mtime_utc": "2026-12-23T16:33:38Z"
+    },
+    "pinned_interval_by_share_tabulation.json": {
+      "sha256": "8937926184521f189662d29c9efccff733def4f91b4352be64b573a813a27aa9",
+      "bytes": 22029,
+      "role": "that tabulation",
+      "mtime_utc": "2026-12-24T00:09:28Z"
+    },
+    "pinned_interval_by_share_tabulation.py": {
+      "sha256": "5f5abfd13168bfe6a087dbba4070bf9d83fade50a7d72d952e6a252fe951e844",
+      "bytes": 6566,
+      "role": "descriptive: the reported interval beside a static common field, split by the share of the static field, both arms, on the mixture replay and on dev13",
+      "mtime_utc": "2026-12-24T00:09:25Z"
+    },
+    "pinned_interval_coverage_tabulation.json": {
+      "sha256": "3eb8b4f75abe835638d388166f9ed0c4a1ef053bb350a40399073556b16e2ed3",
+      "bytes": 23342,
+      "role": "that tabulation",
+      "mtime_utc": "2026-12-23T23:47:30Z"
+    },
+    "pinned_interval_coverage_tabulation.py": {
+      "sha256": "788558058604cb2d3daf5d437d5dce621f01e22ba1d9bd856b01cbd385b8e443",
+      "bytes": 9219,
+      "role": "descriptive: coverage of the reported interval against the realised true residual (the committed readout), stand-in and pinned, by battery and by arm",
+      "mtime_utc": "2026-12-23T21:33:38Z"
+    },
+    "pinned_mixture_displacement_bias_tabulation.json": {
+      "sha256": "9e60927b923c03063930274de1f112d527192a5d719a0d14ca3fbb7b7e2d483f",
+      "bytes": 56715,
+      "role": "that tabulation",
+      "mtime_utc": "2026-12-23T23:47:31Z"
+    },
+    "pinned_mixture_displacement_bias_tabulation.py": {
+      "sha256": "6887875350348440844275c135f7fccd1232c63e6f52022b34f542cc466448c5",
+      "bytes": 7637,
+      "role": "descriptive: fitted against true displacement, and the reported interval against the true residual, on the mixture rows by static common share",
+      "mtime_utc": "2026-12-23T21:34:07Z"
+    },
+    "pinned_new_endpoints.json": {
+      "sha256": "07177a75faaefc6bafebc4c0a499624d812253813a4527d23f439810e0956e34",
+      "bytes": 14231,
+      "role": "those endpoints",
+      "mtime_utc": "2026-12-24T00:39:04Z"
+    },
+    "pinned_new_endpoints.py": {
+      "sha256": "5b0e19c0fc9b3b622516ddc2352b63adc2aac3305f047d7c127b36f0d800f530",
+      "bytes": 12351,
+      "role": "copies the endpoints of the batteries added during the rerun (dev10 to dev15) out of their own summaries, for the scorecard of the written return",
+      "mtime_utc": "2026-12-23T23:50:50Z"
+    },
+    "pinned_provenance_table.json": {
+      "sha256": "aae888413ff626659a81202524fd50228805f04125af375d8b3131f96bbffd97",
+      "bytes": 24113,
+      "role": "that table",
+      "mtime_utc": "2026-12-24T00:39:04Z"
+    },
+    "pinned_provenance_table.py": {
+      "sha256": "e3d49ba23d779c6b3d18218f7c2404bb5b54c2b43c77e684ca3447590e2d954d",
+      "bytes": 9039,
+      "role": "checks that each of the five design freezes was written before its run started and that every frozen file still matches it",
+      "mtime_utc": "2026-12-23T23:50:50Z"
+    },
+    "pinned_rehearsal_tabulation.json": {
+      "sha256": "d98e7e328b0847dc18f30d62243515b03eceb71f76717fa71edc8b701fb235ac",
+      "bytes": 11544,
+      "role": "that tabulation",
+      "mtime_utc": "2026-12-24T00:44:36Z"
+    },
+    "pinned_rehearsal_tabulation.py": {
+      "sha256": "1dc0bae8063ee081ec65802e8f623792bacb12e274eea25a2572c501fbd5c03d",
+      "bytes": 7538,
+      "role": "descriptive: the simplified rehearsal and its unrelated-sheets replay from the row files, stand-in beside pinned (decisions and landmark-loss abstentions by pitch and estimate, the near-boundary and tilted cells, anchor passes on the unrelated cell by parent)",
+      "mtime_utc": "2026-12-24T00:44:34Z"
+    },
+    "pinned_reproduce_committed_table.json": {
+      "sha256": "a3394ad9dc95a40d2f341657e0f0589eed0aa37f5de0329651c6a35b92f81705",
+      "bytes": 3866,
+      "role": "result of that comparison",
+      "mtime_utc": "2026-12-23T19:00:20Z"
+    },
+    "pinned_reproduce_committed_table.py": {
+      "sha256": "47d6b26393c114eb7350b1f7de6fc2037a9cdf265572f4df23dcb2288d745fa2",
+      "bytes": 9461,
+      "role": "re-executes the two committed worker functions on the committed development worlds with the real verifier and compares all 28 columns with the committed table",
+      "mtime_utc": "2026-12-23T16:32:56Z"
+    },
+    "pinned_reproduce_committed_table_stdout.log": {
+      "sha256": "c257287165b79b07501dcb59aa465b09a02e5a56ac103539363042c8430e213c",
+      "bytes": 1128,
+      "role": "console output of the reproduction",
+      "mtime_utc": "2026-12-23T19:00:20Z"
+    },
+    "PINNED_RERUN_RESULTS.md": {
+      "sha256": "07f18cafb085b403214919032121abd4f1b7945473bc653a329d941cd1de5628",
+      "bytes": 128551,
+      "role": "the written return that Fellowship Note 007 summarises",
+      "mtime_utc": "2026-12-24T00:49:50Z"
+    },
+    "pinned_scorecard.json": {
+      "sha256": "80fe49c7d57cb8146b8238b8dfb1c76cf0e8690e0cd813e22371a828b7b88838",
+      "bytes": 23250,
+      "role": "the scorecard quoted in Fellowship Note 007",
+      "mtime_utc": "2026-12-24T00:39:03Z"
+    },
+    "pinned_scorecard.py": {
+      "sha256": "dbaf8cc97694dcc72a86b0b05b8fbe892a177130c3b8b0e2775f43973157ef6a",
+      "bytes": 19536,
+      "role": "scores every pre-registered bar, as written, on the stand-in and on the pinned worlds",
+      "mtime_utc": "2026-12-23T16:39:07Z"
+    },
+    "pinned_steps_driver_stdout.log": {
+      "sha256": "71c96c5cac9290741ead0cf8a0796459b3c003f101f66220734d32e9802d57b6",
+      "bytes": 9820,
+      "role": "console output of the driver",
+      "mtime_utc": "2026-12-24T00:37:17Z"
+    },
+    "pinned_steps_ledger.jsonl": {
+      "sha256": "1eb821405c3ba5b3e1d61ed2594dc172932dbbdf9acc91ee7b30f8afa01f1b61",
+      "bytes": 9203,
+      "role": "one line per finished step: argv, exit code, wall time, verifier digest",
+      "mtime_utc": "2026-12-24T00:37:17Z"
+    },
+    "pinned_steps_summary.json": {
+      "sha256": "ce0dd15b2b7fb37bca97dc36a33bbde50390ec6dc4d041afdab5ec9e6c831608",
+      "bytes": 13875,
+      "role": "written by the driver when the last step ends",
+      "mtime_utc": "2026-12-24T00:37:17Z"
+    },
+    "pinned_timing_table.json": {
+      "sha256": "31708f97daf8eef5a432a3aea2650a0fc90699993fdfd7a9d5e393c0632a560d",
+      "bytes": 6024,
+      "role": "that table",
+      "mtime_utc": "2026-12-24T00:40:04Z"
+    },
+    "pinned_timing_table.py": {
+      "sha256": "117a6c51a28f6d11060300904b0e9add61c72756f99b5a02c3fb75e846f68d49",
+      "bytes": 6820,
+      "role": "wall time of every step of the pinned rerun beside the stand-in run of the same step, from the ledger and the stand-in summaries",
+      "mtime_utc": "2026-12-24T00:40:03Z"
+    },
+    "pinned_vs_standin_flat.csv": {
+      "sha256": "82b36dff5543252ab65b67fb17581b1e79aec41c8778ac0b0a65331291fbb680",
+      "bytes": 1053031,
+      "role": "every scalar of the headline files and first-round summaries, stand-in beside pinned",
+      "mtime_utc": "2026-12-24T00:39:03Z"
+    },
+    "pooled_fresh_world_tabulation.log": {
+      "sha256": "656d7d6cfed0b7617853cda10508dc23c1dca483f7dce73bd948cfff4c09c017",
+      "bytes": 25222,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T17:32:01Z"
+    },
+    "probe00_standin_parity_vs_committed.py": {
+      "sha256": "5d0e120ab8c1360c67123c81e18aba470405320fbe9997e3048b2ac67274334c",
+      "bytes": 11620,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "probe01_block_R.log": {
+      "sha256": "838097e03f4738619623addf10fe75aa5dc0d761f732934c359c5804511e6cbe",
+      "bytes": 1306,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T17:17:19Z"
+    },
+    "probe01_block_S.log": {
+      "sha256": "4af527d07e55774bf8ddd686cff16df2c7dcdead05b13825ceab72c67d63e47b",
+      "bytes": 1204,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T16:38:58Z"
+    },
+    "probe01_block_T.log": {
+      "sha256": "70975ce31104b42a77f0d446843dc79bb01207e0e268b5c25d878713586d2d39",
+      "bytes": 1303,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T16:50:39Z"
+    },
+    "probe01_blockR_rows.csv": {
+      "sha256": "1df0083e77ae63d12ff8fd66bb97ec3e30e33a1d9b0c72309f25299caa58392d",
+      "bytes": 1078996,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T17:17:19Z"
+    },
+    "probe01_blockR_summary.json": {
+      "sha256": "74b8eed9f8e95977a10bcebab61e5ed9cf9ddfc4fba1861a01282658c72247b3",
+      "bytes": 23891,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T17:17:19Z"
+    },
+    "probe01_blockS_rows.csv": {
+      "sha256": "197878e93df5520e15fc56a35bce06e01fea43b96fd2a7aeff98455e552e67bb",
+      "bytes": 1025075,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T16:38:58Z"
+    },
+    "probe01_blockS_summary.json": {
+      "sha256": "742c4e5f8cb88fccf64a7d6b71d146d3f8ba3b520de3241964be59fb72499e38",
+      "bytes": 88584,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T16:38:58Z"
+    },
+    "probe01_blockT_rows.csv": {
+      "sha256": "29ef3f9fece04e82c84d9b7e1f36eeda8360a25fc5ab7393f642ed87770691b2",
+      "bytes": 496067,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T16:50:39Z"
+    },
+    "probe01_blockT_summary.json": {
+      "sha256": "91e782ba8a1e5a1d02931b8dd5c382cc1acdf1be50fd49d7a8fc2cee50124f23",
+      "bytes": 14742,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T16:50:39Z"
+    },
+    "probe01_flat_battery.py": {
+      "sha256": "33fb73cff968bcb4ec62d01562b8aaa4d48c0b4e17abfdc7386466326edab867",
+      "bytes": 7713,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "probe02_context_verifier.py": {
+      "sha256": "50a8980283bdb1648aeef15f025c6b6e129fae20bfa078bf59bbc2b2d81c7c91",
+      "bytes": 15233,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "probe02_context_verifier_F3.json": {
+      "sha256": "ba22c8d5050ca75fa65b5774d0d827d6345effda76d0a27f534b1d96cdf000c1",
+      "bytes": 1179756,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T18:53:10Z"
+    },
+    "probe02_context_verifier_F3.log": {
+      "sha256": "e041945c14dd5085ccfb2402ee73d823f446523e61addd85db7065b7126f8a71",
+      "bytes": 5193,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T18:53:10Z"
+    },
+    "probe02_context_verifier_F4.json": {
+      "sha256": "584a91b379f71107b9f48e835df223c830bfa1375e5987182751ee0b77e27aab",
+      "bytes": 1175796,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T18:53:49Z"
+    },
+    "probe02_context_verifier_F4.log": {
+      "sha256": "49b0be29b0be57bf000242c2702f151f81ae32fd9cdcc1d69a2e2654ce0393e2",
+      "bytes": 5193,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T18:53:49Z"
+    },
+    "probe03_block_M.log": {
+      "sha256": "14c8904cd54b917e7bb745b0eabd51528fa53ea4f5b395e973559dcf4225071b",
+      "bytes": 5053,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T17:52:43Z"
+    },
+    "probe03_blockM_rows.csv": {
+      "sha256": "0c41fc67d1334180f0f84a41c4262f5e0cd782635048322e2cffe87f30914a90",
+      "bytes": 1374534,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T17:52:43Z"
+    },
+    "probe03_blockM_summary.json": {
+      "sha256": "53ec2d2c77d217955a6d2724c2de03076449aeeca87b6085a5f00609fa2b1584",
+      "bytes": 54057,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T17:52:43Z"
+    },
+    "probe03_mixture_battery.py": {
+      "sha256": "013620460818505e0313526f7459cb38a571f0295357504cf7a7660b2e933276",
+      "bytes": 8572,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "probe04_lattice_phase.log": {
+      "sha256": "5ca0e8af054019043ea697568158b98dd9971663e9bfe69e0786fd03985b079c",
+      "bytes": 5486,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T19:01:14Z"
+    },
+    "probe04_station1_lattice_phase.json": {
+      "sha256": "ef8757da4df0a82fdb226f7c7688c39276a522a89fe595da7dffac69ffa5f2fa",
+      "bytes": 240686,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T19:01:14Z"
+    },
+    "probe04_station1_lattice_phase.py": {
+      "sha256": "0b6bdec7116cd40ee8fee6feacdb5895eed3ff84db81b74f20e705ded325af13",
+      "bytes": 17843,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "probe05_affine_proposals.json": {
+      "sha256": "3ca2e629a453cc7d927d6a4b08fa550b680d8b2d6480da3419a56667308476ac",
+      "bytes": 831063,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T17:59:10Z"
+    },
+    "probe05_affine_proposals.log": {
+      "sha256": "4c5a603bea6397cc87617ae2087b99783b864173164b0e8c52723b27ee9ef540",
+      "bytes": 8458,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T17:59:10Z"
+    },
+    "probe05_affine_proposals.py": {
+      "sha256": "47be653c134590fe7a3feb081a4b1eb25f5675ec55c41154b581c0f1927e10e7",
+      "bytes": 14032,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "probe06_amplification.log": {
+      "sha256": "40a2972f5971bb6ec58c1bee43b06d1f9142e81f414451e9fc14dd33f87b01e5",
+      "bytes": 3292,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T17:31:57Z"
+    },
+    "probe06_static_common_amplification.py": {
+      "sha256": "d1128c22e78dae83f8ab1f9ff28c3033f0697d145f6310c83c978bfdd261c5d2",
+      "bytes": 8057,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "probe06_static_common_amplification_rows.csv": {
+      "sha256": "f023e239a65d5d0f758e955105594cc86fbdfd9404adde6aafdb7a855a7882ff",
+      "bytes": 591245,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T17:31:57Z"
+    },
+    "probe06_static_common_amplification_summary.json": {
+      "sha256": "456e3812a7632551d325bcc81b59b19d6824f06266764c82efd99a7f78bf7b03",
+      "bytes": 4577,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T17:31:57Z"
+    },
+    "probe07_anchor_dissection.py": {
+      "sha256": "0054444bb9fb11f409df28959b406a71d68fe12ab8ea0a1125ced439ebf61ed9",
+      "bytes": 7615,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "probe08_pinch_fold_vs_lattice_phase.json": {
+      "sha256": "874da9023ad979d37c0014d06eb7063d69b3f8187be65595658049e95811bd07",
+      "bytes": 2294166,
+      "role": "output of a first-round battery rerun with the real verifier",
+      "mtime_utc": "2026-12-23T19:11:53Z"
+    },
+    "probe08_pinch_fold_vs_lattice_phase.log": {
+      "sha256": "f49dbc47a274fa8d8e351ad9a9fe37c3495483e04fa7aeefd064b124fb22a917",
+      "bytes": 9040,
+      "role": "console output of one battery",
+      "mtime_utc": "2026-12-23T19:11:53Z"
+    },
+    "probe08_pinch_fold_vs_lattice_phase.py": {
+      "sha256": "1cd3dcebd3ec0ec31b09363c9f0618e50f690e0ee7a543325f4736d88134e446",
+      "bytes": 15895,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "probe09_m2_veto_on_false_supports.py": {
+      "sha256": "a09906d6d0a15f494656b7db8d9000be9a583ffe96756ea516f05c60ee516703",
+      "bytes": 5121,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "repro_parts/curved_p0.json": {
+      "sha256": "b43b70fdf238b554238a8071e2145049a33b73bd9468db576bc64a62601de0c9",
+      "bytes": 173352,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T18:55:23Z"
+    },
+    "repro_parts/curved_p1.json": {
+      "sha256": "62ef61c07c90f923380eede3a784fa9f96aab85b217d9b93fdea204f7e3f33c3",
+      "bytes": 173142,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T18:56:45Z"
+    },
+    "repro_parts/curved_p2.json": {
+      "sha256": "56f8e0e09bc2bb0fba54a675e30b17e2b528e6efda1239538aff3065f977ff30",
+      "bytes": 173345,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T18:58:53Z"
+    },
+    "repro_parts/curved_p3.json": {
+      "sha256": "9d35e344534b0ca3ac4e73e1e6c0df71fd7f46f58da3c2aa77189544eec659dd",
+      "bytes": 173306,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T19:00:20Z"
+    },
+    "repro_parts/flat_w00.json": {
+      "sha256": "a99ab2c6c769b56a73ae3d41239c50f21b16a10fb8bb7cf4d29b065b55a7de4f",
+      "bytes": 1549644,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T16:49:00Z"
+    },
+    "repro_parts/flat_w01.json": {
+      "sha256": "cfc4bf81e9b9d89794e5136f9f0bd0db67c915f3857089147255b18a626da80c",
+      "bytes": 1560990,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T17:09:16Z"
+    },
+    "repro_parts/flat_w02.json": {
+      "sha256": "d3022026fde3c21932a6e49230d597860f8f489fad9bebb3b1b6af370345b065",
+      "bytes": 1557369,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T17:31:54Z"
+    },
+    "repro_parts/flat_w03.json": {
+      "sha256": "0d99093f0db83b165ae51064eef2c3d9c95653fcb8af62858e1509dcd3c7cf3f",
+      "bytes": 1555910,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T17:48:44Z"
+    },
+    "repro_parts/flat_w04.json": {
+      "sha256": "ffecd7a3cf970116bb8446eac62e539b97a21659eeb930f56553e6586b9aedaa",
+      "bytes": 1560589,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T18:09:12Z"
+    },
+    "repro_parts/flat_w05.json": {
+      "sha256": "ef7c926dcd9e3bfda91b9594a36039772a621f340538c3e5a99c179a77d04374",
+      "bytes": 1554367,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T18:22:21Z"
+    },
+    "repro_parts/flat_w06.json": {
+      "sha256": "2304ca4376760bbb0fad856ff8ae4745bb911e4b78802e13193207f335e87d3b",
+      "bytes": 1554891,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T18:39:08Z"
+    },
+    "repro_parts/flat_w07.json": {
+      "sha256": "7f359edfdbbd67df5df6b2278f595d003d4970096c5bdebae62f5b5cf42b77e5",
+      "bytes": 1554738,
+      "role": "rows of one committed development world, as returned by the committed worker function with the real verifier",
+      "mtime_utc": "2026-12-23T18:53:13Z"
+    },
+    "run_pinned_steps.py": {
+      "sha256": "3df57c8f763a65a6d96c9d62aa16400d54c463e9a58302d1303590cc8b4095f3",
+      "bytes": 6600,
+      "role": "resumable driver: runs the frozen `rerun_with_pinned_verifier.py` one step at a time and keeps a ledger, so that an interruption costs at most the step in flight",
+      "mtime_utc": "2026-12-23T16:30:41Z"
+    },
+    "step_logs/driver__dev02_anchor_confirmation.out": {
+      "sha256": "28264e3b65dabd0ddc31f8de085ed105565dbfa9e1f52b2bd7f974b4eab28d26",
+      "bytes": 377,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T20:24:01Z"
+    },
+    "step_logs/driver__dev03_lattice_cross.out": {
+      "sha256": "2ffe10bd010e1e036634222550b900230d11242b6c76ce0ebe2c9a28deae45a4",
+      "bytes": 391,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T21:06:05Z"
+    },
+    "step_logs/driver__dev03_lattice_estimator.out": {
+      "sha256": "bae4ab068ffa76eb317290b455673a4fc9dd36f030d240e7e47f258c977e5829",
+      "bytes": 401,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T20:32:03Z"
+    },
+    "step_logs/driver__dev03b_package_confirmation.out": {
+      "sha256": "2f042421e96220554e74fd8a875dbc6e224640110a201aa7c73bde00b87b0567",
+      "bytes": 413,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T21:29:10Z"
+    },
+    "step_logs/driver__dev03c_replay_package_false_support.out": {
+      "sha256": "c501eee7fbf28e103dff65fc0b3b71d2ac8ec36b25fe082acdfd3919fb57568d",
+      "bytes": 404,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-24T00:36:51Z"
+    },
+    "step_logs/driver__dev04_context_controls.out": {
+      "sha256": "8a76f4eb825edde87de069ee2471167c3a14728338bdadc66161260f97e35dd5",
+      "bytes": 368,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T22:01:59Z"
+    },
+    "step_logs/driver__dev04b_context_followup.out": {
+      "sha256": "9bb5928230d74584774f109fce229ec181b33eea87fe63b2f2a94b92d4c8538a",
+      "bytes": 371,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T23:16:57Z"
+    },
+    "step_logs/driver__dev04c_context_confirmation.out": {
+      "sha256": "e4c870236a9ce5d04a7de6bfce3df694723ef9196a1416290ec1a3f77deb5856",
+      "bytes": 383,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-24T00:26:40Z"
+    },
+    "step_logs/driver__dev05_linear_bound.out": {
+      "sha256": "ee6099ebffa93389b9e7889863926cd41149430d29c91d543f10c1a14b7e4977",
+      "bytes": 355,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T20:30:40Z"
+    },
+    "step_logs/driver__dev06_eight_cell_rehearsal.out": {
+      "sha256": "feb98d55f868721c6668aec80615f4b31bee654cea5eba9f852daff073094e94",
+      "bytes": 411,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-24T00:36:47Z"
+    },
+    "step_logs/driver__dev06b_replay_unrelated_anchor.out": {
+      "sha256": "6b5dae1d8927707be733929a7251685e8a4d00ccaef9ccdb3b297f7d2fa753fe",
+      "bytes": 390,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-24T00:37:17Z"
+    },
+    "step_logs/driver__pooled_fresh_world_tabulation.out": {
+      "sha256": "24a0ccabd9cc9a6b15bc372d0391279c37a3fa84747a3489073908cc7cbb5594",
+      "bytes": 364,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T17:32:01Z"
+    },
+    "step_logs/driver__probe01_block_R.out": {
+      "sha256": "2836a9f220f495a4ad6477d317925b1fd4adf20d5b66250461b6aa33d19c47ce",
+      "bytes": 445,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T17:17:19Z"
+    },
+    "step_logs/driver__probe01_block_S.out": {
+      "sha256": "d29d90ec28ca480362e467ec5a67b826890ab21eed74892921d39f6e66fd25fc",
+      "bytes": 461,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T16:38:58Z"
+    },
+    "step_logs/driver__probe01_block_T.out": {
+      "sha256": "4e37b7f29670be1273562eb83afd3ee742145e2a8061a42bdadfa48ba54e5e02",
+      "bytes": 444,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T16:50:39Z"
+    },
+    "step_logs/driver__probe02_context_verifier_F3.out": {
+      "sha256": "5eff39c1ede2f524cb70589537d80adebdc948674c9f3e9e7965fcb8081854c5",
+      "bytes": 525,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T18:53:10Z"
+    },
+    "step_logs/driver__probe02_context_verifier_F4.out": {
+      "sha256": "acee7bb2db8314a8aea54cb77ca18195c231c1b94ae7a6d1553f92abc13d1e97",
+      "bytes": 521,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T18:53:49Z"
+    },
+    "step_logs/driver__probe03_block_M.out": {
+      "sha256": "db1083d09a04058c1b31547fd7424dc3cac602ee9413943265641588af547e43",
+      "bytes": 389,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T17:52:44Z"
+    },
+    "step_logs/driver__probe04_lattice_phase.out": {
+      "sha256": "9f7212c060aa406d6888bb2977bd54e303ee862f5baa90640052fce4ec868590",
+      "bytes": 378,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T19:01:14Z"
+    },
+    "step_logs/driver__probe05_affine_proposals.out": {
+      "sha256": "f8575dc413139d4b67cb5a8650530090113b7600138336b9de6f532ea3d89bf1",
+      "bytes": 399,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T17:59:10Z"
+    },
+    "step_logs/driver__probe06_amplification.out": {
+      "sha256": "f79ff5ac8a73b694c79ad71071ab3081cef8df3d8bc2b8b657ff825057acc1f4",
+      "bytes": 466,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T17:31:57Z"
+    },
+    "step_logs/driver__probe08_pinch_fold_vs_lattice_phase.out": {
+      "sha256": "4e95ca43c9633e33fcc8b407b798b4f9a8bd669be3bb4a8891e52bd54bc5fcde",
+      "bytes": 432,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T19:11:53Z"
+    },
+    "step_logs/pinned_rerun_log__dev02_anchor_confirmation.json": {
+      "sha256": "fc4b65ade26513e8701079f7fac38196ad2191bb81349b57bb15a8cbbc89bd3b",
+      "bytes": 1854,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T20:24:01Z"
+    },
+    "step_logs/pinned_rerun_log__dev03_lattice_cross.json": {
+      "sha256": "831f14d77458f4dbd8e25d881d9aa01384ebd89acefc479632ffa9c2f20068a2",
+      "bytes": 1877,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T21:06:05Z"
+    },
+    "step_logs/pinned_rerun_log__dev03_lattice_estimator.json": {
+      "sha256": "e73f800a3a767d1a46cb386e899f49be3c2f58fc097a1a2952120e62326a6fa1",
+      "bytes": 1883,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T20:32:03Z"
+    },
+    "step_logs/pinned_rerun_log__dev03b_package_confirmation.json": {
+      "sha256": "6cda6fa811d4e3f20dc921d5adf7cdf82cbc44e82884077f0c0625d0488816f0",
+      "bytes": 1892,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T21:29:10Z"
+    },
+    "step_logs/pinned_rerun_log__dev03c_replay_package_false_support.json": {
+      "sha256": "92820e38025fd822c395a79c00c41a23b966eda380c1f5a4e71cadc1a6b4a4e0",
+      "bytes": 1871,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-24T00:36:51Z"
+    },
+    "step_logs/pinned_rerun_log__dev04_context_controls.json": {
+      "sha256": "d07eb254533afa0d8e6e9d30d8584c47b71d3515c0abe244fc29fc48b919f035",
+      "bytes": 1848,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T22:01:59Z"
+    },
+    "step_logs/pinned_rerun_log__dev04b_context_followup.json": {
+      "sha256": "d9b385bd8d2558a792ea3ffb246a3b0992585a9f5f5023a0bf942015ad5b93e9",
+      "bytes": 1850,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T23:16:57Z"
+    },
+    "step_logs/pinned_rerun_log__dev04c_context_confirmation.json": {
+      "sha256": "c3bbbb38964b0aa7353b00335849acf3a139a6dcc96da89d13dbb8b8df78f973",
+      "bytes": 1858,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-24T00:26:40Z"
+    },
+    "step_logs/pinned_rerun_log__dev05_linear_bound.json": {
+      "sha256": "8ce969b42668cb87b9b8d6465672cd27cb4511aa6420d4798a50fec82eea698c",
+      "bytes": 1839,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T20:30:40Z"
+    },
+    "step_logs/pinned_rerun_log__dev06_eight_cell_rehearsal.json": {
+      "sha256": "f8c65c4e5ce2f4e65ccdef6cc26b8d81bb4be64a7ff85a353397c9128b7aff8d",
+      "bytes": 1890,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-24T00:36:47Z"
+    },
+    "step_logs/pinned_rerun_log__dev06b_replay_unrelated_anchor.json": {
+      "sha256": "992014a0a8f2244084d426cb4bf895b3f48ee8a0399179de3618ee7ec199b620",
+      "bytes": 1862,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-24T00:37:17Z"
+    },
+    "step_logs/pinned_rerun_log__pooled_fresh_world_tabulation.json": {
+      "sha256": "f69e4d9df94a233cc46430ad800768134bff887374221880e8983978e6f8ec35",
+      "bytes": 1828,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T17:32:01Z"
+    },
+    "step_logs/pinned_rerun_log__probe01_block_R.json": {
+      "sha256": "be866e5fccbbd742cd3f67759da98c3e1148bbc0f3b607e85b3ca07b0356815f",
+      "bytes": 1939,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T17:17:19Z"
+    },
+    "step_logs/pinned_rerun_log__probe01_block_S.json": {
+      "sha256": "8ad64599be44f1c19afddbf58fcf125cad61c327d89629dbca1f85601833654b",
+      "bytes": 1956,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T16:38:58Z"
+    },
+    "step_logs/pinned_rerun_log__probe01_block_T.json": {
+      "sha256": "333452486050b7f96df4be52e5c9ae0eab839da596e1a167acb0434197b9f156",
+      "bytes": 1938,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T16:50:39Z"
+    },
+    "step_logs/pinned_rerun_log__probe02_context_verifier_F3.json": {
+      "sha256": "c1c38a5f86cf3b393e99490bb6555a9dcf0f15cfc3de5ce9ca81b19a13214ef3",
+      "bytes": 1966,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T18:53:10Z"
+    },
+    "step_logs/pinned_rerun_log__probe02_context_verifier_F4.json": {
+      "sha256": "4e4012d8fef9bceec65997917b71989f937a9ce0c214d6fd719d636ebe0ade4e",
+      "bytes": 1963,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T18:53:50Z"
+    },
+    "step_logs/pinned_rerun_log__probe03_block_M.json": {
+      "sha256": "3fa5d27e59d83358dbd4e94f41eb167ae1526a5eab785d6d2cd609cb0ace16cd",
+      "bytes": 1873,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T17:52:44Z"
+    },
+    "step_logs/pinned_rerun_log__probe04_lattice_phase.json": {
+      "sha256": "8bffee27c8d60682cc7b92005e7c85380137d83e326e089085bd0c36913bb7f7",
+      "bytes": 1851,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T19:01:14Z"
+    },
+    "step_logs/pinned_rerun_log__probe05_affine_proposals.json": {
+      "sha256": "aa8e93ba0a8d59bd70b9cd3d4c904a34d56fbd1687abd5a59dbe366fc4f35183",
+      "bytes": 1882,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T17:59:10Z"
+    },
+    "step_logs/pinned_rerun_log__probe06_amplification.json": {
+      "sha256": "2e0dc4910dc4697b2a8e4eba5efbd7e5647ce407fc79a09442511c63b8ccebd4",
+      "bytes": 1933,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T17:31:57Z"
+    },
+    "step_logs/pinned_rerun_log__probe08_pinch_fold_vs_lattice_phase.json": {
+      "sha256": "68837181fc51436243a58f98781e0833783adf5fed50d2e1d4612df0fe70bbbb",
+      "bytes": 1904,
+      "role": "per-step record kept by the resumable driver",
+      "mtime_utc": "2026-12-23T19:11:53Z"
+    },
+    "verify_round10_10_pack.py": {
+      "sha256": "df1c461dbf6f454f696772ad15fa36801a1054cc4b90a9313cce93b89cef6367",
+      "bytes": 14316,
+      "role": "copy of a first-round script (see `copied_first_round_scripts`)",
+      "mtime_utc": "2026-12-24T00:36:52Z"
+    },
+    "write_pinned_manifest.py": {
+      "sha256": "9d4987ee2b5df4d8765a7052061eae5da987675737119004d1c8070693defb5b",
+      "bytes": 31596,
+      "role": "this manifest writer",
+      "mtime_utc": "2026-12-24T00:45:25Z"
+    }
+  },
+  "pinned_files_written_into_the_dev_directory": {
+    "dev01_replay_blockP6_pinned_rows.csv": {
+      "sha256": "4e0212b431676337087b86826d329e7e69dffda205921e2167a659a685e8c8c2",
+      "bytes": 22536,
+      "mtime_utc": "2026-12-23T17:37:39Z"
+    },
+    "dev01_replay_blockP6_pinned_summary.json": {
+      "sha256": "2d3b0abb0904546f61635373ac696205695f6678004cbd4f9c4079b018067774",
+      "bytes": 12373,
+      "mtime_utc": "2026-12-23T17:37:39Z"
+    },
+    "dev01_replay_blockR_pinned_rows.csv": {
+      "sha256": "c5d4cf3a9728191ffa353553bb559843bb7adf4414675d4627f15ebd4919c672",
+      "bytes": 93705,
+      "mtime_utc": "2026-12-23T17:30:04Z"
+    },
+    "dev01_replay_blockR_pinned_summary.json": {
+      "sha256": "f2b70fcf75f51fe844449bfce32fb7ab20b7c7db5832990e8777ab33ee6a29aa",
+      "bytes": 37513,
+      "mtime_utc": "2026-12-23T17:30:04Z"
+    },
+    "dev01_replay_blockS_pinned_rows.csv": {
+      "sha256": "653de01dc6de40b8f6b7824bb6c40079e1e508f05beb64aceaaf3e6d4af32164",
+      "bytes": 654345,
+      "mtime_utc": "2026-12-23T17:03:57Z"
+    },
+    "dev01_replay_blockS_pinned_summary.json": {
+      "sha256": "ea444d94ad6125e78f339ae2908075fad878c59ab01f46b37e5a04c216c8611c",
+      "bytes": 65694,
+      "mtime_utc": "2026-12-23T17:03:57Z"
+    },
+    "dev02_anchor_confirmation_pinned_rows.csv": {
+      "sha256": "4a9334e59ceb73632da232f425f81166396703681b0e036e2a08513deb27299e",
+      "bytes": 5011006,
+      "mtime_utc": "2026-12-23T20:24:01Z"
+    },
+    "dev02_anchor_confirmation_pinned_summary.json": {
+      "sha256": "3be4283a5362fce26edef1b781d5761c76673ab09a4f11fc6e0b974b7eb4e06a",
+      "bytes": 16481,
+      "mtime_utc": "2026-12-23T20:24:01Z"
+    },
+    "dev03_lattice_cross_pinned_rows.csv": {
+      "sha256": "43ddce2742f96e70b8ce2f0684350fc282ac61093771dfc8874c41312749a4d5",
+      "bytes": 1736318,
+      "mtime_utc": "2026-12-23T21:06:05Z"
+    },
+    "dev03_lattice_cross_pinned_summary.json": {
+      "sha256": "57e45bb07f63cf7fdd216b4e4413682fbf8e57d322926d301c31a3a27ef19971",
+      "bytes": 30935,
+      "mtime_utc": "2026-12-23T21:06:05Z"
+    },
+    "dev03_lattice_estimator_pinned_rows.csv": {
+      "sha256": "906d12027113c338c5dd76312ef368437c9463b3aaeb6f204872d7d52e5cc44e",
+      "bytes": 191803,
+      "mtime_utc": "2026-12-23T20:32:03Z"
+    },
+    "dev03_lattice_estimator_pinned_summary.json": {
+      "sha256": "2f6fe754a5b4bbb3a6f2cc2dacc1a4062cb1a278bead11afb3387e63f6e8b859",
+      "bytes": 11820,
+      "mtime_utc": "2026-12-23T20:32:03Z"
+    },
+    "dev03_selftest_estimator_pinned_rows.csv": {
+      "sha256": "fca09da249f5d3b2640f4f7faf5c32b5b100a98361e6e257ca0a4c53dba5fbd0",
+      "bytes": 191739,
+      "mtime_utc": "2026-12-23T16:13:09Z"
+    },
+    "dev03_selftest_estimator_pinned_summary.json": {
+      "sha256": "3550e00614f1927b40ea7c1f500a5de7d83900020d9b066fbf6d18ac1fb9f2b5",
+      "bytes": 11831,
+      "mtime_utc": "2026-12-23T16:13:09Z"
+    },
+    "dev03b_package_confirmation_pinned_rows.csv": {
+      "sha256": "6163f39d84a98d86f35d0389cc5c0b66fc3554ae3689fd89c37fa4371e45a048",
+      "bytes": 1033954,
+      "mtime_utc": "2026-12-23T21:29:10Z"
+    },
+    "dev03b_package_confirmation_pinned_summary.json": {
+      "sha256": "6cc93eceba358d3fbdb9eacd43c2dbda49bdc1813f96b9250bdebb972ede4f0d",
+      "bytes": 11946,
+      "mtime_utc": "2026-12-23T21:29:10Z"
+    },
+    "dev03c_replay_package_false_support_pinned.json": {
+      "sha256": "1517cddc30b4f16e09f8b5ac40c00945e6f91da4486a7432c086f8be3ee5e583",
+      "bytes": 2118,
+      "mtime_utc": "2026-12-24T00:36:51Z"
+    },
+    "dev04_context_controls_pinned_rows.csv": {
+      "sha256": "e1c511ad08d3006439b3102539a5a58ba0b7c92daef6cd3d0295aac2e8c6fe8f",
+      "bytes": 3955297,
+      "mtime_utc": "2026-12-23T22:01:59Z"
+    },
+    "dev04_context_controls_pinned_summary.json": {
+      "sha256": "66ccd3d41806e074addc183450d0d2a13c289bead58feb486765da6cf51e8efa",
+      "bytes": 49017,
+      "mtime_utc": "2026-12-23T22:01:59Z"
+    },
+    "dev04b_context_followup_pinned_rows.csv": {
+      "sha256": "56c17912d6b639bb43516549a8869a47b866fd1b2c68dca4628796575d2a9d68",
+      "bytes": 2503932,
+      "mtime_utc": "2026-12-23T23:16:57Z"
+    },
+    "dev04b_context_followup_pinned_summary.json": {
+      "sha256": "90019ab467f991f0b05fbbcb3d2d872bc0bfc48ef50ac65bc25f9505aab82810",
+      "bytes": 29320,
+      "mtime_utc": "2026-12-23T23:16:57Z"
+    },
+    "dev04c_context_confirmation_pinned_rows.csv": {
+      "sha256": "4532012a30e999ecf5c16766796f158115e5696de6129cac40430d01615d58b8",
+      "bytes": 2871773,
+      "mtime_utc": "2026-12-24T00:26:40Z"
+    },
+    "dev04c_context_confirmation_pinned_summary.json": {
+      "sha256": "591f64555aa6d6dcc2ecbe7cbb3225e041c493bfe7273105337c9f1ff04ea59b",
+      "bytes": 31488,
+      "mtime_utc": "2026-12-24T00:26:40Z"
+    },
+    "dev05_linear_bound_pinned_rows.csv": {
+      "sha256": "6f6cd4431fd17aae3566d5f10c36c3ad2b6bf0c02c320c4f96882eb5276c768d",
+      "bytes": 225549,
+      "mtime_utc": "2026-12-23T20:30:40Z"
+    },
+    "dev05_linear_bound_pinned_summary.json": {
+      "sha256": "42060093de81924ec57cdefff1efe90cf23f04e837937881eca963edfda8bcec",
+      "bytes": 14856,
+      "mtime_utc": "2026-12-23T20:30:40Z"
+    },
+    "dev06_eight_cell_rehearsal_simplified_pinned_rows.csv": {
+      "sha256": "6a3c8bda06157dd1d4567fc2bd6f4cb81681cf85f329e350fba2599833cef039",
+      "bytes": 431518,
+      "mtime_utc": "2026-12-24T00:36:47Z"
+    },
+    "dev06_eight_cell_rehearsal_simplified_pinned_summary.json": {
+      "sha256": "a127df2eb80114c826b08cd3bee1457c253c011458c46e4fbcaff964d0e8675b",
+      "bytes": 41481,
+      "mtime_utc": "2026-12-24T00:36:47Z"
+    },
+    "dev06b_replay_unrelated_anchor_pinned.json": {
+      "sha256": "dda4faf671510b4f939fb6c46df863acc987425258338dde8a1f6f8d75c39e6d",
+      "bytes": 66356,
+      "mtime_utc": "2026-12-24T00:37:17Z"
+    }
+  }
+}

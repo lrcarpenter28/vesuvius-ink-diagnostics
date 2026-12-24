@@ -1,0 +1,149 @@
+{
+  "probe": "probe06_static_common_amplification",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696001,
+    "source_ids": [
+      8,
+      23
+    ],
+    "disjoint_from_block_R_worlds_0_7": true,
+    "reserved_root_1070000_spent": false
+  },
+  "materials": [
+    "common80_amp_unrel_w0.55",
+    "common80_var_unrel_w0.55",
+    "disjoint_unrelated_w0.55"
+  ],
+  "offsets": [
+    "off_0",
+    "off_+1pitch_x",
+    "off_-1pitch_x",
+    "off_+12.5",
+    "off_-12.5",
+    "off_+34",
+    "off_-34"
+  ],
+  "arm": "exp1010_m3_physical_anchor_shadow",
+  "n_independent_units_world_x_family": 32,
+  "n_rows": 1344,
+  "elapsed_s": 873.72,
+  "rows_csv": "probe06_static_common_amplification_rows.csv",
+  "rows_csv_sha256": "f023e239a65d5d0f758e955105594cc86fbdfd9404adde6aafdb7a855a7882ff",
+  "verdicts": {
+    "ABSTAIN": 1343,
+    "CONTRADICT": 1
+  },
+  "verdicts_by_material": {
+    "common80_amp_unrel_w0.55": {
+      "ABSTAIN": 448
+    },
+    "common80_var_unrel_w0.55": {
+      "ABSTAIN": 448
+    },
+    "disjoint_unrelated_w0.55": {
+      "ABSTAIN": 447,
+      "CONTRADICT": 1
+    }
+  },
+  "primary_false_decisions_rows": 1,
+  "primary_units_with_any_false_decision": 1,
+  "primary_unit_rate": 0.0312,
+  "primary_unit_rate_upper95_clopper_pearson": 0.1398,
+  "false_decisions_by_material_verdict": {
+    "disjoint_unrelated_w0.55|CONTRADICT": 1
+  },
+  "false_decisions_by_family": {
+    "F3_voronoi_cellular": 1
+  },
+  "false_decisions_by_offset": {
+    "off_+12.5": 1
+  },
+  "secondary_anchor_consistent_without_correspondence_rows": 108,
+  "secondary_rows_that_reached_the_anchor": 1218,
+  "secondary_units_with_any_anchor_consistent": 20,
+  "secondary_what_stopped_them": {
+    "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 10,
+    "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 5,
+    "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 21,
+    "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 71,
+    "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED": 1
+  },
+  "counterfactual_reverse_direction_anchor_must_also_pass": {
+    "false_decisions_total": 1,
+    "false_decisions_surviving": 1,
+    "units_with_surviving_false_decision": 1,
+    "note": "tabulation only; the cost on true decisions is measured on the known-shift material in blocks R and T, not here"
+  },
+  "false_decision_rows": [
+    {
+      "block": "R",
+      "world": 21,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 9.362,
+      "material": "disjoint_unrelated_w0.55",
+      "truth_class": "NO_CORRESPONDENCE",
+      "offset_label": "off_+12.5",
+      "direction": "A_to_B",
+      "shear_um_per_vx": null,
+      "surface_apparent_shift_um": null,
+      "designed_residual_um": null,
+      "true_error_um": null,
+      "grid_realised_error_um": null,
+      "method": "exp1010_m3_physical_anchor_shadow",
+      "verdict": "CONTRADICT",
+      "reason": "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+      "signed_decision": true,
+      "false_decision_by_committed_rule": true,
+      "error_estimate_um": 54.4456,
+      "error_ci_low_um": 28.6061,
+      "error_ci_high_um": 72.6594,
+      "nonrigid_orig_ci_low_um": 27.9636,
+      "nonrigid_orig_ci_high_um": 72.7845,
+      "n_original_eligible": 332,
+      "n_final_fitted": 324,
+      "n_ray_continuity_kept": 324,
+      "lost_from_original_frac": 0.024096,
+      "n_eff": 23.8504,
+      "corr_at_proposal": 0.183118,
+      "corr_peak": 0.746566,
+      "p_out_op_null": 0.02,
+      "common_texture_only_flag": false,
+      "pure_even_no_diff": false,
+      "anchor_checked": true,
+      "anchor_consistent": true,
+      "anchor_outcome": "CONSISTENT_PHYSICAL_ANCHOR",
+      "anchor_z_obs_odd": 36.4711,
+      "anchor_odd_corr": 0.6913,
+      "anchor_unexpl_frac": 0.5163,
+      "anchor_direct_corr": 0.5878,
+      "anchor_median_total_shift_um": 45.9711,
+      "anchor_det_F": 1.007162,
+      "anchor_cond_F": 1.285496,
+      "volume_sha256_16": "5f1ac8d44ed002fc",
+      "entropy_tuple": "1069600-10696001-21-0",
+      "surrogate_seed": 1060735342
+    }
+  ]
+}

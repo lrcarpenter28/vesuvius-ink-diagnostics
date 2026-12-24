@@ -1,0 +1,137 @@
+{
+  "probe": "pinned_reproduce_committed_table (committed worker functions re-executed unchanged; no new random draws)",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "verifier": {
+    "present": true,
+    "sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "pinned": true
+  },
+  "committed_table": "reports/round10_10_registration/round10_10_proposal_crossed_rows.csv",
+  "committed_table_sha256": "3970a70158cff51286f344022a22342a9c311852774eaee7bd387cedde75f4fe",
+  "seed_policy": "read-only re-execution of committed development entropy (root 1060000); no new draws; 1070000 and 1080000 untouched",
+  "tasks_done": [
+    "flat_w00",
+    "flat_w01",
+    "flat_w02",
+    "flat_w03",
+    "flat_w04",
+    "flat_w05",
+    "flat_w06",
+    "flat_w07",
+    "curved_p0",
+    "curved_p1",
+    "curved_p2",
+    "curved_p3"
+  ],
+  "all_twelve_tasks_done": true,
+  "elapsed_s_by_task": {
+    "flat_w00": 959.1,
+    "flat_w01": 1215.8,
+    "flat_w02": 1359.0,
+    "flat_w03": 1009.0,
+    "flat_w04": 1228.3,
+    "flat_w05": 789.6,
+    "flat_w06": 1006.2,
+    "flat_w07": 844.9,
+    "curved_p0": 130.6,
+    "curved_p1": 81.9,
+    "curved_p2": 128.5,
+    "curved_p3": 86.2
+  },
+  "sum_elapsed_s": 8839.1,
+  "n_null": [
+    99
+  ],
+  "comparison": {
+    "committed_rows": 11040,
+    "committed_columns": 28,
+    "reproduced_rows": 11040,
+    "rows_compared": 11040,
+    "rows_only_in_committed": 0,
+    "rows_only_in_reproduction": 0,
+    "rows_with_all_28_columns_string_identical": 11040,
+    "rows_identical_allowing_1e-9_relative_on_numeric_columns": 11040,
+    "rows_with_identical_verdict": 11040,
+    "rows_with_identical_reason": 11040,
+    "rows_with_identical_volume_sha256": 11040,
+    "volumes_parent_x_material": {
+      "committed": 92,
+      "reproduced": 92,
+      "identical_sha256": 92
+    },
+    "max_abs_difference_on_numeric_columns": 0.0,
+    "columns_with_any_string_difference": {},
+    "by_block": {
+      "C1010_curved_blockC": {
+        "rows": 192,
+        "all_28_columns_identical": 192,
+        "verdict_identical": 192
+      },
+      "C1010_curved_common80_proposal_stress": {
+        "rows": 192,
+        "all_28_columns_identical": 192,
+        "verdict_identical": 192
+      },
+      "C1010_gentler_pinch_series": {
+        "rows": 192,
+        "all_28_columns_identical": 192,
+        "verdict_identical": 192
+      },
+      "F1010_flat_proposal_crossed": {
+        "rows": 10464,
+        "all_28_columns_identical": 10464,
+        "verdict_identical": 10464
+      }
+    },
+    "by_method": {
+      "c0_always_abstain": {
+        "rows": 1840,
+        "all_28_columns_identical": 1840,
+        "verdict_identical": 1840
+      },
+      "exp1010_m3_physical_anchor_shadow": {
+        "rows": 1840,
+        "all_28_columns_identical": 1840,
+        "verdict_identical": 1840
+      },
+      "exp1010_with_m2_veto": {
+        "rows": 1840,
+        "all_28_columns_identical": 1840,
+        "verdict_identical": 1840
+      },
+      "exp108_m2_cond_null": {
+        "rows": 1840,
+        "all_28_columns_identical": 1840,
+        "verdict_identical": 1840
+      },
+      "exp109b_m3_repaired_geom_shadow": {
+        "rows": 1840,
+        "all_28_columns_identical": 1840,
+        "verdict_identical": 1840
+      },
+      "exp109b_with_m2_veto": {
+        "rows": 1840,
+        "all_28_columns_identical": 1840,
+        "verdict_identical": 1840
+      }
+    },
+    "first_mismatches": [],
+    "examples_only_in_committed": [],
+    "examples_only_in_reproduction": []
+  }
+}

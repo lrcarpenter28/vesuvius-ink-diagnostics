@@ -1,0 +1,133 @@
+{
+  "what": "design freeze for a first look at the verifier test families F5 and F6 (dev14), written BEFORE namespace 10696112 was drawn",
+  "utc": "2026-12-23T22:03:29Z",
+  "frozen": "this script and the five library modules it calls, byte for byte (digests below); the materials, the proposals, the families, the scoring rule and the endpoints as written in this script's docstring",
+  "endpoints": {
+    "N1_exp1010_no_bar": "per family (16 units each): units with any false decision by exp1010, on the unrelated sheets and on the known shift separately",
+    "N2_repaired_arm_bar": "per family (16 units each): units with any false decision by exp1011_shadow; bar for calling the candidate arm safe on that family at this size: zero",
+    "N3_yield_no_bar": "per family: share of known-shift rows with a signed decision, per arm, and how many are correct",
+    "N4_fit_no_bar": "known-shift rows: fitted displacement against the true 18 um; on decided rows, whether the reported interval contains the realised true residual",
+    "N5_exceptions_no_bar": "rows on which the frozen evaluator itself raises, per family and material, and units with any; this endpoint was added after the self-test showed 18 such rows in its one F5 world and before namespace 10696112 was drawn; it is counted from the rows file after the run"
+  },
+  "expectation_stated_in_advance": "I have not seen exp1010 on either family. F5 is built of parallel ribs: a shift along the ribs is not identifiable and a shift across them is identifiable only up to a rib period. I expect the hazard there to be a decision of the wrong sign on the known shift, from a fit that lands one period away, and I expect it in at least one of the 16 F5 units. On F6, a faint texture under the same voxel noise, I expect few signed decisions of any kind and no false one. I hold both loosely.",
+  "scope_note": "Rounds 10.6 and 10.7 proposed validation designs balanced over F3, F4, F5 and F6; from Round 10.8 on the batteries in src/vesuvius_lab draw F3 and F4 only. Whether F5 and F6 are inside the scope of Round 10.10 is for Weaver and Landon to say. If they are outside it, a false decision here is a statement about scope and not a failure of the method inside its scope.",
+  "size_note": "16 worlds x 2 families = 32 units of 68 rows is what two spare cores allow beside the pinned rerun, not a power calculation; zero events in 16 units of one family would bound its per-unit rate at 17.1 % (one-sided 95 %)",
+  "seen_before_freeze": [
+    "every pinned result of this review up to step 16 of the rerun (families F3 and F4 only), dev10, dev11 and dev12 in full, and of dev13 only its progress lines",
+    "two lines of the Co-Scientist report in Return/ (the Round 10.3 verifier's own per-family table for F5 and F6), met while searching the repository for uses of these families; they describe the verifier's reference method, not exp1010",
+    "the verifier's list of family names and the branch names of its texture generator; not the generator bodies for F5 and F6"
+  ],
+  "selftest_seen_before_freeze": {
+    "file": "dev14_selftest_other_families_pinned_summary.json",
+    "sha256": "b7973c8650c10c0f12af2c40dc006af14ec6df7afe988f6308fba8dc59932d97",
+    "seed_policy": {
+      "root": 1069600,
+      "namespace": 10696105,
+      "source_ids": [
+        1006,
+        1006
+      ],
+      "cell_ids": {
+        "F5_periodic_ribbed": 2,
+        "F6_low_snr_faint": 3
+      },
+      "selftest": true,
+      "reserved_validation_roots_spent": false,
+      "how_the_families_are_set": "the frozen builder's family tuple is extended in the worker process only; the worker asserts the entropy tuple"
+    },
+    "n_rows": 136,
+    "units": 2,
+    "N1_exp1010": {
+      "F5_periodic_ribbed": {
+        "units_with_any_false_decision": 0,
+        "of_units": 1,
+        "on_unrelated_sheets": 0,
+        "on_the_known_shift": 0,
+        "false_decision_rows": 0
+      },
+      "F6_low_snr_faint": {
+        "units_with_any_false_decision": 0,
+        "of_units": 1,
+        "on_unrelated_sheets": 0,
+        "on_the_known_shift": 0,
+        "false_decision_rows": 0
+      }
+    },
+    "N2_repaired_arm_bar_zero": {
+      "F5_periodic_ribbed": {
+        "units_with_any_false_decision": 0,
+        "of_units": 1,
+        "false_decision_rows": 0,
+        "bar_zero_met": true,
+        "unit_rate_upper95_clopper_pearson": 0.95
+      },
+      "F6_low_snr_faint": {
+        "units_with_any_false_decision": 0,
+        "of_units": 1,
+        "false_decision_rows": 0,
+        "bar_zero_met": true,
+        "unit_rate_upper95_clopper_pearson": 0.95
+      }
+    },
+    "N3_yield_on_the_known_shift": {
+      "F5_periodic_ribbed": {
+        "exp1010": {
+          "signed_decisions": 0,
+          "share_of_rows_decided": 0.0,
+          "correct_decisions": 0,
+          "false_decision_rows": 0,
+          "units_with_any_decision": 0
+        },
+        "exp1011_shadow": {
+          "signed_decisions": 0,
+          "share_of_rows_decided": 0.0,
+          "correct_decisions": 0,
+          "false_decision_rows": 0,
+          "units_with_any_decision": 0
+        },
+        "rows": 38
+      },
+      "F6_low_snr_faint": {
+        "exp1010": {
+          "signed_decisions": 25,
+          "share_of_rows_decided": 0.6579,
+          "correct_decisions": 25,
+          "false_decision_rows": 0,
+          "units_with_any_decision": 1
+        },
+        "exp1011_shadow": {
+          "signed_decisions": 25,
+          "share_of_rows_decided": 0.6579,
+          "correct_decisions": 25,
+          "false_decision_rows": 0,
+          "units_with_any_decision": 1
+        },
+        "rows": 38
+      }
+    },
+    "exceptions": {
+      "frozen_evaluator_raised_rows": 18,
+      "rows_with_a_fold_fit_exception": 0
+    },
+    "units_failed_to_run": []
+  },
+  "selftest_note": "one world, both new families, on the self-test namespace 10696105 at source id 1006, run once to check that the frozen builder and evaluator accept these families; its counts are copied above; it is not evidence and it is not one of the 32 units. The expectation above was written before the self-test ran and was left as written after it was seen, although that one world went against both halves of it (no decision at all on the F5 known shift; 25 correct decisions on the F6 known shift). After the self-test the only changes to this script are text: this sentence and the N5 endpoint",
+  "not_seen_before_freeze": "any world of namespace 10696112",
+  "world_primitives": "the untouched Co-Scientist verifier only (the script refuses the stand-in)",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696112,
+    "source_id": "world 0..15",
+    "cell_id": "2 for F5_periodic_ribbed, 3 for F6_low_snr_faint",
+    "reserved_validation_roots_spent": false
+  },
+  "run": "dev14_other_families_probe.py --worlds 16 --workers 2: 32 units, 68 rows per unit",
+  "sha256": {
+    "dev14_other_families_probe.py": "9079e133efb1ee5e0913f83e99e046338739f675adbd1edb1e3e1e60ad29755c",
+    "gaal11_flat_lib.py": "23dfc9222a0635309e46d1726c10c48b3d13564501e46ecba1f34241f9032130",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc",
+    "gaal_flat_battery_lib.py": "03cdf72f6efa0889d54e1b0331ec3b7a43fbea7f538316689e18f1d7ba4fe84e",
+    "gaal_probe_common.py": "f16fda874f8150e722417e09344ba22139e53bc3a00b705976b6d16abaa74333"
+  }
+}

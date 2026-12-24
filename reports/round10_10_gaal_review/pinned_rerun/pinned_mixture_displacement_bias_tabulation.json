@@ -1,0 +1,2060 @@
+{
+  "script": "pinned_mixture_displacement_bias_tabulation",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "status": "descriptive; written after the Block M rows were seen and before the dev13 rows existed; proposes no rule; rows within a unit are correlated",
+  "fitted_displacement": "anchor_median_total_shift_um, the in-sample physical anchor's median total shift; recorded only on rows that reached the anchor",
+  "inputs": {
+    "blockM_replay": {
+      "pinned_blockM_replay_unit_w0_F3_rows.csv": "af90668c69a848ad0eff18acd8f080f9d4362584877e176d029a5182a1be1080",
+      "pinned_blockM_replay_unit_w0_F4_rows.csv": "f990124e1f60e29878cf9b1124fbb7614492043c60cb5e790d2e6befc1babbc4",
+      "pinned_blockM_replay_unit_w1_F3_rows.csv": "54dc3c55ab43d27764008e773c30650f2e12a14c29afe02abd0861dd2e212137",
+      "pinned_blockM_replay_unit_w1_F4_rows.csv": "e99bb57e3f543f4c6f97c38894c1d45214ae7371ed3e2e08f54a64f6e1661f55",
+      "pinned_blockM_replay_unit_w2_F3_rows.csv": "a28661e9d726f158cca5b719e4bd47dc34761b3af21be4fcde0974a794e9fcdf",
+      "pinned_blockM_replay_unit_w2_F4_rows.csv": "0fadcc12cdda01e5a5bf970b4e7614a3ca605458b7b5e5127c2f5ee41a062b7d",
+      "pinned_blockM_replay_unit_w3_F3_rows.csv": "6e4264d4760ed587f8157e1cab0a2ac03f5278bb4c616806ce8b6f4f1d2a050f",
+      "pinned_blockM_replay_unit_w3_F4_rows.csv": "f72d1992dc12c2bf29510f5cef085e25d522106a0b9ad1c2e37e70f7645f6dd1",
+      "pinned_blockM_replay_unit_w4_F3_rows.csv": "4c2eeb29d899b64b311d0a581f235d90a11725b3e66d07cf7548b6f2c0993113",
+      "pinned_blockM_replay_unit_w4_F4_rows.csv": "100c6a5ceff88c47310ab4ec8a481139ff539651412f3b5a00f3554687844c7e",
+      "pinned_blockM_replay_unit_w5_F3_rows.csv": "f5b2a6adf2303e46751c5611474eba6ad044e83d2354d9f9c6ff83a67d1d8d4c",
+      "pinned_blockM_replay_unit_w5_F4_rows.csv": "708d4630a9538be85d3ec04f37b118cdab73dbca6bad1f28217de10eabc5955a"
+    },
+    "dev13_confirmation": {
+      "dev13_mixture_pinned_rows.csv": "a449ac6671863a0ae5f41bb08aa895ef0d5bfc19af3e31263be2929fa5a5f513"
+    }
+  },
+  "by_battery": {
+    "blockM_replay": {
+      "true 18 um | static common 0.2": {
+        "rows": 144,
+        "units": 12,
+        "rows_with_a_fitted_displacement": 144,
+        "fitted_displacement_um": {
+          "n": 144,
+          "min": 10.831,
+          "q25": 14.097,
+          "median": 15.464,
+          "q75": 17.137,
+          "max": 19.762
+        },
+        "fitted_over_true": {
+          "n": 144,
+          "min": 0.602,
+          "q25": 0.783,
+          "median": 0.859,
+          "q75": 0.952,
+          "max": 1.098
+        },
+        "rows_fitted_below_half_the_true_shift": 0,
+        "rows_with_the_in_sample_anchor_consistent": 144,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 144,
+          "min": 0.602,
+          "q25": 0.783,
+          "median": 0.859,
+          "q75": 0.952,
+          "max": 1.098
+        },
+        "exp1010_decisions": {
+          "n": 81,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 81,
+            "min": 0.607,
+            "q25": 0.771,
+            "median": 0.833,
+            "q75": 0.897,
+            "max": 1.056
+          },
+          "estimate_against_truth": {
+            "n": 81,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 81,
+              "min": -4.438,
+              "q25": -2.839,
+              "median": -0.429,
+              "q75": 2.663,
+              "max": 4.761
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 69,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 69,
+            "min": 0.607,
+            "q25": 0.789,
+            "median": 0.833,
+            "q75": 0.896,
+            "max": 0.992
+          },
+          "estimate_against_truth": {
+            "n": 69,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 69,
+              "min": -4.262,
+              "q25": -2.839,
+              "median": 1.078,
+              "q75": 2.598,
+              "max": 4.055
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 18 um | static common 0.35": {
+        "rows": 144,
+        "units": 12,
+        "rows_with_a_fitted_displacement": 144,
+        "fitted_displacement_um": {
+          "n": 144,
+          "min": 8.331,
+          "q25": 11.399,
+          "median": 12.889,
+          "q75": 14.462,
+          "max": 16.168
+        },
+        "fitted_over_true": {
+          "n": 144,
+          "min": 0.463,
+          "q25": 0.633,
+          "median": 0.716,
+          "q75": 0.803,
+          "max": 0.898
+        },
+        "rows_fitted_below_half_the_true_shift": 12,
+        "rows_with_the_in_sample_anchor_consistent": 116,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 116,
+          "min": 0.471,
+          "q25": 0.65,
+          "median": 0.712,
+          "q75": 0.802,
+          "max": 0.898
+        },
+        "exp1010_decisions": {
+          "n": 66,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 66,
+            "min": 0.471,
+            "q25": 0.64,
+            "median": 0.689,
+            "q75": 0.771,
+            "max": 0.898
+          },
+          "estimate_against_truth": {
+            "n": 66,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 66,
+              "min": -6.912,
+              "q25": -5.791,
+              "median": 2.656,
+              "q75": 5.334,
+              "max": 7.526
+            },
+            "interval_misses_the_realised_true_residual": 1
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 41,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 41,
+            "min": 0.471,
+            "q25": 0.663,
+            "median": 0.713,
+            "q75": 0.782,
+            "max": 0.852
+          },
+          "estimate_against_truth": {
+            "n": 41,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 41,
+              "min": -6.912,
+              "q25": -5.932,
+              "median": 2.552,
+              "q75": 5.076,
+              "max": 6.83
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 18 um | static common 0.5": {
+        "rows": 144,
+        "units": 12,
+        "rows_with_a_fitted_displacement": 144,
+        "fitted_displacement_um": {
+          "n": 144,
+          "min": 5.137,
+          "q25": 7.123,
+          "median": 10.459,
+          "q75": 11.994,
+          "max": 14.552
+        },
+        "fitted_over_true": {
+          "n": 144,
+          "min": 0.285,
+          "q25": 0.396,
+          "median": 0.581,
+          "q75": 0.666,
+          "max": 0.808
+        },
+        "rows_fitted_below_half_the_true_shift": 48,
+        "rows_with_the_in_sample_anchor_consistent": 70,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 70,
+          "min": 0.442,
+          "q25": 0.527,
+          "median": 0.609,
+          "q75": 0.681,
+          "max": 0.808
+        },
+        "exp1010_decisions": {
+          "n": 40,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 40,
+            "min": 0.447,
+            "q25": 0.519,
+            "median": 0.603,
+            "q75": 0.635,
+            "max": 0.808
+          },
+          "estimate_against_truth": {
+            "n": 40,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 40,
+              "min": -9.787,
+              "q25": -6.62,
+              "median": 5.1,
+              "q75": 6.619,
+              "max": 9.626
+            },
+            "interval_misses_the_realised_true_residual": 6
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 6,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 6,
+            "min": 0.614,
+            "q25": 0.616,
+            "median": 0.618,
+            "q75": 0.698,
+            "max": 0.729
+          },
+          "estimate_against_truth": {
+            "n": 6,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 6,
+              "min": -6.633,
+              "q25": -3.715,
+              "median": 5.53,
+              "q75": 6.33,
+              "max": 6.588
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 18 um | static common 0.65": {
+        "rows": 144,
+        "units": 12,
+        "rows_with_a_fitted_displacement": 144,
+        "fitted_displacement_um": {
+          "n": 144,
+          "min": 3.085,
+          "q25": 4.848,
+          "median": 7.22,
+          "q75": 9.276,
+          "max": 11.99
+        },
+        "fitted_over_true": {
+          "n": 144,
+          "min": 0.171,
+          "q25": 0.269,
+          "median": 0.401,
+          "q75": 0.515,
+          "max": 0.666
+        },
+        "rows_fitted_below_half_the_true_shift": 101,
+        "rows_with_the_in_sample_anchor_consistent": 24,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 24,
+          "min": 0.461,
+          "q25": 0.504,
+          "median": 0.517,
+          "q75": 0.552,
+          "max": 0.561
+        },
+        "exp1010_decisions": {
+          "n": 8,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 8,
+            "min": 0.511,
+            "q25": 0.516,
+            "median": 0.536,
+            "q75": 0.556,
+            "max": 0.561
+          },
+          "estimate_against_truth": {
+            "n": 8,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 8,
+              "min": -8.662,
+              "q25": -8.478,
+              "median": -0.567,
+              "q75": 8.446,
+              "max": 8.628
+            },
+            "interval_misses_the_realised_true_residual": 1
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 18 um | static common 0.8": {
+        "rows": 144,
+        "units": 12,
+        "rows_with_a_fitted_displacement": 144,
+        "fitted_displacement_um": {
+          "n": 144,
+          "min": 2.237,
+          "q25": 3.564,
+          "median": 4.411,
+          "q75": 6.703,
+          "max": 8.367
+        },
+        "fitted_over_true": {
+          "n": 144,
+          "min": 0.124,
+          "q25": 0.198,
+          "median": 0.245,
+          "q75": 0.372,
+          "max": 0.465
+        },
+        "rows_fitted_below_half_the_true_shift": 144,
+        "rows_with_the_in_sample_anchor_consistent": 18,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 18,
+          "min": 0.373,
+          "q25": 0.378,
+          "median": 0.388,
+          "q75": 0.405,
+          "max": 0.41
+        },
+        "exp1010_decisions": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 40 um | static common 0.2": {
+        "rows": 144,
+        "units": 12,
+        "rows_with_a_fitted_displacement": 144,
+        "fitted_displacement_um": {
+          "n": 144,
+          "min": 32.587,
+          "q25": 35.233,
+          "median": 37.545,
+          "q75": 40.94,
+          "max": 43.234
+        },
+        "fitted_over_true": {
+          "n": 144,
+          "min": 0.815,
+          "q25": 0.881,
+          "median": 0.939,
+          "q75": 1.024,
+          "max": 1.081
+        },
+        "rows_fitted_below_half_the_true_shift": 0,
+        "rows_with_the_in_sample_anchor_consistent": 144,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 144,
+          "min": 0.815,
+          "q25": 0.881,
+          "median": 0.939,
+          "q75": 1.024,
+          "max": 1.081
+        },
+        "exp1010_decisions": {
+          "n": 101,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 101,
+            "min": 0.815,
+            "q25": 0.881,
+            "median": 0.94,
+            "q75": 1.028,
+            "max": 1.081
+          },
+          "estimate_against_truth": {
+            "n": 101,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 101,
+              "min": -6.791,
+              "q25": -2.199,
+              "median": -0.326,
+              "q75": 2.197,
+              "max": 7.255
+            },
+            "interval_misses_the_realised_true_residual": 2
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 78,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 78,
+            "min": 0.815,
+            "q25": 0.867,
+            "median": 0.969,
+            "q75": 1.037,
+            "max": 1.081
+          },
+          "estimate_against_truth": {
+            "n": 78,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 78,
+              "min": -6.791,
+              "q25": -2.226,
+              "median": -0.375,
+              "q75": 1.433,
+              "max": 6.913
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 40 um | static common 0.35": {
+        "rows": 144,
+        "units": 12,
+        "rows_with_a_fitted_displacement": 144,
+        "fitted_displacement_um": {
+          "n": 144,
+          "min": 15.483,
+          "q25": 31.863,
+          "median": 34.602,
+          "q75": 40.899,
+          "max": 54.343
+        },
+        "fitted_over_true": {
+          "n": 144,
+          "min": 0.387,
+          "q25": 0.797,
+          "median": 0.865,
+          "q75": 1.022,
+          "max": 1.359
+        },
+        "rows_fitted_below_half_the_true_shift": 3,
+        "rows_with_the_in_sample_anchor_consistent": 106,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 106,
+          "min": 0.387,
+          "q25": 0.774,
+          "median": 0.846,
+          "q75": 0.985,
+          "max": 1.125
+        },
+        "exp1010_decisions": {
+          "n": 52,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 52,
+            "min": 0.73,
+            "q25": 0.82,
+            "median": 0.914,
+            "q75": 1.032,
+            "max": 1.125
+          },
+          "estimate_against_truth": {
+            "n": 52,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 52,
+              "min": -12.666,
+              "q25": -5.274,
+              "median": -1.246,
+              "q75": 2.991,
+              "max": 10.57
+            },
+            "interval_misses_the_realised_true_residual": 5
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 23,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 23,
+            "min": 0.73,
+            "q25": 0.767,
+            "median": 0.924,
+            "q75": 1.061,
+            "max": 1.111
+          },
+          "estimate_against_truth": {
+            "n": 23,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 23,
+              "min": -9.586,
+              "q25": -5.124,
+              "median": -1.334,
+              "q75": 1.357,
+              "max": 8.804
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 35
+      },
+      "true 40 um | static common 0.5": {
+        "rows": 144,
+        "units": 12,
+        "rows_with_a_fitted_displacement": 144,
+        "fitted_displacement_um": {
+          "n": 144,
+          "min": 6.171,
+          "q25": 16.18,
+          "median": 26.647,
+          "q75": 32.834,
+          "max": 59.663
+        },
+        "fitted_over_true": {
+          "n": 144,
+          "min": 0.154,
+          "q25": 0.404,
+          "median": 0.666,
+          "q75": 0.821,
+          "max": 1.492
+        },
+        "rows_fitted_below_half_the_true_shift": 49,
+        "rows_with_the_in_sample_anchor_consistent": 36,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 36,
+          "min": 0.32,
+          "q25": 0.455,
+          "median": 0.618,
+          "q75": 0.671,
+          "max": 0.765
+        },
+        "exp1010_decisions": {
+          "n": 2,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 2,
+            "min": 0.655,
+            "q25": 0.659,
+            "median": 0.663,
+            "q75": 0.668,
+            "max": 0.672
+          },
+          "estimate_against_truth": {
+            "n": 2,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 2,
+              "min": -4.273,
+              "q25": -3.475,
+              "median": -2.677,
+              "q75": -1.88,
+              "max": -1.082
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 1,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 1,
+            "min": 0.672,
+            "q25": 0.672,
+            "median": 0.672,
+            "q75": 0.672,
+            "max": 0.672
+          },
+          "estimate_against_truth": {
+            "n": 1,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 1,
+              "min": -1.082,
+              "q25": -1.082,
+              "median": -1.082,
+              "q75": -1.082,
+              "max": -1.082
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 61
+      },
+      "true 40 um | static common 0.65": {
+        "rows": 144,
+        "units": 12,
+        "rows_with_a_fitted_displacement": 144,
+        "fitted_displacement_um": {
+          "n": 144,
+          "min": 2.7,
+          "q25": 6.801,
+          "median": 12.476,
+          "q75": 16.409,
+          "max": 37.742
+        },
+        "fitted_over_true": {
+          "n": 144,
+          "min": 0.067,
+          "q25": 0.17,
+          "median": 0.312,
+          "q75": 0.41,
+          "max": 0.944
+        },
+        "rows_fitted_below_half_the_true_shift": 123,
+        "rows_with_the_in_sample_anchor_consistent": 12,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 12,
+          "min": 0.41,
+          "q25": 0.411,
+          "median": 0.455,
+          "q75": 0.499,
+          "max": 0.512
+        },
+        "exp1010_decisions": {
+          "n": 3,
+          "false": 3,
+          "fitted_over_true": {
+            "n": 3,
+            "min": 0.41,
+            "q25": 0.411,
+            "median": 0.412,
+            "q75": 0.412,
+            "max": 0.412
+          },
+          "estimate_against_truth": {
+            "n": 3,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 3,
+              "min": -24.634,
+              "q25": -20.454,
+              "median": -16.275,
+              "q75": 4.547,
+              "max": 25.368
+            },
+            "interval_misses_the_realised_true_residual": 3
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "rows_with_the_fit_on_the_linear_bound": 42
+      },
+      "true 40 um | static common 0.8": {
+        "rows": 144,
+        "units": 12,
+        "rows_with_a_fitted_displacement": 144,
+        "fitted_displacement_um": {
+          "n": 144,
+          "min": 2.199,
+          "q25": 4.219,
+          "median": 6.121,
+          "q75": 9.742,
+          "max": 15.694
+        },
+        "fitted_over_true": {
+          "n": 144,
+          "min": 0.055,
+          "q25": 0.105,
+          "median": 0.153,
+          "q75": 0.244,
+          "max": 0.392
+        },
+        "rows_fitted_below_half_the_true_shift": 144,
+        "rows_with_the_in_sample_anchor_consistent": 0,
+        "fitted_over_true_where_the_anchor_is_consistent": null,
+        "exp1010_decisions": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      }
+    },
+    "dev13_confirmation": {
+      "true 18 um | static common 0.2": {
+        "rows": 384,
+        "units": 32,
+        "rows_with_a_fitted_displacement": 384,
+        "fitted_displacement_um": {
+          "n": 384,
+          "min": 10.077,
+          "q25": 13.715,
+          "median": 15.119,
+          "q75": 16.261,
+          "max": 20.431
+        },
+        "fitted_over_true": {
+          "n": 384,
+          "min": 0.56,
+          "q25": 0.762,
+          "median": 0.84,
+          "q75": 0.903,
+          "max": 1.135
+        },
+        "rows_fitted_below_half_the_true_shift": 0,
+        "rows_with_the_in_sample_anchor_consistent": 379,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 379,
+          "min": 0.56,
+          "q25": 0.767,
+          "median": 0.841,
+          "q75": 0.904,
+          "max": 1.135
+        },
+        "exp1010_decisions": {
+          "n": 217,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 217,
+            "min": 0.56,
+            "q25": 0.758,
+            "median": 0.821,
+            "q75": 0.9,
+            "max": 1.135
+          },
+          "estimate_against_truth": {
+            "n": 217,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 217,
+              "min": -6.265,
+              "q25": -3.23,
+              "median": 0.557,
+              "q75": 2.84,
+              "max": 6.241
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 173,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 173,
+            "min": 0.56,
+            "q25": 0.783,
+            "median": 0.823,
+            "q75": 0.9,
+            "max": 1.135
+          },
+          "estimate_against_truth": {
+            "n": 173,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 173,
+              "min": -5.75,
+              "q25": -3.118,
+              "median": 0.438,
+              "q75": 2.926,
+              "max": 6.082
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 18 um | static common 0.35": {
+        "rows": 384,
+        "units": 32,
+        "rows_with_a_fitted_displacement": 384,
+        "fitted_displacement_um": {
+          "n": 384,
+          "min": 6.684,
+          "q25": 11.225,
+          "median": 12.152,
+          "q75": 13.641,
+          "max": 20.238
+        },
+        "fitted_over_true": {
+          "n": 384,
+          "min": 0.371,
+          "q25": 0.624,
+          "median": 0.675,
+          "q75": 0.758,
+          "max": 1.124
+        },
+        "rows_fitted_below_half_the_true_shift": 34,
+        "rows_with_the_in_sample_anchor_consistent": 298,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 298,
+          "min": 0.434,
+          "q25": 0.64,
+          "median": 0.678,
+          "q75": 0.768,
+          "max": 1.124
+        },
+        "exp1010_decisions": {
+          "n": 167,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 167,
+            "min": 0.434,
+            "q25": 0.63,
+            "median": 0.677,
+            "q75": 0.756,
+            "max": 1.124
+          },
+          "estimate_against_truth": {
+            "n": 167,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 167,
+              "min": -9.379,
+              "q25": -5.952,
+              "median": 2.197,
+              "q75": 5.579,
+              "max": 9.467
+            },
+            "interval_misses_the_realised_true_residual": 10
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 62,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 62,
+            "min": 0.553,
+            "q25": 0.627,
+            "median": 0.675,
+            "q75": 0.748,
+            "max": 0.895
+          },
+          "estimate_against_truth": {
+            "n": 62,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 62,
+              "min": -6.951,
+              "q25": -5.824,
+              "median": 2.295,
+              "q75": 5.586,
+              "max": 6.823
+            },
+            "interval_misses_the_realised_true_residual": 4
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 18 um | static common 0.5": {
+        "rows": 384,
+        "units": 32,
+        "rows_with_a_fitted_displacement": 384,
+        "fitted_displacement_um": {
+          "n": 384,
+          "min": 2.641,
+          "q25": 7.719,
+          "median": 9.146,
+          "q75": 10.083,
+          "max": 16.796
+        },
+        "fitted_over_true": {
+          "n": 384,
+          "min": 0.147,
+          "q25": 0.429,
+          "median": 0.508,
+          "q75": 0.56,
+          "max": 0.933
+        },
+        "rows_fitted_below_half_the_true_shift": 179,
+        "rows_with_the_in_sample_anchor_consistent": 104,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 104,
+          "min": 0.386,
+          "q25": 0.51,
+          "median": 0.525,
+          "q75": 0.564,
+          "max": 0.651
+        },
+        "exp1010_decisions": {
+          "n": 67,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 67,
+            "min": 0.386,
+            "q25": 0.505,
+            "median": 0.524,
+            "q75": 0.566,
+            "max": 0.651
+          },
+          "estimate_against_truth": {
+            "n": 67,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 67,
+              "min": -11.681,
+              "q25": -8.774,
+              "median": 4.718,
+              "q75": 8.258,
+              "max": 9.585
+            },
+            "interval_misses_the_realised_true_residual": 22
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 22,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 22,
+            "min": 0.426,
+            "q25": 0.524,
+            "median": 0.557,
+            "q75": 0.621,
+            "max": 0.651
+          },
+          "estimate_against_truth": {
+            "n": 22,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 22,
+              "min": -9.248,
+              "q25": -7.5,
+              "median": 6.797,
+              "q75": 7.816,
+              "max": 9.192
+            },
+            "interval_misses_the_realised_true_residual": 6
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 18 um | static common 0.65": {
+        "rows": 384,
+        "units": 32,
+        "rows_with_a_fitted_displacement": 384,
+        "fitted_displacement_um": {
+          "n": 384,
+          "min": 2.076,
+          "q25": 5.019,
+          "median": 6.464,
+          "q75": 7.187,
+          "max": 12.025
+        },
+        "fitted_over_true": {
+          "n": 384,
+          "min": 0.115,
+          "q25": 0.279,
+          "median": 0.359,
+          "q75": 0.399,
+          "max": 0.668
+        },
+        "rows_fitted_below_half_the_true_shift": 354,
+        "rows_with_the_in_sample_anchor_consistent": 29,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 29,
+          "min": 0.328,
+          "q25": 0.365,
+          "median": 0.417,
+          "q75": 0.444,
+          "max": 0.53
+        },
+        "exp1010_decisions": {
+          "n": 12,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 12,
+            "min": 0.417,
+            "q25": 0.426,
+            "median": 0.44,
+            "q75": 0.498,
+            "max": 0.53
+          },
+          "estimate_against_truth": {
+            "n": 12,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 12,
+              "min": -10.77,
+              "q25": -9.927,
+              "median": -0.343,
+              "q75": 9.912,
+              "max": 10.947
+            },
+            "interval_misses_the_realised_true_residual": 12
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 18 um | static common 0.8": {
+        "rows": 384,
+        "units": 32,
+        "rows_with_a_fitted_displacement": 384,
+        "fitted_displacement_um": {
+          "n": 384,
+          "min": 1.61,
+          "q25": 3.374,
+          "median": 3.995,
+          "q75": 4.817,
+          "max": 7.777
+        },
+        "fitted_over_true": {
+          "n": 384,
+          "min": 0.089,
+          "q25": 0.187,
+          "median": 0.222,
+          "q75": 0.268,
+          "max": 0.432
+        },
+        "rows_fitted_below_half_the_true_shift": 384,
+        "rows_with_the_in_sample_anchor_consistent": 6,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 6,
+          "min": 0.268,
+          "q25": 0.272,
+          "median": 0.283,
+          "q75": 0.288,
+          "max": 0.29
+        },
+        "exp1010_decisions": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "rows_with_the_fit_on_the_linear_bound": 0
+      },
+      "true 40 um | static common 0.2": {
+        "rows": 384,
+        "units": 32,
+        "rows_with_a_fitted_displacement": 384,
+        "fitted_displacement_um": {
+          "n": 384,
+          "min": 18.776,
+          "q25": 35.991,
+          "median": 39.094,
+          "q75": 41.086,
+          "max": 53.29
+        },
+        "fitted_over_true": {
+          "n": 384,
+          "min": 0.469,
+          "q25": 0.9,
+          "median": 0.977,
+          "q75": 1.027,
+          "max": 1.332
+        },
+        "rows_fitted_below_half_the_true_shift": 2,
+        "rows_with_the_in_sample_anchor_consistent": 372,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 372,
+          "min": 0.469,
+          "q25": 0.901,
+          "median": 0.977,
+          "q75": 1.027,
+          "max": 1.274
+        },
+        "exp1010_decisions": {
+          "n": 253,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 253,
+            "min": 0.694,
+            "q25": 0.906,
+            "median": 0.986,
+            "q75": 1.033,
+            "max": 1.271
+          },
+          "estimate_against_truth": {
+            "n": 253,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 253,
+              "min": -12.79,
+              "q25": -2.169,
+              "median": 0.13,
+              "q75": 2.351,
+              "max": 7.549
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 220,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 220,
+            "min": 0.694,
+            "q25": 0.901,
+            "median": 0.982,
+            "q75": 1.035,
+            "max": 1.13
+          },
+          "estimate_against_truth": {
+            "n": 220,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 220,
+              "min": -12.79,
+              "q25": -2.238,
+              "median": 0.029,
+              "q75": 2.318,
+              "max": 6.667
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 10
+      },
+      "true 40 um | static common 0.35": {
+        "rows": 384,
+        "units": 32,
+        "rows_with_a_fitted_displacement": 384,
+        "fitted_displacement_um": {
+          "n": 384,
+          "min": 9.868,
+          "q25": 30.976,
+          "median": 37.033,
+          "q75": 40.089,
+          "max": 55.44
+        },
+        "fitted_over_true": {
+          "n": 384,
+          "min": 0.247,
+          "q25": 0.774,
+          "median": 0.926,
+          "q75": 1.002,
+          "max": 1.386
+        },
+        "rows_fitted_below_half_the_true_shift": 46,
+        "rows_with_the_in_sample_anchor_consistent": 227,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 227,
+          "min": 0.37,
+          "q25": 0.785,
+          "median": 0.891,
+          "q75": 0.991,
+          "max": 1.152
+        },
+        "exp1010_decisions": {
+          "n": 89,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 89,
+            "min": 0.702,
+            "q25": 0.885,
+            "median": 0.961,
+            "q75": 1.076,
+            "max": 1.152
+          },
+          "estimate_against_truth": {
+            "n": 89,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 89,
+              "min": -15.554,
+              "q25": -2.81,
+              "median": 0.062,
+              "q75": 3.753,
+              "max": 9.949
+            },
+            "interval_misses_the_realised_true_residual": 2
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 18,
+          "false": 0,
+          "fitted_over_true": {
+            "n": 18,
+            "min": 0.702,
+            "q25": 0.904,
+            "median": 0.967,
+            "q75": 1.129,
+            "max": 1.151
+          },
+          "estimate_against_truth": {
+            "n": 18,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 18,
+              "min": -9.878,
+              "q25": -0.442,
+              "median": 0.399,
+              "q75": 4.124,
+              "max": 9.387
+            },
+            "interval_misses_the_realised_true_residual": 0
+          }
+        },
+        "rows_with_the_fit_on_the_linear_bound": 75
+      },
+      "true 40 um | static common 0.5": {
+        "rows": 384,
+        "units": 32,
+        "rows_with_a_fitted_displacement": 384,
+        "fitted_displacement_um": {
+          "n": 384,
+          "min": 3.894,
+          "q25": 12.434,
+          "median": 19.684,
+          "q75": 30.555,
+          "max": 50.087
+        },
+        "fitted_over_true": {
+          "n": 384,
+          "min": 0.097,
+          "q25": 0.311,
+          "median": 0.492,
+          "q75": 0.764,
+          "max": 1.252
+        },
+        "rows_fitted_below_half_the_true_shift": 199,
+        "rows_with_the_in_sample_anchor_consistent": 18,
+        "fitted_over_true_where_the_anchor_is_consistent": {
+          "n": 18,
+          "min": 0.364,
+          "q25": 0.383,
+          "median": 0.695,
+          "q75": 0.723,
+          "max": 1.042
+        },
+        "exp1010_decisions": {
+          "n": 5,
+          "false": 1,
+          "fitted_over_true": {
+            "n": 5,
+            "min": 0.389,
+            "q25": 0.71,
+            "median": 0.729,
+            "q75": 0.733,
+            "max": 1.042
+          },
+          "estimate_against_truth": {
+            "n": 5,
+            "estimate_minus_realised_true_residual_um": {
+              "n": 5,
+              "min": -16.783,
+              "q25": -7.937,
+              "median": -1.69,
+              "q75": 0.528,
+              "max": 3.929
+            },
+            "interval_misses_the_realised_true_residual": 1
+          }
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "rows_with_the_fit_on_the_linear_bound": 111
+      },
+      "true 40 um | static common 0.65": {
+        "rows": 384,
+        "units": 32,
+        "rows_with_a_fitted_displacement": 384,
+        "fitted_displacement_um": {
+          "n": 384,
+          "min": 1.592,
+          "q25": 5.819,
+          "median": 9.861,
+          "q75": 13.457,
+          "max": 54.545
+        },
+        "fitted_over_true": {
+          "n": 384,
+          "min": 0.04,
+          "q25": 0.145,
+          "median": 0.247,
+          "q75": 0.336,
+          "max": 1.364
+        },
+        "rows_fitted_below_half_the_true_shift": 348,
+        "rows_with_the_in_sample_anchor_consistent": 0,
+        "fitted_over_true_where_the_anchor_is_consistent": null,
+        "exp1010_decisions": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "rows_with_the_fit_on_the_linear_bound": 64
+      },
+      "true 40 um | static common 0.8": {
+        "rows": 384,
+        "units": 32,
+        "rows_with_a_fitted_displacement": 384,
+        "fitted_displacement_um": {
+          "n": 384,
+          "min": 0.832,
+          "q25": 3.87,
+          "median": 5.378,
+          "q75": 6.95,
+          "max": 25.574
+        },
+        "fitted_over_true": {
+          "n": 384,
+          "min": 0.021,
+          "q25": 0.097,
+          "median": 0.134,
+          "q75": 0.174,
+          "max": 0.639
+        },
+        "rows_fitted_below_half_the_true_shift": 383,
+        "rows_with_the_in_sample_anchor_consistent": 0,
+        "fitted_over_true_where_the_anchor_is_consistent": null,
+        "exp1010_decisions": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "kept_by_the_repaired_arm": {
+          "n": 0,
+          "false": 0,
+          "fitted_over_true": null,
+          "estimate_against_truth": null
+        },
+        "rows_with_the_fit_on_the_linear_bound": 1
+      }
+    }
+  },
+  "pooled": {
+    "true 18 um | static common 0.2": {
+      "rows": 528,
+      "units": 44,
+      "rows_with_a_fitted_displacement": 528,
+      "fitted_displacement_um": {
+        "n": 528,
+        "min": 10.077,
+        "q25": 13.798,
+        "median": 15.181,
+        "q75": 16.419,
+        "max": 20.431
+      },
+      "fitted_over_true": {
+        "n": 528,
+        "min": 0.56,
+        "q25": 0.767,
+        "median": 0.843,
+        "q75": 0.912,
+        "max": 1.135
+      },
+      "rows_fitted_below_half_the_true_shift": 0,
+      "rows_with_the_in_sample_anchor_consistent": 523,
+      "fitted_over_true_where_the_anchor_is_consistent": {
+        "n": 523,
+        "min": 0.56,
+        "q25": 0.771,
+        "median": 0.844,
+        "q75": 0.922,
+        "max": 1.135
+      },
+      "exp1010_decisions": {
+        "n": 298,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 298,
+          "min": 0.56,
+          "q25": 0.762,
+          "median": 0.828,
+          "q75": 0.899,
+          "max": 1.135
+        },
+        "estimate_against_truth": {
+          "n": 298,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 298,
+            "min": -6.265,
+            "q25": -3.056,
+            "median": 0.461,
+            "q75": 2.831,
+            "max": 6.241
+          },
+          "interval_misses_the_realised_true_residual": 0
+        }
+      },
+      "kept_by_the_repaired_arm": {
+        "n": 242,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 242,
+          "min": 0.56,
+          "q25": 0.785,
+          "median": 0.83,
+          "q75": 0.897,
+          "max": 1.135
+        },
+        "estimate_against_truth": {
+          "n": 242,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 242,
+            "min": -5.75,
+            "q25": -3.047,
+            "median": 0.461,
+            "q75": 2.851,
+            "max": 6.082
+          },
+          "interval_misses_the_realised_true_residual": 0
+        }
+      },
+      "rows_with_the_fit_on_the_linear_bound": 0
+    },
+    "true 18 um | static common 0.35": {
+      "rows": 528,
+      "units": 44,
+      "rows_with_a_fitted_displacement": 528,
+      "fitted_displacement_um": {
+        "n": 528,
+        "min": 6.684,
+        "q25": 11.225,
+        "median": 12.217,
+        "q75": 13.937,
+        "max": 20.238
+      },
+      "fitted_over_true": {
+        "n": 528,
+        "min": 0.371,
+        "q25": 0.624,
+        "median": 0.679,
+        "q75": 0.774,
+        "max": 1.124
+      },
+      "rows_fitted_below_half_the_true_shift": 46,
+      "rows_with_the_in_sample_anchor_consistent": 414,
+      "fitted_over_true_where_the_anchor_is_consistent": {
+        "n": 414,
+        "min": 0.434,
+        "q25": 0.641,
+        "median": 0.681,
+        "q75": 0.782,
+        "max": 1.124
+      },
+      "exp1010_decisions": {
+        "n": 233,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 233,
+          "min": 0.434,
+          "q25": 0.631,
+          "median": 0.678,
+          "q75": 0.761,
+          "max": 1.124
+        },
+        "estimate_against_truth": {
+          "n": 233,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 233,
+            "min": -9.379,
+            "q25": -5.932,
+            "median": 2.269,
+            "q75": 5.541,
+            "max": 9.467
+          },
+          "interval_misses_the_realised_true_residual": 11
+        }
+      },
+      "kept_by_the_repaired_arm": {
+        "n": 103,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 103,
+          "min": 0.471,
+          "q25": 0.637,
+          "median": 0.68,
+          "q75": 0.761,
+          "max": 0.895
+        },
+        "estimate_against_truth": {
+          "n": 103,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 103,
+            "min": -6.951,
+            "q25": -5.852,
+            "median": 2.457,
+            "q75": 5.525,
+            "max": 6.83
+          },
+          "interval_misses_the_realised_true_residual": 4
+        }
+      },
+      "rows_with_the_fit_on_the_linear_bound": 0
+    },
+    "true 18 um | static common 0.5": {
+      "rows": 528,
+      "units": 44,
+      "rows_with_a_fitted_displacement": 528,
+      "fitted_displacement_um": {
+        "n": 528,
+        "min": 2.641,
+        "q25": 7.632,
+        "median": 9.309,
+        "q75": 10.688,
+        "max": 16.796
+      },
+      "fitted_over_true": {
+        "n": 528,
+        "min": 0.147,
+        "q25": 0.424,
+        "median": 0.517,
+        "q75": 0.594,
+        "max": 0.933
+      },
+      "rows_fitted_below_half_the_true_shift": 227,
+      "rows_with_the_in_sample_anchor_consistent": 174,
+      "fitted_over_true_where_the_anchor_is_consistent": {
+        "n": 174,
+        "min": 0.386,
+        "q25": 0.517,
+        "median": 0.539,
+        "q75": 0.609,
+        "max": 0.808
+      },
+      "exp1010_decisions": {
+        "n": 107,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 107,
+          "min": 0.386,
+          "q25": 0.513,
+          "median": 0.531,
+          "q75": 0.605,
+          "max": 0.808
+        },
+        "estimate_against_truth": {
+          "n": 107,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 107,
+            "min": -11.681,
+            "q25": -8.658,
+            "median": 4.987,
+            "q75": 8.091,
+            "max": 9.626
+          },
+          "interval_misses_the_realised_true_residual": 28
+        }
+      },
+      "kept_by_the_repaired_arm": {
+        "n": 28,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 28,
+          "min": 0.426,
+          "q25": 0.526,
+          "median": 0.571,
+          "q75": 0.624,
+          "max": 0.729
+        },
+        "estimate_against_truth": {
+          "n": 28,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 28,
+            "min": -9.248,
+            "q25": -7.142,
+            "median": 6.244,
+            "q75": 7.475,
+            "max": 9.192
+          },
+          "interval_misses_the_realised_true_residual": 6
+        }
+      },
+      "rows_with_the_fit_on_the_linear_bound": 0
+    },
+    "true 18 um | static common 0.65": {
+      "rows": 528,
+      "units": 44,
+      "rows_with_a_fitted_displacement": 528,
+      "fitted_displacement_um": {
+        "n": 528,
+        "min": 2.076,
+        "q25": 4.969,
+        "median": 6.496,
+        "q75": 7.696,
+        "max": 12.025
+      },
+      "fitted_over_true": {
+        "n": 528,
+        "min": 0.115,
+        "q25": 0.276,
+        "median": 0.361,
+        "q75": 0.428,
+        "max": 0.668
+      },
+      "rows_fitted_below_half_the_true_shift": 455,
+      "rows_with_the_in_sample_anchor_consistent": 53,
+      "fitted_over_true_where_the_anchor_is_consistent": {
+        "n": 53,
+        "min": 0.328,
+        "q25": 0.417,
+        "median": 0.477,
+        "q75": 0.517,
+        "max": 0.561
+      },
+      "exp1010_decisions": {
+        "n": 20,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 20,
+          "min": 0.417,
+          "q25": 0.436,
+          "median": 0.508,
+          "q75": 0.521,
+          "max": 0.561
+        },
+        "estimate_against_truth": {
+          "n": 20,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 20,
+            "min": -10.77,
+            "q25": -9.597,
+            "median": -0.567,
+            "q75": 9.062,
+            "max": 10.947
+          },
+          "interval_misses_the_realised_true_residual": 13
+        }
+      },
+      "kept_by_the_repaired_arm": {
+        "n": 0,
+        "false": 0,
+        "fitted_over_true": null,
+        "estimate_against_truth": null
+      },
+      "rows_with_the_fit_on_the_linear_bound": 0
+    },
+    "true 18 um | static common 0.8": {
+      "rows": 528,
+      "units": 44,
+      "rows_with_a_fitted_displacement": 528,
+      "fitted_displacement_um": {
+        "n": 528,
+        "min": 1.61,
+        "q25": 3.374,
+        "median": 4.169,
+        "q75": 5.075,
+        "max": 8.367
+      },
+      "fitted_over_true": {
+        "n": 528,
+        "min": 0.089,
+        "q25": 0.187,
+        "median": 0.232,
+        "q75": 0.282,
+        "max": 0.465
+      },
+      "rows_fitted_below_half_the_true_shift": 528,
+      "rows_with_the_in_sample_anchor_consistent": 24,
+      "fitted_over_true_where_the_anchor_is_consistent": {
+        "n": 24,
+        "min": 0.268,
+        "q25": 0.352,
+        "median": 0.38,
+        "q75": 0.401,
+        "max": 0.41
+      },
+      "exp1010_decisions": {
+        "n": 0,
+        "false": 0,
+        "fitted_over_true": null,
+        "estimate_against_truth": null
+      },
+      "kept_by_the_repaired_arm": {
+        "n": 0,
+        "false": 0,
+        "fitted_over_true": null,
+        "estimate_against_truth": null
+      },
+      "rows_with_the_fit_on_the_linear_bound": 0
+    },
+    "true 40 um | static common 0.2": {
+      "rows": 528,
+      "units": 44,
+      "rows_with_a_fitted_displacement": 528,
+      "fitted_displacement_um": {
+        "n": 528,
+        "min": 18.776,
+        "q25": 35.635,
+        "median": 38.904,
+        "q75": 41.075,
+        "max": 53.29
+      },
+      "fitted_over_true": {
+        "n": 528,
+        "min": 0.469,
+        "q25": 0.891,
+        "median": 0.973,
+        "q75": 1.027,
+        "max": 1.332
+      },
+      "rows_fitted_below_half_the_true_shift": 2,
+      "rows_with_the_in_sample_anchor_consistent": 516,
+      "fitted_over_true_where_the_anchor_is_consistent": {
+        "n": 516,
+        "min": 0.469,
+        "q25": 0.892,
+        "median": 0.973,
+        "q75": 1.027,
+        "max": 1.274
+      },
+      "exp1010_decisions": {
+        "n": 354,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 354,
+          "min": 0.694,
+          "q25": 0.9,
+          "median": 0.979,
+          "q75": 1.029,
+          "max": 1.271
+        },
+        "estimate_against_truth": {
+          "n": 354,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 354,
+            "min": -12.79,
+            "q25": -2.189,
+            "median": 0.008,
+            "q75": 2.304,
+            "max": 7.549
+          },
+          "interval_misses_the_realised_true_residual": 2
+        }
+      },
+      "kept_by_the_repaired_arm": {
+        "n": 298,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 298,
+          "min": 0.694,
+          "q25": 0.891,
+          "median": 0.979,
+          "q75": 1.036,
+          "max": 1.13
+        },
+        "estimate_against_truth": {
+          "n": 298,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 298,
+            "min": -12.79,
+            "q25": -2.236,
+            "median": -0.101,
+            "q75": 2.195,
+            "max": 6.913
+          },
+          "interval_misses_the_realised_true_residual": 0
+        }
+      },
+      "rows_with_the_fit_on_the_linear_bound": 10
+    },
+    "true 40 um | static common 0.35": {
+      "rows": 528,
+      "units": 44,
+      "rows_with_a_fitted_displacement": 528,
+      "fitted_displacement_um": {
+        "n": 528,
+        "min": 9.868,
+        "q25": 31.076,
+        "median": 36.438,
+        "q75": 40.173,
+        "max": 55.44
+      },
+      "fitted_over_true": {
+        "n": 528,
+        "min": 0.247,
+        "q25": 0.777,
+        "median": 0.911,
+        "q75": 1.004,
+        "max": 1.386
+      },
+      "rows_fitted_below_half_the_true_shift": 49,
+      "rows_with_the_in_sample_anchor_consistent": 333,
+      "fitted_over_true_where_the_anchor_is_consistent": {
+        "n": 333,
+        "min": 0.37,
+        "q25": 0.783,
+        "median": 0.876,
+        "q75": 0.991,
+        "max": 1.152
+      },
+      "exp1010_decisions": {
+        "n": 141,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 141,
+          "min": 0.702,
+          "q25": 0.828,
+          "median": 0.959,
+          "q75": 1.048,
+          "max": 1.152
+        },
+        "estimate_against_truth": {
+          "n": 141,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 141,
+            "min": -15.554,
+            "q25": -3.84,
+            "median": -0.185,
+            "q75": 3.461,
+            "max": 10.57
+          },
+          "interval_misses_the_realised_true_residual": 7
+        }
+      },
+      "kept_by_the_repaired_arm": {
+        "n": 41,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 41,
+          "min": 0.702,
+          "q25": 0.773,
+          "median": 0.961,
+          "q75": 1.109,
+          "max": 1.151
+        },
+        "estimate_against_truth": {
+          "n": 41,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 41,
+            "min": -9.878,
+            "q25": -3.74,
+            "median": -0.04,
+            "q75": 2.834,
+            "max": 9.387
+          },
+          "interval_misses_the_realised_true_residual": 0
+        }
+      },
+      "rows_with_the_fit_on_the_linear_bound": 110
+    },
+    "true 40 um | static common 0.5": {
+      "rows": 528,
+      "units": 44,
+      "rows_with_a_fitted_displacement": 528,
+      "fitted_displacement_um": {
+        "n": 528,
+        "min": 3.894,
+        "q25": 12.948,
+        "median": 21.367,
+        "q75": 31.657,
+        "max": 59.663
+      },
+      "fitted_over_true": {
+        "n": 528,
+        "min": 0.097,
+        "q25": 0.324,
+        "median": 0.534,
+        "q75": 0.791,
+        "max": 1.492
+      },
+      "rows_fitted_below_half_the_true_shift": 248,
+      "rows_with_the_in_sample_anchor_consistent": 54,
+      "fitted_over_true_where_the_anchor_is_consistent": {
+        "n": 54,
+        "min": 0.32,
+        "q25": 0.444,
+        "median": 0.644,
+        "q75": 0.695,
+        "max": 1.042
+      },
+      "exp1010_decisions": {
+        "n": 7,
+        "false": 1,
+        "fitted_over_true": {
+          "n": 7,
+          "min": 0.389,
+          "q25": 0.663,
+          "median": 0.71,
+          "q75": 0.731,
+          "max": 1.042
+        },
+        "estimate_against_truth": {
+          "n": 7,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 7,
+            "min": -16.783,
+            "q25": -6.105,
+            "median": -1.69,
+            "q75": -0.277,
+            "max": 3.929
+          },
+          "interval_misses_the_realised_true_residual": 1
+        }
+      },
+      "kept_by_the_repaired_arm": {
+        "n": 1,
+        "false": 0,
+        "fitted_over_true": {
+          "n": 1,
+          "min": 0.672,
+          "q25": 0.672,
+          "median": 0.672,
+          "q75": 0.672,
+          "max": 0.672
+        },
+        "estimate_against_truth": {
+          "n": 1,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 1,
+            "min": -1.082,
+            "q25": -1.082,
+            "median": -1.082,
+            "q75": -1.082,
+            "max": -1.082
+          },
+          "interval_misses_the_realised_true_residual": 0
+        }
+      },
+      "rows_with_the_fit_on_the_linear_bound": 172
+    },
+    "true 40 um | static common 0.65": {
+      "rows": 528,
+      "units": 44,
+      "rows_with_a_fitted_displacement": 528,
+      "fitted_displacement_um": {
+        "n": 528,
+        "min": 1.592,
+        "q25": 6.104,
+        "median": 10.238,
+        "q75": 14.168,
+        "max": 54.545
+      },
+      "fitted_over_true": {
+        "n": 528,
+        "min": 0.04,
+        "q25": 0.153,
+        "median": 0.256,
+        "q75": 0.354,
+        "max": 1.364
+      },
+      "rows_fitted_below_half_the_true_shift": 471,
+      "rows_with_the_in_sample_anchor_consistent": 12,
+      "fitted_over_true_where_the_anchor_is_consistent": {
+        "n": 12,
+        "min": 0.41,
+        "q25": 0.411,
+        "median": 0.455,
+        "q75": 0.499,
+        "max": 0.512
+      },
+      "exp1010_decisions": {
+        "n": 3,
+        "false": 3,
+        "fitted_over_true": {
+          "n": 3,
+          "min": 0.41,
+          "q25": 0.411,
+          "median": 0.412,
+          "q75": 0.412,
+          "max": 0.412
+        },
+        "estimate_against_truth": {
+          "n": 3,
+          "estimate_minus_realised_true_residual_um": {
+            "n": 3,
+            "min": -24.634,
+            "q25": -20.454,
+            "median": -16.275,
+            "q75": 4.547,
+            "max": 25.368
+          },
+          "interval_misses_the_realised_true_residual": 3
+        }
+      },
+      "kept_by_the_repaired_arm": {
+        "n": 0,
+        "false": 0,
+        "fitted_over_true": null,
+        "estimate_against_truth": null
+      },
+      "rows_with_the_fit_on_the_linear_bound": 106
+    },
+    "true 40 um | static common 0.8": {
+      "rows": 528,
+      "units": 44,
+      "rows_with_a_fitted_displacement": 528,
+      "fitted_displacement_um": {
+        "n": 528,
+        "min": 0.832,
+        "q25": 4.006,
+        "median": 5.66,
+        "q75": 7.079,
+        "max": 25.574
+      },
+      "fitted_over_true": {
+        "n": 528,
+        "min": 0.021,
+        "q25": 0.1,
+        "median": 0.141,
+        "q75": 0.177,
+        "max": 0.639
+      },
+      "rows_fitted_below_half_the_true_shift": 527,
+      "rows_with_the_in_sample_anchor_consistent": 0,
+      "fitted_over_true_where_the_anchor_is_consistent": null,
+      "exp1010_decisions": {
+        "n": 0,
+        "false": 0,
+        "fitted_over_true": null,
+        "estimate_against_truth": null
+      },
+      "kept_by_the_repaired_arm": {
+        "n": 0,
+        "false": 0,
+        "fitted_over_true": null,
+        "estimate_against_truth": null
+      },
+      "rows_with_the_fit_on_the_linear_bound": 1
+    }
+  }
+}

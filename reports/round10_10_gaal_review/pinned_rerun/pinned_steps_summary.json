@@ -1,0 +1,475 @@
+{
+  "script": "run_pinned_steps",
+  "generated_utc": "2026-12-24T00:37:17Z",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "verifier": {
+    "present": true,
+    "sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "pinned": true
+  },
+  "status": "COMPLETE",
+  "frozen_script": "round10_11_dev/rerun_with_pinned_verifier.py",
+  "frozen_script_sha256": "353066080fbddeed8ac299c9fe4ed9ba3faed370d5380f1e0f296d04690ef3fa",
+  "how_the_frozen_script_was_called": "once per step with `--only <step id> --workers <w>`, in the frozen order",
+  "why": "single-process launch 2026-12-23T16:23:49Z was cut short by a machine restart at 16:27:19Z during the first battery; no step had finished and no output had been written",
+  "steps_in_plan": [
+    "probe01_block_S",
+    "probe01_block_T",
+    "probe01_block_R",
+    "probe06_amplification",
+    "pooled_fresh_world_tabulation",
+    "probe03_block_M",
+    "probe05_affine_proposals",
+    "probe02_context_verifier_F3",
+    "probe02_context_verifier_F4",
+    "probe04_lattice_phase",
+    "probe08_pinch_fold_vs_lattice_phase",
+    "dev02_anchor_confirmation",
+    "dev05_linear_bound",
+    "dev03_lattice_estimator",
+    "dev03_lattice_cross",
+    "dev03b_package_confirmation",
+    "dev04_context_controls",
+    "dev04b_context_followup",
+    "dev04c_context_confirmation",
+    "dev06_eight_cell_rehearsal",
+    "dev03c_replay_package_false_support",
+    "dev06b_replay_unrelated_anchor"
+  ],
+  "ledger": [
+    {
+      "id": "probe01_block_S",
+      "where": "first_round",
+      "argv": [
+        "probe01_flat_battery.py",
+        "--block",
+        "S",
+        "--worlds",
+        "6",
+        "--arms",
+        "exp1010",
+        "m2veto",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 465.6,
+      "started_utc": "2026-12-23T16:31:11Z",
+      "ended_utc": "2026-12-23T16:38:58Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe01_block_T",
+      "where": "first_round",
+      "argv": [
+        "probe01_flat_battery.py",
+        "--block",
+        "T",
+        "--worlds",
+        "8",
+        "--arms",
+        "exp1010",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 694.3,
+      "started_utc": "2026-12-23T16:38:58Z",
+      "ended_utc": "2026-12-23T16:50:39Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe01_block_R",
+      "where": "first_round",
+      "argv": [
+        "probe01_flat_battery.py",
+        "--block",
+        "R",
+        "--worlds",
+        "8",
+        "--arms",
+        "exp1010",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1598.8,
+      "started_utc": "2026-12-23T16:50:39Z",
+      "ended_utc": "2026-12-23T17:17:19Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe06_amplification",
+      "where": "first_round",
+      "argv": [
+        "probe06_static_common_amplification.py",
+        "--world-start",
+        "8",
+        "--world-stop",
+        "24",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 875.9,
+      "started_utc": "2026-12-23T17:17:19Z",
+      "ended_utc": "2026-12-23T17:31:57Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "pooled_fresh_world_tabulation",
+      "where": "first_round",
+      "argv": [
+        "gaal_pooled_fresh_world_tabulation.py"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1.7,
+      "started_utc": "2026-12-23T17:31:57Z",
+      "ended_utc": "2026-12-23T17:32:01Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe03_block_M",
+      "where": "first_round",
+      "argv": [
+        "probe03_mixture_battery.py",
+        "--worlds",
+        "6",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1240.9,
+      "started_utc": "2026-12-23T17:32:01Z",
+      "ended_utc": "2026-12-23T17:52:44Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe05_affine_proposals",
+      "where": "first_round",
+      "argv": [
+        "probe05_affine_proposals.py",
+        "--worlds",
+        "8",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 384.3,
+      "started_utc": "2026-12-23T17:52:44Z",
+      "ended_utc": "2026-12-23T17:59:10Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe02_context_verifier_F3",
+      "where": "first_round",
+      "argv": [
+        "probe02_context_verifier.py",
+        "--parents",
+        "16",
+        "--family",
+        "F3_voronoi_cellular",
+        "--out",
+        "probe02_context_verifier_F3.json"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 3238.4,
+      "started_utc": "2026-12-23T17:59:10Z",
+      "ended_utc": "2026-12-23T18:53:10Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe02_context_verifier_F4",
+      "where": "first_round",
+      "argv": [
+        "probe02_context_verifier.py",
+        "--parents",
+        "16",
+        "--family",
+        "F4_bandpass_warped",
+        "--out",
+        "probe02_context_verifier_F4.json"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 37.6,
+      "started_utc": "2026-12-23T18:53:10Z",
+      "ended_utc": "2026-12-23T18:53:50Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe04_lattice_phase",
+      "where": "first_round",
+      "argv": [
+        "probe04_station1_lattice_phase.py",
+        "--worlds",
+        "4"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 442.2,
+      "started_utc": "2026-12-23T18:53:50Z",
+      "ended_utc": "2026-12-23T19:01:14Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "probe08_pinch_fold_vs_lattice_phase",
+      "where": "first_round",
+      "argv": [
+        "probe08_pinch_fold_vs_lattice_phase.py",
+        "--worlds",
+        "8",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 637.3,
+      "started_utc": "2026-12-23T19:01:14Z",
+      "ended_utc": "2026-12-23T19:11:53Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev02_anchor_confirmation",
+      "where": "dev",
+      "argv": [
+        "dev02_anchor_confirmation.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 4326.6,
+      "started_utc": "2026-12-23T19:11:53Z",
+      "ended_utc": "2026-12-23T20:24:01Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev05_linear_bound",
+      "where": "dev",
+      "argv": [
+        "dev05_linear_bound.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 396.6,
+      "started_utc": "2026-12-23T20:24:01Z",
+      "ended_utc": "2026-12-23T20:30:40Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev03_lattice_estimator",
+      "where": "dev",
+      "argv": [
+        "dev03_lattice_cross.py",
+        "--part",
+        "estimator",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 82.0,
+      "started_utc": "2026-12-23T20:30:40Z",
+      "ended_utc": "2026-12-23T20:32:03Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev03_lattice_cross",
+      "where": "dev",
+      "argv": [
+        "dev03_lattice_cross.py",
+        "--part",
+        "cross",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 2040.0,
+      "started_utc": "2026-12-23T20:32:03Z",
+      "ended_utc": "2026-12-23T21:06:05Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev03b_package_confirmation",
+      "where": "dev",
+      "argv": [
+        "dev03b_package_confirmation.py",
+        "--worlds",
+        "16",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1382.9,
+      "started_utc": "2026-12-23T21:06:05Z",
+      "ended_utc": "2026-12-23T21:29:10Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev04_context_controls",
+      "where": "dev",
+      "argv": [
+        "dev04_context_controls.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1967.4,
+      "started_utc": "2026-12-23T21:29:10Z",
+      "ended_utc": "2026-12-23T22:01:59Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev04b_context_followup",
+      "where": "dev",
+      "argv": [
+        "dev04b_context_followup.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 4496.3,
+      "started_utc": "2026-12-23T22:01:59Z",
+      "ended_utc": "2026-12-23T23:16:57Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev04c_context_confirmation",
+      "where": "dev",
+      "argv": [
+        "dev04c_context_confirmation.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 4181.0,
+      "started_utc": "2026-12-23T23:16:57Z",
+      "ended_utc": "2026-12-24T00:26:40Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev06_eight_cell_rehearsal",
+      "where": "dev",
+      "argv": [
+        "dev06_eight_cell_rehearsal.py",
+        "--parents",
+        "24",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 604.8,
+      "started_utc": "2026-12-24T00:26:40Z",
+      "ended_utc": "2026-12-24T00:36:47Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev03c_replay_package_false_support",
+      "where": "dev",
+      "argv": [
+        "dev03c_replay_package_false_support.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 1.8,
+      "started_utc": "2026-12-24T00:36:47Z",
+      "ended_utc": "2026-12-24T00:36:51Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    },
+    {
+      "id": "dev06b_replay_unrelated_anchor",
+      "where": "dev",
+      "argv": [
+        "dev06b_replay_unrelated_anchor.py",
+        "--workers",
+        "6"
+      ],
+      "exit_code": 0,
+      "frozen_script_return_code": 0,
+      "frozen_script_status": "COMPLETE",
+      "elapsed_s": 24.3,
+      "started_utc": "2026-12-24T00:36:51Z",
+      "ended_utc": "2026-12-24T00:37:17Z",
+      "workers": 6,
+      "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+    }
+  ],
+  "sum_elapsed_s_of_finished_steps": 29120.7,
+  "reserved_roots_1070000_and_1080000_spent": false
+}

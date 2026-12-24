@@ -1,0 +1,135 @@
+{
+  "what": "design freeze for the faint verifier family at the benchmark's weak-texture contrast and noise (dev15), written BEFORE namespace 10696113 was drawn",
+  "utc": "2026-12-23T23:43:37Z",
+  "frozen": "this script and the six modules it calls, byte for byte (digests below); the mirror builder with its bit-identity check, the two parameters, the materials, the proposals, the scoring rule and the endpoints as written in this script's docstring",
+  "parameters": {
+    "family": "F6_low_snr_faint",
+    "contrast_scale": 0.28,
+    "voxel_noise_std": 1.0,
+    "source_of_the_parameters": "the scenario `weak_texture` in Return/run_benchmark.py and in src/vesuvius_lab/round10_5_registration.py (contrast_scale=0.28, noise_std=1.00)",
+    "texture_variance_over_noise_variance": 0.0784,
+    "the_frozen_builder_for_comparison": {
+      "contrast_scale": 1.0,
+      "voxel_noise_std": 0.45,
+      "texture_variance_over_noise_variance": 4.9383
+    }
+  },
+  "endpoints": {
+    "W1_exp1010_no_bar": "units (16) with any false decision by exp1010, on the unrelated sheets and on the known shift separately",
+    "W2_repaired_arm_bar": "units (16) with any false decision by exp1011_shadow; bar for calling the candidate arm safe on this condition at this size: zero",
+    "W3_yield_no_bar": "share of known-shift rows with a signed decision, per arm, and how many are correct; beside dev14 (405 of 608 at full contrast)",
+    "W4_fit_no_bar": "known-shift rows: fitted displacement against the true 18 um; on decided rows, whether the reported interval contains the realised true residual",
+    "W5_exceptions_no_bar": "rows on which the frozen evaluator itself raises",
+    "W6_gates_no_bar": "unrelated sheets: rows on which the operator null rejects at 0.05, rows on which the in-sample and the held-out anchor pass, and the reasons given"
+  },
+  "expectation_stated_in_advance": "The texture carries 0.078 of the noise variance per voxel here, against 4.9 in the frozen builder. I expect the method to say almost nothing: a share of known-shift rows decided below 0.10, no false decision by either arm on either material, and abstentions that come from the null not being rejected or from the signal-to-noise gates. Both things I wrote down before dev14 were wrong, so I hold this loosely.",
+  "scope_note": "whether the weak-texture condition is inside the scope of Round 10.10 is for Weaver and Landon to say; the verifier's own benchmark and Round 10.5 include it",
+  "size_note": "16 units of 68 rows is what two spare cores allow beside the pinned rerun, not a power calculation; zero events in 16 units would bound the per-unit rate at 17.1 % (one-sided 95 %)",
+  "seen_before_freeze": [
+    "every pinned result of this review up to step 18 of the rerun, and dev10, dev11, dev12, dev13 and dev14 in full, including dev14's sixteen units of this family at full contrast (405 of 608 known-shift rows decided, none false; no decision on unrelated sheets)",
+    "the bodies of the verifier's texture generator for F5 and F6, the scenario lines of Return/run_benchmark.py and the scenario pool of round10_5_registration.py, read after dev14 ran",
+    "the per-family lines of the Co-Scientist report in Return/ (the Round 10.3 verifier's reference method on these scenarios, not exp1010)"
+  ],
+  "selftest_seen_before_freeze": {
+    "file": "dev15_selftest_weak_texture_pinned_summary.json",
+    "sha256": "41211daae90b8a73fe1217851fc89b2f1f29e3444b1f2dd65d596a1a1f5ad9b2",
+    "seed_policy": {
+      "root": 1069600,
+      "namespace": 10696105,
+      "source_ids": [
+        1008,
+        1008
+      ],
+      "cell_id": 3,
+      "selftest": true,
+      "reserved_validation_roots_spent": false,
+      "note": "each tuple is drawn three times in a worker (frozen builder, mirror at the frozen parameters, mirror at the benchmark parameters); these are replays of one tuple, not three draws of entropy"
+    },
+    "n_rows": 68,
+    "units": 1,
+    "mirror_check": {
+      "units_checked": 1,
+      "cases_per_unit": 34,
+      "what": "the mirror at contrast 1.0 and noise 0.45 is bit-identical to gaal11_flat_lib.fresh_world on the same tuple, volume by volume"
+    },
+    "W1_exp1010_no_bar": {
+      "units_with_any_false_decision": 0,
+      "of_units": 1,
+      "on_unrelated_sheets": 0,
+      "on_the_known_shift": 0,
+      "false_decision_rows": 0
+    },
+    "W2_repaired_arm_bar_zero": {
+      "units_with_any_false_decision": 0,
+      "of_units": 1,
+      "false_decision_rows": 0,
+      "bar_zero_met": true,
+      "unit_rate_upper95_clopper_pearson": 0.95
+    },
+    "W3_yield_on_the_known_shift": {
+      "exp1010": {
+        "signed_decisions": 0,
+        "share_of_rows_decided": 0.0,
+        "correct_decisions": 0,
+        "false_decision_rows": 0,
+        "units_with_any_decision": 0
+      },
+      "exp1011_shadow": {
+        "signed_decisions": 0,
+        "share_of_rows_decided": 0.0,
+        "correct_decisions": 0,
+        "false_decision_rows": 0,
+        "units_with_any_decision": 0
+      },
+      "rows": 38,
+      "dev14_same_family_at_full_contrast": {
+        "signed_decisions": 405,
+        "rows": 608,
+        "share": 0.6661
+      }
+    },
+    "W5_exceptions": {
+      "frozen_evaluator_raised_rows": 0,
+      "rows_with_a_fold_fit_exception": 0
+    },
+    "W6_gates_on_the_unrelated_sheets": {
+      "rows": 30,
+      "rows_with_an_operator_null_p_value": 0,
+      "rows_rejecting_at_0p05": 0,
+      "share_rejecting": null,
+      "units_with_any_rejection": 0,
+      "rows_reaching_the_anchor": 0,
+      "in_sample_anchor_passes": 0,
+      "units_with_any_in_sample_pass": 0,
+      "held_out_anchor_also_passes": 0,
+      "units_with_any_held_out_pass": 0,
+      "exp1010_reasons": {
+        "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 30
+      },
+      "repaired_arm_reasons": {
+        "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 30
+      }
+    },
+    "units_failed_to_run": []
+  },
+  "selftest_note": "one world on the self-test namespace 10696105 at source id 1008, run once to check the mirror builder and the code path; its counts are copied above; it is not evidence and it is not one of the 16 units. The expectation above was written before the self-test ran and is left as written whatever that world showed",
+  "not_seen_before_freeze": "any world of namespace 10696113",
+  "world_primitives": "the untouched Co-Scientist verifier only (the script refuses the stand-in)",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696113,
+    "source_id": "world 0..15",
+    "cell_id": 3,
+    "reserved_validation_roots_spent": false
+  },
+  "run": "dev15_weak_texture_probe.py --worlds 16 --workers 2: 16 units, 68 rows per unit",
+  "sha256": {
+    "dev15_weak_texture_probe.py": "5a29abe0ce30cff4b1eec51dd21995e3c0327ccf4727150762a2f5b97b73cd26",
+    "dev14_other_families_probe.py": "9079e133efb1ee5e0913f83e99e046338739f675adbd1edb1e3e1e60ad29755c",
+    "gaal11_flat_lib.py": "23dfc9222a0635309e46d1726c10c48b3d13564501e46ecba1f34241f9032130",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc",
+    "gaal_flat_battery_lib.py": "03cdf72f6efa0889d54e1b0331ec3b7a43fbea7f538316689e18f1d7ba4fe84e",
+    "gaal_probe_common.py": "f16fda874f8150e722417e09344ba22139e53bc3a00b705976b6d16abaa74333"
+  }
+}

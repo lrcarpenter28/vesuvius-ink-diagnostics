@@ -1,0 +1,125 @@
+{
+  "script": "dev15_ray_filter_replay",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "what": "which stage of the outward ray filter removed the landmarks in dev15; descriptive, written after the rows; replays the sixteen dev15 tuples, no new entropy",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696113,
+    "source_ids": [
+      0,
+      15
+    ],
+    "cell_id": 3,
+    "new_entropy_drawn": false,
+    "reserved_validation_roots_spent": false
+  },
+  "replay_check": {
+    "rows_replayed": 1088,
+    "rows_in_the_rows_file": 1088,
+    "every_replayed_row_matches_the_rows_file_on": [
+      "exp1010_verdict",
+      "exp1010_reason",
+      "x11_verdict",
+      "x11_reason",
+      "volume_sha256_16",
+      "entropy_tuple"
+    ],
+    "matched": true
+  },
+  "rows_csv_sha256": "3778f1da164fbb111870e3559c0fa7bac86d3b4db13d2176a6062cd86667d3b8",
+  "filter_thresholds_committed": {
+    "m3_ray_trough_sigma_mult": 1.25,
+    "m3_local_var_snr_floor": 1.35,
+    "m3_local_sd_ratio_floor": 0.62,
+    "m3_local_step_corr_floor": 0.2
+  },
+  "world_parameters": {
+    "contrast_scale": 0.28,
+    "voxel_noise_std": 1.0,
+    "true_noise_variance": 1.0
+  },
+  "background_variance_estimated_by_the_evaluator": {
+    "n": 1088,
+    "min": 0.9822,
+    "median": 1.0011,
+    "max": 1.0361
+  },
+  "background_sd_estimated_by_the_evaluator": {
+    "n": 1088,
+    "min": 0.9911,
+    "median": 1.0006,
+    "max": 1.0179
+  },
+  "reasons": {
+    "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 1088
+  },
+  "station_1_source_side_counted_on_the_original_landmarks": {
+    "rows_with_telemetry": 1088,
+    "landmarks_in": 389504,
+    "landmarks_out": 0,
+    "lost_by_stage": {
+      "lost_trough": 0,
+      "lost_var_or_sdr": 389353,
+      "lost_step_corr": 151
+    },
+    "share_of_the_landmarks_in_lost_by_stage": {
+      "lost_trough": 0.0,
+      "lost_var_or_sdr": 0.9996,
+      "lost_step_corr": 0.0004
+    },
+    "rows_by_the_stages_that_lost_any": {
+      "lost_var_or_sdr": 1020,
+      "lost_var_or_sdr+lost_step_corr": 68
+    },
+    "rows_where_one_stage_lost_every_landmark": {
+      "lost_trough": 0,
+      "lost_var_or_sdr": 1020,
+      "lost_step_corr": 0
+    }
+  },
+  "station_1_destination_side_counted_on_all_pixels": {
+    "rows_with_telemetry": 1088,
+    "landmarks_in": 8672669,
+    "landmarks_out": 0,
+    "lost_by_stage": {
+      "lost_trough": 0,
+      "lost_var_or_sdr": 8672440,
+      "lost_step_corr": 229
+    },
+    "share_of_the_landmarks_in_lost_by_stage": {
+      "lost_trough": 0.0,
+      "lost_var_or_sdr": 1.0,
+      "lost_step_corr": 0.0
+    },
+    "rows_by_the_stages_that_lost_any": {
+      "lost_var_or_sdr": 1011,
+      "lost_var_or_sdr+lost_step_corr": 77
+    },
+    "rows_where_one_stage_lost_every_landmark": {
+      "lost_trough": 0,
+      "lost_var_or_sdr": 1011,
+      "lost_step_corr": 0
+    }
+  },
+  "elapsed_s": 330.8
+}

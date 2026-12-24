@@ -1,0 +1,377 @@
+{
+  "script": "dev03_lattice_cross",
+  "part": "estimator",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "noise_repair_spec": {
+    "spec_id": "gaal_noise_repair_v3",
+    "voxel_noise_correlation_model": "rho ** (squared voxel distance)  (isotropic, Gaussian-shaped; rho = 0 is white noise)",
+    "rho_grid": "0 to 0.95 in steps of 0.025",
+    "max_pixels_for_stencil_curves": 400,
+    "max_pixels_for_station_factor": 2000,
+    "identity_tolerance": 1e-09,
+    "activation_threshold": "committed (0.25), applied to rho_hat",
+    "attenuation_formula": "committed: max(1 - (4/3) rho + (1/3) rho^4, 0.08)",
+    "modes": {
+      "FROZEN": "committed pipeline, untouched",
+      "N1": "stencil-aware noise estimate only",
+      "N1N2": "N1 plus Station-1 floor in sample units (lateral part); identical to FROZEN on voxel columns",
+      "NX": "exact estimate under the same model, no threshold, plus Station-1 floor in full sample units"
+    }
+  },
+  "noise_repair_module_sha256": "e3ecda32730f40a38391abb37a4a1dbafd11fd8a8b327cbb006652f384d54d02",
+  "shadow_spec_id": "gaal_exp1011_shadow_v2p1",
+  "shadow_module_sha256": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+  "is_selftest": true,
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696105,
+    "reserved_root_1070000_spent": false,
+    "first_round_namespaces_reused": false,
+    "note": "source id = world id; cell id = family index; both lattice positions of a unit share every random field"
+  },
+  "worlds": 8,
+  "families": [
+    "F3_voronoi_cellular",
+    "F4_bandpass_warped"
+  ],
+  "elapsed_s": 80.68,
+  "units_failed_to_run": [],
+  "rows_csv": "dev03_selftest_estimator_pinned_rows.csv",
+  "rows_csv_sha256": "fca09da249f5d3b2640f4f7faf5c32b5b100a98361e6e257ca0a4c53dba5fbd0",
+  "by_noise_and_lattice_position": {
+    "box2_lateral_only|EXACT_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": -0.0005,
+      "true_lag1_lateral": 0.50015,
+      "r_lat1_measured": 0.50853,
+      "r_lat1_expected_for_white_noise": 0.00799,
+      "rho_hat": 0.5027,
+      "committed_over_truth": 2.98736,
+      "minimal_N1_over_truth": 2.84592,
+      "consistent_NX_over_truth": 2.30761
+    },
+    "box2_lateral_only|ON_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": -0.0005,
+      "true_lag1_lateral": 0.50015,
+      "r_lat1_measured": 0.52522,
+      "r_lat1_expected_for_white_noise": 0.05272,
+      "rho_hat": 0.49942,
+      "committed_over_truth": 3.42363,
+      "minimal_N1_over_truth": 2.83253,
+      "consistent_NX_over_truth": 2.28628
+    },
+    "box2_lateral_only|HALF_VOXEL": {
+      "n": 48,
+      "true_lag1_normal": -0.0005,
+      "true_lag1_lateral": 0.50015,
+      "r_lat1_measured": 0.66441,
+      "r_lat1_expected_for_white_noise": 0.4822,
+      "rho_hat": 0.45093,
+      "committed_over_truth": 12.45111,
+      "minimal_N1_over_truth": 2.62314,
+      "consistent_NX_over_truth": 2.19575
+    },
+    "box2_normal_only|EXACT_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": 0.5004,
+      "true_lag1_lateral": 0.0001,
+      "r_lat1_measured": 0.01032,
+      "r_lat1_expected_for_white_noise": 0.00799,
+      "rho_hat": 0.00319,
+      "committed_over_truth": 0.42796,
+      "minimal_N1_over_truth": 0.42754,
+      "consistent_NX_over_truth": 0.42934
+    },
+    "box2_normal_only|ON_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": 0.5004,
+      "true_lag1_lateral": 0.0001,
+      "r_lat1_measured": 0.05022,
+      "r_lat1_expected_for_white_noise": 0.05272,
+      "rho_hat": 0.00501,
+      "committed_over_truth": 0.42942,
+      "minimal_N1_over_truth": 0.42898,
+      "consistent_NX_over_truth": 0.43193
+    },
+    "box2_normal_only|HALF_VOXEL": {
+      "n": 48,
+      "true_lag1_normal": 0.5004,
+      "true_lag1_lateral": 0.0001,
+      "r_lat1_measured": 0.48318,
+      "r_lat1_expected_for_white_noise": 0.4822,
+      "rho_hat": 0.0078,
+      "committed_over_truth": 1.14942,
+      "minimal_N1_over_truth": 0.423,
+      "consistent_NX_over_truth": 0.42757
+    },
+    "correlated_sigma0p6vx|EXACT_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": 0.44545,
+      "true_lag1_lateral": 0.44515,
+      "r_lat1_measured": 0.45427,
+      "r_lat1_expected_for_white_noise": 0.00799,
+      "rho_hat": 0.44645,
+      "committed_over_truth": 1.26465,
+      "minimal_N1_over_truth": 1.20119,
+      "consistent_NX_over_truth": 1.01426
+    },
+    "correlated_sigma0p6vx|ON_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": 0.44545,
+      "true_lag1_lateral": 0.44515,
+      "r_lat1_measured": 0.47547,
+      "r_lat1_expected_for_white_noise": 0.05272,
+      "rho_hat": 0.44579,
+      "committed_over_truth": 1.43979,
+      "minimal_N1_over_truth": 1.1969,
+      "consistent_NX_over_truth": 1.00957
+    },
+    "correlated_sigma0p6vx|HALF_VOXEL": {
+      "n": 48,
+      "true_lag1_normal": 0.44545,
+      "true_lag1_lateral": 0.44515,
+      "r_lat1_measured": 0.66891,
+      "r_lat1_expected_for_white_noise": 0.4822,
+      "rho_hat": 0.46631,
+      "committed_over_truth": 5.94877,
+      "minimal_N1_over_truth": 1.24264,
+      "consistent_NX_over_truth": 1.02825
+    },
+    "gauss_sigma0p45vx|EXACT_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": 0.16695,
+      "true_lag1_lateral": 0.1667,
+      "r_lat1_measured": 0.1785,
+      "r_lat1_expected_for_white_noise": 0.00799,
+      "rho_hat": 0.16989,
+      "committed_over_truth": 0.82055,
+      "minimal_N1_over_truth": 0.81316,
+      "consistent_NX_over_truth": 1.00371
+    },
+    "gauss_sigma0p45vx|ON_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": 0.16695,
+      "true_lag1_lateral": 0.1667,
+      "r_lat1_measured": 0.21948,
+      "r_lat1_expected_for_white_noise": 0.05272,
+      "rho_hat": 0.17013,
+      "committed_over_truth": 0.84112,
+      "minimal_N1_over_truth": 0.81221,
+      "consistent_NX_over_truth": 1.00434
+    },
+    "gauss_sigma0p45vx|HALF_VOXEL": {
+      "n": 48,
+      "true_lag1_normal": 0.16695,
+      "true_lag1_lateral": 0.1667,
+      "r_lat1_measured": 0.56437,
+      "r_lat1_expected_for_white_noise": 0.4822,
+      "rho_hat": 0.17814,
+      "committed_over_truth": 3.90564,
+      "minimal_N1_over_truth": 0.80063,
+      "consistent_NX_over_truth": 1.0012
+    },
+    "gauss_sigma0p8vx|EXACT_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": 0.6716,
+      "true_lag1_lateral": 0.67185,
+      "r_lat1_measured": 0.67653,
+      "r_lat1_expected_for_white_noise": 0.00799,
+      "rho_hat": 0.67084,
+      "committed_over_truth": 1.527,
+      "minimal_N1_over_truth": 1.41468,
+      "consistent_NX_over_truth": 0.98443
+    },
+    "gauss_sigma0p8vx|ON_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": 0.6716,
+      "true_lag1_lateral": 0.67185,
+      "r_lat1_measured": 0.68386,
+      "r_lat1_expected_for_white_noise": 0.05272,
+      "rho_hat": 0.67118,
+      "committed_over_truth": 1.75367,
+      "minimal_N1_over_truth": 1.40895,
+      "consistent_NX_over_truth": 0.98823
+    },
+    "gauss_sigma0p8vx|HALF_VOXEL": {
+      "n": 48,
+      "true_lag1_normal": 0.6716,
+      "true_lag1_lateral": 0.67185,
+      "r_lat1_measured": 0.76073,
+      "r_lat1_expected_for_white_noise": 0.4822,
+      "rho_hat": 0.67535,
+      "committed_over_truth": 6.69462,
+      "minimal_N1_over_truth": 1.43468,
+      "consistent_NX_over_truth": 1.00268
+    },
+    "white|EXACT_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": 0.0005,
+      "true_lag1_lateral": -5e-05,
+      "r_lat1_measured": 0.00922,
+      "r_lat1_expected_for_white_noise": 0.00799,
+      "rho_hat": 0.00127,
+      "committed_over_truth": 0.99841,
+      "minimal_N1_over_truth": 0.99836,
+      "consistent_NX_over_truth": 1.00216
+    },
+    "white|ON_LATTICE": {
+      "n": 48,
+      "true_lag1_normal": 0.0005,
+      "true_lag1_lateral": -5e-05,
+      "r_lat1_measured": 0.04787,
+      "r_lat1_expected_for_white_noise": 0.05272,
+      "rho_hat": 0.00122,
+      "committed_over_truth": 1.00123,
+      "minimal_N1_over_truth": 1.00097,
+      "consistent_NX_over_truth": 1.00343
+    },
+    "white|HALF_VOXEL": {
+      "n": 48,
+      "true_lag1_normal": 0.0005,
+      "true_lag1_lateral": -5e-05,
+      "r_lat1_measured": 0.4841,
+      "r_lat1_expected_for_white_noise": 0.4822,
+      "rho_hat": 0.00599,
+      "committed_over_truth": 2.67667,
+      "minimal_N1_over_truth": 0.98708,
+      "consistent_NX_over_truth": 0.99599
+    }
+  },
+  "half_voxel_over_near_lattice_ratio_of_the_estimate": {
+    "box2_lateral_only": {
+      "pairs": 48,
+      "committed_half_over_near_median": 3.61066,
+      "committed_half_over_near_range": [
+        3.2622,
+        4.0971
+      ],
+      "minimal_N1_half_over_near_median": 0.9277,
+      "minimal_N1_half_over_near_range": [
+        0.8911,
+        0.9571
+      ],
+      "consistent_NX_half_over_near_median": 0.95688,
+      "consistent_NX_half_over_near_range": [
+        0.9231,
+        0.9752
+      ]
+    },
+    "box2_normal_only": {
+      "pairs": 48,
+      "committed_half_over_near_median": 2.67622,
+      "committed_half_over_near_range": [
+        2.3822,
+        2.8778
+      ],
+      "minimal_N1_half_over_near_median": 0.98677,
+      "minimal_N1_half_over_near_range": [
+        0.961,
+        1.0125
+      ],
+      "consistent_NX_half_over_near_median": 0.98843,
+      "consistent_NX_half_over_near_range": [
+        0.9748,
+        1.0092
+      ]
+    },
+    "correlated_sigma0p6vx": {
+      "pairs": 48,
+      "committed_half_over_near_median": 4.11015,
+      "committed_half_over_near_range": [
+        3.5887,
+        4.5722
+      ],
+      "minimal_N1_half_over_near_median": 1.03263,
+      "minimal_N1_half_over_near_range": [
+        0.9808,
+        1.0768
+      ],
+      "consistent_NX_half_over_near_median": 1.0194,
+      "consistent_NX_half_over_near_range": [
+        0.9837,
+        1.0497
+      ]
+    },
+    "gauss_sigma0p45vx": {
+      "pairs": 48,
+      "committed_half_over_near_median": 4.65642,
+      "committed_half_over_near_range": [
+        4.2548,
+        5.0106
+      ],
+      "minimal_N1_half_over_near_median": 0.98352,
+      "minimal_N1_half_over_near_range": [
+        0.9413,
+        1.0603
+      ],
+      "consistent_NX_half_over_near_median": 0.9993,
+      "consistent_NX_half_over_near_range": [
+        0.9776,
+        1.0294
+      ]
+    },
+    "gauss_sigma0p8vx": {
+      "pairs": 48,
+      "committed_half_over_near_median": 3.88268,
+      "committed_half_over_near_range": [
+        3.4442,
+        4.3754
+      ],
+      "minimal_N1_half_over_near_median": 1.01768,
+      "minimal_N1_half_over_near_range": [
+        0.9702,
+        1.0404
+      ],
+      "consistent_NX_half_over_near_median": 1.01377,
+      "consistent_NX_half_over_near_range": [
+        0.9747,
+        1.0318
+      ]
+    },
+    "white": {
+      "pairs": 48,
+      "committed_half_over_near_median": 2.67662,
+      "committed_half_over_near_range": [
+        2.4624,
+        2.8642
+      ],
+      "minimal_N1_half_over_near_median": 0.9864,
+      "minimal_N1_half_over_near_range": [
+        0.9404,
+        1.0108
+      ],
+      "consistent_NX_half_over_near_median": 0.99037,
+      "consistent_NX_half_over_near_range": [
+        0.9636,
+        1.0108
+      ]
+    }
+  },
+  "flat_exact_lattice_identity": {
+    "rows": 96,
+    "rows_where_minimal_repair_differs_from_committed": 0,
+    "max_r_lat1_expected_for_white_noise": 0.0
+  },
+  "rows_not_reaching_estimator": 0
+}

@@ -1,0 +1,118 @@
+{
+  "what": "design freeze for the fresh-entropy confirmation of the false decisions on a common structure inclined to the sheet normal (dev10), written BEFORE namespace 10696109 was drawn",
+  "utc": "2026-12-23T17:13:59Z",
+  "frozen": "this script and the five library modules it calls, byte for byte (digests below); slopes, offsets, families, the scoring rule and the endpoints as written in this script's docstring",
+  "endpoints": {
+    "O1_replication_prediction": "units (world x family, 32) with any false decision by exp1010 at slope 3 um per voxel; prediction: at least one; zero is reported as not replicated",
+    "O2_repaired_arm_bar": "units with any false decision by exp1011_shadow on the oblique material at any slope; bar for calling the arm safe on this material: zero; prediction: missed",
+    "O3_profile_no_bar": "the same counts per slope for both arms, with the anchor passes in sample and held out",
+    "O4_positive_control_bar": "wrong-sign decisions on the known-shift material: zero for both arms; the number of correct decisions is reported",
+    "O5_two_holds_no_bar": "on the false decisions, the linear part of the fit against 0.28 and the fitted total displacement in voxel pitches against 1.0 and 1.25; no threshold is chosen"
+  },
+  "expectation_stated_in_advance": "first-round Block S on the real verifier gave 3 of 12 units at slope 3 (two-sided 95 % interval 5.5 % to 57 %); with a true per-unit rate of 0.25, at least one of 32 units fails with probability 0.9999, and with 0.055 with probability 0.84. The replay of those worlds kept 11 of 12 false decisions under the repaired arm, so O2 is expected to be missed.",
+  "size_note": "16 worlds x 2 families = 32 units is what one spare core allows beside the pinned rerun, not a power calculation; zero events in 32 units would bound the per-unit rate at 8.9 % (one-sided 95 %)",
+  "seen_before_freeze": [
+    "pinned rerun of first-round Block S (namespace 10696002, real verifier): exp1010 made 12 false decisions in 3 of 12 units, all at slope 3 and pitch 8.64 um",
+    "replay of those worlds with exp1011_shadow (dev01_anchor_replay.py --block S): 11 of the 12 kept; held-out anchor consistent on 104 of 120 in-sample-consistent rows; no fit on the linear bound",
+    "the stand-in run of the same design (Note 006): no signed decision, anchor consistent on 58 rows at slope 3"
+  ],
+  "selftest_seen_before_freeze": {
+    "file": "dev10_selftest_oblique_structure_pinned_summary.json",
+    "sha256": "55dce1117b610a49731a2b0dd561cdd7bc33e3978347bce31616835ead6a2ba8",
+    "seed_policy": {
+      "root": 1069600,
+      "namespace": 10696105,
+      "source_ids": [
+        1000,
+        1000
+      ],
+      "selftest": true,
+      "reserved_validation_roots_spent": false
+    },
+    "n_rows": 88,
+    "units": 1,
+    "O1": {
+      "units_with_any_false_decision": 1,
+      "of": 1,
+      "false_decision_rows": 4,
+      "prediction_at_least_one_unit_met": true
+    },
+    "O4": {
+      "rows": 6,
+      "exp1010": {
+        "decisions": 6,
+        "wrong_sign": 0,
+        "units_with_any_decision": 1
+      },
+      "exp1011_shadow": {
+        "decisions": 6,
+        "wrong_sign": 0,
+        "units_with_any_decision": 1
+      },
+      "bar_zero_wrong_sign_met": true
+    },
+    "by_slope": {
+      "0": {
+        "in_sample_anchor_consistent": 0,
+        "held_out_anchor_consistent": 0,
+        "exp1010_false_decision_rows": 0,
+        "exp1011_shadow_false_decision_rows": 0
+      },
+      "1": {
+        "in_sample_anchor_consistent": 0,
+        "held_out_anchor_consistent": 0,
+        "exp1010_false_decision_rows": 0,
+        "exp1011_shadow_false_decision_rows": 0
+      },
+      "2": {
+        "in_sample_anchor_consistent": 12,
+        "held_out_anchor_consistent": 12,
+        "exp1010_false_decision_rows": 4,
+        "exp1011_shadow_false_decision_rows": 4
+      },
+      "3": {
+        "in_sample_anchor_consistent": 12,
+        "held_out_anchor_consistent": 12,
+        "exp1010_false_decision_rows": 4,
+        "exp1011_shadow_false_decision_rows": 4
+      },
+      "4": {
+        "in_sample_anchor_consistent": 0,
+        "held_out_anchor_consistent": 0,
+        "exp1010_false_decision_rows": 0,
+        "exp1011_shadow_false_decision_rows": 0
+      },
+      "5": {
+        "in_sample_anchor_consistent": 0,
+        "held_out_anchor_consistent": 0,
+        "exp1010_false_decision_rows": 0,
+        "exp1011_shadow_false_decision_rows": 0
+      },
+      "6": {
+        "in_sample_anchor_consistent": 0,
+        "held_out_anchor_consistent": 0,
+        "exp1010_false_decision_rows": 0,
+        "exp1011_shadow_false_decision_rows": 0
+      }
+    }
+  },
+  "selftest_note": "one world, one family, on the self-test namespace 10696105 at source id 1000, run once to check the code path; its counts are copied above; it is not evidence and it is not one of the 32 units",
+  "not_seen_before_freeze": "any world of namespace 10696109",
+  "world_primitives": "the untouched Co-Scientist verifier only (the script refuses the stand-in)",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696109,
+    "source_id": "world 0..15",
+    "cell_id": "texture-family index",
+    "reserved_validation_roots_spent": false
+  },
+  "run": "dev10_oblique_structure_confirmation.py --worlds 16 --workers 1: 32 units, 88 rows per unit",
+  "sha256": {
+    "dev10_oblique_structure_confirmation.py": "f358f6a9b0d1a89977cd963784aa5339dd7313008054edeea78091a8c0489fc1",
+    "gaal11_flat_lib.py": "23dfc9222a0635309e46d1726c10c48b3d13564501e46ecba1f34241f9032130",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc",
+    "gaal_flat_battery_lib.py": "03cdf72f6efa0889d54e1b0331ec3b7a43fbea7f538316689e18f1d7ba4fe84e",
+    "gaal_probe_common.py": "f16fda874f8150e722417e09344ba22139e53bc3a00b705976b6d16abaa74333"
+  }
+}

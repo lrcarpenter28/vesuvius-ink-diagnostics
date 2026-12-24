@@ -1,0 +1,597 @@
+{
+  "what": "interval coverage of the decisions made beside a static common field, split by the share of the static field; descriptive, written after the rows",
+  "nominal": "statistical part two-sided 95 % (t multiplier at 0.975), then widened by the evaluator, so a miss rate of at most 0.05 per decision is what it claims",
+  "truth": "grid_realised_error_um, the realised median residual over the chart grid",
+  "blockM_replay_12_units": {
+    "files": 12,
+    "rows": 1440,
+    "units": 12,
+    "files_sha256": {
+      "pinned_blockM_replay_unit_w0_F3_rows.csv": "af90668c69a848ad0eff18acd8f080f9d4362584877e176d029a5182a1be1080",
+      "pinned_blockM_replay_unit_w0_F4_rows.csv": "f990124e1f60e29878cf9b1124fbb7614492043c60cb5e790d2e6befc1babbc4",
+      "pinned_blockM_replay_unit_w1_F3_rows.csv": "54dc3c55ab43d27764008e773c30650f2e12a14c29afe02abd0861dd2e212137",
+      "pinned_blockM_replay_unit_w1_F4_rows.csv": "e99bb57e3f543f4c6f97c38894c1d45214ae7371ed3e2e08f54a64f6e1661f55",
+      "pinned_blockM_replay_unit_w2_F3_rows.csv": "a28661e9d726f158cca5b719e4bd47dc34761b3af21be4fcde0974a794e9fcdf",
+      "pinned_blockM_replay_unit_w2_F4_rows.csv": "0fadcc12cdda01e5a5bf970b4e7614a3ca605458b7b5e5127c2f5ee41a062b7d",
+      "pinned_blockM_replay_unit_w3_F3_rows.csv": "6e4264d4760ed587f8157e1cab0a2ac03f5278bb4c616806ce8b6f4f1d2a050f",
+      "pinned_blockM_replay_unit_w3_F4_rows.csv": "f72d1992dc12c2bf29510f5cef085e25d522106a0b9ad1c2e37e70f7645f6dd1",
+      "pinned_blockM_replay_unit_w4_F3_rows.csv": "4c2eeb29d899b64b311d0a581f235d90a11725b3e66d07cf7548b6f2c0993113",
+      "pinned_blockM_replay_unit_w4_F4_rows.csv": "100c6a5ceff88c47310ab4ec8a481139ff539651412f3b5a00f3554687844c7e",
+      "pinned_blockM_replay_unit_w5_F3_rows.csv": "f5b2a6adf2303e46751c5611474eba6ad044e83d2354d9f9c6ff83a67d1d8d4c",
+      "pinned_blockM_replay_unit_w5_F4_rows.csv": "708d4630a9538be85d3ec04f37b118cdab73dbca6bad1f28217de10eabc5955a"
+    },
+    "exp1010": {
+      "all_shares": {
+        "decided_with_an_interval": 353,
+        "missed": 18,
+        "miss_rate": 0.051,
+        "truth_below_the_interval": 14,
+        "truth_above_the_interval": 4,
+        "units_with_a_decision": 12,
+        "units_with_a_miss": 7,
+        "interval_width_um_median": 18.14,
+        "one_sided_binomial_p_against_the_nominal_miss_rate": 0.49989
+      },
+      "by_static_common_share": {
+        "0.2": {
+          "decided_with_an_interval": 182,
+          "missed": 2,
+          "miss_rate": 0.011,
+          "truth_below_the_interval": 2,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 12,
+          "units_with_a_miss": 1,
+          "interval_width_um_median": 17.53,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.99907
+        },
+        "0.35": {
+          "decided_with_an_interval": 118,
+          "missed": 6,
+          "miss_rate": 0.0508,
+          "truth_below_the_interval": 5,
+          "truth_above_the_interval": 1,
+          "units_with_a_decision": 12,
+          "units_with_a_miss": 4,
+          "interval_width_um_median": 19.13,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.5419
+        },
+        "0.5": {
+          "decided_with_an_interval": 42,
+          "missed": 6,
+          "miss_rate": 0.1429,
+          "truth_below_the_interval": 5,
+          "truth_above_the_interval": 1,
+          "units_with_a_decision": 6,
+          "units_with_a_miss": 2,
+          "interval_width_um_median": 18.93,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.01743
+        },
+        "0.65": {
+          "decided_with_an_interval": 11,
+          "missed": 4,
+          "miss_rate": 0.3636,
+          "truth_below_the_interval": 2,
+          "truth_above_the_interval": 2,
+          "units_with_a_decision": 2,
+          "units_with_a_miss": 2,
+          "interval_width_um_median": 17.76,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.00155
+        }
+      },
+      "shares_of_0p5_and_above": {
+        "decided_with_an_interval": 53,
+        "missed": 10,
+        "miss_rate": 0.1887,
+        "truth_below_the_interval": 7,
+        "truth_above_the_interval": 3,
+        "units_with_a_decision": 7,
+        "units_with_a_miss": 4,
+        "interval_width_um_median": 18.24,
+        "one_sided_binomial_p_against_the_nominal_miss_rate": 0.00026
+      },
+      "by_true_shift_and_share": {
+        "true18_share0.2": {
+          "decided_with_an_interval": 81,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 12,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 16.26,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true18_share0.35": {
+          "decided_with_an_interval": 66,
+          "missed": 1,
+          "miss_rate": 0.0152,
+          "truth_below_the_interval": 1,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 10,
+          "units_with_a_miss": 1,
+          "interval_width_um_median": 17.97,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.96613
+        },
+        "true18_share0.5": {
+          "decided_with_an_interval": 40,
+          "missed": 6,
+          "miss_rate": 0.15,
+          "truth_below_the_interval": 5,
+          "truth_above_the_interval": 1,
+          "units_with_a_decision": 6,
+          "units_with_a_miss": 2,
+          "interval_width_um_median": 18.82,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.01388
+        },
+        "true18_share0.65": {
+          "decided_with_an_interval": 8,
+          "missed": 1,
+          "miss_rate": 0.125,
+          "truth_below_the_interval": 1,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 1,
+          "units_with_a_miss": 1,
+          "interval_width_um_median": 17.6,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.33658
+        },
+        "true40_share0.2": {
+          "decided_with_an_interval": 101,
+          "missed": 2,
+          "miss_rate": 0.0198,
+          "truth_below_the_interval": 2,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 12,
+          "units_with_a_miss": 1,
+          "interval_width_um_median": 19.26,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.96448
+        },
+        "true40_share0.35": {
+          "decided_with_an_interval": 52,
+          "missed": 5,
+          "miss_rate": 0.0962,
+          "truth_below_the_interval": 4,
+          "truth_above_the_interval": 1,
+          "units_with_a_decision": 10,
+          "units_with_a_miss": 3,
+          "interval_width_um_median": 21.53,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.11742
+        },
+        "true40_share0.5": {
+          "decided_with_an_interval": 2,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 1,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 23.67,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true40_share0.65": {
+          "decided_with_an_interval": 3,
+          "missed": 3,
+          "miss_rate": 1.0,
+          "truth_below_the_interval": 1,
+          "truth_above_the_interval": 2,
+          "units_with_a_decision": 1,
+          "units_with_a_miss": 1,
+          "interval_width_um_median": 19.64,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.00013
+        }
+      },
+      "verdicts_of_the_missed_rows": {
+        "SUPPORT": 15,
+        "CONTRADICT": 3
+      }
+    },
+    "repaired_arm": {
+      "all_shares": {
+        "decided_with_an_interval": 218,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "truth_below_the_interval": 0,
+        "truth_above_the_interval": 0,
+        "units_with_a_decision": 12,
+        "units_with_a_miss": 0,
+        "interval_width_um_median": 17.95,
+        "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+      },
+      "by_static_common_share": {
+        "0.2": {
+          "decided_with_an_interval": 147,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 12,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 17.66,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "0.35": {
+          "decided_with_an_interval": 64,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 9,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 18.74,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "0.5": {
+          "decided_with_an_interval": 7,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 2,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 18.14,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        }
+      },
+      "shares_of_0p5_and_above": {
+        "decided_with_an_interval": 7,
+        "missed": 0,
+        "miss_rate": 0.0,
+        "truth_below_the_interval": 0,
+        "truth_above_the_interval": 0,
+        "units_with_a_decision": 2,
+        "units_with_a_miss": 0,
+        "interval_width_um_median": 18.14,
+        "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+      },
+      "by_true_shift_and_share": {
+        "true18_share0.2": {
+          "decided_with_an_interval": 69,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 12,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 16.22,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true18_share0.35": {
+          "decided_with_an_interval": 41,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 7,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 17.62,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true18_share0.5": {
+          "decided_with_an_interval": 6,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 2,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 17.57,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true40_share0.2": {
+          "decided_with_an_interval": 78,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 11,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 19.38,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true40_share0.35": {
+          "decided_with_an_interval": 23,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 6,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 22.03,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true40_share0.5": {
+          "decided_with_an_interval": 1,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 1,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 22.8,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        }
+      },
+      "verdicts_of_the_missed_rows": {}
+    }
+  },
+  "dev13_confirmation_32_units": {
+    "files": 1,
+    "rows": 3840,
+    "units": 32,
+    "files_sha256": {
+      "dev13_mixture_pinned_rows.csv": "a449ac6671863a0ae5f41bb08aa895ef0d5bfc19af3e31263be2929fa5a5f513"
+    },
+    "exp1010": {
+      "all_shares": {
+        "decided_with_an_interval": 810,
+        "missed": 47,
+        "miss_rate": 0.058,
+        "truth_below_the_interval": 32,
+        "truth_above_the_interval": 15,
+        "units_with_a_decision": 32,
+        "units_with_a_miss": 16,
+        "interval_width_um_median": 18.05,
+        "one_sided_binomial_p_against_the_nominal_miss_rate": 0.16612
+      },
+      "by_static_common_share": {
+        "0.2": {
+          "decided_with_an_interval": 470,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 32,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 18.05,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "0.35": {
+          "decided_with_an_interval": 256,
+          "missed": 12,
+          "miss_rate": 0.0469,
+          "truth_below_the_interval": 10,
+          "truth_above_the_interval": 2,
+          "units_with_a_decision": 27,
+          "units_with_a_miss": 9,
+          "interval_width_um_median": 18.28,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.63108
+        },
+        "0.5": {
+          "decided_with_an_interval": 72,
+          "missed": 23,
+          "miss_rate": 0.3194,
+          "truth_below_the_interval": 16,
+          "truth_above_the_interval": 7,
+          "units_with_a_decision": 14,
+          "units_with_a_miss": 10,
+          "interval_width_um_median": 18.04,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.0
+        },
+        "0.65": {
+          "decided_with_an_interval": 12,
+          "missed": 12,
+          "miss_rate": 1.0,
+          "truth_below_the_interval": 6,
+          "truth_above_the_interval": 6,
+          "units_with_a_decision": 2,
+          "units_with_a_miss": 2,
+          "interval_width_um_median": 15.04,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.0
+        }
+      },
+      "shares_of_0p5_and_above": {
+        "decided_with_an_interval": 84,
+        "missed": 35,
+        "miss_rate": 0.4167,
+        "truth_below_the_interval": 22,
+        "truth_above_the_interval": 13,
+        "units_with_a_decision": 14,
+        "units_with_a_miss": 10,
+        "interval_width_um_median": 17.37,
+        "one_sided_binomial_p_against_the_nominal_miss_rate": 0.0
+      },
+      "by_true_shift_and_share": {
+        "true18_share0.2": {
+          "decided_with_an_interval": 217,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 32,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 16.6,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true18_share0.35": {
+          "decided_with_an_interval": 167,
+          "missed": 10,
+          "miss_rate": 0.0599,
+          "truth_below_the_interval": 9,
+          "truth_above_the_interval": 1,
+          "units_with_a_decision": 25,
+          "units_with_a_miss": 8,
+          "interval_width_um_median": 17.2,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.32544
+        },
+        "true18_share0.5": {
+          "decided_with_an_interval": 67,
+          "missed": 22,
+          "miss_rate": 0.3284,
+          "truth_below_the_interval": 16,
+          "truth_above_the_interval": 6,
+          "units_with_a_decision": 12,
+          "units_with_a_miss": 9,
+          "interval_width_um_median": 18.15,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.0
+        },
+        "true18_share0.65": {
+          "decided_with_an_interval": 12,
+          "missed": 12,
+          "miss_rate": 1.0,
+          "truth_below_the_interval": 6,
+          "truth_above_the_interval": 6,
+          "units_with_a_decision": 2,
+          "units_with_a_miss": 2,
+          "interval_width_um_median": 15.04,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.0
+        },
+        "true40_share0.2": {
+          "decided_with_an_interval": 253,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 32,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 19.0,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true40_share0.35": {
+          "decided_with_an_interval": 89,
+          "missed": 2,
+          "miss_rate": 0.0225,
+          "truth_below_the_interval": 1,
+          "truth_above_the_interval": 1,
+          "units_with_a_decision": 18,
+          "units_with_a_miss": 2,
+          "interval_width_um_median": 22.03,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.94083
+        },
+        "true40_share0.5": {
+          "decided_with_an_interval": 5,
+          "missed": 1,
+          "miss_rate": 0.2,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 1,
+          "units_with_a_decision": 3,
+          "units_with_a_miss": 1,
+          "interval_width_um_median": 17.36,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.22622
+        }
+      },
+      "verdicts_of_the_missed_rows": {
+        "SUPPORT": 30,
+        "CONTRADICT": 17
+      }
+    },
+    "repaired_arm": {
+      "all_shares": {
+        "decided_with_an_interval": 495,
+        "missed": 10,
+        "miss_rate": 0.0202,
+        "truth_below_the_interval": 10,
+        "truth_above_the_interval": 0,
+        "units_with_a_decision": 31,
+        "units_with_a_miss": 6,
+        "interval_width_um_median": 17.54,
+        "one_sided_binomial_p_against_the_nominal_miss_rate": 0.9998
+      },
+      "by_static_common_share": {
+        "0.2": {
+          "decided_with_an_interval": 393,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 31,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 17.67,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "0.35": {
+          "decided_with_an_interval": 80,
+          "missed": 4,
+          "miss_rate": 0.05,
+          "truth_below_the_interval": 4,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 15,
+          "units_with_a_miss": 4,
+          "interval_width_um_median": 17.24,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.57155
+        },
+        "0.5": {
+          "decided_with_an_interval": 22,
+          "missed": 6,
+          "miss_rate": 0.2727,
+          "truth_below_the_interval": 6,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 5,
+          "units_with_a_miss": 4,
+          "interval_width_um_median": 15.77,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.00058
+        }
+      },
+      "shares_of_0p5_and_above": {
+        "decided_with_an_interval": 22,
+        "missed": 6,
+        "miss_rate": 0.2727,
+        "truth_below_the_interval": 6,
+        "truth_above_the_interval": 0,
+        "units_with_a_decision": 5,
+        "units_with_a_miss": 4,
+        "interval_width_um_median": 15.77,
+        "one_sided_binomial_p_against_the_nominal_miss_rate": 0.00058
+      },
+      "by_true_shift_and_share": {
+        "true18_share0.2": {
+          "decided_with_an_interval": 173,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 29,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 16.24,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true18_share0.35": {
+          "decided_with_an_interval": 62,
+          "missed": 4,
+          "miss_rate": 0.0645,
+          "truth_below_the_interval": 4,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 12,
+          "units_with_a_miss": 4,
+          "interval_width_um_median": 16.8,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.37569
+        },
+        "true18_share0.5": {
+          "decided_with_an_interval": 22,
+          "missed": 6,
+          "miss_rate": 0.2727,
+          "truth_below_the_interval": 6,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 5,
+          "units_with_a_miss": 4,
+          "interval_width_um_median": 15.77,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 0.00058
+        },
+        "true40_share0.2": {
+          "decided_with_an_interval": 220,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 29,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 19.02,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        },
+        "true40_share0.35": {
+          "decided_with_an_interval": 18,
+          "missed": 0,
+          "miss_rate": 0.0,
+          "truth_below_the_interval": 0,
+          "truth_above_the_interval": 0,
+          "units_with_a_decision": 7,
+          "units_with_a_miss": 0,
+          "interval_width_um_median": 21.75,
+          "one_sided_binomial_p_against_the_nominal_miss_rate": 1.0
+        }
+      },
+      "verdicts_of_the_missed_rows": {
+        "SUPPORT": 9,
+        "CONTRADICT": 1
+      }
+    }
+  }
+}

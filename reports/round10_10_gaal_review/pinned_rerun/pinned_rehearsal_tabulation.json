@@ -1,0 +1,383 @@
+{
+  "script": "pinned_rehearsal_tabulation",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "what": "descriptive; the frozen script scores R1 to R3 itself, and nothing here is a bar",
+  "zero_of_24_parents_upper95": 0.1173,
+  "standin": {
+    "rehearsal": {
+      "rows": 1152,
+      "parents": 24,
+      "by_estimate_and_pitch": {
+        "FROZEN|8.64": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 22,
+          "exp1010_signed_decisions": 60,
+          "repaired_arm_signed_decisions": 59,
+          "exp1010_false_decisions": 0,
+          "repaired_arm_false_decisions": 0
+        },
+        "FROZEN|9.362": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 157,
+          "exp1010_signed_decisions": 8,
+          "repaired_arm_signed_decisions": 8,
+          "exp1010_false_decisions": 0,
+          "repaired_arm_false_decisions": 0
+        },
+        "N1N2|8.64": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 1,
+          "exp1010_signed_decisions": 70,
+          "repaired_arm_signed_decisions": 70,
+          "exp1010_false_decisions": 0,
+          "repaired_arm_false_decisions": 0
+        },
+        "N1N2|9.362": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 0,
+          "exp1010_signed_decisions": 62,
+          "repaired_arm_signed_decisions": 61,
+          "exp1010_false_decisions": 1,
+          "repaired_arm_false_decisions": 0
+        },
+        "NX|8.64": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 0,
+          "exp1010_signed_decisions": 81,
+          "repaired_arm_signed_decisions": 81,
+          "exp1010_false_decisions": 0,
+          "repaired_arm_false_decisions": 0
+        },
+        "NX|9.362": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 0,
+          "exp1010_signed_decisions": 62,
+          "repaired_arm_signed_decisions": 61,
+          "exp1010_false_decisions": 1,
+          "repaired_arm_false_decisions": 0
+        }
+      },
+      "correct_decisions_removed_by_the_repaired_arm": [
+        {
+          "parent": 3,
+          "family": "F3_voronoi_cellular",
+          "cell": 5,
+          "pitch_um": 8.64,
+          "direction": "A_to_B",
+          "mode": "FROZEN",
+          "exp1010_verdict": "CONTRADICT",
+          "repaired_arm_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED"
+        }
+      ],
+      "near_boundary_cells_6_and_7": {
+        "FROZEN": {
+          "rows": 96,
+          "signed_decisions": 0,
+          "reasons": {
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 49,
+            "ABSTAIN_SINGLE_OUTER_STATION_CANNOT_EXCLUDE_SHARED_MIXING": 1,
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 45,
+            "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 1
+          }
+        },
+        "N1N2": {
+          "rows": 96,
+          "signed_decisions": 0,
+          "reasons": {
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 96
+          }
+        },
+        "NX": {
+          "rows": 96,
+          "signed_decisions": 0,
+          "reasons": {
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 96
+          }
+        }
+      },
+      "tilted_correct_cell_2": {
+        "FROZEN": {
+          "rows": 48,
+          "SUPPORT": 7,
+          "ended_at_the_interval_abstention": 14
+        },
+        "N1N2": {
+          "rows": 48,
+          "SUPPORT": 10,
+          "ended_at_the_interval_abstention": 31
+        },
+        "NX": {
+          "rows": 48,
+          "SUPPORT": 11,
+          "ended_at_the_interval_abstention": 31
+        }
+      },
+      "unrelated_sheets_cell_1": {
+        "rows": 144,
+        "signed_decisions_exp1010": 2,
+        "signed_decisions_repaired_arm": 0,
+        "rows_reaching_the_anchor": 120,
+        "in_sample_anchor_consistent": {
+          "rows": 44,
+          "parents": 15,
+          "of_parents": 24,
+          "by_estimate": {
+            "FROZEN": 8,
+            "N1N2": 18,
+            "NX": 18
+          }
+        },
+        "heldout_anchor_passed": {
+          "rows": 13,
+          "parents": 6,
+          "by_estimate": {
+            "N1N2": 6,
+            "NX": 6,
+            "FROZEN": 1
+          },
+          "full_fit_on_the_linear_bound": 10,
+          "reasons_given_by_exp1010": {
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 6,
+            "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 2,
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 4,
+            "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 1
+          }
+        }
+      }
+    },
+    "unrelated_sheets_replay": {
+      "file_sha256": "b9099a4b4a6a5163fb5eea0536911e2e915c7bb9a8f5a8ac56cacf7687d635d0",
+      "parents_replayed": [
+        0,
+        4,
+        5,
+        7,
+        8,
+        11
+      ],
+      "rows_replayed": 36,
+      "rows_equal_to_the_rehearsal_row_file": 36,
+      "rows_where_the_heldout_anchor_passed": 13,
+      "of_those": {
+        "full_fit_on_the_linear_bound": 10,
+        "with_three_or_four_fold_fits_on_the_bound": 11,
+        "in_sample_anchor_did_not_pass": 6,
+        "reasons_given_by_exp1010": {
+          "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 6,
+          "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 2,
+          "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 4,
+          "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 1
+        },
+        "decisions_by_exp1010": 0,
+        "decisions_by_the_repaired_arm": 0,
+        "heldout_median_displacement_um_range": [
+          38.9604,
+          73.9167
+        ],
+        "heldout_unexplained_fraction_range": [
+          0.2593,
+          0.5471
+        ],
+        "by_family": {
+          "F3_voronoi_cellular": 8,
+          "F4_bandpass_warped": 5
+        }
+      }
+    }
+  },
+  "pinned": {
+    "rehearsal": {
+      "rows": 1152,
+      "parents": 24,
+      "by_estimate_and_pitch": {
+        "FROZEN|8.64": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 0,
+          "exp1010_signed_decisions": 90,
+          "repaired_arm_signed_decisions": 90,
+          "exp1010_false_decisions": 0,
+          "repaired_arm_false_decisions": 0
+        },
+        "FROZEN|9.362": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 177,
+          "exp1010_signed_decisions": 2,
+          "repaired_arm_signed_decisions": 1,
+          "exp1010_false_decisions": 0,
+          "repaired_arm_false_decisions": 0
+        },
+        "N1N2|8.64": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 0,
+          "exp1010_signed_decisions": 92,
+          "repaired_arm_signed_decisions": 92,
+          "exp1010_false_decisions": 0,
+          "repaired_arm_false_decisions": 0
+        },
+        "N1N2|9.362": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 0,
+          "exp1010_signed_decisions": 54,
+          "repaired_arm_signed_decisions": 54,
+          "exp1010_false_decisions": 0,
+          "repaired_arm_false_decisions": 0
+        },
+        "NX|8.64": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 0,
+          "exp1010_signed_decisions": 93,
+          "repaired_arm_signed_decisions": 93,
+          "exp1010_false_decisions": 0,
+          "repaired_arm_false_decisions": 0
+        },
+        "NX|9.362": {
+          "rows": 192,
+          "left_at_the_landmark_loss_gate": 0,
+          "exp1010_signed_decisions": 53,
+          "repaired_arm_signed_decisions": 53,
+          "exp1010_false_decisions": 0,
+          "repaired_arm_false_decisions": 0
+        }
+      },
+      "correct_decisions_removed_by_the_repaired_arm": [
+        {
+          "parent": 1,
+          "family": "F4_bandpass_warped",
+          "cell": 0,
+          "pitch_um": 9.362,
+          "direction": "B_to_A",
+          "mode": "FROZEN",
+          "exp1010_verdict": "SUPPORT",
+          "repaired_arm_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED"
+        }
+      ],
+      "near_boundary_cells_6_and_7": {
+        "FROZEN": {
+          "rows": 96,
+          "signed_decisions": 0,
+          "reasons": {
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 48,
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS": 46,
+            "ABSTAIN_SINGLE_OUTER_STATION_CANNOT_EXCLUDE_SHARED_MIXING": 2
+          }
+        },
+        "N1N2": {
+          "rows": 96,
+          "signed_decisions": 0,
+          "reasons": {
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 96
+          }
+        },
+        "NX": {
+          "rows": 96,
+          "signed_decisions": 0,
+          "reasons": {
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 96
+          }
+        }
+      },
+      "tilted_correct_cell_2": {
+        "FROZEN": {
+          "rows": 48,
+          "SUPPORT": 8,
+          "ended_at_the_interval_abstention": 18
+        },
+        "N1N2": {
+          "rows": 48,
+          "SUPPORT": 10,
+          "ended_at_the_interval_abstention": 37
+        },
+        "NX": {
+          "rows": 48,
+          "SUPPORT": 10,
+          "ended_at_the_interval_abstention": 37
+        }
+      },
+      "unrelated_sheets_cell_1": {
+        "rows": 144,
+        "signed_decisions_exp1010": 0,
+        "signed_decisions_repaired_arm": 0,
+        "rows_reaching_the_anchor": 120,
+        "in_sample_anchor_consistent": {
+          "rows": 29,
+          "parents": 8,
+          "of_parents": 24,
+          "by_estimate": {
+            "FROZEN": 6,
+            "N1N2": 12,
+            "NX": 11
+          }
+        },
+        "heldout_anchor_passed": {
+          "rows": 11,
+          "parents": 5,
+          "by_estimate": {
+            "FROZEN": 3,
+            "N1N2": 4,
+            "NX": 4
+          },
+          "full_fit_on_the_linear_bound": 11,
+          "reasons_given_by_exp1010": {
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 4,
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 3,
+            "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 2,
+            "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 2
+          }
+        }
+      }
+    },
+    "unrelated_sheets_replay": {
+      "file_sha256": "dda4faf671510b4f939fb6c46df863acc987425258338dde8a1f6f8d75c39e6d",
+      "parents_replayed": [
+        1,
+        6,
+        8,
+        13,
+        23
+      ],
+      "rows_replayed": 30,
+      "rows_equal_to_the_rehearsal_row_file": 30,
+      "rows_where_the_heldout_anchor_passed": 11,
+      "of_those": {
+        "full_fit_on_the_linear_bound": 11,
+        "with_three_or_four_fold_fits_on_the_bound": 11,
+        "in_sample_anchor_did_not_pass": 3,
+        "reasons_given_by_exp1010": {
+          "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 4,
+          "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED": 3,
+          "ABSTAIN_OUTWARD_NULL_NOT_REJECTED": 2,
+          "ABSTAIN_OUTWARD_CENSORED_BOUNDARY_PEAK": 2
+        },
+        "decisions_by_exp1010": 0,
+        "decisions_by_the_repaired_arm": 0,
+        "heldout_median_displacement_um_range": [
+          52.0523,
+          67.5103
+        ],
+        "heldout_unexplained_fraction_range": [
+          0.4487,
+          0.5309
+        ],
+        "by_family": {
+          "F4_bandpass_warped": 3,
+          "F3_voronoi_cellular": 8
+        }
+      }
+    }
+  }
+}

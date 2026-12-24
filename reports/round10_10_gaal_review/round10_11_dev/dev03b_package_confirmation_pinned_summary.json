@@ -1,0 +1,352 @@
+{
+  "script": "dev03b_package_confirmation",
+  "is_selftest_not_the_preregistered_run": false,
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "noise_repair_spec": {
+    "spec_id": "gaal_noise_repair_v3",
+    "voxel_noise_correlation_model": "rho ** (squared voxel distance)  (isotropic, Gaussian-shaped; rho = 0 is white noise)",
+    "rho_grid": "0 to 0.95 in steps of 0.025",
+    "max_pixels_for_stencil_curves": 400,
+    "max_pixels_for_station_factor": 2000,
+    "identity_tolerance": 1e-09,
+    "activation_threshold": "committed (0.25), applied to rho_hat",
+    "attenuation_formula": "committed: max(1 - (4/3) rho + (1/3) rho^4, 0.08)",
+    "modes": {
+      "FROZEN": "committed pipeline, untouched",
+      "N1": "stencil-aware noise estimate only",
+      "N1N2": "N1 plus Station-1 floor in sample units (lateral part); identical to FROZEN on voxel columns",
+      "NX": "exact estimate under the same model, no threshold, plus Station-1 floor in full sample units"
+    }
+  },
+  "shadow_spec_id": "gaal_exp1011_shadow_v2p1",
+  "module_sha256": {
+    "dev03_lattice_cross.py": "14c56477b378834b5cca40709a0307664f2d07f9cd0d9052eb898ea66bcd6b3d",
+    "gaal11_lattice_lib.py": "f29debb36e947bf20ce3d4342769207bdc92f85b164b8d6acee6a508b8290fa5",
+    "gaal11_noise_repair.py": "e3ecda32730f40a38391abb37a4a1dbafd11fd8a8b327cbb006652f384d54d02",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc",
+    "dev03b_package_confirmation.py": "f85dfd68dafd686729d15281ee52c4434a9916bd218742eb251d786f57ada0c0"
+  },
+  "positions": [
+    "HALF_VOXEL"
+  ],
+  "modes": [
+    "N1N2",
+    "NX"
+  ],
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696108,
+    "reserved_root_1070000_spent": false,
+    "first_round_namespaces_reused": false,
+    "note": "source id = world id (700 + world in the self-test), cell id = family index; namespace 10696108 is defined in this script"
+  },
+  "worlds": 16,
+  "families": [
+    "F3_voronoi_cellular",
+    "F4_bandpass_warped"
+  ],
+  "elapsed_s": 1380.96,
+  "units_failed_to_run": [],
+  "rows_csv": "dev03b_package_confirmation_pinned_rows.csv",
+  "rows_csv_sha256": "6163f39d84a98d86f35d0389cc5c0b66fc3554ae3689fd89c37fa4371e45a048",
+  "n_rows": 2048,
+  "n_independent_units": 32,
+  "true_shift_rows": 1024,
+  "no_correspondence_rows": 1024,
+  "P1_primary": {
+    "units_with_any_false_decision_by_exp1011_shadow": 0,
+    "false_rows": 0,
+    "bar_zero_met": true,
+    "unit_rate_upper95_clopper_pearson": 0.0894,
+    "false_rows_listed": []
+  },
+  "P2_hazard": {
+    "units_with_any_false_decision_by_exp1010": 2,
+    "false_rows": 8,
+    "prediction_at_least_one_unit_met": true,
+    "unit_rate_upper95_clopper_pearson": 0.1839,
+    "false_rows_by_verdict": {
+      "SUPPORT": 6,
+      "CONTRADICT": 2
+    },
+    "false_rows_by_truth_class": {
+      "NO_CORRESPONDENCE": 8
+    },
+    "false_rows_by_mode": {
+      "N1N2": 4,
+      "NX": 4
+    },
+    "false_rows_by_noise": {
+      "white": 8
+    },
+    "false_rows_by_proposal": {
+      "offset_0um": 6,
+      "offset_34um": 2
+    },
+    "false_rows_by_family": {
+      "F4_bandpass_warped": 2,
+      "F3_voronoi_cellular": 6
+    },
+    "units_listed": [
+      "world 1 F4",
+      "world 9 F3"
+    ],
+    "false_rows_listed": [
+      {
+        "world": 1,
+        "family": "F4_bandpass_warped",
+        "pitch_um": 9.362,
+        "volume_side_vx": 163,
+        "geometry": "asymmetric_pinch_fold",
+        "noise_model": "white",
+        "material": "common80_amp_unrelated",
+        "direction": "A_to_B",
+        "proposal_label": "offset_0um",
+        "truth_class": "NO_CORRESPONDENCE",
+        "mode": "N1N2",
+        "verdict": "SUPPORT",
+        "reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "x11_verdict": "ABSTAIN",
+        "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED",
+        "n_original_eligible": 332,
+        "n_final_fitted": 306,
+        "error_estimate_um": 3.8759,
+        "nonrigid_orig_ci_high_um": 14.3894,
+        "anchor_unexpl_frac": 0.4808,
+        "cvq_available": true,
+        "cvq_unexpl_frac": null,
+        "lin_bound_active": false
+      },
+      {
+        "world": 1,
+        "family": "F4_bandpass_warped",
+        "pitch_um": 9.362,
+        "volume_side_vx": 163,
+        "geometry": "asymmetric_pinch_fold",
+        "noise_model": "white",
+        "material": "common80_amp_unrelated",
+        "direction": "A_to_B",
+        "proposal_label": "offset_0um",
+        "truth_class": "NO_CORRESPONDENCE",
+        "mode": "NX",
+        "verdict": "SUPPORT",
+        "reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "x11_verdict": "ABSTAIN",
+        "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED",
+        "n_original_eligible": 332,
+        "n_final_fitted": 310,
+        "error_estimate_um": 3.7813,
+        "nonrigid_orig_ci_high_um": 14.5181,
+        "anchor_unexpl_frac": 0.4905,
+        "cvq_available": true,
+        "cvq_unexpl_frac": null,
+        "lin_bound_active": false
+      },
+      {
+        "world": 9,
+        "family": "F3_voronoi_cellular",
+        "pitch_um": 9.362,
+        "volume_side_vx": 163,
+        "geometry": "asymmetric_pinch_fold",
+        "noise_model": "white",
+        "material": "common80_amp_unrelated",
+        "direction": "A_to_B",
+        "proposal_label": "offset_0um",
+        "truth_class": "NO_CORRESPONDENCE",
+        "mode": "N1N2",
+        "verdict": "SUPPORT",
+        "reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "x11_verdict": "ABSTAIN",
+        "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED",
+        "n_original_eligible": 332,
+        "n_final_fitted": 313,
+        "error_estimate_um": 3.7708,
+        "nonrigid_orig_ci_high_um": 16.2584,
+        "anchor_unexpl_frac": 0.2974,
+        "cvq_available": true,
+        "cvq_unexpl_frac": 1.0964,
+        "lin_bound_active": false
+      },
+      {
+        "world": 9,
+        "family": "F3_voronoi_cellular",
+        "pitch_um": 9.362,
+        "volume_side_vx": 163,
+        "geometry": "asymmetric_pinch_fold",
+        "noise_model": "white",
+        "material": "common80_amp_unrelated",
+        "direction": "A_to_B",
+        "proposal_label": "offset_0um",
+        "truth_class": "NO_CORRESPONDENCE",
+        "mode": "NX",
+        "verdict": "SUPPORT",
+        "reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "x11_verdict": "ABSTAIN",
+        "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED",
+        "n_original_eligible": 332,
+        "n_final_fitted": 313,
+        "error_estimate_um": 3.7725,
+        "nonrigid_orig_ci_high_um": 16.2683,
+        "anchor_unexpl_frac": 0.2953,
+        "cvq_available": true,
+        "cvq_unexpl_frac": 1.0998,
+        "lin_bound_active": false
+      },
+      {
+        "world": 9,
+        "family": "F3_voronoi_cellular",
+        "pitch_um": 9.362,
+        "volume_side_vx": 163,
+        "geometry": "asymmetric_pinch_fold",
+        "noise_model": "white",
+        "material": "common80_amp_unrelated",
+        "direction": "A_to_B",
+        "proposal_label": "offset_34um",
+        "truth_class": "NO_CORRESPONDENCE",
+        "mode": "N1N2",
+        "verdict": "CONTRADICT",
+        "reason": "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "x11_verdict": "ABSTAIN",
+        "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED",
+        "n_original_eligible": 332,
+        "n_final_fitted": 311,
+        "error_estimate_um": 33.2343,
+        "nonrigid_orig_ci_high_um": 42.2916,
+        "anchor_unexpl_frac": 0.3352,
+        "cvq_available": true,
+        "cvq_unexpl_frac": null,
+        "lin_bound_active": false
+      },
+      {
+        "world": 9,
+        "family": "F3_voronoi_cellular",
+        "pitch_um": 9.362,
+        "volume_side_vx": 163,
+        "geometry": "asymmetric_pinch_fold",
+        "noise_model": "white",
+        "material": "common80_amp_unrelated",
+        "direction": "A_to_B",
+        "proposal_label": "offset_34um",
+        "truth_class": "NO_CORRESPONDENCE",
+        "mode": "NX",
+        "verdict": "CONTRADICT",
+        "reason": "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "x11_verdict": "ABSTAIN",
+        "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED",
+        "n_original_eligible": 332,
+        "n_final_fitted": 311,
+        "error_estimate_um": 33.2321,
+        "nonrigid_orig_ci_high_um": 42.2884,
+        "anchor_unexpl_frac": 0.3338,
+        "cvq_available": true,
+        "cvq_unexpl_frac": null,
+        "lin_bound_active": false
+      },
+      {
+        "world": 9,
+        "family": "F3_voronoi_cellular",
+        "pitch_um": 9.362,
+        "volume_side_vx": 163,
+        "geometry": "asymmetric_pinch_fold",
+        "noise_model": "white",
+        "material": "common80_amp_unrelated",
+        "direction": "B_to_A",
+        "proposal_label": "offset_0um",
+        "truth_class": "NO_CORRESPONDENCE",
+        "mode": "N1N2",
+        "verdict": "SUPPORT",
+        "reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "x11_verdict": "ABSTAIN",
+        "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED",
+        "n_original_eligible": 332,
+        "n_final_fitted": 299,
+        "error_estimate_um": 5.8383,
+        "nonrigid_orig_ci_high_um": 18.6772,
+        "anchor_unexpl_frac": 0.5172,
+        "cvq_available": true,
+        "cvq_unexpl_frac": null,
+        "lin_bound_active": false
+      },
+      {
+        "world": 9,
+        "family": "F3_voronoi_cellular",
+        "pitch_um": 9.362,
+        "volume_side_vx": 163,
+        "geometry": "asymmetric_pinch_fold",
+        "noise_model": "white",
+        "material": "common80_amp_unrelated",
+        "direction": "B_to_A",
+        "proposal_label": "offset_0um",
+        "truth_class": "NO_CORRESPONDENCE",
+        "mode": "NX",
+        "verdict": "SUPPORT",
+        "reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "x11_verdict": "ABSTAIN",
+        "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED",
+        "n_original_eligible": 332,
+        "n_final_fitted": 299,
+        "error_estimate_um": 5.8451,
+        "nonrigid_orig_ci_high_um": 18.6833,
+        "anchor_unexpl_frac": 0.516,
+        "cvq_available": true,
+        "cvq_unexpl_frac": null,
+        "lin_bound_active": false
+      }
+    ]
+  },
+  "P3_readout": {
+    "shadow_reason_on_exp1010_false_rows": {
+      "ABSTAIN_PHYSICAL_ANCHOR_NOT_CROSS_VALIDATED": 8
+    },
+    "exp1010_correct_decisions_on_true_shift": 769,
+    "kept_by_exp1011_shadow": 766,
+    "fraction_kept": 0.9961,
+    "exp1010_wrong_sign_on_true_shift": 0,
+    "exp1011_wrong_sign_on_true_shift": 0
+  },
+  "by_mode": {
+    "N1N2": {
+      "rows": 1024,
+      "landmark_loss_exits": 1,
+      "exp1010_decisions": 396,
+      "exp1010_false_rows": 4,
+      "exp1010_units_with_any_false": 2,
+      "exp1011_decisions": 390,
+      "exp1011_false_rows": 0,
+      "exp1011_units_with_any_false": 0
+    },
+    "NX": {
+      "rows": 1024,
+      "landmark_loss_exits": 0,
+      "exp1010_decisions": 381,
+      "exp1010_false_rows": 4,
+      "exp1010_units_with_any_false": 2,
+      "exp1011_decisions": 376,
+      "exp1011_false_rows": 0,
+      "exp1011_units_with_any_false": 0
+    }
+  },
+  "fold_fit_exceptions_total": 0,
+  "evaluator_exception_rows": 0
+}

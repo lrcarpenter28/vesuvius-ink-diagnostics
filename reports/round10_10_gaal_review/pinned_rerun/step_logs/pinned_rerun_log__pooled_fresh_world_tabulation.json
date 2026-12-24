@@ -1,0 +1,63 @@
+{
+  "script": "rerun_with_pinned_verifier",
+  "generated_utc": "2026-12-23T17:32:01Z",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "verifier": {
+    "present": true,
+    "sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "pinned": true
+  },
+  "status": "COMPLETE",
+  "script_copies": [
+    "gaal_committed_rows_audit.py",
+    "gaal_design_audit.py",
+    "gaal_flat_battery_lib.py",
+    "gaal_grid_scale_bias.py",
+    "gaal_pooled_fresh_world_tabulation.py",
+    "gaal_probe_common.py",
+    "gaal_review_figures.py",
+    "gaal_standin_world_primitives.py",
+    "probe00_standin_parity_vs_committed.py",
+    "probe01_flat_battery.py",
+    "probe02_context_verifier.py",
+    "probe03_mixture_battery.py",
+    "probe04_station1_lattice_phase.py",
+    "probe05_affine_proposals.py",
+    "probe06_static_common_amplification.py",
+    "probe07_anchor_dissection.py",
+    "probe08_pinch_fold_vs_lattice_phase.py",
+    "probe09_m2_veto_on_false_supports.py",
+    "verify_round10_10_pack.py"
+  ],
+  "harness_line_changed_in_the_copy": {
+    "from": "REPO_ROOT = HERE.parents[1]",
+    "to": "REPO_ROOT = HERE.parents[2]  # this copy sits one directory deeper than the first-round snapshot"
+  },
+  "steps": [
+    {
+      "id": "pooled_fresh_world_tabulation",
+      "cwd": "pinned_rerun",
+      "argv": [
+        "gaal_pooled_fresh_world_tabulation.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 1.7
+    }
+  ],
+  "reserved_root_1070000_spent": false
+}

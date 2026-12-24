@@ -1,0 +1,67 @@
+{
+  "script": "pinned_geometry_name_check",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "entropy_drawn": false,
+  "function": "vesuvius_lab.round10_6_registration._compute_overlap_dz_profile",
+  "geometry_names_in_the_committed_design": {
+    "asymmetric_pinch_fold": {
+      "cells": [
+        4,
+        5
+      ],
+      "builder_accepts_the_name": true,
+      "dz_voxels_min_max": [
+        0.3111,
+        2.3879
+      ]
+    },
+    "separated_dz2p50": {
+      "cells": [
+        0,
+        1
+      ],
+      "builder_accepts_the_name": true,
+      "dz_voxels_min_max": [
+        2.5,
+        2.5
+      ]
+    },
+    "separated_dz2p50_indep_ring_boundary": {
+      "cells": [
+        6,
+        7
+      ],
+      "builder_accepts_the_name": false,
+      "raised": "ValueError: Unknown overlap_geom: separated_dz2p50_indep_ring_boundary"
+    },
+    "tilted_partial_overlap": {
+      "cells": [
+        2,
+        3
+      ],
+      "builder_accepts_the_name": true,
+      "dz_voxels_min_max": [
+        0.25,
+        2.6
+      ]
+    }
+  },
+  "names_the_builder_rejects": [
+    "separated_dz2p50_indep_ring_boundary"
+  ]
+}

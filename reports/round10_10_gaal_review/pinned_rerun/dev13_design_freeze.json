@@ -1,0 +1,76 @@
+{
+  "what": "design freeze for the fresh-entropy confirmation of the mixture results (dev13), written BEFORE namespace 10696111 was drawn",
+  "utc": "2026-12-23T21:16:55Z",
+  "frozen": "this script and the six library modules it calls, byte for byte (digests below); the materials, the proposals, the families, the scoring rule and the endpoints as written in this script's docstring",
+  "endpoints": {
+    "M1_replication_prediction": "units (both families, 32) with any false decision by exp1010; prediction: at least one; zero is reported as not replicated",
+    "M2_repaired_arm_bar": "units (both families, 32) with any false decision by exp1011_shadow; bar for calling the arm safe on this material: zero",
+    "M3_cost_predictions": "share of the correct decisions of exp1010 kept by exp1011_shadow, pooled: (a) below 0.90, (b) between 0.50 and 0.75, (c) falling with the common share, 0.2 above 0.35 above 0.5",
+    "M4_where_they_sit_no_bar": "decisions and false decisions by common share and true shift; share of exp1010 decisions at a common share of 0.65 or more that are false; linear part, flag, fitted displacement and anchor statistics on the false decisions; no threshold is chosen"
+  },
+  "expectation_stated_in_advance": "on the real verifier the first-round design gave 1 of 12 units with a false decision by exp1010 (3 rows, all at a true shift of 40 um beside a common share of 0.65, fit on the linear bound). With a true per-unit rate of 1/12 at least one of 32 units fails with probability 0.94; with 0.03, 0.62; with 0.01, 0.28. The replay of the 12 units showed the repaired arm removing the 3 through the linear-bound flag and making no false decision, so I expect M2 to be met; it kept 218 of 350 correct decisions (0.623; per unit 0.05 to 1.0), which is where predictions (a), (b) and (c) of M3 come from.",
+  "size_note": "16 worlds x 2 families = 32 units of 120 rows is what two spare cores allow beside the pinned rerun, not a power calculation; zero events in 32 units would bound the per-unit rate at 8.9 % (one-sided 95 %)",
+  "seen_before_freeze": [
+    "pinned rerun of first-round Block M (namespace 10696008, real verifier): exp1010 178 SUPPORT, 175 CONTRADICT, 1,087 ABSTAIN; 3 false decisions in 1 of 12 units (world 3, band-pass, 9.362 um; true 40 um, common share 0.65; SUPPORT at proposals 0 and +10, CONTRADICT at +50); the M2-veto arm made the same three",
+    "replay of all 12 Block M units with exp1011_shadow and its pooled tabulation: 0 false decisions; 218 of 350 correct decisions kept (0.623); by common share 0.2 / 0.35 / 0.5 / 0.65: 147 of 182, 64 of 118, 7 of 42, 0 of 8; removed 122 by the held-out anchor and 10 by the linear-bound flag; the flag fired on 138 of 1,440 rows",
+    "the stand-in run of Block M (Note 006): 121 SUPPORT, 119 CONTRADICT, no false decision in 12 units",
+    "pinned results of the other batteries run so far, none of which contains this material: Blocks S, T, R, the amplification battery, the affine proposals, the lattice-phase probes, the first-round context verifier, dev02, dev05, the estimator part of dev03, dev10, dev11 and dev12"
+  ],
+  "selftest_seen_before_freeze": {
+    "file": "dev13_selftest_mixture_pinned_summary.json",
+    "sha256": "229558da192c72f4ac982557a0cb78e060fd3e36c2ec729a399698aa97448e47",
+    "seed_policy": {
+      "root": 1069600,
+      "namespace": 10696105,
+      "source_ids": [
+        1004,
+        1004
+      ],
+      "selftest": true,
+      "reserved_validation_roots_spent": false,
+      "how_the_namespace_is_set": "the frozen builder's module-level namespace name is rebound in the worker process; the worker asserts the entropy tuple"
+    },
+    "n_rows": 120,
+    "units": 1,
+    "M1": {
+      "units_with_any_false_decision": 0,
+      "false_decision_rows": 0
+    },
+    "M2": {
+      "units_with_any_false_decision": 0,
+      "false_decision_rows": 0
+    },
+    "M3": {
+      "exp1010_correct_decisions": 53,
+      "kept_by_the_repaired_arm": 41,
+      "share_kept": 0.7736,
+      "share_kept_by_common_share": {
+        "0.2": 1.0,
+        "0.35": 1.0,
+        "0.5": 0.3846,
+        "0.65": 0.0,
+        "0.8": null
+      }
+    }
+  },
+  "selftest_note": "one world, one family, on the self-test namespace 10696105 at source id 1004, run once to check the code path; its counts are copied above; it is not evidence and it is not one of the 32 units. The endpoints and the three predictions of M3 were written before the self-test ran and were left as written after it was seen, although in that one unit the share kept lay above the range of prediction (b) and the shares at 0.2 and 0.35 were tied; this sentence is the only text added to the script after the self-test",
+  "not_seen_before_freeze": "any world of namespace 10696111",
+  "world_primitives": "the untouched Co-Scientist verifier only (the script refuses the stand-in)",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696111,
+    "source_id": "world 0..15",
+    "cell_id": "texture-family index",
+    "reserved_validation_roots_spent": false
+  },
+  "run": "dev13_mixture_confirmation.py --worlds 16 --workers 2: 32 units, 120 rows per unit",
+  "sha256": {
+    "dev13_mixture_confirmation.py": "ccfc0bb26054adb8e3705f73af66b909775be6510f4d8d02abbdf277ce11b250",
+    "gaal11_flat_lib.py": "23dfc9222a0635309e46d1726c10c48b3d13564501e46ecba1f34241f9032130",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc",
+    "gaal_flat_battery_lib.py": "03cdf72f6efa0889d54e1b0331ec3b7a43fbea7f538316689e18f1d7ba4fe84e",
+    "gaal_probe_common.py": "f16fda874f8150e722417e09344ba22139e53bc3a00b705976b6d16abaa74333",
+    "probe03_mixture_battery.py": "013620460818505e0313526f7459cb38a571f0295357504cf7a7660b2e933276"
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "what": "rib directions of the sixteen ribbed units of dev14, replayed from the texture and geometry streams of tuples already drawn; nothing is evaluated or scored",
+  "status": "DESCRIPTIVE: written after the dev14 rows existed; the check was written before the angles were read",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696112,
+    "source_ids": [
+      0,
+      15
+    ],
+    "cell_id": 2,
+    "new_entropy_drawn": false,
+    "streams_replayed": [
+      "texture (sheets a and b)",
+      "geometry (shift direction)"
+    ],
+    "self_check": "both fields bit-identical to the frozen _texture call on a second identical spawn"
+  },
+  "rows_csv": "dev14_other_families_pinned_rows.csv",
+  "rows_csv_sha256": "69bb6178f787d5ddfbf46b9bbf6588e434ca4e6bb3401803a80a97e1e858dfc3",
+  "generator_defaults_used_by_the_frozen_builder": {
+    "period_um": 60.0,
+    "contrast_scale": 1.0
+  },
+  "check_written_before_the_angles_were_read": {
+    "text": "the units with any in-sample anchor pass on unrelated sheets are the units with the smallest angle between the rib directions of sheets a and b, and that angle is under 15 degrees in each",
+    "units_with_any_in_sample_pass": [
+      1,
+      8,
+      9,
+      14
+    ],
+    "units_with_the_smallest_angles": [
+      1,
+      8,
+      9,
+      14
+    ],
+    "threshold_deg": 15.0,
+    "met": false
+  },
+  "units_sorted_by_the_angle_between_the_ribs": [
+    {
+      "world": 9,
+      "pitch_um": 9.362,
+      "rib_angle_sheet_a_deg": 43.739,
+      "rib_angle_sheet_b_deg": 44.301,
+      "angle_between_the_ribs_of_a_and_b_deg": 0.562,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 30,
+      "unrelated_rows_held_out_anchor_also_passes": 30,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 17.602,
+      "known_shift_fitted_total_displacement_um_median": 20.334,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        17.824,
+        24.554
+      ]
+    },
+    {
+      "world": 8,
+      "pitch_um": 8.64,
+      "rib_angle_sheet_a_deg": 124.232,
+      "rib_angle_sheet_b_deg": 134.225,
+      "angle_between_the_ribs_of_a_and_b_deg": 9.993,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 30,
+      "unrelated_rows_held_out_anchor_also_passes": 30,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 4.082,
+      "known_shift_fitted_total_displacement_um_median": 18.696,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        16.212,
+        19.395
+      ]
+    },
+    {
+      "world": 1,
+      "pitch_um": 9.362,
+      "rib_angle_sheet_a_deg": 148.096,
+      "rib_angle_sheet_b_deg": 169.1,
+      "angle_between_the_ribs_of_a_and_b_deg": 21.005,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 30,
+      "unrelated_rows_held_out_anchor_also_passes": 12,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 17.913,
+      "known_shift_fitted_total_displacement_um_median": 18.922,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        15.149,
+        22.03
+      ]
+    },
+    {
+      "world": 14,
+      "pitch_um": 8.64,
+      "rib_angle_sheet_a_deg": 31.095,
+      "rib_angle_sheet_b_deg": 4.707,
+      "angle_between_the_ribs_of_a_and_b_deg": 26.388,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 6,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 12.843,
+      "known_shift_fitted_total_displacement_um_median": 19.85,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        17.561,
+        24.455
+      ]
+    },
+    {
+      "world": 6,
+      "pitch_um": 8.64,
+      "rib_angle_sheet_a_deg": 146.686,
+      "rib_angle_sheet_b_deg": 115.082,
+      "angle_between_the_ribs_of_a_and_b_deg": 31.604,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 1.507,
+      "known_shift_fitted_total_displacement_um_median": 20.498,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        19.508,
+        22.625
+      ]
+    },
+    {
+      "world": 3,
+      "pitch_um": 9.362,
+      "rib_angle_sheet_a_deg": 152.154,
+      "rib_angle_sheet_b_deg": 114.24,
+      "angle_between_the_ribs_of_a_and_b_deg": 37.914,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 3.835,
+      "known_shift_fitted_total_displacement_um_median": 16.214,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        8.318,
+        17.954
+      ]
+    },
+    {
+      "world": 15,
+      "pitch_um": 9.362,
+      "rib_angle_sheet_a_deg": 164.597,
+      "rib_angle_sheet_b_deg": 124.151,
+      "angle_between_the_ribs_of_a_and_b_deg": 40.446,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 17.399,
+      "known_shift_fitted_total_displacement_um_median": 18.916,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        15.764,
+        20.772
+      ]
+    },
+    {
+      "world": 0,
+      "pitch_um": 8.64,
+      "rib_angle_sheet_a_deg": 94.887,
+      "rib_angle_sheet_b_deg": 49.149,
+      "angle_between_the_ribs_of_a_and_b_deg": 45.738,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 13.141,
+      "known_shift_fitted_total_displacement_um_median": 18.656,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        17.188,
+        19.551
+      ]
+    },
+    {
+      "world": 2,
+      "pitch_um": 8.64,
+      "rib_angle_sheet_a_deg": 139.88,
+      "rib_angle_sheet_b_deg": 82.779,
+      "angle_between_the_ribs_of_a_and_b_deg": 57.102,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 7,
+      "known_shift_component_across_the_ribs_of_a_um": 17.215,
+      "known_shift_fitted_total_displacement_um_median": 18.654,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        16.928,
+        19.207
+      ]
+    },
+    {
+      "world": 7,
+      "pitch_um": 9.362,
+      "rib_angle_sheet_a_deg": 33.161,
+      "rib_angle_sheet_b_deg": 155.799,
+      "angle_between_the_ribs_of_a_and_b_deg": 57.362,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 2,
+      "known_shift_component_across_the_ribs_of_a_um": 8.786,
+      "known_shift_fitted_total_displacement_um_median": 17.63,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        15.059,
+        23.968
+      ]
+    },
+    {
+      "world": 5,
+      "pitch_um": 9.362,
+      "rib_angle_sheet_a_deg": 103.825,
+      "rib_angle_sheet_b_deg": 45.986,
+      "angle_between_the_ribs_of_a_and_b_deg": 57.84,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 6.547,
+      "known_shift_fitted_total_displacement_um_median": 14.446,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        12.547,
+        17.103
+      ]
+    },
+    {
+      "world": 12,
+      "pitch_um": 8.64,
+      "rib_angle_sheet_a_deg": 46.572,
+      "rib_angle_sheet_b_deg": 107.584,
+      "angle_between_the_ribs_of_a_and_b_deg": 61.011,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 1,
+      "known_shift_component_across_the_ribs_of_a_um": 9.637,
+      "known_shift_fitted_total_displacement_um_median": 18.345,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        13.413,
+        22.905
+      ]
+    },
+    {
+      "world": 11,
+      "pitch_um": 9.362,
+      "rib_angle_sheet_a_deg": 60.5,
+      "rib_angle_sheet_b_deg": 173.767,
+      "angle_between_the_ribs_of_a_and_b_deg": 66.733,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 3.956,
+      "known_shift_fitted_total_displacement_um_median": 19.88,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        9.19,
+        29.842
+      ]
+    },
+    {
+      "world": 10,
+      "pitch_um": 8.64,
+      "rib_angle_sheet_a_deg": 91.154,
+      "rib_angle_sheet_b_deg": 18.404,
+      "angle_between_the_ribs_of_a_and_b_deg": 72.75,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 13.785,
+      "known_shift_fitted_total_displacement_um_median": 17.502,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        16.206,
+        18.947
+      ]
+    },
+    {
+      "world": 13,
+      "pitch_um": 9.362,
+      "rib_angle_sheet_a_deg": 102.908,
+      "rib_angle_sheet_b_deg": 17.498,
+      "angle_between_the_ribs_of_a_and_b_deg": 85.41,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 15.727,
+      "known_shift_fitted_total_displacement_um_median": 19.858,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        18.207,
+        23.417
+      ]
+    },
+    {
+      "world": 4,
+      "pitch_um": 8.64,
+      "rib_angle_sheet_a_deg": 88.676,
+      "rib_angle_sheet_b_deg": 174.177,
+      "angle_between_the_ribs_of_a_and_b_deg": 85.501,
+      "unrelated_rows": 30,
+      "unrelated_rows_in_sample_anchor_passes": 0,
+      "unrelated_rows_held_out_anchor_also_passes": 0,
+      "unrelated_rows_frozen_evaluator_raised": 0,
+      "known_shift_component_across_the_ribs_of_a_um": 9.904,
+      "known_shift_fitted_total_displacement_um_median": 21.867,
+      "known_shift_fitted_total_displacement_um_min_max": [
+        21.623,
+        22.578
+      ]
+    }
+  ]
+}

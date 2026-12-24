@@ -1,0 +1,305 @@
+{
+  "script": "dev11_unrelated_sheets_confirmation",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "spec": {
+    "spec_id": "gaal_exp1011_shadow_v2p1",
+    "split_through": "centroid of the original eligible landmarks (`uv_origin_phys`)",
+    "guard_halfwidth_pitches": 1.25,
+    "fold_fit": "committed `_compute_common_coord_dual_channel_fit_and_ci_v108`, target restricted to the training landmarks, n_boot = 0",
+    "quadrant_training_set": "landmarks at least one guard half-width on the far side of either split line (the other three quadrants)",
+    "anchor_thresholds": "committed `FROZEN_ROUND10_10_CONFIG` values, unchanged",
+    "pooled_min_joint_pixels": "committed (64), with the committed strict majority, over the held-out landmarks together",
+    "primary_rule": "CVQ: four valid leave-one-quadrant-out fits AND pooled held-out anchor CONSISTENT",
+    "secondary_rules": [
+      "CVA1: pooled held-out anchor CONSISTENT for the two half-disk folds split along u",
+      "CVA2: the same for the u-split AND the v-split",
+      "CVF4: committed anchor CONSISTENT on each of the four held-out half-disks (support floor 32)"
+    ],
+    "split_axes": [
+      "u",
+      "v"
+    ],
+    "per_fold_min_joint_pixels": 32,
+    "linear_bound_frobenius": 0.28,
+    "linear_bound_tolerance": 1e-09,
+    "linear_bound_near_fraction": 0.9,
+    "shadow_rule": "a signed exp1010 decision is kept only if the fit did not end on the linear bound and the primary rule passes",
+    "fold_fit_exception_policy": "any exception raised by a fold fit makes that fold invalid (fail closed); the event is recorded",
+    "secondary_half_splits_computed": "only when requested (`secondary=True`); they never enter the verdict"
+  },
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696105,
+    "source_ids": [
+      1002,
+      1002
+    ],
+    "selftest": true,
+    "reserved_validation_roots_spent": false
+  },
+  "design_freeze": null,
+  "material": "disjoint_unrelated_w0.55",
+  "elapsed_s": 115.7,
+  "units_failed_to_run": [],
+  "rows_csv": "dev11_selftest_unrelated_sheets_pinned_rows.csv",
+  "rows_csv_sha256": "ea7022c58199d6acbe35f9ae3f8ee7719430264147b1f3866d8c2ca48c605c42",
+  "scoring_rule": "the two sheets share nothing, so any signed decision is false",
+  "paired_summary_frozen_function": {
+    "n_rows": 30,
+    "n_independent_units": 1,
+    "exp1010": {
+      "signed_decisions": 0,
+      "false_decisions_rows": 0,
+      "units_with_any_false_decision": 0,
+      "unit_rate_upper95_clopper_pearson": 0.95,
+      "correct_decisions_on_true_shift_rows": 0,
+      "false_decisions_on_true_shift_rows": 0,
+      "false_decisions_without_correspondence": 0
+    },
+    "exp1011_shadow": {
+      "signed_decisions": 0,
+      "false_decisions_rows": 0,
+      "units_with_any_false_decision": 0,
+      "unit_rate_upper95_clopper_pearson": 0.95,
+      "correct_decisions_on_true_shift_rows": 0,
+      "false_decisions_on_true_shift_rows": 0,
+      "false_decisions_without_correspondence": 0
+    },
+    "correct_decisions_kept_fraction": null,
+    "decisions_removed_by_reason": {},
+    "anchor_without_correspondence": {
+      "rows_reaching_anchor": 30,
+      "in_sample_anchor_consistent": 0,
+      "heldout_CVQ_consistent": 0,
+      "heldout_CVQ_consistent_among_in_sample_consistent": 0,
+      "crossfit_unavailable_among_in_sample_consistent": 0,
+      "halves_CVA2_consistent_among_in_sample_consistent": 0,
+      "halves_CVF4_consistent_among_in_sample_consistent": 0,
+      "in_sample_unexpl_frac": {
+        "n": 30,
+        "min": 0.7021,
+        "q10": 0.7472,
+        "median": 0.764,
+        "q90": 0.8305,
+        "max": 0.835
+      },
+      "heldout_unexpl_frac": {
+        "n": 30,
+        "min": 0.7609,
+        "q10": 0.7751,
+        "median": 0.8521,
+        "q90": 1.2377,
+        "max": 1.3281
+      },
+      "in_sample_odd_corr": {
+        "n": 30,
+        "min": 0.5368,
+        "q10": 0.5383,
+        "median": 0.544,
+        "q90": 0.5501,
+        "max": 0.5776
+      },
+      "heldout_odd_corr": {
+        "n": 30,
+        "min": 0.203,
+        "q10": 0.2927,
+        "median": 0.5226,
+        "q90": 0.5719,
+        "max": 0.6107
+      }
+    },
+    "anchor_true_shift_rows": {
+      "rows_reaching_anchor": 0,
+      "in_sample_anchor_consistent": 0,
+      "heldout_CVQ_consistent": 0,
+      "heldout_CVQ_consistent_among_in_sample_consistent": 0,
+      "crossfit_unavailable_among_in_sample_consistent": 0,
+      "halves_CVA2_consistent_among_in_sample_consistent": 0,
+      "halves_CVF4_consistent_among_in_sample_consistent": 0,
+      "in_sample_unexpl_frac": null,
+      "heldout_unexpl_frac": null,
+      "in_sample_odd_corr": null,
+      "heldout_odd_corr": null
+    },
+    "linear_bound": {
+      "rows_with_fit_on_bound": 30,
+      "of_which_exp1010_signed_decisions": 0,
+      "of_which_exp1010_false_decisions": 0,
+      "rows_near_bound": 30
+    },
+    "exceptions": {
+      "frozen_evaluator_raised_rows": 0,
+      "frozen_evaluator_raised_first": null,
+      "rows_with_a_fold_fit_exception": 0,
+      "fold_fit_exceptions_total": 0,
+      "of_which_on_rows_where_exp1010_decided": 0,
+      "examples": []
+    },
+    "by": {
+      "family": {
+        "F4_bandpass_warped": {
+          "rows": 30,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        }
+      },
+      "stratum": {
+        "plain": {
+          "rows": 30,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        }
+      },
+      "pitch_um": {
+        "8.64": {
+          "rows": 30,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        }
+      },
+      "material": {
+        "disjoint_unrelated_w0.55": {
+          "rows": 30,
+          "exp1010_decisions": 0,
+          "exp1010_false": 0,
+          "exp1011_decisions": 0,
+          "exp1011_false": 0,
+          "in_sample_anchor_consistent_without_correspondence": 0,
+          "heldout_CVQ_consistent_without_correspondence": 0
+        }
+      }
+    },
+    "false_decision_rows_exp1010": [],
+    "false_decision_rows_exp1011_shadow": []
+  },
+  "n_rows": 30,
+  "n_units_world_x_family": 1,
+  "by_family": {
+    "F4_bandpass_warped": {
+      "units": 1,
+      "rows": 30,
+      "rows_reaching_the_anchor": 30,
+      "in_sample_anchor_consistent_rows": 0,
+      "units_with_in_sample_anchor_consistent": 0,
+      "held_out_anchor_consistent_rows": 0,
+      "units_with_held_out_anchor_consistent": 0,
+      "exp1010": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "unit_rate_upper95_clopper_pearson": 0.95,
+        "by_verdict": {},
+        "by_pitch": {},
+        "by_offset": {}
+      },
+      "exp1011_shadow": {
+        "false_decision_rows": 0,
+        "units_with_any_false_decision": 0,
+        "unit_rate_upper95_clopper_pearson": 0.95,
+        "by_verdict": {},
+        "by_pitch": {},
+        "by_offset": {}
+      }
+    }
+  },
+  "U1_replication_exp1010": {
+    "units_with_any_false_decision": 0,
+    "of": 1,
+    "false_decision_rows": 0,
+    "prediction_at_least_one_unit_met": false,
+    "unit_rate_upper95_clopper_pearson": 0.95,
+    "by_family": {
+      "F4_bandpass_warped": 0
+    }
+  },
+  "U2_repaired_arm_on_unrelated_sheets": {
+    "units_with_any_false_decision": 0,
+    "of": 1,
+    "false_decision_rows": 0,
+    "bar_zero_met": true,
+    "unit_rate_upper95_clopper_pearson": 0.95,
+    "exp1010_units_with_any_false_decision": 0,
+    "exp1010_false_decision_rows": 0,
+    "reason_given_by_the_repaired_arm_on_the_exp1010_false_rows": {}
+  },
+  "U3_held_out_margins": {
+    "rows_with_in_sample_anchor_consistent": {
+      "rows": 0,
+      "with_held_out_statistics": 0,
+      "held_out_passed": 0,
+      "held_out_failed": 0,
+      "failed_with_no_statistic_beyond_its_threshold": 0,
+      "failed_by_less_than_0.05_on_every_failed_statistic": 0,
+      "largest_miss_among_failed_min_median_max": null,
+      "held_out_unexpl_frac_min_max": null,
+      "held_out_direct_corr_min_max": null,
+      "held_out_odd_corr_min_max": null
+    },
+    "false_decision_rows_of_exp1010": {
+      "rows": 0,
+      "with_held_out_statistics": 0,
+      "held_out_passed": 0,
+      "held_out_failed": 0,
+      "failed_with_no_statistic_beyond_its_threshold": 0,
+      "failed_by_less_than_0.05_on_every_failed_statistic": 0,
+      "largest_miss_among_failed_min_median_max": null,
+      "held_out_unexpl_frac_min_max": null,
+      "held_out_direct_corr_min_max": null,
+      "held_out_odd_corr_min_max": null
+    }
+  },
+  "U4_the_two_holds_read_against_this_failure": {
+    "false_decisions_of_exp1010": {
+      "rows": 0,
+      "linear_part_frobenius_min_max": null,
+      "rows_flagged_linear_bound_active": 0,
+      "fitted_total_displacement_voxel_pitches_min_max": null,
+      "rows_below_gate_1vx": 0,
+      "rows_below_gate_1.25vx": 0
+    },
+    "false_decisions_of_the_repaired_arm": {
+      "rows": 0,
+      "linear_part_frobenius_min_max": null,
+      "rows_flagged_linear_bound_active": 0,
+      "fitted_total_displacement_voxel_pitches_min_max": null,
+      "rows_below_gate_1vx": 0,
+      "rows_below_gate_1.25vx": 0
+    }
+  },
+  "exceptions": {
+    "frozen_evaluator_raised_rows": 0,
+    "rows_with_a_fold_fit_exception": 0
+  },
+  "false_decision_rows_of_the_repaired_arm": []
+}
