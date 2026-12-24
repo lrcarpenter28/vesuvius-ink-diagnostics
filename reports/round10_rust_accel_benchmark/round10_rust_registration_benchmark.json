@@ -1,0 +1,88 @@
+{
+  "schema_version": "round10_rust_registration_benchmark_v1",
+  "cloud_cu_spent": 0.0,
+  "reserved_roots_touched": false,
+  "vesuvius_fast_metadata": {
+    "rust_pkg_version": "0.1.0",
+    "abi3_min_python": "3.12",
+    "rayon_num_threads": 20,
+    "target_arch": "x86_64",
+    "target_os": "windows"
+  },
+  "kernels": {
+    "F3_voronoi_cellular_160x1024": {
+      "python_sec": 31.9257,
+      "rust_sec": 0.0097,
+      "speedup_x": 3307.23,
+      "max_abs_diff": 0.0,
+      "rng_state_identical": true
+    },
+    "d2_exact_stencil_var_factor_x16": {
+      "python_sec": 1.196,
+      "rust_sec": 0.0245,
+      "speedup_x": 48.81,
+      "max_abs_diff": 0.0
+    },
+    "vectorized_lag_zncc_grid_x300": {
+      "python_sec": 0.4989,
+      "rust_sec": 0.0446,
+      "speedup_x": 11.19,
+      "max_abs_diff": 1.1102230246251565e-15
+    },
+    "fast_constrained_affine_fit_x250": {
+      "python_sec": 0.4325,
+      "rust_sec": 0.0253,
+      "speedup_x": 17.12,
+      "max_theta_abs_diff": 1.7763568394002505e-15
+    },
+    "context_v9_decoy_maxima_x21_tiles": {
+      "python_sec": 3.0934,
+      "rust_sec": 0.0345,
+      "speedup_x": 89.56,
+      "max_abs_diff": 2.7755575615628914e-16
+    },
+    "context_v9_search_null_999x169_x10": {
+      "python_sec": 0.1201,
+      "rust_sec": 0.0669,
+      "speedup_x": 1.79,
+      "max_abs_diff": 3.0531133177191805e-16
+    }
+  },
+  "end_to_end_exp1010_plus_cvq_4rows_full99": {
+    "python_sec": 15.1776,
+    "rust_sec": 10.5298,
+    "speedup_x": 1.44,
+    "exact_verdict_reason_estimate_match_4_of_4": true,
+    "verdicts": [
+      {
+        "exp1010": "SUPPORT",
+        "exp1010_reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "cvq": "SUPPORT",
+        "cvq_reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "est_um": 0.8714
+      },
+      {
+        "exp1010": "ABSTAIN",
+        "exp1010_reason": "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE",
+        "cvq": "ABSTAIN",
+        "cvq_reason": "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE",
+        "est_um": 18.7962
+      },
+      {
+        "exp1010": "CONTRADICT",
+        "exp1010_reason": "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "cvq": "CONTRADICT",
+        "cvq_reason": "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "est_um": 34.7792
+      },
+      {
+        "exp1010": "SUPPORT",
+        "exp1010_reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "cvq": "SUPPORT",
+        "cvq_reason": "SUPPORTED_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED",
+        "est_um": 6.315
+      }
+    ]
+  },
+  "peak_rss_mb": 164.15
+}

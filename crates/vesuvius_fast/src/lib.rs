@@ -1968,6 +1968,1380 @@ fn b3_max_contributor_attribution_f64<'py>(
     Ok(dict)
 }
 
+// =============================================================================
+// Round 10.10 / 10.11 Local Registration, Voronoi Texture & Context-V9 Kernels
+// =============================================================================
+
+#[inline]
+fn solve_6x6_f64(mut a: [[f64; 6]; 6], mut b: [f64; 6]) -> Option<[f64; 6]> {
+    for col in 0..6 {
+        let mut piv_row = col;
+        let mut max_abs = a[col][col].abs();
+        for row in (col + 1)..6 {
+            let v = a[row][col].abs();
+            if v > max_abs {
+                max_abs = v;
+                piv_row = row;
+            }
+        }
+        if !max_abs.is_finite() || max_abs < 1e-15 {
+            return None;
+        }
+        if piv_row != col {
+            a.swap(col, piv_row);
+            b.swap(col, piv_row);
+        }
+        let piv = a[col][col];
+        for row in (col + 1)..6 {
+            let fac = a[row][col] / piv;
+            a[row][col] = 0.0;
+            for k in (col + 1)..6 {
+                a[row][k] -= fac * a[col][k];
+            }
+            b[row] -= fac * b[col];
+        }
+    }
+    let mut x = [0.0f64; 6];
+    for i in (0..6).rev() {
+        let mut rhs = b[i];
+        for k in (i + 1)..6 {
+            rhs -= a[i][k] * x[k];
+        }
+        let xi = rhs / a[i][i];
+        if !xi.is_finite() {
+            return None;
+        }
+        x[i] = xi;
+    }
+    Some(x)
+}
+
+#[inline(always)]
+fn bilinear_weights_and_ok(
+    rr: f64,
+    cc: f64,
+    h: usize,
+    w: usize,
+    valid_flat: &[bool],
+) -> (usize, usize, f64, f64, f64, f64, bool) {
+    let h_lim = (h as f64) - 1.0 - 1e-9;
+    let w_lim = (w as f64) - 1.0 - 1e-9;
+    let in_b = rr >= 0.0 && rr <= h_lim && cc >= 0.0 && cc <= w_lim;
+    let r0_f = rr.clamp(0.0, (h as f64) - 2.0).floor();
+    let c0_f = cc.clamp(0.0, (w as f64) - 2.0).floor();
+    let r0 = r0_f as usize;
+    let c0 = c0_f as usize;
+    let fr = (rr - r0_f).clamp(0.0, 1.0);
+    let fc = (cc - c0_f).clamp(0.0, 1.0);
+    let w00 = (1.0 - fr) * (1.0 - fc);
+    let w01 = (1.0 - fr) * fc;
+    let w10 = fr * (1.0 - fc);
+    let w11 = fr * fc;
+    let base0 = r0 * w + c0;
+    let base1 = base0 + w;
+    let ok = in_b
+        && (w00 <= 1e-12 || valid_flat[base0])
+        && (w01 <= 1e-12 || valid_flat[base0 + 1])
+        && (w10 <= 1e-12 || valid_flat[base1])
+        && (w11 <= 1e-12 || valid_flat[base1 + 1]);
+    (base0, base1, w00, w01, w10, w11, ok)
+}
+
+/// Exact bucket-pruned `F3_voronoi_cellular` anisotropic ridge wall field `exp(-((d2 - d1) / 14.0)^2)`
+/// returned as a flat `(ny * nx,)` `float64` vector matching `ct_alignment_verifier.py` bit-for-bit.
+#[pyfunction]
+fn voronoi_cellular_walls_flat_f64<'py>(
+    py: Python<'py>,
+    ny: usize,
+    nx: usize,
+    pitch_um: f64,
+    ca: f64,
+    sa: f64,
+    pts_x: PyReadonlyArray1<'py, f64>,
+    pts_y: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyArray1<f64>>> {
+    let px_arr = pts_x.as_array();
+    let py_arr = pts_y.as_array();
+    if px_arr.len() != py_arr.len() {
+        return Err(PyValueError::new_err("pts_x and pts_y must have equal length"));
+    }
+    let px_owned: Vec<f64>;
+    let px: &[f64] = match px_arr.as_slice() {
+        Some(s) => s,
+        None => {
+            px_owned = px_arr.iter().copied().collect();
+            &px_owned
+        }
+    };
+    let py_owned: Vec<f64>;
+    let py_s: &[f64] = match py_arr.as_slice() {
+        Some(s) => s,
+        None => {
+            py_owned = py_arr.iter().copied().collect();
+            &py_owned
+        }
+    };
+
+    let n_cells = px.len();
+    let total_px = ny.checked_mul(nx).ok_or_else(|| PyValueError::new_err("ny * nx overflow"))?;
+    if total_px == 0 {
+        return Ok(PyArray1::from_vec(py, Vec::new()));
+    }
+    if n_cells == 0 {
+        return Ok(PyArray1::from_vec(py, vec![1.0f64; total_px]));
+    }
+
+    let out = py.detach(|| {
+        let mut walls = vec![0.0f64; total_px];
+        if n_cells <= 32 {
+            walls
+                .par_chunks_mut(nx)
+                .enumerate()
+                .for_each(|(r, row_out)| {
+                    let yy = (r as f64) * pitch_um;
+                    for (c, slot) in row_out.iter_mut().enumerate() {
+                        let xx = (c as f64) * pitch_um;
+                        let mut d1 = 1e9_f64;
+                        let mut d2 = 1e9_f64;
+                        for k in 0..n_cells {
+                            let dx = xx - px[k];
+                            let dy = yy - py_s[k];
+                            let xp = ca * dx + sa * dy;
+                            let yp = -sa * dx + ca * dy;
+                            let dist = (0.65 * xp).hypot(1.45 * yp);
+                            if dist < d1 {
+                                d2 = d1;
+                                d1 = dist;
+                            } else if dist < d2 {
+                                d2 = dist;
+                            }
+                        }
+                        let t = (d2 - d1) / 14.0;
+                        *slot = (-(t * t)).exp();
+                    }
+                });
+            return walls;
+        }
+
+        // Transform seeds to 2D Euclidean metric space (u, v) = (0.65*(ca*x + sa*y), 1.45*(-sa*x + ca*y))
+        let mut su = Vec::with_capacity(n_cells);
+        let mut sv = Vec::with_capacity(n_cells);
+        let mut u_min = f64::INFINITY;
+        let mut u_max = f64::NEG_INFINITY;
+        let mut v_min = f64::INFINITY;
+        let mut v_max = f64::NEG_INFINITY;
+        for k in 0..n_cells {
+            let u = 0.65 * (ca * px[k] + sa * py_s[k]);
+            let v = 1.45 * (-sa * px[k] + ca * py_s[k]);
+            if u < u_min {
+                u_min = u;
+            }
+            if u > u_max {
+                u_max = u;
+            }
+            if v < v_min {
+                v_min = v;
+            }
+            if v > v_max {
+                v_max = v;
+            }
+            su.push(u);
+            sv.push(v);
+        }
+        u_min -= 1e-3;
+        u_max += 1e-3;
+        v_min -= 1e-3;
+        v_max += 1e-3;
+        let span_u = (u_max - u_min).max(1.0);
+        let span_v = (v_max - v_min).max(1.0);
+        let gu = ((span_u / 45.0).ceil() as usize).clamp(1, 512);
+        let gv = ((span_v / 45.0).ceil() as usize).clamp(1, 512);
+        let cell_u = span_u / (gu as f64);
+        let cell_v = span_v / (gv as f64);
+        let n_buckets = gu * gv;
+
+        let mut counts = vec![0usize; n_buckets];
+        let mut seed_b = Vec::with_capacity(n_cells);
+        for k in 0..n_cells {
+            let bu = (((su[k] - u_min) / cell_u).floor() as isize).clamp(0, (gu as isize) - 1) as usize;
+            let bv = (((sv[k] - v_min) / cell_v).floor() as isize).clamp(0, (gv as isize) - 1) as usize;
+            let bidx = bv * gu + bu;
+            counts[bidx] += 1;
+            seed_b.push(bidx);
+        }
+        let mut offsets = vec![0usize; n_buckets + 1];
+        for b in 0..n_buckets {
+            offsets[b + 1] = offsets[b] + counts[b];
+        }
+        let mut cursor = offsets[..n_buckets].to_vec();
+        let mut cell_seeds = vec![0usize; n_cells];
+        for (k, &bidx) in seed_b.iter().enumerate() {
+            let pos = cursor[bidx];
+            cell_seeds[pos] = k;
+            cursor[bidx] = pos + 1;
+        }
+        let max_ring = gu.max(gv);
+
+        walls
+            .par_chunks_mut(nx)
+            .enumerate()
+            .for_each(|(r, row_out)| {
+                let yy = (r as f64) * pitch_um;
+                for (c, slot) in row_out.iter_mut().enumerate() {
+                    let xx = (c as f64) * pitch_um;
+                    let qu = 0.65 * (ca * xx + sa * yy);
+                    let qv = 1.45 * (-sa * xx + ca * yy);
+                    let bu0 = (((qu - u_min) / cell_u).floor() as isize).clamp(0, (gu as isize) - 1);
+                    let bv0 = (((qv - v_min) / cell_v).floor() as isize).clamp(0, (gv as isize) - 1);
+                    let mut d1 = 1e9_f64;
+                    let mut d2 = 1e9_f64;
+
+                    for ring in 0..=max_ring {
+                        let r_i = ring as isize;
+                        if ring >= 1 {
+                            let prev = r_i - 1;
+                            let ulo_b = (bu0 - prev).max(0);
+                            let uhi_b = (bu0 + prev).min((gu as isize) - 1);
+                            let vlo_b = (bv0 - prev).max(0);
+                            let vhi_b = (bv0 + prev).min((gv as isize) - 1);
+                            let gap_ul = if ulo_b > 0 {
+                                (qu - (u_min + (ulo_b as f64) * cell_u)).max(0.0)
+                            } else {
+                                f64::INFINITY
+                            };
+                            let gap_ur = if (uhi_b as usize) + 1 < gu {
+                                ((u_min + (((uhi_b as usize) + 1) as f64) * cell_u) - qu).max(0.0)
+                            } else {
+                                f64::INFINITY
+                            };
+                            let gap_vl = if vlo_b > 0 {
+                                (qv - (v_min + (vlo_b as f64) * cell_v)).max(0.0)
+                            } else {
+                                f64::INFINITY
+                            };
+                            let gap_vr = if (vhi_b as usize) + 1 < gv {
+                                ((v_min + (((vhi_b as usize) + 1) as f64) * cell_v) - qv).max(0.0)
+                            } else {
+                                f64::INFINITY
+                            };
+                            let min_ext = gap_ul.min(gap_ur).min(gap_vl).min(gap_vr);
+                            if min_ext > d2 + 1e-5 {
+                                break;
+                            }
+                        }
+
+                        let u_start = (bu0 - r_i).max(0);
+                        let u_end = (bu0 + r_i).min((gu as isize) - 1);
+                        let v_start = (bv0 - r_i).max(0);
+                        let v_end = (bv0 + r_i).min((gv as isize) - 1);
+                        for bv in v_start..=v_end {
+                            let on_v_border = bv == bu0 - r_i || bv == bv0 - r_i || bv == bv0 + r_i;
+                            let _ = on_v_border;
+                            let is_top_or_bot = bv == bv0 - r_i || bv == bv0 + r_i;
+                            for bu in u_start..=u_end {
+                                if ring > 0 && !is_top_or_bot && bu != bu0 - r_i && bu != bu0 + r_i {
+                                    continue;
+                                }
+                                let bidx = (bv as usize) * gu + (bu as usize);
+                                for &k in &cell_seeds[offsets[bidx]..offsets[bidx + 1]] {
+                                    let dx = xx - px[k];
+                                    let dy = yy - py_s[k];
+                                    let xp = ca * dx + sa * dy;
+                                    let yp = -sa * dx + ca * dy;
+                                    let dist = (0.65 * xp).hypot(1.45 * yp);
+                                    if dist < d1 {
+                                        d2 = d1;
+                                        d1 = dist;
+                                    } else if dist < d2 {
+                                        d2 = dist;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    let t = (d2 - d1) / 14.0;
+                    *slot = (-(t * t)).exp();
+                }
+            });
+        walls
+    });
+
+    Ok(PyArray1::from_vec(py, out))
+}
+
+/// Exact stack-sorted replacement for `_d2_exact_stencil_var_factor` (`round10_8_registration.py`),
+/// eliminating thousands of per-pixel Python `np.unique` + `np.bincount` allocations.
+#[pyfunction]
+fn d2_exact_stencil_var_factor_f64<'py>(
+    py: Python<'py>,
+    ids0: PyReadonlyArray3<'py, i64>,
+    wts0: PyReadonlyArray3<'py, f32>,
+    ids1: PyReadonlyArray3<'py, i64>,
+    wts1: PyReadonlyArray3<'py, f32>,
+    ids2: PyReadonlyArray3<'py, i64>,
+    wts2: PyReadonlyArray3<'py, f32>,
+    mask: PyReadonlyArray2<'py, bool>,
+) -> PyResult<f64> {
+    let m_arr = mask.as_array();
+    let shape_m = m_arr.shape();
+    let (h, w) = (shape_m[0], shape_m[1]);
+    let i0 = ids0.as_array();
+    let w0 = wts0.as_array();
+    let i1 = ids1.as_array();
+    let w1 = wts1.as_array();
+    let i2 = ids2.as_array();
+    let w2 = wts2.as_array();
+    if i0.shape() != [h, w, 8]
+        || w0.shape() != [h, w, 8]
+        || i1.shape() != [h, w, 8]
+        || w1.shape() != [h, w, 8]
+        || i2.shape() != [h, w, 8]
+        || w2.shape() != [h, w, 8]
+    {
+        return Err(PyValueError::new_err("Expected (H, W, 8) stencil arrays matching (H, W) mask"));
+    }
+
+    let i0_o: Vec<i64>;
+    let i0_s: &[i64] = match i0.as_slice() {
+        Some(s) => s,
+        None => {
+            i0_o = i0.iter().copied().collect();
+            &i0_o
+        }
+    };
+    let w0_o: Vec<f32>;
+    let w0_s: &[f32] = match w0.as_slice() {
+        Some(s) => s,
+        None => {
+            w0_o = w0.iter().copied().collect();
+            &w0_o
+        }
+    };
+    let i1_o: Vec<i64>;
+    let i1_s: &[i64] = match i1.as_slice() {
+        Some(s) => s,
+        None => {
+            i1_o = i1.iter().copied().collect();
+            &i1_o
+        }
+    };
+    let w1_o: Vec<f32>;
+    let w1_s: &[f32] = match w1.as_slice() {
+        Some(s) => s,
+        None => {
+            w1_o = w1.iter().copied().collect();
+            &w1_o
+        }
+    };
+    let i2_o: Vec<i64>;
+    let i2_s: &[i64] = match i2.as_slice() {
+        Some(s) => s,
+        None => {
+            i2_o = i2.iter().copied().collect();
+            &i2_o
+        }
+    };
+    let w2_o: Vec<f32>;
+    let w2_s: &[f32] = match w2.as_slice() {
+        Some(s) => s,
+        None => {
+            w2_o = w2.iter().copied().collect();
+            &w2_o
+        }
+    };
+    let m_o: Vec<bool>;
+    let m_s: &[bool] = match m_arr.as_slice() {
+        Some(s) => s,
+        None => {
+            m_o = m_arr.iter().copied().collect();
+            &m_o
+        }
+    };
+
+    let res = py.detach(|| {
+        let mut pts: Vec<usize> = Vec::new();
+        for (idx, &flag) in m_s.iter().enumerate() {
+            if flag {
+                pts.push(idx);
+            }
+        }
+        if pts.is_empty() {
+            return 1.0f64;
+        }
+        let step = if pts.len() > 4096 {
+            (pts.len() / 4096).max(1)
+        } else {
+            1
+        };
+        let inv_s6 = 1.0f64 / 6.0f64.sqrt();
+        let mut tot = 0.0f64;
+        let mut n_sel = 0usize;
+        let mut buf = [(0i64, 0.0f64); 24];
+        for p_idx in (0..pts.len()).step_by(step) {
+            n_sel += 1;
+            let base = pts[p_idx] * 8;
+            let mut len = 0usize;
+            for c in 0..8 {
+                let id = i0_s[base + c];
+                if id >= 0 {
+                    buf[len] = (id, (w0_s[base + c] as f64) * inv_s6);
+                    len += 1;
+                }
+            }
+            for c in 0..8 {
+                let id = i1_s[base + c];
+                if id >= 0 {
+                    buf[len] = (id, -2.0 * (w1_s[base + c] as f64) * inv_s6);
+                    len += 1;
+                }
+            }
+            for c in 0..8 {
+                let id = i2_s[base + c];
+                if id >= 0 {
+                    buf[len] = (id, (w2_s[base + c] as f64) * inv_s6);
+                    len += 1;
+                }
+            }
+            if len == 0 {
+                continue;
+            }
+            buf[..len].sort_unstable_by_key(|e| e.0);
+            let mut cur_id = buf[0].0;
+            let mut cur_sum = buf[0].1;
+            let mut pix_sq = 0.0f64;
+            for &(id, wt) in &buf[1..len] {
+                if id == cur_id {
+                    cur_sum += wt;
+                } else {
+                    pix_sq += cur_sum * cur_sum;
+                    cur_id = id;
+                    cur_sum = wt;
+                }
+            }
+            pix_sq += cur_sum * cur_sum;
+            tot += pix_sq;
+        }
+        (tot / (n_sel.max(1) as f64)).max(1e-6)
+    });
+
+    Ok(res)
+}
+
+/// Zero-allocation register-accumulated replacement for `_vectorized_lag_zncc_grid`
+/// (`round10_7_registration.py`), returning flat `(n_grid * n_grid,)` `float64`.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn vectorized_lag_zncc_grid_flat_f64<'py>(
+    py: Python<'py>,
+    a_vec: PyReadonlyArray1<'py, f64>,
+    f_b: PyReadonlyArray2<'py, f64>,
+    r0_cat: PyReadonlyArray1<'py, i64>,
+    c0_cat: PyReadonlyArray1<'py, i64>,
+    w00_cat: PyReadonlyArray1<'py, f64>,
+    w01_cat: PyReadonlyArray1<'py, f64>,
+    w10_cat: PyReadonlyArray1<'py, f64>,
+    w11_cat: PyReadonlyArray1<'py, f64>,
+    a_idx_cat: PyReadonlyArray1<'py, i64>,
+    seg_starts: PyReadonlyArray1<'py, i64>,
+    counts: PyReadonlyArray1<'py, f64>,
+    iu_arr: PyReadonlyArray1<'py, i64>,
+    iv_arr: PyReadonlyArray1<'py, i64>,
+    n_grid: usize,
+) -> PyResult<Bound<'py, PyArray1<f64>>> {
+    let av_a = a_vec.as_array();
+    let fb_a = f_b.as_array();
+    let wb = fb_a.shape()[1];
+    let r0_a = r0_cat.as_array();
+    let c0_a = c0_cat.as_array();
+    let w00_a = w00_cat.as_array();
+    let w01_a = w01_cat.as_array();
+    let w10_a = w10_cat.as_array();
+    let w11_a = w11_cat.as_array();
+    let ai_a = a_idx_cat.as_array();
+    let ss_a = seg_starts.as_array();
+    let cnt_a = counts.as_array();
+    let iu_a = iu_arr.as_array();
+    let iv_a = iv_arr.as_array();
+
+    let av_s = av_a.as_slice().ok_or_else(|| PyValueError::new_err("a_vec must be contiguous"))?;
+    let fb_s = fb_a.as_slice().ok_or_else(|| PyValueError::new_err("f_b must be contiguous"))?;
+    let r0_s = r0_a.as_slice().ok_or_else(|| PyValueError::new_err("r0_cat must be contiguous"))?;
+    let c0_s = c0_a.as_slice().ok_or_else(|| PyValueError::new_err("c0_cat must be contiguous"))?;
+    let w00_s = w00_a.as_slice().ok_or_else(|| PyValueError::new_err("w00_cat must be contiguous"))?;
+    let w01_s = w01_a.as_slice().ok_or_else(|| PyValueError::new_err("w01_cat must be contiguous"))?;
+    let w10_s = w10_a.as_slice().ok_or_else(|| PyValueError::new_err("w10_cat must be contiguous"))?;
+    let w11_s = w11_a.as_slice().ok_or_else(|| PyValueError::new_err("w11_cat must be contiguous"))?;
+    let ai_s = ai_a.as_slice().ok_or_else(|| PyValueError::new_err("a_idx_cat must be contiguous"))?;
+    let ss_s = ss_a.as_slice().ok_or_else(|| PyValueError::new_err("seg_starts must be contiguous"))?;
+    let cnt_s = cnt_a.as_slice().ok_or_else(|| PyValueError::new_err("counts must be contiguous"))?;
+    let iu_s = iu_a.as_slice().ok_or_else(|| PyValueError::new_err("iu_arr must be contiguous"))?;
+    let iv_s = iv_a.as_slice().ok_or_else(|| PyValueError::new_err("iv_arr must be contiguous"))?;
+
+    let n_shifts = ss_s.len();
+    let n_cat = ai_s.len();
+    let out = py.detach(|| {
+        let mut grid = vec![f64::NAN; n_grid * n_grid];
+        for s in 0..n_shifts {
+            let start = ss_s[s] as usize;
+            let end = if s + 1 < n_shifts {
+                ss_s[s + 1] as usize
+            } else {
+                n_cat
+            };
+            let mut sum_a = 0.0f64;
+            let mut sum_b = 0.0f64;
+            let mut sum_aa = 0.0f64;
+            let mut sum_bb = 0.0f64;
+            let mut sum_ab = 0.0f64;
+            for k in start..end {
+                let base = (r0_s[k] as usize) * wb + (c0_s[k] as usize);
+                let vb = w00_s[k] * fb_s[base]
+                    + w01_s[k] * fb_s[base + 1]
+                    + w10_s[k] * fb_s[base + wb]
+                    + w11_s[k] * fb_s[base + wb + 1];
+                let va = av_s[ai_s[k] as usize];
+                sum_a += va;
+                sum_b += vb;
+                sum_aa += va * va;
+                sum_bb += vb * vb;
+                sum_ab += va * vb;
+            }
+            let cnt = cnt_s[s];
+            let cov = sum_ab - (sum_a * sum_b) / cnt;
+            let da = sum_aa - (sum_a * sum_a) / cnt;
+            let db = sum_bb - (sum_b * sum_b) / cnt;
+            if da > 1e-12 && db > 1e-12 {
+                let val = (cov / (da * db).sqrt()).clamp(-1.0, 1.0);
+                grid[(iu_s[s] as usize) * n_grid + (iv_s[s] as usize)] = val;
+            }
+        }
+        grid
+    });
+
+    Ok(PyArray1::from_vec(py, out))
+}
+
+struct BestAffinePack {
+    theta: [f64; 6],
+    r_warp: f64,
+    n_ok: usize,
+    bok: Vec<bool>,
+    wu: Vec<f64>,
+    wv: Vec<f64>,
+    resid: Vec<f64>,
+    gx_s: Vec<f64>,
+    gy_s: Vec<f64>,
+    lin_frob: f64,
+}
+
+/// Exact fused Rust implementation of `_fast_constrained_affine_fit` (`round10_5_registration.py`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn fast_constrained_affine_fit_f64<'py>(
+    py: Python<'py>,
+    a_vals_raw: PyReadonlyArray1<'py, f64>,
+    un: PyReadonlyArray2<'py, f64>,
+    uv_scale: f64,
+    base_dst_uv: PyReadonlyArray2<'py, f64>,
+    u0_o: f64,
+    v0_o: f64,
+    inv_sp: f64,
+    field_dst: PyReadonlyArray2<'py, f64>,
+    gx_um: PyReadonlyArray2<'py, f64>,
+    gy_um: PyReadonlyArray2<'py, f64>,
+    valid_dst: PyReadonlyArray2<'py, bool>,
+    init_shifts_um: PyReadonlyArray2<'py, f64>,
+    min_joint_pixels: usize,
+    max_trans_um: f64,
+    max_lin_frob: f64,
+    reg_lin: f64,
+    max_iters: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let a_arr = a_vals_raw.as_array();
+    let un_arr = un.as_array();
+    let bduv_arr = base_dst_uv.as_array();
+    let fd_arr = field_dst.as_array();
+    let gx_arr = gx_um.as_array();
+    let gy_arr = gy_um.as_array();
+    let vd_arr = valid_dst.as_array();
+    let starts_arr = init_shifts_um.as_array();
+
+    let (h, w) = (fd_arr.shape()[0], fd_arr.shape()[1]);
+    let n_pts = a_arr.len();
+    let a_s = a_arr.as_slice().ok_or_else(|| PyValueError::new_err("a_vals_raw must be contiguous"))?;
+    let un_s = un_arr.as_slice().ok_or_else(|| PyValueError::new_err("un must be contiguous"))?;
+    let bduv_s = bduv_arr.as_slice().ok_or_else(|| PyValueError::new_err("base_dst_uv must be contiguous"))?;
+    let fd_s = fd_arr.as_slice().ok_or_else(|| PyValueError::new_err("field_dst must be contiguous"))?;
+    let gx_s_img = gx_arr.as_slice().ok_or_else(|| PyValueError::new_err("gx_um must be contiguous"))?;
+    let gy_s_img = gy_arr.as_slice().ok_or_else(|| PyValueError::new_err("gy_um must be contiguous"))?;
+    let vd_s = vd_arr.as_slice().ok_or_else(|| PyValueError::new_err("valid_dst must be contiguous"))?;
+    let starts_s = starts_arr.as_slice().ok_or_else(|| PyValueError::new_err("init_shifts_um must be contiguous"))?;
+    let n_starts = starts_arr.shape()[0];
+
+    let best = py.detach(|| -> Option<BestAffinePack> {
+        if n_pts < min_joint_pixels || n_pts == 0 {
+            return None;
+        }
+        let inv_n = 1.0 / (n_pts as f64);
+        let a_mean = a_s.iter().sum::<f64>() * inv_n;
+        let a_var = a_s.iter().map(|&v| (v - a_mean) * (v - a_mean)).sum::<f64>() * inv_n;
+        let a_std = a_var.sqrt();
+        if a_std <= 1e-9 {
+            return None;
+        }
+        let a_norm: Vec<f64> = a_s.iter().map(|&v| (v - a_mean) / a_std).collect();
+        let reg_l = reg_lin / (uv_scale * uv_scale);
+        let lam = [1e-6, 1e-6, reg_l, reg_l, reg_l, reg_l];
+
+        let mut bv_buf = vec![0.0f64; n_pts];
+        let mut gxu_buf = vec![0.0f64; n_pts];
+        let mut gyu_buf = vec![0.0f64; n_pts];
+        let mut bok_buf = vec![false; n_pts];
+        let mut bvt_buf = vec![0.0f64; n_pts];
+        let mut bokt_buf = vec![false; n_pts];
+
+        let mut best_obj = 1e18_f64;
+        let mut best_pack: Option<BestAffinePack> = None;
+
+        for s_idx in 0..n_starts {
+            let mut theta = [
+                starts_s[s_idx * 2],
+                starts_s[s_idx * 2 + 1],
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+            ];
+            for _ in 0..max_iters {
+                let mut n_ok = 0usize;
+                let mut b_sum = 0.0f64;
+                for i in 0..n_pts {
+                    let u0 = un_s[i * 2];
+                    let u1 = un_s[i * 2 + 1];
+                    let wu = theta[0] + theta[2] * u0 + theta[3] * u1;
+                    let wv = theta[1] + theta[4] * u0 + theta[5] * u1;
+                    let cc = (bduv_s[i * 2] + wu - u0_o) * inv_sp;
+                    let rr = (bduv_s[i * 2 + 1] + wv - v0_o) * inv_sp;
+                    let (b0, b1, w00, w01, w10, w11, ok) =
+                        bilinear_weights_and_ok(rr, cc, h, w, vd_s);
+                    bok_buf[i] = ok;
+                    if ok {
+                        let bv = w00 * fd_s[b0]
+                            + w01 * fd_s[b0 + 1]
+                            + w10 * fd_s[b1]
+                            + w11 * fd_s[b1 + 1];
+                        let gx = w00 * gx_s_img[b0]
+                            + w01 * gx_s_img[b0 + 1]
+                            + w10 * gx_s_img[b1]
+                            + w11 * gx_s_img[b1 + 1];
+                        let gy = w00 * gy_s_img[b0]
+                            + w01 * gy_s_img[b0 + 1]
+                            + w10 * gy_s_img[b1]
+                            + w11 * gy_s_img[b1 + 1];
+                        bv_buf[i] = bv;
+                        gxu_buf[i] = gx;
+                        gyu_buf[i] = gy;
+                        b_sum += bv;
+                        n_ok += 1;
+                    }
+                }
+                if n_ok < min_joint_pixels {
+                    break;
+                }
+                let inv_ok = 1.0 / (n_ok as f64);
+                let b_mean = b_sum * inv_ok;
+                let mut b_var = 0.0f64;
+                for i in 0..n_pts {
+                    if bok_buf[i] {
+                        let d = bv_buf[i] - b_mean;
+                        b_var += d * d;
+                    }
+                }
+                let b_std = (b_var * inv_ok).sqrt();
+                if b_std <= 1e-9 {
+                    break;
+                }
+                let inv_b_std = 1.0 / b_std;
+
+                let mut h_gn = [[0.0f64; 6]; 6];
+                let mut g_gn = [0.0f64; 6];
+                let mut resid_sq_sum = 0.0f64;
+                for i in 0..n_pts {
+                    if !bok_buf[i] {
+                        continue;
+                    }
+                    let b_norm = (bv_buf[i] - b_mean) * inv_b_std;
+                    let res = b_norm - a_norm[i];
+                    resid_sq_sum += res * res;
+                    let gxs = gxu_buf[i] * inv_b_std;
+                    let gys = gyu_buf[i] * inv_b_std;
+                    let u0 = un_s[i * 2];
+                    let u1 = un_s[i * 2 + 1];
+                    let j_row = [gxs, gys, gxs * u0, gxs * u1, gys * u0, gys * u1];
+                    for r in 0..6 {
+                        g_gn[r] += j_row[r] * res;
+                        for c in r..6 {
+                            h_gn[r][c] += j_row[r] * j_row[c];
+                        }
+                    }
+                }
+                for r in 0..6 {
+                    for c in r..6 {
+                        let v = h_gn[r][c] * inv_ok;
+                        h_gn[r][c] = v;
+                        h_gn[c][r] = v;
+                    }
+                    h_gn[r][r] += lam[r] + 1e-4;
+                    g_gn[r] = g_gn[r] * inv_ok + lam[r] * theta[r];
+                }
+                let sol = match solve_6x6_f64(h_gn, g_gn) {
+                    Some(s) => s,
+                    None => break,
+                };
+                let delta = [-sol[0], -sol[1], -sol[2], -sol[3], -sol[4], -sol[5]];
+
+                let mut pen = 0.0f64;
+                for p in 0..6 {
+                    pen += lam[p] * theta[p] * theta[p];
+                }
+                let cur_loss = 0.5 * (resid_sq_sum * inv_ok) + 0.5 * pen;
+
+                let mut improved = false;
+                for alpha in [1.0f64, 0.5f64, 0.25f64] {
+                    let mut th_try = [0.0f64; 6];
+                    for p in 0..6 {
+                        th_try[p] = theta[p] + alpha * delta[p];
+                    }
+                    let tn = th_try[0].hypot(th_try[1]);
+                    if tn > max_trans_um {
+                        let sc = max_trans_um / tn;
+                        th_try[0] *= sc;
+                        th_try[1] *= sc;
+                    }
+                    let lf = (th_try[2] * th_try[2]
+                        + th_try[3] * th_try[3]
+                        + th_try[4] * th_try[4]
+                        + th_try[5] * th_try[5])
+                        .sqrt()
+                        / uv_scale;
+                    if lf > max_lin_frob {
+                        let sc = max_lin_frob / lf;
+                        for p in 2..6 {
+                            th_try[p] *= sc;
+                        }
+                    }
+
+                    let mut n_ok_t = 0usize;
+                    let mut bt_sum = 0.0f64;
+                    for i in 0..n_pts {
+                        let u0 = un_s[i * 2];
+                        let u1 = un_s[i * 2 + 1];
+                        let wu_t = th_try[0] + th_try[2] * u0 + th_try[3] * u1;
+                        let wv_t = th_try[1] + th_try[4] * u0 + th_try[5] * u1;
+                        let cc = (bduv_s[i * 2] + wu_t - u0_o) * inv_sp;
+                        let rr = (bduv_s[i * 2 + 1] + wv_t - v0_o) * inv_sp;
+                        let (b0, b1, w00, w01, w10, w11, ok) =
+                            bilinear_weights_and_ok(rr, cc, h, w, vd_s);
+                        bokt_buf[i] = ok;
+                        if ok {
+                            let bv = w00 * fd_s[b0]
+                                + w01 * fd_s[b0 + 1]
+                                + w10 * fd_s[b1]
+                                + w11 * fd_s[b1 + 1];
+                            bvt_buf[i] = bv;
+                            bt_sum += bv;
+                            n_ok_t += 1;
+                        }
+                    }
+                    if n_ok_t < min_joint_pixels {
+                        continue;
+                    }
+                    let inv_ok_t = 1.0 / (n_ok_t as f64);
+                    let bt_mean = bt_sum * inv_ok_t;
+                    let mut bt_var = 0.0f64;
+                    for i in 0..n_pts {
+                        if bokt_buf[i] {
+                            let d = bvt_buf[i] - bt_mean;
+                            bt_var += d * d;
+                        }
+                    }
+                    let bs_t = (bt_var * inv_ok_t).sqrt();
+                    if bs_t <= 1e-9 {
+                        continue;
+                    }
+                    let inv_bs_t = 1.0 / bs_t;
+                    let mut sq_t = 0.0f64;
+                    for i in 0..n_pts {
+                        if bokt_buf[i] {
+                            let d = (bvt_buf[i] - bt_mean) * inv_bs_t - a_norm[i];
+                            sq_t += d * d;
+                        }
+                    }
+                    let mut pen_t = 0.0f64;
+                    for p in 0..6 {
+                        pen_t += lam[p] * th_try[p] * th_try[p];
+                    }
+                    let loss_t = 0.5 * (sq_t * inv_ok_t) + 0.5 * pen_t;
+                    if loss_t < cur_loss - 1e-6 {
+                        theta = th_try;
+                        improved = true;
+                        break;
+                    }
+                }
+                if !improved || delta[0].hypot(delta[1]) < 0.08 {
+                    break;
+                }
+            }
+
+            // Final scoring pass at converged `theta`
+            let mut wu_out = Vec::with_capacity(n_pts);
+            let mut wv_out = Vec::with_capacity(n_pts);
+            let mut bok_out = Vec::with_capacity(n_pts);
+            let mut n_ok = 0usize;
+            let mut b_sum = 0.0f64;
+            for i in 0..n_pts {
+                let u0 = un_s[i * 2];
+                let u1 = un_s[i * 2 + 1];
+                let wu = theta[0] + theta[2] * u0 + theta[3] * u1;
+                let wv = theta[1] + theta[4] * u0 + theta[5] * u1;
+                wu_out.push(wu);
+                wv_out.push(wv);
+                let cc = (bduv_s[i * 2] + wu - u0_o) * inv_sp;
+                let rr = (bduv_s[i * 2 + 1] + wv - v0_o) * inv_sp;
+                let (b0, b1, w00, w01, w10, w11, ok) =
+                    bilinear_weights_and_ok(rr, cc, h, w, vd_s);
+                bok_out.push(ok);
+                if ok {
+                    let bv = w00 * fd_s[b0]
+                        + w01 * fd_s[b0 + 1]
+                        + w10 * fd_s[b1]
+                        + w11 * fd_s[b1 + 1];
+                    let gx = w00 * gx_s_img[b0]
+                        + w01 * gx_s_img[b0 + 1]
+                        + w10 * gx_s_img[b1]
+                        + w11 * gx_s_img[b1 + 1];
+                    let gy = w00 * gy_s_img[b0]
+                        + w01 * gy_s_img[b0 + 1]
+                        + w10 * gy_s_img[b1]
+                        + w11 * gy_s_img[b1 + 1];
+                    bv_buf[i] = bv;
+                    gxu_buf[i] = gx;
+                    gyu_buf[i] = gy;
+                    b_sum += bv;
+                    n_ok += 1;
+                }
+            }
+            if n_ok < min_joint_pixels {
+                continue;
+            }
+            let inv_ok = 1.0 / (n_ok as f64);
+            let b_mean = b_sum * inv_ok;
+            let mut b_var = 0.0f64;
+            let mut a_sub_sum = 0.0f64;
+            for i in 0..n_pts {
+                if bok_out[i] {
+                    let d = bv_buf[i] - b_mean;
+                    b_var += d * d;
+                    a_sub_sum += a_norm[i];
+                }
+            }
+            let b_std = (b_var * inv_ok).sqrt();
+            if b_std <= 1e-9 {
+                continue;
+            }
+            let a_sub_mean = a_sub_sum * inv_ok;
+            let mut a_sub_var = 0.0f64;
+            for i in 0..n_pts {
+                if bok_out[i] {
+                    let da = a_norm[i] - a_sub_mean;
+                    a_sub_var += da * da;
+                }
+            }
+            let a_sub_std = (a_sub_var * inv_ok).sqrt();
+            if a_sub_std <= 1e-9 {
+                continue;
+            }
+            let inv_b_std = 1.0 / b_std;
+            let inv_a_sub_std = 1.0 / a_sub_std;
+
+            let mut resid = Vec::with_capacity(n_ok);
+            let mut gxs_out = Vec::with_capacity(n_ok);
+            let mut gys_out = Vec::with_capacity(n_ok);
+            let mut corr_sum = 0.0f64;
+            let mut res_sq = 0.0f64;
+            for i in 0..n_pts {
+                if bok_out[i] {
+                    let bn = (bv_buf[i] - b_mean) * inv_b_std;
+                    let an_sub = (a_norm[i] - a_sub_mean) * inv_a_sub_std;
+                    corr_sum += an_sub * bn;
+                    let r_val = bn - a_norm[i];
+                    res_sq += r_val * r_val;
+                    resid.push(r_val);
+                    gxs_out.push(gxu_buf[i] * inv_b_std);
+                    gys_out.push(gyu_buf[i] * inv_b_std);
+                }
+            }
+            let r_warp = (corr_sum * inv_ok).clamp(-1.0, 1.0);
+            let mut pen = 0.0f64;
+            for p in 0..6 {
+                pen += lam[p] * theta[p] * theta[p];
+            }
+            let obj = 0.5 * (res_sq * inv_ok) + 0.5 * pen;
+            if obj < best_obj {
+                best_obj = obj;
+                let lf = (theta[2] * theta[2]
+                    + theta[3] * theta[3]
+                    + theta[4] * theta[4]
+                    + theta[5] * theta[5])
+                    .sqrt()
+                    / uv_scale;
+                best_pack = Some(BestAffinePack {
+                    theta,
+                    r_warp,
+                    n_ok,
+                    bok: bok_out,
+                    wu: wu_out,
+                    wv: wv_out,
+                    resid,
+                    gx_s: gxs_out,
+                    gy_s: gys_out,
+                    lin_frob: lf,
+                });
+            }
+        }
+        best_pack
+    });
+
+    let dict = PyDict::new(py);
+    match best {
+        None => {
+            dict.set_item("valid", false)?;
+            dict.set_item("r_warp", 0.0f64)?;
+        }
+        Some(p) => {
+            dict.set_item("valid", true)?;
+            dict.set_item("theta", PyArray1::from_slice(py, &p.theta))?;
+            dict.set_item("r_warp", p.r_warp)?;
+            dict.set_item("n_ok", p.n_ok)?;
+            dict.set_item("bok", PyArray1::from_vec(py, p.bok))?;
+            dict.set_item("wu", PyArray1::from_vec(py, p.wu))?;
+            dict.set_item("wv", PyArray1::from_vec(py, p.wv))?;
+            dict.set_item("resid", PyArray1::from_vec(py, p.resid))?;
+            dict.set_item("gx_s", PyArray1::from_vec(py, p.gx_s))?;
+            dict.set_item("gy_s", PyArray1::from_vec(py, p.gy_s))?;
+            dict.set_item("lin_frob", p.lin_frob)?;
+        }
+    }
+    Ok(dict)
+}
+
+/// Exact fused Rust implementation of `_weighted_gauss_newton_affine_refit`
+/// (`round10_8_registration.py`), used inside 4x4 spatial block-bootstrap CI refits.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn weighted_gauss_newton_affine_refit_f64<'py>(
+    py: Python<'py>,
+    a_vec: PyReadonlyArray1<'py, f64>,
+    w_vec: PyReadonlyArray1<'py, f64>,
+    un: PyReadonlyArray2<'py, f64>,
+    base_dst_uv: PyReadonlyArray2<'py, f64>,
+    u0_o: f64,
+    v0_o: f64,
+    inv_sp: f64,
+    fb_2d: PyReadonlyArray2<'py, f64>,
+    gx_um: PyReadonlyArray2<'py, f64>,
+    gy_um: PyReadonlyArray2<'py, f64>,
+    vd_2d: PyReadonlyArray2<'py, bool>,
+    theta_init: PyReadonlyArray1<'py, f64>,
+    min_eff_w: f64,
+    n_iters: usize,
+) -> PyResult<(Bound<'py, PyArray1<f64>>, f64, bool)> {
+    let a_arr = a_vec.as_array();
+    let w_arr = w_vec.as_array();
+    let un_arr = un.as_array();
+    let bduv_arr = base_dst_uv.as_array();
+    let fb_arr = fb_2d.as_array();
+    let gx_arr = gx_um.as_array();
+    let gy_arr = gy_um.as_array();
+    let vd_arr = vd_2d.as_array();
+    let th0_arr = theta_init.as_array();
+
+    if th0_arr.len() != 6 {
+        return Err(PyValueError::new_err("theta_init must have length 6"));
+    }
+    let (h, w) = (fb_arr.shape()[0], fb_arr.shape()[1]);
+    let n_pts = a_arr.len();
+    let a_s = a_arr.as_slice().ok_or_else(|| PyValueError::new_err("a_vec must be contiguous"))?;
+    let w_s = w_arr.as_slice().ok_or_else(|| PyValueError::new_err("w_vec must be contiguous"))?;
+    let un_s = un_arr.as_slice().ok_or_else(|| PyValueError::new_err("un must be contiguous"))?;
+    let bduv_s = bduv_arr.as_slice().ok_or_else(|| PyValueError::new_err("base_dst_uv must be contiguous"))?;
+    let fb_s = fb_arr.as_slice().ok_or_else(|| PyValueError::new_err("fb_2d must be contiguous"))?;
+    let gx_s_img = gx_arr.as_slice().ok_or_else(|| PyValueError::new_err("gx_um must be contiguous"))?;
+    let gy_s_img = gy_arr.as_slice().ok_or_else(|| PyValueError::new_err("gy_um must be contiguous"))?;
+    let vd_s = vd_arr.as_slice().ok_or_else(|| PyValueError::new_err("vd_2d must be contiguous"))?;
+    let th0_s = th0_arr.as_slice().ok_or_else(|| PyValueError::new_err("theta_init must be contiguous"))?;
+
+    let mut theta = [th0_s[0], th0_s[1], th0_s[2], th0_s[3], th0_s[4], th0_s[5]];
+    let (best_th, best_r, ok_any) = py.detach(|| {
+        let lam = [0.0f64, 0.0f64, 0.12f64, 0.12f64, 0.12f64, 0.12f64];
+        let mut best_r = -1e9_f64;
+        let mut best_th = theta;
+        let mut ok_any = false;
+
+        let mut rr_buf = vec![0.0f64; n_pts];
+        let mut cc_buf = vec![0.0f64; n_pts];
+        let mut bv_buf = vec![0.0f64; n_pts];
+        let mut wk_buf = vec![0.0f64; n_pts];
+
+        for _ in 0..n_iters {
+            let mut sw = 0.0f64;
+            let mut sum_wa = 0.0f64;
+            let mut sum_wb = 0.0f64;
+            for i in 0..n_pts {
+                let u0 = un_s[i * 2];
+                let u1 = un_s[i * 2 + 1];
+                let wu = theta[0] + theta[2] * u0 + theta[3] * u1;
+                let wv = theta[1] + theta[4] * u0 + theta[5] * u1;
+                let cc = (bduv_s[i * 2] + wu - u0_o) * inv_sp;
+                let rr = (bduv_s[i * 2 + 1] + wv - v0_o) * inv_sp;
+                rr_buf[i] = rr;
+                cc_buf[i] = cc;
+                let (b0, b1, w00, w01, w10, w11, ok) =
+                    bilinear_weights_and_ok(rr, cc, h, w, vd_s);
+                if ok && w_s[i] > 0.0 {
+                    let bv = w00 * fb_s[b0]
+                        + w01 * fb_s[b0 + 1]
+                        + w10 * fb_s[b1]
+                        + w11 * fb_s[b1 + 1];
+                    let wk = w_s[i];
+                    bv_buf[i] = bv;
+                    wk_buf[i] = wk;
+                    sw += wk;
+                    sum_wa += wk * a_s[i];
+                    sum_wb += wk * bv;
+                } else {
+                    wk_buf[i] = 0.0;
+                }
+            }
+            if sw < min_eff_w {
+                break;
+            }
+            let ma_w = sum_wa / sw;
+            let mb_w = sum_wb / sw;
+            let mut va = 0.0f64;
+            let mut vb = 0.0f64;
+            let mut cab = 0.0f64;
+            for i in 0..n_pts {
+                let wo = wk_buf[i];
+                if wo > 0.0 {
+                    let ac = a_s[i] - ma_w;
+                    let bc = bv_buf[i] - mb_w;
+                    va += wo * ac * ac;
+                    vb += wo * bc * bc;
+                    cab += wo * ac * bc;
+                }
+            }
+            if va <= 1e-12 || vb <= 1e-12 {
+                break;
+            }
+            let rc = cab / (va * vb).sqrt();
+            if rc > best_r {
+                best_r = rc;
+                best_th = theta;
+                ok_any = true;
+            }
+            let sa_inv = (sw / va).sqrt();
+            let sb_inv = (sw / vb).sqrt();
+
+            let mut h_mat = [[0.0f64; 6]; 6];
+            let mut g_vec = [0.0f64; 6];
+            for i in 0..n_pts {
+                let wo = wk_buf[i];
+                if wo <= 0.0 {
+                    continue;
+                }
+                let r_res = (bv_buf[i] - mb_w) * sb_inv - (a_s[i] - ma_w) * sa_inv;
+                let (b0, b1, w00, w01, w10, w11, _) =
+                    bilinear_weights_and_ok(rr_buf[i], cc_buf[i], h, w, vd_s);
+                let gxs_raw = w00 * gx_s_img[b0]
+                    + w01 * gx_s_img[b0 + 1]
+                    + w10 * gx_s_img[b1]
+                    + w11 * gx_s_img[b1 + 1];
+                let gys_raw = w00 * gy_s_img[b0]
+                    + w01 * gy_s_img[b0 + 1]
+                    + w10 * gy_s_img[b1]
+                    + w11 * gy_s_img[b1 + 1];
+                let gx_s = (if gxs_raw.is_finite() { gxs_raw } else { 0.0 }) * sb_inv;
+                let gy_s = (if gys_raw.is_finite() { gys_raw } else { 0.0 }) * sb_inv;
+                let u0 = un_s[i * 2];
+                let u1 = un_s[i * 2 + 1];
+                let j_row = [gx_s, gy_s, gx_s * u0, gx_s * u1, gy_s * u0, gy_s * u1];
+                for r in 0..6 {
+                    let jw_r = j_row[r] * wo;
+                    g_vec[r] += jw_r * r_res;
+                    for c in r..6 {
+                        h_mat[r][c] += jw_r * j_row[c];
+                    }
+                }
+            }
+            for r in 0..6 {
+                for c in r..6 {
+                    h_mat[c][r] = h_mat[r][c];
+                }
+                h_mat[r][r] += sw * lam[r] + 1e-3;
+            }
+            let sol = match solve_6x6_f64(h_mat, g_vec) {
+                Some(s) => s,
+                None => break,
+            };
+            let mut step = [-sol[0], -sol[1], -sol[2], -sol[3], -sol[4], -sol[5]];
+            let max_step = step[0].hypot(step[1]).max(1e-9);
+            if max_step > 12.0 {
+                let sc = 12.0 / max_step;
+                for s in &mut step {
+                    *s *= sc;
+                }
+            }
+            theta[0] += step[0];
+            theta[1] += step[1];
+            let mut lin = [
+                theta[2] + step[2],
+                theta[3] + step[3],
+                theta[4] + step[4],
+                theta[5] + step[5],
+            ];
+            let lf = (lin[0] * lin[0] + lin[1] * lin[1] + lin[2] * lin[2] + lin[3] * lin[3]).sqrt();
+            if lf > 0.35 {
+                let sc = 0.35 / lf;
+                for l in &mut lin {
+                    *l *= sc;
+                }
+            }
+            theta[2..6].copy_from_slice(&lin);
+        }
+        (best_th, best_r, ok_any)
+    });
+
+    Ok((PyArray1::from_slice(py, &best_th), best_r, ok_any))
+}
+
+/// Parallel Rayon replacement for Context-V9 `decoy_null` sliding-window ZNCC maxima,
+/// avoiding thousands of `1.4 MB` `sliding_window_view.reshape` copies per pair.
+#[pyfunction]
+fn context_decoy_zncc_maxima_f64<'py>(
+    py: Python<'py>,
+    ta_norm: PyReadonlyArray1<'py, f64>,
+    db_full: PyReadonlyArray2<'py, f64>,
+    mb_full: PyReadonlyArray2<'py, bool>,
+    boxes_yx: PyReadonlyArray2<'py, i64>,
+    max_lag: usize,
+) -> PyResult<Bound<'py, PyArray1<f64>>> {
+    let ta_a = ta_norm.as_array();
+    let db_a = db_full.as_array();
+    let mb_a = mb_full.as_array();
+    let bx_a = boxes_yx.as_array();
+
+    let (h, w) = (db_a.shape()[0], db_a.shape()[1]);
+    if mb_a.shape() != [h, w] {
+        return Err(PyValueError::new_err("db_full and mb_full shape mismatch"));
+    }
+    if bx_a.shape()[1] != 4 {
+        return Err(PyValueError::new_err("boxes_yx must have shape (K, 4)"));
+    }
+    let ta_s = ta_a.as_slice().ok_or_else(|| PyValueError::new_err("ta_norm must be contiguous"))?;
+    let db_s = db_a.as_slice().ok_or_else(|| PyValueError::new_err("db_full must be contiguous"))?;
+    let mb_s = mb_a.as_slice().ok_or_else(|| PyValueError::new_err("mb_full must be contiguous"))?;
+    let bx_s = bx_a.as_slice().ok_or_else(|| PyValueError::new_err("boxes_yx must be contiguous"))?;
+    let n_boxes = bx_a.shape()[0];
+    let n_pix_t = ta_s.len();
+
+    let maxima = py.detach(|| -> Vec<f64> {
+        let opts: Vec<Option<f64>> = (0..n_boxes)
+            .into_par_iter()
+            .map(|bi| {
+                let q0 = bx_s[bi * 4];
+                let q1 = bx_s[bi * 4 + 1];
+                let p0 = bx_s[bi * 4 + 2];
+                let p1 = bx_s[bi * 4 + 3];
+                if q1 <= q0 || p1 <= p0 {
+                    return None;
+                }
+                let th = (q1 - q0) as usize;
+                let tw = (p1 - p0) as usize;
+                if th * tw != n_pix_t {
+                    return None;
+                }
+                let ml_i = max_lag as i64;
+                if q0 - ml_i < 0
+                    || (q1 + ml_i) > (h as i64)
+                    || p0 - ml_i < 0
+                    || (p1 + ml_i) > (w as i64)
+                {
+                    return None;
+                }
+                let r_start = (q0 - ml_i) as usize;
+                let r_end = (q1 + ml_i) as usize;
+                let c_start = (p0 - ml_i) as usize;
+                let c_end = (p1 + ml_i) as usize;
+                for r in r_start..r_end {
+                    let row_mb = &mb_s[r * w + c_start..r * w + c_end];
+                    if !row_mb.iter().all(|&v| v) {
+                        return None;
+                    }
+                }
+
+                let inv_n = 1.0 / (n_pix_t as f64);
+                let n_lags = 2 * max_lag + 1;
+                let mut best = f64::NEG_INFINITY;
+                let mut any_ok = false;
+                for dy in 0..n_lags {
+                    let y_top = r_start + dy;
+                    for dx in 0..n_lags {
+                        let x_left = c_start + dx;
+                        let mut sum_w = 0.0f64;
+                        for tr in 0..th {
+                            let row = &db_s[(y_top + tr) * w + x_left..(y_top + tr) * w + x_left + tw];
+                            for &v in row {
+                                sum_w += v;
+                            }
+                        }
+                        let mean_w = sum_w * inv_n;
+                        let mut var_w = 0.0f64;
+                        let mut dot_wt = 0.0f64;
+                        let mut ti = 0usize;
+                        for tr in 0..th {
+                            let row = &db_s[(y_top + tr) * w + x_left..(y_top + tr) * w + x_left + tw];
+                            for &v in row {
+                                let d = v - mean_w;
+                                var_w += d * d;
+                                dot_wt += d * ta_s[ti];
+                                ti += 1;
+                            }
+                        }
+                        let sd = (var_w * inv_n).sqrt();
+                        if sd > 1e-8 {
+                            let r_val = (dot_wt * inv_n) / sd;
+                            if !any_ok || r_val > best {
+                                best = r_val;
+                                any_ok = true;
+                            }
+                        }
+                    }
+                }
+                if any_ok {
+                    Some(best)
+                } else {
+                    None
+                }
+            })
+            .collect();
+        opts.into_iter().flatten().collect()
+    });
+
+    Ok(PyArray1::from_vec(py, maxima))
+}
+
+/// Parallel Rayon scorer for Context-V9 `999`-draw search-aware surrogate maxima across
+/// either full-tile or per-shift masked destination vectors (`gaal11_context_shadow.py`).
+#[pyfunction]
+fn context_search_null_maxima_f64<'py>(
+    py: Python<'py>,
+    surr_flat: PyReadonlyArray2<'py, f64>,
+    bn_padded: PyReadonlyArray2<'py, f64>,
+    masks_bool: PyReadonlyArray2<'py, bool>,
+    all_full_mask: bool,
+) -> PyResult<Bound<'py, PyArray1<f64>>> {
+    let s_arr = surr_flat.as_array();
+    let b_arr = bn_padded.as_array();
+    let m_arr = masks_bool.as_array();
+    let (n_surr, n_pix) = (s_arr.shape()[0], s_arr.shape()[1]);
+    let n_shifts = b_arr.shape()[0];
+    if b_arr.shape()[1] != n_pix || m_arr.shape() != [n_shifts, n_pix] {
+        return Err(PyValueError::new_err("Dimension mismatch in context_search_null_maxima_f64"));
+    }
+    let s_s = s_arr.as_slice().ok_or_else(|| PyValueError::new_err("surr_flat must be contiguous"))?;
+    let b_s = b_arr.as_slice().ok_or_else(|| PyValueError::new_err("bn_padded must be contiguous"))?;
+    let m_s = m_arr.as_slice().ok_or_else(|| PyValueError::new_err("masks_bool must be contiguous"))?;
+
+    let out = py.detach(|| -> Vec<f64> {
+        if n_shifts == 0 || n_pix == 0 {
+            return vec![-2.0f64; n_surr];
+        }
+        let counts: Vec<usize> = (0..n_shifts)
+            .map(|j| {
+                m_s[j * n_pix..(j + 1) * n_pix]
+                    .iter()
+                    .filter(|&&f| f)
+                    .count()
+            })
+            .collect();
+
+        (0..n_surr)
+            .into_par_iter()
+            .map(|si| {
+                let row_s = &s_s[si * n_pix..(si + 1) * n_pix];
+                let mut best = -2.0f64;
+                if all_full_mask {
+                    let inv_n = 1.0 / (n_pix as f64);
+                    let mean_s = row_s.iter().sum::<f64>() * inv_n;
+                    let var_s = row_s
+                        .iter()
+                        .map(|&v| (v - mean_s) * (v - mean_s))
+                        .sum::<f64>()
+                        * inv_n;
+                    let sd_s = (var_s.sqrt()).max(1e-8);
+                    let scale = inv_n / sd_s;
+                    for j in 0..n_shifts {
+                        let row_b = &b_s[j * n_pix..(j + 1) * n_pix];
+                        let mut dot = 0.0f64;
+                        for k in 0..n_pix {
+                            dot += (row_s[k] - mean_s) * row_b[k];
+                        }
+                        let r_val = dot * scale;
+                        if r_val > best {
+                            best = r_val;
+                        }
+                    }
+                } else {
+                    for j in 0..n_shifts {
+                        let cnt = counts[j];
+                        if cnt == 0 {
+                            continue;
+                        }
+                        let inv_c = 1.0 / (cnt as f64);
+                        let row_m = &m_s[j * n_pix..(j + 1) * n_pix];
+                        let row_b = &b_s[j * n_pix..(j + 1) * n_pix];
+                        let mut sum_s = 0.0f64;
+                        for k in 0..n_pix {
+                            if row_m[k] {
+                                sum_s += row_s[k];
+                            }
+                        }
+                        let mean_s = sum_s * inv_c;
+                        let mut var_s = 0.0f64;
+                        let mut dot = 0.0f64;
+                        for k in 0..n_pix {
+                            if row_m[k] {
+                                let d = row_s[k] - mean_s;
+                                var_s += d * d;
+                                dot += d * row_b[k];
+                            }
+                        }
+                        let sd_s = ((var_s * inv_c).sqrt()).max(1e-8);
+                        let r_val = (dot * inv_c) / sd_s;
+                        if r_val > best {
+                            best = r_val;
+                        }
+                    }
+                }
+                best
+            })
+            .collect()
+    });
+
+    Ok(PyArray1::from_vec(py, out))
+}
+
 /// Return coordinate-free build metadata for parity and benchmark manifests.
 #[pyfunction]
 fn build_metadata<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
@@ -1993,6 +3367,13 @@ fn vesuvius_fast(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(b3_max_contributor_attribution_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(voronoi_cellular_walls_flat_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(d2_exact_stencil_var_factor_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(vectorized_lag_zncc_grid_flat_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(fast_constrained_affine_fit_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(weighted_gauss_newton_affine_refit_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(context_decoy_zncc_maxima_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(context_search_null_maxima_f64, m)?)?;
     m.add_function(wrap_pyfunction!(build_metadata, m)?)?;
     Ok(())
 }
