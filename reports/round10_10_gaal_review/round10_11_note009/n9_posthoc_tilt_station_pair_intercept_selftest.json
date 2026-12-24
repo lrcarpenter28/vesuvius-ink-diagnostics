@@ -1,0 +1,1072 @@
+{
+  "what": "post hoc, descriptive, no bar: a line through the lags of the four outer-station pairs against their separation, on the worlds of Probe T (already drawn and scored). d is the lag at zero separation, g the drift per voxel of separation. Raw planes, linear interpolation in depth, flat charts. Not a guard, not a design.",
+  "is_selftest_code_path_only": true,
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "namespace_already_drawn": 10696105,
+  "rows_file": "n9_tilted_normal_probe_selftest_rows.csv",
+  "rows_file_sha256": "b080b74ae93d514044032e3fec782b91d9749a7603014a1b8be6dd429e561d70",
+  "units": 2,
+  "unit_materials": 6,
+  "station_offsets_vx": [
+    1.75,
+    2.75,
+    3.75,
+    4.75
+  ],
+  "search_vx": 7,
+  "target_disk_radius_um": 95.0,
+  "every_rebuilt_volume_matches_the_recorded_sha256_prefix": true,
+  "real_shift_um": 18.0,
+  "module_sha256": {
+    "n9_posthoc_tilt_station_pair_intercept.py": "b6fbd95d9f7755652ea63ee511466b57865d66afa35e27bd90a31f92158f8269",
+    "n9_posthoc_station_pair_lag_trend.py": "e653504cda2e27ad16dce2fffb790dd4a71c0ba7c1a8e635a395d804f938cc2e",
+    "n9_tilted_normal_probe.py": "25410198a81f69ac7748136c1d4e688bbcebb1c63e73ac1df4c437fc026a9d03"
+  },
+  "by_cell": {
+    "none|0": {
+      "unit_materials": 2,
+      "units": 2,
+      "any_pair_on_the_search_boundary": 0,
+      "d_error_um_min_q05_median_q95_max": [
+        2.223,
+        2.243,
+        2.42,
+        2.597,
+        2.617
+      ],
+      "d_along_the_shift_um": [
+        15.436,
+        15.476,
+        15.835,
+        16.195,
+        16.235
+      ],
+      "d_across_the_shift_um": [
+        -1.351,
+        -1.31,
+        -0.938,
+        -0.566,
+        -0.524
+      ],
+      "d_norm_um": [
+        15.445,
+        15.487,
+        15.868,
+        16.249,
+        16.291
+      ],
+      "g_error_um_per_vx": [
+        0.193,
+        0.195,
+        0.211,
+        0.227,
+        0.229
+      ],
+      "g_along_the_tilt_um_per_vx": null,
+      "g_norm_um_per_vx": [
+        0.193,
+        0.195,
+        0.211,
+        0.227,
+        0.229
+      ],
+      "outermost_lag_error_against_the_shift_um": [
+        0.572,
+        0.575,
+        0.596,
+        0.617,
+        0.619
+      ],
+      "largest_residual_of_the_line_um": [
+        0.204,
+        0.207,
+        0.238,
+        0.269,
+        0.273
+      ],
+      "peak_corr_outermost_pair": [
+        0.876,
+        0.878,
+        0.89,
+        0.902,
+        0.903
+      ],
+      "d_below_one_voxel_unit_materials": 0,
+      "d_error_above_5um_unit_materials": 0
+    },
+    "along|2": {
+      "unit_materials": 2,
+      "units": 2,
+      "any_pair_on_the_search_boundary": 0,
+      "d_error_um_min_q05_median_q95_max": [
+        1.26,
+        1.29,
+        1.559,
+        1.828,
+        1.858
+      ],
+      "d_along_the_shift_um": [
+        16.591,
+        16.684,
+        17.512,
+        18.341,
+        18.433
+      ],
+      "d_across_the_shift_um": [
+        -1.212,
+        -1.092,
+        -0.014,
+        1.063,
+        1.183
+      ],
+      "d_norm_um": [
+        16.636,
+        16.727,
+        17.553,
+        18.379,
+        18.471
+      ],
+      "g_error_um_per_vx": [
+        0.145,
+        0.153,
+        0.222,
+        0.291,
+        0.298
+      ],
+      "g_along_the_tilt_um_per_vx": [
+        1.989,
+        1.999,
+        2.091,
+        2.182,
+        2.192
+      ],
+      "g_norm_um_per_vx": [
+        1.994,
+        2.005,
+        2.099,
+        2.194,
+        2.204
+      ],
+      "outermost_lag_error_against_the_shift_um": [
+        18.497,
+        18.515,
+        18.681,
+        18.848,
+        18.866
+      ],
+      "largest_residual_of_the_line_um": [
+        0.733,
+        0.749,
+        0.892,
+        1.035,
+        1.051
+      ],
+      "peak_corr_outermost_pair": [
+        0.864,
+        0.867,
+        0.886,
+        0.905,
+        0.907
+      ],
+      "d_below_one_voxel_unit_materials": 0,
+      "d_error_above_5um_unit_materials": 0
+    },
+    "across|2": {
+      "unit_materials": 2,
+      "units": 2,
+      "any_pair_on_the_search_boundary": 0,
+      "d_error_um_min_q05_median_q95_max": [
+        0.615,
+        0.683,
+        1.3,
+        1.917,
+        1.986
+      ],
+      "d_along_the_shift_um": [
+        16.308,
+        16.404,
+        17.264,
+        18.124,
+        18.22
+      ],
+      "d_across_the_shift_um": [
+        -1.04,
+        -0.959,
+        -0.233,
+        0.493,
+        0.574
+      ],
+      "d_norm_um": [
+        16.342,
+        16.436,
+        17.285,
+        18.135,
+        18.229
+      ],
+      "g_error_um_per_vx": [
+        0.093,
+        0.105,
+        0.213,
+        0.321,
+        0.333
+      ],
+      "g_along_the_tilt_um_per_vx": [
+        1.918,
+        1.93,
+        2.036,
+        2.141,
+        2.153
+      ],
+      "g_norm_um_per_vx": [
+        1.919,
+        1.931,
+        2.046,
+        2.161,
+        2.173
+      ],
+      "outermost_lag_error_against_the_shift_um": [
+        18.331,
+        18.376,
+        18.783,
+        19.19,
+        19.235
+      ],
+      "largest_residual_of_the_line_um": [
+        0.514,
+        0.535,
+        0.729,
+        0.922,
+        0.943
+      ],
+      "peak_corr_outermost_pair": [
+        0.872,
+        0.872,
+        0.879,
+        0.886,
+        0.887
+      ],
+      "d_below_one_voxel_unit_materials": 0,
+      "d_error_above_5um_unit_materials": 0
+    }
+  },
+  "all_tilted": {
+    "unit_materials": 4,
+    "units": 2,
+    "any_pair_on_the_search_boundary": 0,
+    "d_error_um_min_q05_median_q95_max": [
+      0.615,
+      0.711,
+      1.559,
+      1.966,
+      1.986
+    ],
+    "d_along_the_shift_um": [
+      16.308,
+      16.351,
+      17.406,
+      18.401,
+      18.433
+    ],
+    "d_across_the_shift_um": [
+      -1.212,
+      -1.186,
+      -0.233,
+      1.092,
+      1.183
+    ],
+    "d_norm_um": [
+      16.342,
+      16.386,
+      17.432,
+      18.434,
+      18.471
+    ],
+    "g_error_um_per_vx": [
+      0.093,
+      0.101,
+      0.222,
+      0.328,
+      0.333
+    ],
+    "g_along_the_tilt_um_per_vx": [
+      1.918,
+      1.929,
+      2.071,
+      2.186,
+      2.192
+    ],
+    "g_norm_um_per_vx": [
+      1.919,
+      1.93,
+      2.084,
+      2.2,
+      2.204
+    ],
+    "outermost_lag_error_against_the_shift_um": [
+      18.331,
+      18.356,
+      18.681,
+      19.18,
+      19.235
+    ],
+    "largest_residual_of_the_line_um": [
+      0.514,
+      0.547,
+      0.838,
+      1.035,
+      1.051
+    ],
+    "peak_corr_outermost_pair": [
+      0.864,
+      0.865,
+      0.879,
+      0.904,
+      0.907
+    ],
+    "d_below_one_voxel_unit_materials": 0,
+    "d_error_above_5um_unit_materials": 0
+  },
+  "by_pitch_tilted": {
+    "8.64": {
+      "unit_materials": 2,
+      "units": 1,
+      "any_pair_on_the_search_boundary": 0,
+      "d_error_um_min_q05_median_q95_max": [
+        0.615,
+        0.647,
+        0.937,
+        1.227,
+        1.26
+      ],
+      "d_along_the_shift_um": [
+        18.22,
+        18.231,
+        18.326,
+        18.422,
+        18.433
+      ],
+      "d_across_the_shift_um": [
+        0.574,
+        0.604,
+        0.878,
+        1.152,
+        1.183
+      ],
+      "d_norm_um": [
+        18.229,
+        18.241,
+        18.35,
+        18.459,
+        18.471
+      ],
+      "g_error_um_per_vx": [
+        0.093,
+        0.096,
+        0.119,
+        0.143,
+        0.145
+      ],
+      "g_along_the_tilt_um_per_vx": [
+        1.918,
+        1.922,
+        1.954,
+        1.985,
+        1.989
+      ],
+      "g_norm_um_per_vx": [
+        1.919,
+        1.922,
+        1.956,
+        1.991,
+        1.994
+      ],
+      "outermost_lag_error_against_the_shift_um": [
+        18.331,
+        18.339,
+        18.414,
+        18.488,
+        18.497
+      ],
+      "largest_residual_of_the_line_um": [
+        0.943,
+        0.949,
+        0.997,
+        1.046,
+        1.051
+      ],
+      "peak_corr_outermost_pair": [
+        0.887,
+        0.888,
+        0.897,
+        0.906,
+        0.907
+      ],
+      "d_below_one_voxel_unit_materials": 0,
+      "d_error_above_5um_unit_materials": 0
+    },
+    "9.362": {
+      "unit_materials": 2,
+      "units": 1,
+      "any_pair_on_the_search_boundary": 0,
+      "d_error_um_min_q05_median_q95_max": [
+        1.858,
+        1.864,
+        1.922,
+        1.979,
+        1.986
+      ],
+      "d_along_the_shift_um": [
+        16.308,
+        16.323,
+        16.45,
+        16.577,
+        16.591
+      ],
+      "d_across_the_shift_um": [
+        -1.212,
+        -1.203,
+        -1.126,
+        -1.048,
+        -1.04
+      ],
+      "d_norm_um": [
+        16.342,
+        16.356,
+        16.489,
+        16.621,
+        16.636
+      ],
+      "g_error_um_per_vx": [
+        0.298,
+        0.3,
+        0.316,
+        0.331,
+        0.333
+      ],
+      "g_along_the_tilt_um_per_vx": [
+        2.153,
+        2.155,
+        2.173,
+        2.19,
+        2.192
+      ],
+      "g_norm_um_per_vx": [
+        2.173,
+        2.175,
+        2.189,
+        2.203,
+        2.204
+      ],
+      "outermost_lag_error_against_the_shift_um": [
+        18.866,
+        18.885,
+        19.051,
+        19.217,
+        19.235
+      ],
+      "largest_residual_of_the_line_um": [
+        0.514,
+        0.525,
+        0.624,
+        0.722,
+        0.733
+      ],
+      "peak_corr_outermost_pair": [
+        0.864,
+        0.865,
+        0.868,
+        0.871,
+        0.872
+      ],
+      "d_below_one_voxel_unit_materials": 0,
+      "d_error_above_5um_unit_materials": 0
+    }
+  },
+  "by_family_tilted": {
+    "F3": {
+      "unit_materials": 2,
+      "units": 1,
+      "any_pair_on_the_search_boundary": 0,
+      "d_error_um_min_q05_median_q95_max": [
+        0.615,
+        0.647,
+        0.937,
+        1.227,
+        1.26
+      ],
+      "d_along_the_shift_um": [
+        18.22,
+        18.231,
+        18.326,
+        18.422,
+        18.433
+      ],
+      "d_across_the_shift_um": [
+        0.574,
+        0.604,
+        0.878,
+        1.152,
+        1.183
+      ],
+      "d_norm_um": [
+        18.229,
+        18.241,
+        18.35,
+        18.459,
+        18.471
+      ],
+      "g_error_um_per_vx": [
+        0.093,
+        0.096,
+        0.119,
+        0.143,
+        0.145
+      ],
+      "g_along_the_tilt_um_per_vx": [
+        1.918,
+        1.922,
+        1.954,
+        1.985,
+        1.989
+      ],
+      "g_norm_um_per_vx": [
+        1.919,
+        1.922,
+        1.956,
+        1.991,
+        1.994
+      ],
+      "outermost_lag_error_against_the_shift_um": [
+        18.331,
+        18.339,
+        18.414,
+        18.488,
+        18.497
+      ],
+      "largest_residual_of_the_line_um": [
+        0.943,
+        0.949,
+        0.997,
+        1.046,
+        1.051
+      ],
+      "peak_corr_outermost_pair": [
+        0.887,
+        0.888,
+        0.897,
+        0.906,
+        0.907
+      ],
+      "d_below_one_voxel_unit_materials": 0,
+      "d_error_above_5um_unit_materials": 0
+    },
+    "F4": {
+      "unit_materials": 2,
+      "units": 1,
+      "any_pair_on_the_search_boundary": 0,
+      "d_error_um_min_q05_median_q95_max": [
+        1.858,
+        1.864,
+        1.922,
+        1.979,
+        1.986
+      ],
+      "d_along_the_shift_um": [
+        16.308,
+        16.323,
+        16.45,
+        16.577,
+        16.591
+      ],
+      "d_across_the_shift_um": [
+        -1.212,
+        -1.203,
+        -1.126,
+        -1.048,
+        -1.04
+      ],
+      "d_norm_um": [
+        16.342,
+        16.356,
+        16.489,
+        16.621,
+        16.636
+      ],
+      "g_error_um_per_vx": [
+        0.298,
+        0.3,
+        0.316,
+        0.331,
+        0.333
+      ],
+      "g_along_the_tilt_um_per_vx": [
+        2.153,
+        2.155,
+        2.173,
+        2.19,
+        2.192
+      ],
+      "g_norm_um_per_vx": [
+        2.173,
+        2.175,
+        2.189,
+        2.203,
+        2.204
+      ],
+      "outermost_lag_error_against_the_shift_um": [
+        18.866,
+        18.885,
+        19.051,
+        19.217,
+        19.235
+      ],
+      "largest_residual_of_the_line_um": [
+        0.514,
+        0.525,
+        0.624,
+        0.722,
+        0.733
+      ],
+      "peak_corr_outermost_pair": [
+        0.864,
+        0.865,
+        0.868,
+        0.871,
+        0.872
+      ],
+      "d_below_one_voxel_unit_materials": 0,
+      "d_error_above_5um_unit_materials": 0
+    }
+  },
+  "entries": [
+    {
+      "world": 1100,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "tilt_none_s0_shift18_w0.55",
+      "tilt_direction": "none",
+      "tilt_slope_um_per_vx": 0.0,
+      "pairs": [
+        {
+          "nu_vx": 1.75,
+          "lag_u_um": 5.346,
+          "lag_v_um": -15.8896,
+          "corr": 0.8896,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2509
+        },
+        {
+          "nu_vx": 2.75,
+          "lag_u_um": 5.8373,
+          "lag_v_um": -16.044,
+          "corr": 0.8993,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2449
+        },
+        {
+          "nu_vx": 3.75,
+          "lag_u_um": 6.2927,
+          "lag_v_um": -16.5182,
+          "corr": 0.8918,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.1972
+        },
+        {
+          "nu_vx": 4.75,
+          "lag_u_um": 6.2796,
+          "lag_v_um": -16.4257,
+          "corr": 0.9031,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2111
+        }
+      ],
+      "any_pair_on_the_search_boundary": false,
+      "d_uv_um": [
+        4.8806,
+        -15.5426
+      ],
+      "d_true_uv_um": [
+        6.7985,
+        -16.6667
+      ],
+      "d_error_um": 2.2231,
+      "d_along_the_shift_um": 16.2348,
+      "d_across_the_shift_um": -1.3513,
+      "d_norm_um": 16.2909,
+      "g_uv_um_per_vx": [
+        0.1628,
+        -0.1041
+      ],
+      "g_error_um_per_vx": 0.1933,
+      "g_along_the_tilt_um_per_vx": null,
+      "g_norm_um_per_vx": 0.1933,
+      "outermost_lag_norm_um": 17.5851,
+      "outermost_lag_error_against_the_shift_um": 0.5722,
+      "largest_residual_of_the_line_um": 0.2727,
+      "peak_corr_innermost|outermost": [
+        0.8896,
+        0.9031
+      ]
+    },
+    {
+      "world": 1100,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "tilt_along_s2_shift18_w0.55",
+      "tilt_direction": "along",
+      "tilt_slope_um_per_vx": 2.0,
+      "pairs": [
+        {
+          "nu_vx": 1.75,
+          "lag_u_um": 9.5673,
+          "lag_v_um": -22.637,
+          "corr": 0.8829,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2981
+        },
+        {
+          "nu_vx": 2.75,
+          "lag_u_um": 11.9863,
+          "lag_v_um": -27.6935,
+          "corr": 0.8901,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2618
+        },
+        {
+          "nu_vx": 3.75,
+          "lag_u_um": 13.5607,
+          "lag_v_um": -31.4245,
+          "corr": 0.8927,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2736
+        },
+        {
+          "nu_vx": 4.75,
+          "lag_u_um": 13.1556,
+          "lag_v_um": -34.0366,
+          "corr": 0.907,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2516
+        }
+      ],
+      "any_pair_on_the_search_boundary": false,
+      "d_uv_um": [
+        8.0572,
+        -16.6207
+      ],
+      "d_true_uv_um": [
+        6.7985,
+        -16.6667
+      ],
+      "d_error_um": 1.2596,
+      "d_along_the_shift_um": 18.4328,
+      "d_across_the_shift_um": 1.1829,
+      "d_norm_um": 18.4707,
+      "g_uv_um_per_vx": [
+        0.617,
+        -1.8965
+      ],
+      "g_error_um_per_vx": 0.1454,
+      "g_along_the_tilt_um_per_vx": 1.989,
+      "g_norm_um_per_vx": 1.9943,
+      "outermost_lag_norm_um": 36.4906,
+      "outermost_lag_error_against_the_shift_um": 18.4966,
+      "largest_residual_of_the_line_um": 1.0509,
+      "peak_corr_innermost|outermost": [
+        0.8829,
+        0.907
+      ]
+    },
+    {
+      "world": 1100,
+      "family": "F3_voronoi_cellular",
+      "pitch_um": 8.64,
+      "material": "tilt_across_s2_shift18_w0.55",
+      "tilt_direction": "across",
+      "tilt_slope_um_per_vx": 2.0,
+      "pairs": [
+        {
+          "nu_vx": 1.75,
+          "lag_u_um": 13.1069,
+          "lag_v_um": -14.017,
+          "corr": 0.8834,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.3364
+        },
+        {
+          "nu_vx": 2.75,
+          "lag_u_um": 17.7668,
+          "lag_v_um": -12.9766,
+          "corr": 0.884,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.274
+        },
+        {
+          "nu_vx": 3.75,
+          "lag_u_um": 21.6128,
+          "lag_v_um": -12.0932,
+          "corr": 0.8711,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2654
+        },
+        {
+          "nu_vx": 4.75,
+          "lag_u_um": 23.7764,
+          "lag_v_um": -9.7542,
+          "corr": 0.887,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2258
+        }
+      ],
+      "any_pair_on_the_search_boundary": false,
+      "d_uv_um": [
+        7.413,
+        -16.6536
+      ],
+      "d_true_uv_um": [
+        6.7985,
+        -16.6667
+      ],
+      "d_error_um": 0.6146,
+      "d_along_the_shift_um": 18.2199,
+      "d_across_the_shift_um": 0.5739,
+      "d_norm_um": 18.229,
+      "g_uv_um_per_vx": [
+        1.7927,
+        0.6836
+      ],
+      "g_error_um_per_vx": 0.093,
+      "g_along_the_tilt_um_per_vx": 1.9181,
+      "g_norm_um_per_vx": 1.9186,
+      "outermost_lag_norm_um": 25.6995,
+      "outermost_lag_error_against_the_shift_um": 18.3312,
+      "largest_residual_of_the_line_um": 0.9434,
+      "peak_corr_innermost|outermost": [
+        0.8834,
+        0.887
+      ]
+    },
+    {
+      "world": 1101,
+      "family": "F4_bandpass_warped",
+      "pitch_um": 9.362,
+      "material": "tilt_none_s0_shift18_w0.55",
+      "tilt_direction": "none",
+      "tilt_slope_um_per_vx": 0.0,
+      "pairs": [
+        {
+          "nu_vx": 1.75,
+          "lag_u_um": 15.3204,
+          "lag_v_um": 4.8123,
+          "corr": 0.8706,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.1902
+        },
+        {
+          "nu_vx": 2.75,
+          "lag_u_um": 15.9072,
+          "lag_v_um": 5.4146,
+          "corr": 0.8598,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.1996
+        },
+        {
+          "nu_vx": 3.75,
+          "lag_u_um": 16.2206,
+          "lag_v_um": 5.6886,
+          "corr": 0.8963,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.1986
+        },
+        {
+          "nu_vx": 4.75,
+          "lag_u_um": 16.4504,
+          "lag_v_um": 5.6131,
+          "corr": 0.8765,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.177
+        }
+      ],
+      "any_pair_on_the_search_boundary": false,
+      "d_uv_um": [
+        14.7711,
+        4.5123
+      ],
+      "d_true_uv_um": [
+        17.0263,
+        5.8401
+      ],
+      "d_error_um": 2.6171,
+      "d_along_the_shift_um": 15.436,
+      "d_across_the_shift_um": -0.5243,
+      "d_norm_um": 15.4449,
+      "g_uv_um_per_vx": [
+        0.1852,
+        0.1338
+      ],
+      "g_error_um_per_vx": 0.2285,
+      "g_along_the_tilt_um_per_vx": null,
+      "g_norm_um_per_vx": 0.2285,
+      "outermost_lag_norm_um": 17.3817,
+      "outermost_lag_error_against_the_shift_um": 0.619,
+      "largest_residual_of_the_line_um": 0.2037,
+      "peak_corr_innermost|outermost": [
+        0.8706,
+        0.8765
+      ]
+    },
+    {
+      "world": 1101,
+      "family": "F4_bandpass_warped",
+      "pitch_um": 9.362,
+      "material": "tilt_along_s2_shift18_w0.55",
+      "tilt_direction": "along",
+      "tilt_slope_um_per_vx": 2.0,
+      "pairs": [
+        {
+          "nu_vx": 1.75,
+          "lag_u_um": 22.8511,
+          "lag_v_um": 6.9201,
+          "corr": 0.8612,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2434
+        },
+        {
+          "nu_vx": 2.75,
+          "lag_u_um": 27.1137,
+          "lag_v_um": 10.0074,
+          "corr": 0.8521,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2028
+        },
+        {
+          "nu_vx": 3.75,
+          "lag_u_um": 31.7318,
+          "lag_v_um": 11.5357,
+          "corr": 0.8898,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.1989
+        },
+        {
+          "nu_vx": 4.75,
+          "lag_u_um": 34.6428,
+          "lag_v_um": 12.5922,
+          "corr": 0.8644,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2004
+        }
+      ],
+      "any_pair_on_the_search_boundary": false,
+      "d_uv_um": [
+        16.0871,
+        4.2369
+      ],
+      "d_true_uv_um": [
+        17.0263,
+        5.8401
+      ],
+      "d_error_um": 1.858,
+      "d_along_the_shift_um": 16.5915,
+      "d_across_the_shift_um": -1.2118,
+      "d_norm_um": 16.6357,
+      "g_uv_um_per_vx": [
+        1.9997,
+        0.9272
+      ],
+      "g_error_um_per_vx": 0.2985,
+      "g_along_the_tilt_um_per_vx": 2.1923,
+      "g_norm_um_per_vx": 2.2042,
+      "outermost_lag_norm_um": 36.8604,
+      "outermost_lag_error_against_the_shift_um": 18.8662,
+      "largest_residual_of_the_line_um": 0.7333,
+      "peak_corr_innermost|outermost": [
+        0.8612,
+        0.8644
+      ]
+    },
+    {
+      "world": 1101,
+      "family": "F4_bandpass_warped",
+      "pitch_um": 9.362,
+      "material": "tilt_across_s2_shift18_w0.55",
+      "tilt_direction": "across",
+      "tilt_slope_um_per_vx": 2.0,
+      "pairs": [
+        {
+          "nu_vx": 1.75,
+          "lag_u_um": 14.0893,
+          "lag_v_um": 11.7465,
+          "corr": 0.8618,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.1823
+        },
+        {
+          "nu_vx": 2.75,
+          "lag_u_um": 13.7242,
+          "lag_v_um": 15.8235,
+          "corr": 0.873,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.197
+        },
+        {
+          "nu_vx": 3.75,
+          "lag_u_um": 12.7248,
+          "lag_v_um": 20.8063,
+          "corr": 0.8873,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.2066
+        },
+        {
+          "nu_vx": 4.75,
+          "lag_u_um": 11.6315,
+          "lag_v_um": 24.3031,
+          "corr": 0.8717,
+          "on_search_boundary": false,
+          "highest_corr_three_or_more_voxels_away": 0.1616
+        }
+      ],
+      "any_pair_on_the_search_boundary": false,
+      "d_uv_um": [
+        15.7636,
+        4.3077
+      ],
+      "d_true_uv_um": [
+        17.0263,
+        5.8401
+      ],
+      "d_error_um": 1.9856,
+      "d_along_the_shift_um": 16.3085,
+      "d_across_the_shift_um": -1.0398,
+      "d_norm_um": 16.3416,
+      "g_uv_um_per_vx": [
+        -0.4186,
+        2.1326
+      ],
+      "g_error_um_per_vx": 0.3332,
+      "g_along_the_tilt_um_per_vx": 2.1531,
+      "g_norm_um_per_vx": 2.1733,
+      "outermost_lag_norm_um": 26.9431,
+      "outermost_lag_error_against_the_shift_um": 19.235,
+      "largest_residual_of_the_line_um": 0.5139,
+      "peak_corr_innermost|outermost": [
+        0.8618,
+        0.8717
+      ]
+    }
+  ]
+}

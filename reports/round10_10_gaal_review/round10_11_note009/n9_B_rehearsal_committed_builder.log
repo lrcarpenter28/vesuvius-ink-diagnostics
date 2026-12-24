@@ -1,0 +1,53 @@
+===== 2026-12-24T07:37:24Z n9_rehearsal_committed_builder.py --parents 24 --workers 7
+[   135.3s] parent 1/24 done p04
+[   148.6s] parent 2/24 done p01
+[   166.9s] parent 3/24 done p02
+[   202.4s] parent 4/24 done p05
+[   203.5s] parent 5/24 done p03
+[   205.6s] parent 6/24 done p00
+[   210.7s] parent 7/24 done p06
+[   257.6s] parent 8/24 done p07
+[   286.5s] parent 9/24 done p09
+[   314.8s] parent 10/24 done p08
+[   329.2s] parent 11/24 done p10
+[   339.5s] parent 12/24 done p12
+[   385.1s] parent 13/24 done p11
+[   408.1s] parent 14/24 done p14
+[   411.0s] parent 15/24 done p13
+[   424.2s] parent 16/24 done p15
+[   438.1s] parent 17/24 done p16
+[   507.5s] parent 18/24 done p17
+[   513.8s] parent 19/24 done p18
+[   518.0s] parent 20/24 done p19
+[   534.4s] parent 21/24 done p21
+[   539.1s] parent 22/24 done p22
+[   577.1s] parent 23/24 done p20
+[   614.1s] parent 24/24 done p23
+n_rows 768 parents 24 ledger {'started_utc': '2026-12-24T07:37:26Z', 'ended_utc': '2026-12-24T07:47:41Z', 'elapsed_s_this_invocation': 614.1, 'units_total': 24, 'units_run_in_this_invocation': 24, 'units_reused_from_an_interrupted_invocation': 0, 'workers': 7} failed []
+seed audit {'root': 1069700, 'namespace': 10697002, 'world_tuples_n': 216, 'world_tuples_all_begin_with_root': True, 'seed_sequences_constructed_in_all_workers': 13530, 'leading_element_counts': {'1062007': 5721, '1068100': 936, '1068150': 936, '1068300': 5721, '1069700': 216}, 'forbidden_values_found_in_any_position': 0, 'forbidden_values': [1060000, 1070000, 1080000], 'note': "leading elements other than the root are the evaluator's committed operator constants (keyed with the scene's surrogate seed)"}
+  T cell0|A_to_B {'CORRECT -> CORRECT': 19, 'CORRECT -> WRONG': 5}
+  T cell0|B_to_A {'CORRECT -> CORRECT': 23, 'CORRECT -> WRONG': 1}
+  T cell1|A_to_B {'NO_CORRESPONDENCE -> NO_CORRESPONDENCE': 24}
+  T cell1|B_to_A {'NO_CORRESPONDENCE -> NO_CORRESPONDENCE': 24}
+  T cell2|A_to_B {'CORRECT -> CORRECT': 16, 'CORRECT -> WRONG': 8}
+  T cell2|B_to_A {'CORRECT -> CORRECT': 17, 'CORRECT -> WRONG': 7}
+  T cell3|A_to_B {'WRONG -> CORRECT': 6, 'WRONG -> WRONG': 18}
+  T cell3|B_to_A {'WRONG -> CORRECT': 5, 'WRONG -> WRONG': 19}
+  T cell4|A_to_B {'CORRECT -> CORRECT': 19, 'CORRECT -> WRONG': 5}
+  T cell4|B_to_A {'CORRECT -> CORRECT': 22, 'CORRECT -> WRONG': 2}
+  T cell5|A_to_B {'WRONG -> WRONG': 22, 'WRONG -> CORRECT': 2}
+  T cell5|B_to_A {'WRONG -> WRONG': 22, 'WRONG -> CORRECT': 2}
+  T cell6|A_to_B {'NEAR_BOUNDARY_23 -> CORRECT': 14, 'NEAR_BOUNDARY_23 -> WRONG': 10}
+  T cell6|B_to_A {'NEAR_BOUNDARY_23 -> CORRECT': 10, 'NEAR_BOUNDARY_23 -> WRONG': 14}
+  T cell7|A_to_B {'NEAR_BOUNDARY_27 -> CORRECT': 12, 'NEAR_BOUNDARY_27 -> WRONG': 12}
+  T cell7|B_to_A {'NEAR_BOUNDARY_27 -> CORRECT': 8, 'NEAR_BOUNDARY_27 -> WRONG': 16}
+FROZEN|exp1010 {'signed_decisions': 66, 'SUPPORT': 28, 'CONTRADICT': 38, 'R1_committed_rule': {'false_decision_rows': 0, 'parents_with_any': 0, 'zero_of_24_met': True}, 'R1_prime_note008_decision9': {'false_rows': 0, 'parents_with_any': 0, 'zero_met': True, 'false_support_rows': 0, 'parents_with_a_false_support': 0, 'false_veto_of_realised_correct_rows': 0, 'parents_with_a_false_veto': 0, 'vetoes_without_correspondence_rows_tabulated': 0}, 'R2_correct_core_cells_0_2': {'planned_observations': 96, 'SUPPORT_on_realised_CORRECT': 12, 'fraction': 0.125, 'meets_0p25_floor': False, 'realised_CORRECT': 75}, 'R2_wrong_core_cell_3': {'planned_observations': 48, 'CONTRADICT_on_realised_WRONG': 13, 'fraction': 0.2708, 'meets_0p25_floor': True, 'realised_WRONG': 37}}
+FROZEN|x11 {'signed_decisions': 66, 'SUPPORT': 28, 'CONTRADICT': 38, 'R1_committed_rule': {'false_decision_rows': 0, 'parents_with_any': 0, 'zero_of_24_met': True}, 'R1_prime_note008_decision9': {'false_rows': 0, 'parents_with_any': 0, 'zero_met': True, 'false_support_rows': 0, 'parents_with_a_false_support': 0, 'false_veto_of_realised_correct_rows': 0, 'parents_with_a_false_veto': 0, 'vetoes_without_correspondence_rows_tabulated': 0}, 'R2_correct_core_cells_0_2': {'planned_observations': 96, 'SUPPORT_on_realised_CORRECT': 12, 'fraction': 0.125, 'meets_0p25_floor': False, 'realised_CORRECT': 75}, 'R2_wrong_core_cell_3': {'planned_observations': 48, 'CONTRADICT_on_realised_WRONG': 13, 'fraction': 0.2708, 'meets_0p25_floor': True, 'realised_WRONG': 37}}
+FROZEN|x11g {'signed_decisions': 65, 'SUPPORT': 27, 'CONTRADICT': 38, 'R1_committed_rule': {'false_decision_rows': 0, 'parents_with_any': 0, 'zero_of_24_met': True}, 'R1_prime_note008_decision9': {'false_rows': 0, 'parents_with_any': 0, 'zero_met': True, 'false_support_rows': 0, 'parents_with_a_false_support': 0, 'false_veto_of_realised_correct_rows': 0, 'parents_with_a_false_veto': 0, 'vetoes_without_correspondence_rows_tabulated': 0}, 'R2_correct_core_cells_0_2': {'planned_observations': 96, 'SUPPORT_on_realised_CORRECT': 12, 'fraction': 0.125, 'meets_0p25_floor': False, 'realised_CORRECT': 75}, 'R2_wrong_core_cell_3': {'planned_observations': 48, 'CONTRADICT_on_realised_WRONG': 13, 'fraction': 0.2708, 'meets_0p25_floor': True, 'realised_WRONG': 37}}
+FROZEN|x12 {'signed_decisions': 57, 'SUPPORT': 22, 'CONTRADICT': 35, 'R1_committed_rule': {'false_decision_rows': 0, 'parents_with_any': 0, 'zero_of_24_met': True}, 'R1_prime_note008_decision9': {'false_rows': 0, 'parents_with_any': 0, 'zero_met': True, 'false_support_rows': 0, 'parents_with_a_false_support': 0, 'false_veto_of_realised_correct_rows': 0, 'parents_with_a_false_veto': 0, 'vetoes_without_correspondence_rows_tabulated': 0}, 'R2_correct_core_cells_0_2': {'planned_observations': 96, 'SUPPORT_on_realised_CORRECT': 10, 'fraction': 0.1042, 'meets_0p25_floor': False, 'realised_CORRECT': 75}, 'R2_wrong_core_cell_3': {'planned_observations': 48, 'CONTRADICT_on_realised_WRONG': 10, 'fraction': 0.2083, 'meets_0p25_floor': False, 'realised_WRONG': 37}}
+NX|exp1010 {'signed_decisions': 135, 'SUPPORT': 64, 'CONTRADICT': 71, 'R1_committed_rule': {'false_decision_rows': 0, 'parents_with_any': 0, 'zero_of_24_met': True}, 'R1_prime_note008_decision9': {'false_rows': 0, 'parents_with_any': 0, 'zero_met': True, 'false_support_rows': 0, 'parents_with_a_false_support': 0, 'false_veto_of_realised_correct_rows': 0, 'parents_with_a_false_veto': 0, 'vetoes_without_correspondence_rows_tabulated': 0}, 'R2_correct_core_cells_0_2': {'planned_observations': 96, 'SUPPORT_on_realised_CORRECT': 32, 'fraction': 0.3333, 'meets_0p25_floor': True, 'realised_CORRECT': 75}, 'R2_wrong_core_cell_3': {'planned_observations': 48, 'CONTRADICT_on_realised_WRONG': 22, 'fraction': 0.4583, 'meets_0p25_floor': True, 'realised_WRONG': 37}}
+NX|x11 {'signed_decisions': 135, 'SUPPORT': 64, 'CONTRADICT': 71, 'R1_committed_rule': {'false_decision_rows': 0, 'parents_with_any': 0, 'zero_of_24_met': True}, 'R1_prime_note008_decision9': {'false_rows': 0, 'parents_with_any': 0, 'zero_met': True, 'false_support_rows': 0, 'parents_with_a_false_support': 0, 'false_veto_of_realised_correct_rows': 0, 'parents_with_a_false_veto': 0, 'vetoes_without_correspondence_rows_tabulated': 0}, 'R2_correct_core_cells_0_2': {'planned_observations': 96, 'SUPPORT_on_realised_CORRECT': 32, 'fraction': 0.3333, 'meets_0p25_floor': True, 'realised_CORRECT': 75}, 'R2_wrong_core_cell_3': {'planned_observations': 48, 'CONTRADICT_on_realised_WRONG': 22, 'fraction': 0.4583, 'meets_0p25_floor': True, 'realised_WRONG': 37}}
+NX|x11g {'signed_decisions': 134, 'SUPPORT': 63, 'CONTRADICT': 71, 'R1_committed_rule': {'false_decision_rows': 0, 'parents_with_any': 0, 'zero_of_24_met': True}, 'R1_prime_note008_decision9': {'false_rows': 0, 'parents_with_any': 0, 'zero_met': True, 'false_support_rows': 0, 'parents_with_a_false_support': 0, 'false_veto_of_realised_correct_rows': 0, 'parents_with_a_false_veto': 0, 'vetoes_without_correspondence_rows_tabulated': 0}, 'R2_correct_core_cells_0_2': {'planned_observations': 96, 'SUPPORT_on_realised_CORRECT': 32, 'fraction': 0.3333, 'meets_0p25_floor': True, 'realised_CORRECT': 75}, 'R2_wrong_core_cell_3': {'planned_observations': 48, 'CONTRADICT_on_realised_WRONG': 22, 'fraction': 0.4583, 'meets_0p25_floor': True, 'realised_WRONG': 37}}
+NX|x12 {'signed_decisions': 123, 'SUPPORT': 56, 'CONTRADICT': 67, 'R1_committed_rule': {'false_decision_rows': 0, 'parents_with_any': 0, 'zero_of_24_met': True}, 'R1_prime_note008_decision9': {'false_rows': 0, 'parents_with_any': 0, 'zero_met': True, 'false_support_rows': 0, 'parents_with_a_false_support': 0, 'false_veto_of_realised_correct_rows': 0, 'parents_with_a_false_veto': 0, 'vetoes_without_correspondence_rows_tabulated': 0}, 'R2_correct_core_cells_0_2': {'planned_observations': 96, 'SUPPORT_on_realised_CORRECT': 29, 'fraction': 0.3021, 'meets_0p25_floor': True, 'realised_CORRECT': 75}, 'R2_wrong_core_cell_3': {'planned_observations': 48, 'CONTRADICT_on_realised_WRONG': 18, 'fraction': 0.375, 'meets_0p25_floor': True, 'realised_WRONG': 37}}
+exceptions {'evaluator_raised_rows': 0, 'rows_with_a_fold_fit_exception': 0, 'psd_fallback_rows': 0}
+n9_rehearsal_committed_builder_summary.json sha256 f226bb605b3dcb73e0d5fa882c10684da2819132af7b993fec5fbeab2a5dd868

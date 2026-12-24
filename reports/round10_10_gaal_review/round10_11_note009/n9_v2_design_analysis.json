@@ -1,0 +1,2235 @@
+{
+  "what": "design analysis for the lag test on rows already seen (Run C); the basis for the frozen limit and for nothing else",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "replay_rows_sha256": "a19118a69190c5be74f99cf9edb7f345cc16c0540a8ce9fd030352df97fe9fdb",
+  "run_c_rows_sha256": "a67555f16f9f7bb46cc654b17bb43ec5022313214aa51e282c62dffb1f6c07f3",
+  "rows": 2010,
+  "oblique_rows": 536,
+  "known_shift_rows": 1402,
+  "mixture_rows": 72,
+  "fit_limit_frozen": 0.25,
+  "groups": {
+    "oblique, every row exp1010 decided": {
+      "rows": 536,
+      "units": 33,
+      "both_lag_ratios_formed": 503,
+      "larger_lag_ratio": {
+        "n": 503,
+        "min": 0.3686,
+        "q01": 0.3873,
+        "q05": 0.6054,
+        "median": 1.029,
+        "q95": 1.6608,
+        "q99": 2.0285,
+        "max": 2.2613
+      },
+      "larger_fit_ratio": {
+        "n": 503,
+        "min": -0.0223,
+        "q01": 0.1601,
+        "q05": 0.3546,
+        "median": 0.9161,
+        "q95": 1.3646,
+        "q99": 1.5721,
+        "max": 2.0995
+      },
+      "lag_correlation": {
+        "n": 536,
+        "min": 0.4577,
+        "q01": 0.5287,
+        "q05": 0.5675,
+        "median": 0.7242,
+        "q95": 0.8067,
+        "q99": 0.8208,
+        "max": 0.8408
+      },
+      "lag_minus_fit_um": {
+        "n": 536,
+        "min": 0.025,
+        "q01": 0.2685,
+        "q05": 0.7445,
+        "median": 3.3419,
+        "q95": 8.4348,
+        "q99": 11.3689,
+        "max": 15.5585
+      }
+    },
+    "oblique, exp1010 SUPPORT": {
+      "rows": 296,
+      "units": 27,
+      "both_lag_ratios_formed": 279,
+      "larger_lag_ratio": {
+        "n": 279,
+        "min": 0.3686,
+        "q01": 0.3832,
+        "q05": 0.5867,
+        "median": 1.0409,
+        "q95": 1.665,
+        "q99": 2.0536,
+        "max": 2.2613
+      },
+      "larger_fit_ratio": {
+        "n": 279,
+        "min": -0.0223,
+        "q01": 0.1676,
+        "q05": 0.3405,
+        "median": 0.9115,
+        "q95": 1.3666,
+        "q99": 1.5502,
+        "max": 1.6119
+      },
+      "lag_correlation": {
+        "n": 296,
+        "min": 0.5364,
+        "q01": 0.5513,
+        "q05": 0.5996,
+        "median": 0.727,
+        "q95": 0.8087,
+        "q99": 0.8208,
+        "max": 0.8408
+      },
+      "lag_minus_fit_um": {
+        "n": 296,
+        "min": 0.025,
+        "q01": 0.2004,
+        "q05": 0.7445,
+        "median": 3.2607,
+        "q95": 7.021,
+        "q99": 10.6392,
+        "max": 11.4839
+      }
+    },
+    "oblique, x11g decided": {
+      "rows": 211,
+      "units": 23,
+      "both_lag_ratios_formed": 189,
+      "larger_lag_ratio": {
+        "n": 189,
+        "min": 0.5901,
+        "q01": 0.5901,
+        "q05": 0.7476,
+        "median": 0.9905,
+        "q95": 1.5567,
+        "q99": 1.9818,
+        "max": 1.9818
+      },
+      "larger_fit_ratio": {
+        "n": 189,
+        "min": 0.1908,
+        "q01": 0.3358,
+        "q05": 0.471,
+        "median": 0.9395,
+        "q95": 1.2893,
+        "q99": 1.3883,
+        "max": 1.502
+      },
+      "lag_correlation": {
+        "n": 211,
+        "min": 0.5173,
+        "q01": 0.5403,
+        "q05": 0.5687,
+        "median": 0.7346,
+        "q95": 0.8044,
+        "q99": 0.8162,
+        "max": 0.8162
+      },
+      "lag_minus_fit_um": {
+        "n": 211,
+        "min": 0.2084,
+        "q01": 0.2811,
+        "q05": 1.3962,
+        "median": 3.705,
+        "q95": 9.7076,
+        "q99": 10.6258,
+        "max": 11.8356
+      }
+    },
+    "oblique, rows that pass the fit test (the blind spot of the frozen guard)": {
+      "rows": 13,
+      "units": 4,
+      "both_lag_ratios_formed": 13,
+      "larger_lag_ratio": {
+        "n": 13,
+        "min": 0.5383,
+        "q01": 0.5541,
+        "q05": 0.6176,
+        "median": 1.0326,
+        "q95": 1.469,
+        "q99": 1.469,
+        "max": 1.469
+      },
+      "larger_fit_ratio": {
+        "n": 13,
+        "min": -0.0223,
+        "q01": -0.009,
+        "q05": 0.0445,
+        "median": 0.1697,
+        "q95": 0.2071,
+        "q99": 0.2162,
+        "max": 0.2185
+      },
+      "lag_correlation": {
+        "n": 13,
+        "min": 0.5389,
+        "q01": 0.5389,
+        "q05": 0.5389,
+        "median": 0.6733,
+        "q95": 0.7208,
+        "q99": 0.7525,
+        "max": 0.7604
+      },
+      "lag_minus_fit_um": {
+        "n": 13,
+        "min": 4.8919,
+        "q01": 4.9841,
+        "q05": 5.3529,
+        "median": 6.7702,
+        "q95": 13.1137,
+        "q99": 15.0695,
+        "max": 15.5585
+      }
+    },
+    "known shift, x11g decided (all shifts and widths)": {
+      "rows": 1389,
+      "units": 48,
+      "both_lag_ratios_formed": 1384,
+      "larger_lag_ratio": {
+        "n": 1384,
+        "min": -0.5983,
+        "q01": -0.2459,
+        "q05": -0.1211,
+        "median": 0.041,
+        "q95": 0.2344,
+        "q99": 0.396,
+        "max": 0.5919
+      },
+      "larger_fit_ratio": {
+        "n": 1384,
+        "min": -0.3663,
+        "q01": -0.2881,
+        "q05": -0.2025,
+        "median": 0.0428,
+        "q95": 0.2964,
+        "q99": 0.422,
+        "max": 0.7496
+      },
+      "lag_correlation": {
+        "n": 1389,
+        "min": 0.8949,
+        "q01": 0.9126,
+        "q05": 0.9201,
+        "median": 0.9408,
+        "q95": 0.9579,
+        "q99": 0.9623,
+        "max": 0.966
+      },
+      "lag_minus_fit_um": {
+        "n": 1389,
+        "min": 0.0132,
+        "q01": 0.0945,
+        "q05": 0.3311,
+        "median": 1.1529,
+        "q95": 3.7164,
+        "q99": 4.2492,
+        "max": 4.8331
+      }
+    },
+    "known shift, x12 decided (all shifts and widths)": {
+      "rows": 1265,
+      "units": 48,
+      "both_lag_ratios_formed": 1265,
+      "larger_lag_ratio": {
+        "n": 1265,
+        "min": -0.5983,
+        "q01": -0.246,
+        "q05": -0.1353,
+        "median": 0.0381,
+        "q95": 0.2289,
+        "q99": 0.3913,
+        "max": 0.5919
+      },
+      "larger_fit_ratio": {
+        "n": 1265,
+        "min": -0.3663,
+        "q01": -0.298,
+        "q05": -0.2078,
+        "median": 0.0261,
+        "q95": 0.2111,
+        "q99": 0.2375,
+        "max": 0.2499
+      },
+      "lag_correlation": {
+        "n": 1265,
+        "min": 0.8949,
+        "q01": 0.9127,
+        "q05": 0.9202,
+        "median": 0.9412,
+        "q95": 0.9581,
+        "q99": 0.9624,
+        "max": 0.966
+      },
+      "lag_minus_fit_um": {
+        "n": 1265,
+        "min": 0.0132,
+        "q01": 0.0996,
+        "q05": 0.36,
+        "median": 1.1867,
+        "q95": 3.7005,
+        "q99": 4.1249,
+        "max": 4.8331
+      }
+    },
+    "known shift, x12 decided, known_shift_valid12_w0.55": {
+      "rows": 170,
+      "units": 39,
+      "both_lag_ratios_formed": 170,
+      "larger_lag_ratio": {
+        "n": 170,
+        "min": -0.528,
+        "q01": -0.3533,
+        "q05": -0.1985,
+        "median": -0.0067,
+        "q95": 0.2531,
+        "q99": 0.3926,
+        "max": 0.5919
+      },
+      "larger_fit_ratio": {
+        "n": 170,
+        "min": -0.3364,
+        "q01": -0.3204,
+        "q05": -0.2783,
+        "median": 0.0005,
+        "q95": 0.2155,
+        "q99": 0.2266,
+        "max": 0.2283
+      },
+      "lag_correlation": {
+        "n": 170,
+        "min": 0.9085,
+        "q01": 0.9093,
+        "q05": 0.9203,
+        "median": 0.9427,
+        "q95": 0.9573,
+        "q99": 0.9607,
+        "max": 0.9608
+      },
+      "lag_minus_fit_um": {
+        "n": 170,
+        "min": 0.2561,
+        "q01": 0.2572,
+        "q05": 0.5138,
+        "median": 1.1545,
+        "q95": 3.697,
+        "q99": 3.933,
+        "max": 4.2248
+      }
+    },
+    "known shift, x12 decided, known_shift_valid15_w0.55": {
+      "rows": 213,
+      "units": 45,
+      "both_lag_ratios_formed": 213,
+      "larger_lag_ratio": {
+        "n": 213,
+        "min": -0.5983,
+        "q01": -0.2407,
+        "q05": -0.1231,
+        "median": 0.0395,
+        "q95": 0.2135,
+        "q99": 0.2978,
+        "max": 0.299
+      },
+      "larger_fit_ratio": {
+        "n": 213,
+        "min": -0.2647,
+        "q01": -0.2495,
+        "q05": -0.2026,
+        "median": 0.0345,
+        "q95": 0.2214,
+        "q99": 0.2378,
+        "max": 0.2472
+      },
+      "lag_correlation": {
+        "n": 213,
+        "min": 0.9173,
+        "q01": 0.9192,
+        "q05": 0.9218,
+        "median": 0.9424,
+        "q95": 0.9573,
+        "q99": 0.9627,
+        "max": 0.9627
+      },
+      "lag_minus_fit_um": {
+        "n": 213,
+        "min": 0.1502,
+        "q01": 0.2288,
+        "q05": 0.3094,
+        "median": 1.0733,
+        "q95": 3.6667,
+        "q99": 3.8246,
+        "max": 4.2866
+      }
+    },
+    "known shift, x12 decided, known_shift_valid18_w0.35": {
+      "rows": 238,
+      "units": 48,
+      "both_lag_ratios_formed": 238,
+      "larger_lag_ratio": {
+        "n": 238,
+        "min": -0.1817,
+        "q01": -0.1743,
+        "q05": -0.0788,
+        "median": 0.0516,
+        "q95": 0.1767,
+        "q99": 0.279,
+        "max": 0.4044
+      },
+      "larger_fit_ratio": {
+        "n": 238,
+        "min": -0.2372,
+        "q01": -0.2059,
+        "q05": -0.1439,
+        "median": 0.0387,
+        "q95": 0.1715,
+        "q99": 0.2189,
+        "max": 0.223
+      },
+      "lag_correlation": {
+        "n": 238,
+        "min": 0.9141,
+        "q01": 0.9175,
+        "q05": 0.9284,
+        "median": 0.9448,
+        "q95": 0.9615,
+        "q99": 0.9656,
+        "max": 0.966
+      },
+      "lag_minus_fit_um": {
+        "n": 238,
+        "min": 0.0132,
+        "q01": 0.0505,
+        "q05": 0.2718,
+        "median": 1.1699,
+        "q95": 3.6491,
+        "q99": 4.1309,
+        "max": 4.3778
+      }
+    },
+    "known shift, x12 decided, known_shift_valid18_w0.55": {
+      "rows": 227,
+      "units": 46,
+      "both_lag_ratios_formed": 227,
+      "larger_lag_ratio": {
+        "n": 227,
+        "min": -0.2624,
+        "q01": -0.2481,
+        "q05": -0.1389,
+        "median": 0.0647,
+        "q95": 0.2112,
+        "q99": 0.3852,
+        "max": 0.4348
+      },
+      "larger_fit_ratio": {
+        "n": 227,
+        "min": -0.2802,
+        "q01": -0.2542,
+        "q05": -0.1914,
+        "median": 0.032,
+        "q95": 0.1985,
+        "q99": 0.23,
+        "max": 0.2385
+      },
+      "lag_correlation": {
+        "n": 227,
+        "min": 0.9127,
+        "q01": 0.9135,
+        "q05": 0.924,
+        "median": 0.9409,
+        "q95": 0.9586,
+        "q99": 0.9623,
+        "max": 0.9624
+      },
+      "lag_minus_fit_um": {
+        "n": 227,
+        "min": 0.0238,
+        "q01": 0.0729,
+        "q05": 0.3796,
+        "median": 1.1945,
+        "q95": 3.6991,
+        "q99": 3.9803,
+        "max": 4.4673
+      }
+    },
+    "known shift, x12 decided, known_shift_valid18_w0.8": {
+      "rows": 179,
+      "units": 43,
+      "both_lag_ratios_formed": 179,
+      "larger_lag_ratio": {
+        "n": 179,
+        "min": -0.3193,
+        "q01": -0.3193,
+        "q05": -0.1729,
+        "median": 0.0905,
+        "q95": 0.3234,
+        "q99": 0.4388,
+        "max": 0.5564
+      },
+      "larger_fit_ratio": {
+        "n": 179,
+        "min": -0.3663,
+        "q01": -0.3261,
+        "q05": -0.2616,
+        "median": 0.0292,
+        "q95": 0.2328,
+        "q99": 0.2472,
+        "max": 0.2499
+      },
+      "lag_correlation": {
+        "n": 179,
+        "min": 0.8949,
+        "q01": 0.8949,
+        "q05": 0.9136,
+        "median": 0.9325,
+        "q95": 0.9525,
+        "q99": 0.9569,
+        "max": 0.9582
+      },
+      "lag_minus_fit_um": {
+        "n": 179,
+        "min": 0.0456,
+        "q01": 0.0647,
+        "q05": 0.3752,
+        "median": 1.2032,
+        "q95": 3.7681,
+        "q99": 4.146,
+        "max": 4.8331
+      }
+    },
+    "known shift, x12 decided, known_shift_valid24_w0.55": {
+      "rows": 238,
+      "units": 48,
+      "both_lag_ratios_formed": 238,
+      "larger_lag_ratio": {
+        "n": 238,
+        "min": -0.0832,
+        "q01": -0.0682,
+        "q05": -0.0604,
+        "median": 0.0207,
+        "q95": 0.1771,
+        "q99": 0.3469,
+        "max": 0.4164
+      },
+      "larger_fit_ratio": {
+        "n": 238,
+        "min": -0.1915,
+        "q01": -0.1774,
+        "q05": -0.127,
+        "median": 0.0186,
+        "q95": 0.1766,
+        "q99": 0.2416,
+        "max": 0.2497
+      },
+      "lag_correlation": {
+        "n": 238,
+        "min": 0.9162,
+        "q01": 0.9175,
+        "q05": 0.9225,
+        "median": 0.9408,
+        "q95": 0.9576,
+        "q99": 0.9622,
+        "max": 0.9626
+      },
+      "lag_minus_fit_um": {
+        "n": 238,
+        "min": 0.0908,
+        "q01": 0.104,
+        "q05": 0.3326,
+        "median": 1.2487,
+        "q95": 3.6987,
+        "q99": 4.0067,
+        "max": 4.3995
+      }
+    },
+    "known shift, x12 decided, pitch 8.64": {
+      "rows": 743,
+      "units": 24,
+      "both_lag_ratios_formed": 743,
+      "larger_lag_ratio": {
+        "n": 743,
+        "min": -0.5983,
+        "q01": -0.2555,
+        "q05": -0.121,
+        "median": 0.0379,
+        "q95": 0.2344,
+        "q99": 0.3893,
+        "max": 0.5919
+      },
+      "larger_fit_ratio": {
+        "n": 743,
+        "min": -0.3096,
+        "q01": -0.2504,
+        "q05": -0.1684,
+        "median": 0.046,
+        "q95": 0.213,
+        "q99": 0.2378,
+        "max": 0.2497
+      },
+      "lag_correlation": {
+        "n": 743,
+        "min": 0.8949,
+        "q01": 0.909,
+        "q05": 0.9182,
+        "median": 0.9389,
+        "q95": 0.9574,
+        "q99": 0.9622,
+        "max": 0.966
+      },
+      "lag_minus_fit_um": {
+        "n": 743,
+        "min": 0.0132,
+        "q01": 0.0646,
+        "q05": 0.2671,
+        "median": 0.8481,
+        "q95": 1.358,
+        "q99": 1.6683,
+        "max": 1.8123
+      }
+    },
+    "known shift, x12 decided, pitch 9.362": {
+      "rows": 522,
+      "units": 24,
+      "both_lag_ratios_formed": 522,
+      "larger_lag_ratio": {
+        "n": 522,
+        "min": -0.528,
+        "q01": -0.2377,
+        "q05": -0.1427,
+        "median": 0.0388,
+        "q95": 0.205,
+        "q99": 0.3912,
+        "max": 0.5564
+      },
+      "larger_fit_ratio": {
+        "n": 522,
+        "min": -0.3663,
+        "q01": -0.3204,
+        "q05": -0.2492,
+        "median": 0.0029,
+        "q95": 0.2052,
+        "q99": 0.2371,
+        "max": 0.2499
+      },
+      "lag_correlation": {
+        "n": 522,
+        "min": 0.9138,
+        "q01": 0.9173,
+        "q05": 0.9271,
+        "median": 0.9436,
+        "q95": 0.9601,
+        "q99": 0.9626,
+        "max": 0.965
+      },
+      "lag_minus_fit_um": {
+        "n": 522,
+        "min": 1.4533,
+        "q01": 1.6549,
+        "q05": 1.8834,
+        "median": 3.0962,
+        "q95": 3.8622,
+        "q99": 4.3819,
+        "max": 4.8331
+      }
+    },
+    "mixture +2, x11g decided": {
+      "rows": 66,
+      "units": 16,
+      "both_lag_ratios_formed": 66,
+      "larger_lag_ratio": {
+        "n": 66,
+        "min": 0.0684,
+        "q01": 0.0684,
+        "q05": 0.2507,
+        "median": 0.4125,
+        "q95": 0.8554,
+        "q99": 0.9293,
+        "max": 0.9293
+      },
+      "larger_fit_ratio": {
+        "n": 66,
+        "min": -0.2409,
+        "q01": -0.2271,
+        "q05": -0.1411,
+        "median": 0.2559,
+        "q95": 0.6738,
+        "q99": 0.7656,
+        "max": 0.7879
+      },
+      "lag_correlation": {
+        "n": 66,
+        "min": 0.8922,
+        "q01": 0.8922,
+        "q05": 0.8932,
+        "median": 0.919,
+        "q95": 0.9507,
+        "q99": 0.952,
+        "max": 0.952
+      },
+      "lag_minus_fit_um": {
+        "n": 66,
+        "min": 0.3289,
+        "q01": 0.331,
+        "q05": 0.3869,
+        "median": 1.1033,
+        "q95": 3.332,
+        "q99": 3.9911,
+        "max": 4.1803
+      }
+    },
+    "mixture -2, exp1010 decided": {
+      "rows": 6,
+      "units": 3,
+      "both_lag_ratios_formed": 6,
+      "larger_lag_ratio": {
+        "n": 6,
+        "min": -0.2843,
+        "q01": -0.2683,
+        "q05": -0.2042,
+        "median": 0.1083,
+        "q95": 0.3447,
+        "q99": 0.3816,
+        "max": 0.3908
+      },
+      "larger_fit_ratio": {
+        "n": 6,
+        "min": -0.101,
+        "q01": -0.0861,
+        "q05": -0.0265,
+        "median": 0.3029,
+        "q95": 2.3898,
+        "q99": 2.7991,
+        "max": 2.9014
+      },
+      "lag_correlation": {
+        "n": 6,
+        "min": 0.5053,
+        "q01": 0.5061,
+        "q05": 0.5095,
+        "median": 0.5289,
+        "q95": 0.542,
+        "q99": 0.5434,
+        "max": 0.5437
+      },
+      "lag_minus_fit_um": {
+        "n": 6,
+        "min": 3.2221,
+        "q01": 3.2339,
+        "q05": 3.2809,
+        "median": 4.2315,
+        "q95": 12.7861,
+        "q99": 14.9523,
+        "max": 15.4939
+      }
+    }
+  },
+  "by_lag_limit": {
+    "0.2": {
+      "oblique rows passing the lag test alone | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left in the arm (x12 and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "distinct oblique lags (unit, material, direction) passing the lag test | of": [
+        0,
+        185
+      ],
+      "C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g": [
+        729,
+        678,
+        645,
+        0.8848
+      ],
+      "lag test alone on C2 rows (no fit test): kept of x11g | fraction": [
+        690,
+        0.9465
+      ],
+      "two-sided reading, lag test alone on C2 rows: kept of x11g | fraction": [
+        670,
+        0.9191
+      ],
+      "known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        198,
+        170,
+        160,
+        188
+      ],
+      "known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        238,
+        213,
+        202,
+        224
+      ],
+      "known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        233,
+        241
+      ],
+      "known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        242,
+        227,
+        212,
+        225
+      ],
+      "known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone": [
+        213,
+        179,
+        140,
+        164
+      ],
+      "known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        231,
+        241
+      ],
+      "mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        66,
+        31,
+        2,
+        2
+      ],
+      "mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        3,
+        1,
+        1,
+        3
+      ]
+    },
+    "0.25": {
+      "oblique rows passing the lag test alone | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left in the arm (x12 and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "distinct oblique lags (unit, material, direction) passing the lag test | of": [
+        0,
+        185
+      ],
+      "C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g": [
+        729,
+        678,
+        664,
+        0.9108
+      ],
+      "lag test alone on C2 rows (no fit test): kept of x11g | fraction": [
+        713,
+        0.9781
+      ],
+      "two-sided reading, lag test alone on C2 rows: kept of x11g | fraction": [
+        697,
+        0.9561
+      ],
+      "known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        198,
+        170,
+        160,
+        188
+      ],
+      "known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        238,
+        213,
+        207,
+        232
+      ],
+      "known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        233,
+        241
+      ],
+      "known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        242,
+        227,
+        222,
+        235
+      ],
+      "known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone": [
+        213,
+        179,
+        156,
+        180
+      ],
+      "known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        235,
+        246
+      ],
+      "mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        66,
+        31,
+        4,
+        4
+      ],
+      "mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        3,
+        1,
+        1,
+        3
+      ]
+    },
+    "0.3": {
+      "oblique rows passing the lag test alone | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left in the arm (x12 and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "distinct oblique lags (unit, material, direction) passing the lag test | of": [
+        0,
+        185
+      ],
+      "C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g": [
+        729,
+        678,
+        670,
+        0.9191
+      ],
+      "lag test alone on C2 rows (no fit test): kept of x11g | fraction": [
+        719,
+        0.9863
+      ],
+      "two-sided reading, lag test alone on C2 rows: kept of x11g | fraction": [
+        709,
+        0.9726
+      ],
+      "known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        198,
+        170,
+        166,
+        194
+      ],
+      "known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        238,
+        213,
+        213,
+        238
+      ],
+      "known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        237,
+        245
+      ],
+      "known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        242,
+        227,
+        222,
+        235
+      ],
+      "known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone": [
+        213,
+        179,
+        169,
+        193
+      ],
+      "known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        235,
+        246
+      ],
+      "mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        66,
+        31,
+        7,
+        7
+      ],
+      "mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        3,
+        1,
+        1,
+        3
+      ]
+    },
+    "0.35": {
+      "oblique rows passing the lag test alone | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left in the arm (x12 and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "distinct oblique lags (unit, material, direction) passing the lag test | of": [
+        0,
+        185
+      ],
+      "C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g": [
+        729,
+        678,
+        670,
+        0.9191
+      ],
+      "lag test alone on C2 rows (no fit test): kept of x11g | fraction": [
+        719,
+        0.9863
+      ],
+      "two-sided reading, lag test alone on C2 rows: kept of x11g | fraction": [
+        715,
+        0.9808
+      ],
+      "known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        198,
+        170,
+        168,
+        196
+      ],
+      "known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        238,
+        213,
+        213,
+        238
+      ],
+      "known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        237,
+        245
+      ],
+      "known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        242,
+        227,
+        222,
+        235
+      ],
+      "known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone": [
+        213,
+        179,
+        172,
+        196
+      ],
+      "known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        235,
+        246
+      ],
+      "mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        66,
+        31,
+        14,
+        21
+      ],
+      "mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        3,
+        1,
+        1,
+        3
+      ]
+    },
+    "0.4": {
+      "oblique rows passing the lag test alone | units | SUPPORT": [
+        7,
+        1,
+        5
+      ],
+      "oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left in the arm (x12 and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "distinct oblique lags (unit, material, direction) passing the lag test | of": [
+        2,
+        185
+      ],
+      "C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g": [
+        729,
+        678,
+        674,
+        0.9246
+      ],
+      "lag test alone on C2 rows (no fit test): kept of x11g | fraction": [
+        724,
+        0.9931
+      ],
+      "two-sided reading, lag test alone on C2 rows: kept of x11g | fraction": [
+        719,
+        0.9863
+      ],
+      "known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        198,
+        170,
+        168,
+        196
+      ],
+      "known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        238,
+        213,
+        213,
+        238
+      ],
+      "known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        237,
+        248
+      ],
+      "known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        242,
+        227,
+        226,
+        240
+      ],
+      "known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone": [
+        213,
+        179,
+        176,
+        202
+      ],
+      "known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        235,
+        246
+      ],
+      "mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        66,
+        31,
+        16,
+        33
+      ],
+      "mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        3,
+        1,
+        1,
+        3
+      ]
+    },
+    "0.45": {
+      "oblique rows passing the lag test alone | units | SUPPORT": [
+        7,
+        1,
+        5
+      ],
+      "oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left in the arm (x12 and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "distinct oblique lags (unit, material, direction) passing the lag test | of": [
+        2,
+        185
+      ],
+      "C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g": [
+        729,
+        678,
+        678,
+        0.93
+      ],
+      "lag test alone on C2 rows (no fit test): kept of x11g | fraction": [
+        729,
+        1.0
+      ],
+      "two-sided reading, lag test alone on C2 rows: kept of x11g | fraction": [
+        724,
+        0.9931
+      ],
+      "known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        198,
+        170,
+        168,
+        196
+      ],
+      "known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        238,
+        213,
+        213,
+        238
+      ],
+      "known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        238,
+        249
+      ],
+      "known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        242,
+        227,
+        227,
+        242
+      ],
+      "known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone": [
+        213,
+        179,
+        178,
+        207
+      ],
+      "known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        238,
+        249
+      ],
+      "mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        66,
+        31,
+        17,
+        35
+      ],
+      "mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        3,
+        1,
+        1,
+        3
+      ]
+    },
+    "0.5": {
+      "oblique rows passing the lag test alone | units | SUPPORT": [
+        7,
+        1,
+        5
+      ],
+      "oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left in the arm (x12 and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "distinct oblique lags (unit, material, direction) passing the lag test | of": [
+        2,
+        185
+      ],
+      "C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g": [
+        729,
+        678,
+        678,
+        0.93
+      ],
+      "lag test alone on C2 rows (no fit test): kept of x11g | fraction": [
+        729,
+        1.0
+      ],
+      "two-sided reading, lag test alone on C2 rows: kept of x11g | fraction": [
+        725,
+        0.9945
+      ],
+      "known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        198,
+        170,
+        168,
+        196
+      ],
+      "known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        238,
+        213,
+        213,
+        238
+      ],
+      "known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        238,
+        249
+      ],
+      "known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        242,
+        227,
+        227,
+        242
+      ],
+      "known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone": [
+        213,
+        179,
+        178,
+        207
+      ],
+      "known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        238,
+        249
+      ],
+      "mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        66,
+        31,
+        23,
+        43
+      ],
+      "mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        3,
+        1,
+        1,
+        3
+      ]
+    },
+    "0.55": {
+      "oblique rows passing the lag test alone | units | SUPPORT": [
+        19,
+        4,
+        13
+      ],
+      "oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT": [
+        1,
+        1,
+        1
+      ],
+      "oblique decisions left in the arm (x12 and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "distinct oblique lags (unit, material, direction) passing the lag test | of": [
+        6,
+        185
+      ],
+      "C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g": [
+        729,
+        678,
+        678,
+        0.93
+      ],
+      "lag test alone on C2 rows (no fit test): kept of x11g | fraction": [
+        729,
+        1.0
+      ],
+      "two-sided reading, lag test alone on C2 rows: kept of x11g | fraction": [
+        725,
+        0.9945
+      ],
+      "known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        198,
+        170,
+        168,
+        196
+      ],
+      "known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        238,
+        213,
+        213,
+        238
+      ],
+      "known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        238,
+        249
+      ],
+      "known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        242,
+        227,
+        227,
+        242
+      ],
+      "known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone": [
+        213,
+        179,
+        178,
+        207
+      ],
+      "known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        238,
+        249
+      ],
+      "mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        66,
+        31,
+        23,
+        43
+      ],
+      "mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        3,
+        1,
+        1,
+        3
+      ]
+    },
+    "0.6": {
+      "oblique rows passing the lag test alone | units | SUPPORT": [
+        26,
+        6,
+        18
+      ],
+      "oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT": [
+        1,
+        1,
+        1
+      ],
+      "oblique decisions left in the arm (x12 and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT": [
+        3,
+        1,
+        2
+      ],
+      "distinct oblique lags (unit, material, direction) passing the lag test | of": [
+        8,
+        185
+      ],
+      "C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g": [
+        729,
+        678,
+        678,
+        0.93
+      ],
+      "lag test alone on C2 rows (no fit test): kept of x11g | fraction": [
+        729,
+        1.0
+      ],
+      "two-sided reading, lag test alone on C2 rows: kept of x11g | fraction": [
+        725,
+        0.9945
+      ],
+      "known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        198,
+        170,
+        170,
+        198
+      ],
+      "known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        238,
+        213,
+        213,
+        238
+      ],
+      "known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        238,
+        249
+      ],
+      "known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        242,
+        227,
+        227,
+        242
+      ],
+      "known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone": [
+        213,
+        179,
+        179,
+        208
+      ],
+      "known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        238,
+        249
+      ],
+      "mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        66,
+        31,
+        23,
+        49
+      ],
+      "mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        3,
+        1,
+        1,
+        3
+      ]
+    },
+    "0.7": {
+      "oblique rows passing the lag test alone | units | SUPPORT": [
+        43,
+        9,
+        28
+      ],
+      "oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT": [
+        2,
+        1,
+        1
+      ],
+      "oblique decisions left in the arm (x12 and lag) | units | SUPPORT": [
+        0,
+        0,
+        0
+      ],
+      "oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT": [
+        6,
+        1,
+        4
+      ],
+      "distinct oblique lags (unit, material, direction) passing the lag test | of": [
+        14,
+        185
+      ],
+      "C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g": [
+        729,
+        678,
+        678,
+        0.93
+      ],
+      "lag test alone on C2 rows (no fit test): kept of x11g | fraction": [
+        729,
+        1.0
+      ],
+      "two-sided reading, lag test alone on C2 rows: kept of x11g | fraction": [
+        725,
+        0.9945
+      ],
+      "known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        198,
+        170,
+        170,
+        198
+      ],
+      "known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        238,
+        213,
+        213,
+        238
+      ],
+      "known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        238,
+        249
+      ],
+      "known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        242,
+        227,
+        227,
+        242
+      ],
+      "known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone": [
+        213,
+        179,
+        179,
+        208
+      ],
+      "known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone": [
+        249,
+        238,
+        238,
+        249
+      ],
+      "mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        66,
+        31,
+        31,
+        62
+      ],
+      "mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone": [
+        3,
+        1,
+        1,
+        3
+      ]
+    }
+  },
+  "blind_spot_rows_listed": [
+    {
+      "world": "2",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s1.5",
+      "offset_label": "off_+18",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        0.21845,
+        0.05964
+      ],
+      "lag_ratios": [
+        0.53828,
+        0.23769
+      ],
+      "lag_correlation": 0.6866,
+      "lag_minus_fit_um": 4.8919
+    },
+    {
+      "world": "2",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s2",
+      "offset_label": "off_-34",
+      "direction": "A_to_B",
+      "exp1010": "CONTRADICT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        0.14619,
+        -0.03848
+      ],
+      "lag_ratios": [
+        0.6704,
+        0.52299
+      ],
+      "lag_correlation": 0.66,
+      "lag_minus_fit_um": 6.7702
+    },
+    {
+      "world": "2",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s2.5",
+      "offset_label": "off_+34",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        0.18829,
+        -0.1631
+      ],
+      "lag_ratios": [
+        0.51518,
+        0.83274
+      ],
+      "lag_correlation": 0.6443,
+      "lag_minus_fit_um": 6.2381
+    },
+    {
+      "world": "13",
+      "family": "F3_voronoi_cellular",
+      "material": "oblique_common80_var_s2",
+      "offset_label": "off_-34",
+      "direction": "A_to_B",
+      "exp1010": "CONTRADICT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        -0.38746,
+        0.11966
+      ],
+      "lag_ratios": [
+        0.78116,
+        0.72348
+      ],
+      "lag_correlation": 0.6785,
+      "lag_minus_fit_um": 15.5585
+    },
+    {
+      "world": "13",
+      "family": "F3_voronoi_cellular",
+      "material": "oblique_common80_var_s2.5",
+      "offset_label": "off_span_apparent",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        -0.15051,
+        -0.02232
+      ],
+      "lag_ratios": [
+        1.17165,
+        0.98692
+      ],
+      "lag_correlation": 0.6733,
+      "lag_minus_fit_um": 11.4839
+    },
+    {
+      "world": "13",
+      "family": "F3_voronoi_cellular",
+      "material": "oblique_common80_var_s3",
+      "offset_label": "off_-18",
+      "direction": "A_to_B",
+      "exp1010": "CONTRADICT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        0.08906,
+        -0.08059
+      ],
+      "lag_ratios": [
+        0.80502,
+        1.03264
+      ],
+      "lag_correlation": 0.6688,
+      "lag_minus_fit_um": 9.0611
+    },
+    {
+      "world": "13",
+      "family": "F3_voronoi_cellular",
+      "material": "oblique_common80_var_s3",
+      "offset_label": "off_span_apparent",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        0.09582,
+        -0.04556
+      ],
+      "lag_ratios": [
+        0.80502,
+        1.03264
+      ],
+      "lag_correlation": 0.6688,
+      "lag_minus_fit_um": 9.6013
+    },
+    {
+      "world": "13",
+      "family": "F3_voronoi_cellular",
+      "material": "oblique_common80_var_s4",
+      "offset_label": "off_+34",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        -0.13684,
+        0.16973
+      ],
+      "lag_ratios": [
+        0.80054,
+        1.11096
+      ],
+      "lag_correlation": 0.6944,
+      "lag_minus_fit_um": 5.6603
+    },
+    {
+      "world": "13",
+      "family": "F3_voronoi_cellular",
+      "material": "oblique_common80_var_s4",
+      "offset_label": "off_-18",
+      "direction": "A_to_B",
+      "exp1010": "CONTRADICT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        -0.12062,
+        0.18323
+      ],
+      "lag_ratios": [
+        0.80054,
+        1.11096
+      ],
+      "lag_correlation": 0.6944,
+      "lag_minus_fit_um": 5.8717
+    },
+    {
+      "world": "13",
+      "family": "F3_voronoi_cellular",
+      "material": "oblique_common80_var_s4",
+      "offset_label": "off_span_apparent",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        -0.05697,
+        0.17683
+      ],
+      "lag_ratios": [
+        0.80054,
+        1.11096
+      ],
+      "lag_correlation": 0.6944,
+      "lag_minus_fit_um": 6.249
+    },
+    {
+      "world": "14",
+      "family": "F3_voronoi_cellular",
+      "material": "oblique_common80_var_s1",
+      "offset_label": "off_span_apparent",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x11": "ABSTAIN",
+      "x12": "ABSTAIN",
+      "fit_ratios": [
+        0.15995,
+        0.07159
+      ],
+      "lag_ratios": [
+        0.90851,
+        0.69503
+      ],
+      "lag_correlation": 0.7604,
+      "lag_minus_fit_um": 6.6243
+    },
+    {
+      "world": "20",
+      "family": "F3_voronoi_cellular",
+      "material": "oblique_common50_var_s3",
+      "offset_label": "off_+18",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x11": "SUPPORT",
+      "x12": "SUPPORT",
+      "fit_ratios": [
+        0.18599,
+        0.19947
+      ],
+      "lag_ratios": [
+        0.66001,
+        1.469
+      ],
+      "lag_correlation": 0.5389,
+      "lag_minus_fit_um": 10.6374
+    },
+    {
+      "world": "20",
+      "family": "F3_voronoi_cellular",
+      "material": "oblique_common50_var_s3",
+      "offset_label": "off_-34",
+      "direction": "A_to_B",
+      "exp1010": "CONTRADICT",
+      "x11": "CONTRADICT",
+      "x12": "CONTRADICT",
+      "fit_ratios": [
+        0.09688,
+        0.19077
+      ],
+      "lag_ratios": [
+        0.66001,
+        1.469
+      ],
+      "lag_correlation": 0.5389,
+      "lag_minus_fit_um": 10.6005
+    }
+  ],
+  "lag_ratio_not_formed_on_x12_decisions": {
+    "rows": 0,
+    "of": 1299,
+    "boundary_flags": {}
+  },
+  "lag_ratio_not_formed_on_x11g_decisions": {
+    "rows": 27,
+    "of": 1669,
+    "by_truth_class": {
+      "NO_CORRESPONDENCE": 22,
+      "CORRECT": 3,
+      "WRONG": 2
+    }
+  },
+  "smaller_lag_ratio_on_known_shift_x11g_decisions": {
+    "n": 1384,
+    "min": -0.8615,
+    "q01": -0.4145,
+    "q05": -0.2129,
+    "median": -0.0181,
+    "q95": 0.1125,
+    "q99": 0.1867,
+    "max": 0.3822
+  },
+  "smaller_lag_ratio_on_C2_rows_x11g_decisions": {
+    "n": 729,
+    "min": -0.8615,
+    "q01": -0.3175,
+    "q05": -0.164,
+    "median": -0.0162,
+    "q95": 0.1075,
+    "q99": 0.1858,
+    "max": 0.3645
+  },
+  "distinct_oblique_lags": {
+    "groups_unit_material_direction": 173,
+    "units": 32,
+    "largest_spread_of_the_larger_ratio_within_a_group": 0.02414,
+    "larger_lag_ratio_over_groups": {
+      "n": 173,
+      "min": 0.3686,
+      "q01": 0.4714,
+      "q05": 0.6678,
+      "median": 1.0238,
+      "q95": 1.6471,
+      "q99": 1.9951,
+      "max": 2.2613
+    },
+    "the_twelve_lowest": [
+      0.3686,
+      0.3873,
+      0.5042,
+      0.5352,
+      0.5362,
+      0.5383,
+      0.5901,
+      0.5989,
+      0.6639,
+      0.6704,
+      0.6722,
+      0.6895
+    ],
+    "groups_at_or_below": {
+      "0.2": 0,
+      "0.25": 0,
+      "0.3": 0,
+      "0.35": 0,
+      "0.4": 2,
+      "0.45": 2,
+      "0.5": 2,
+      "0.55": 6,
+      "0.6": 8,
+      "0.7": 14
+    }
+  },
+  "lowest_larger_lag_ratio_on_oblique_rows_listed": [
+    {
+      "world": "2",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s2.5",
+      "offset_label": "off_+18",
+      "direction": "B_to_A",
+      "exp1010": "SUPPORT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.36865,
+      "fit_larger": 0.58464
+    },
+    {
+      "world": "2",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s2.5",
+      "offset_label": "off_+34",
+      "direction": "B_to_A",
+      "exp1010": "SUPPORT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.36865,
+      "fit_larger": 0.4922
+    },
+    {
+      "world": "2",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s2.5",
+      "offset_label": "off_-18",
+      "direction": "B_to_A",
+      "exp1010": "CONTRADICT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.36865,
+      "fit_larger": 0.78317
+    },
+    {
+      "world": "2",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s2.5",
+      "offset_label": "off_span_apparent",
+      "direction": "B_to_A",
+      "exp1010": "SUPPORT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.36865,
+      "fit_larger": 0.44351
+    },
+    {
+      "world": "2",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s1.5",
+      "offset_label": "off_+18",
+      "direction": "B_to_A",
+      "exp1010": "SUPPORT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.38733,
+      "fit_larger": 0.45255
+    },
+    {
+      "world": "2",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s1.5",
+      "offset_label": "off_-34",
+      "direction": "B_to_A",
+      "exp1010": "CONTRADICT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.38733,
+      "fit_larger": 0.45547
+    },
+    {
+      "world": "2",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s1.5",
+      "offset_label": "off_span_apparent",
+      "direction": "B_to_A",
+      "exp1010": "SUPPORT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.38733,
+      "fit_larger": 0.44183
+    },
+    {
+      "world": "9",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common50_var_s1.5",
+      "offset_label": "off_+18",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.50416,
+      "fit_larger": 0.85144
+    },
+    {
+      "world": "9",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common50_var_s1.5",
+      "offset_label": "off_-34",
+      "direction": "A_to_B",
+      "exp1010": "CONTRADICT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.50416,
+      "fit_larger": 0.82085
+    },
+    {
+      "world": "9",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common50_var_s1.5",
+      "offset_label": "off_span_apparent",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.50416,
+      "fit_larger": 0.7109
+    },
+    {
+      "world": "18",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s0.5",
+      "offset_label": "off_+18",
+      "direction": "A_to_B",
+      "exp1010": "SUPPORT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.53515,
+      "fit_larger": 1.29691
+    },
+    {
+      "world": "18",
+      "family": "F4_bandpass_warped",
+      "material": "oblique_common80_var_s0.5",
+      "offset_label": "off_-34",
+      "direction": "A_to_B",
+      "exp1010": "CONTRADICT",
+      "x12": "ABSTAIN",
+      "lag_larger": 0.53515,
+      "fit_larger": 1.19298
+    }
+  ],
+  "highest_larger_lag_ratio_on_known_shift_x12_decisions_listed": [
+    {
+      "world": "16",
+      "family": "F4_bandpass_warped",
+      "material": "known_shift_valid12_w0.55",
+      "offset_label": "res_0",
+      "direction": "B_to_A",
+      "pitch_um": "8.64",
+      "x12": "SUPPORT",
+      "lag_larger": 0.59194,
+      "fit_larger": -0.13764
+    },
+    {
+      "world": "16",
+      "family": "F4_bandpass_warped",
+      "material": "known_shift_valid12_w0.55",
+      "offset_label": "res_15",
+      "direction": "B_to_A",
+      "pitch_um": "8.64",
+      "x12": "SUPPORT",
+      "lag_larger": 0.59194,
+      "fit_larger": -0.08924
+    },
+    {
+      "world": "1",
+      "family": "F3_voronoi_cellular",
+      "material": "known_shift_valid18_w0.8",
+      "offset_label": "res_0",
+      "direction": "A_to_B",
+      "pitch_um": "9.362",
+      "x12": "SUPPORT",
+      "lag_larger": 0.55644,
+      "fit_larger": -0.16208
+    },
+    {
+      "world": "1",
+      "family": "F3_voronoi_cellular",
+      "material": "known_shift_valid18_w0.8",
+      "offset_label": "res_34",
+      "direction": "B_to_A",
+      "pitch_um": "9.362",
+      "x12": "CONTRADICT",
+      "lag_larger": 0.44189,
+      "fit_larger": -0.32769
+    },
+    {
+      "world": "1",
+      "family": "F3_voronoi_cellular",
+      "material": "known_shift_valid18_w0.8",
+      "offset_label": "res_0",
+      "direction": "B_to_A",
+      "pitch_um": "9.362",
+      "x12": "SUPPORT",
+      "lag_larger": 0.43795,
+      "fit_larger": -0.26202
+    },
+    {
+      "world": "15",
+      "family": "F3_voronoi_cellular",
+      "material": "known_shift_valid18_w0.55",
+      "offset_label": "res_0",
+      "direction": "A_to_B",
+      "pitch_um": "9.362",
+      "x12": "SUPPORT",
+      "lag_larger": 0.4348,
+      "fit_larger": 0.22626
+    },
+    {
+      "world": "0",
+      "family": "F3_voronoi_cellular",
+      "material": "known_shift_valid24_w0.55",
+      "offset_label": "res_0",
+      "direction": "B_to_A",
+      "pitch_um": "8.64",
+      "x12": "SUPPORT",
+      "lag_larger": 0.4164,
+      "fit_larger": -0.03793
+    },
+    {
+      "world": "0",
+      "family": "F3_voronoi_cellular",
+      "material": "known_shift_valid24_w0.55",
+      "offset_label": "res_15",
+      "direction": "B_to_A",
+      "pitch_um": "8.64",
+      "x12": "SUPPORT",
+      "lag_larger": 0.4164,
+      "fit_larger": -0.00406
+    },
+    {
+      "world": "0",
+      "family": "F3_voronoi_cellular",
+      "material": "known_shift_valid24_w0.55",
+      "offset_label": "res_34",
+      "direction": "B_to_A",
+      "pitch_um": "8.64",
+      "x12": "CONTRADICT",
+      "lag_larger": 0.4164,
+      "fit_larger": 0.01248
+    },
+    {
+      "world": "15",
+      "family": "F3_voronoi_cellular",
+      "material": "known_shift_valid18_w0.35",
+      "offset_label": "res_0",
+      "direction": "A_to_B",
+      "pitch_um": "9.362",
+      "x12": "SUPPORT",
+      "lag_larger": 0.40441,
+      "fit_larger": 0.22278
+    },
+    {
+      "world": "18",
+      "family": "F4_bandpass_warped",
+      "material": "known_shift_valid18_w0.8",
+      "offset_label": "res_0",
+      "direction": "A_to_B",
+      "pitch_um": "8.64",
+      "x12": "SUPPORT",
+      "lag_larger": 0.39154,
+      "fit_larger": 0.0492
+    },
+    {
+      "world": "18",
+      "family": "F4_bandpass_warped",
+      "material": "known_shift_valid18_w0.8",
+      "offset_label": "res_15",
+      "direction": "A_to_B",
+      "pitch_um": "8.64",
+      "x12": "SUPPORT",
+      "lag_larger": 0.39154,
+      "fit_larger": 0.02018
+    }
+  ]
+}

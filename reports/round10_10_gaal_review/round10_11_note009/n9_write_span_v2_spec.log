@@ -1,0 +1,25 @@
+lag test spec sha256 ac963759e7d914bec909819dae5679c1b76c13ec7b580c41a02fab157b7912fc
+{
+ "tests": [
+  {
+   "drop": 1,
+   "statistic": "lag_ratio",
+   "limit": 0.25,
+   "unavailable": "abstain"
+  },
+  {
+   "drop": 2,
+   "statistic": "lag_ratio",
+   "limit": 0.25,
+   "unavailable": "abstain"
+  }
+ ],
+ "search_vx": 6,
+ "min_pixels": 100,
+ "min_lag_um": 0.5,
+ "pf_min": 0.05,
+ "why_this_limit": "Read from the rows of Run C (48 units; the 2,010 rows the frozen evaluator decided, replayed). The oblique rows have 173 distinct lags with both ratios formed, in 32 units; the larger of the two lag ratios is at least 0.369 on all of them (the lowest values: 0.369, 0.387, 0.504, 0.535, 0.536, 0.538), and 0.538 to 1.469 on the 13 rows that pass the fit test of the first design. On the correct decisions of x11g on real shifts its 95th percentile is 0.23 and its 99th 0.40. No oblique row passes the lag test at any tabulated limit up to 0.35. Of 0.25, 0.30 and 0.35 I froze the lowest: a false SUPPORT costs more than an abstention; the two lowest oblique values come from one unit, so the lower edge of that distribution is known from one unit only; and 0.25 is the limit of the first design, so the second design adds no newly tuned number. The price on these rows, against 0.30, is 6 of the 729 correct decisions of bar C2 (713 kept against 719)."
+}
+criterion met at the tabulated limits: ['0.25', '0.3', '0.35', '0.4', '0.45', '0.5']
+criterion at the frozen limit: {'i_no_oblique_decided_row_passes_both_tests': True, 'i_every_row_that_passes_the_fit_test_fails_the_lag_test': True, 'ii_lag_test_keeps_of_the_C2_decisions_x12_keeps': [664, 678, 0.9794], 'ii_met_at_0p97': True, 'all_met': True}
+at the frozen limit: {'oblique rows passing the lag test alone | units | SUPPORT': [0, 0, 0], 'oblique rows passing BOTH tests, no held-out anchor | units | SUPPORT': [0, 0, 0], 'oblique decisions left in the arm (x12 and lag) | units | SUPPORT': [0, 0, 0], 'oblique decisions left with the lag test in place of the fit test (x11g and lag) | units | SUPPORT': [0, 0, 0], 'distinct oblique lags (unit, material, direction) passing the lag test | of': [0, 185], 'C2 rows: x11g correct | kept by x12 | kept by x12 and lag | retention over x11g': [729, 678, 664, 0.9108], 'lag test alone on C2 rows (no fit test): kept of x11g | fraction': [713, 0.9781], 'two-sided reading, lag test alone on C2 rows: kept of x11g | fraction': [697, 0.9561], 'known_shift_valid12_w0.55: x11g | x12 | x12 and lag | lag alone': [198, 170, 160, 188], 'known_shift_valid15_w0.55: x11g | x12 | x12 and lag | lag alone': [238, 213, 207, 232], 'known_shift_valid18_w0.35: x11g | x12 | x12 and lag | lag alone': [249, 238, 233, 241], 'known_shift_valid18_w0.55: x11g | x12 | x12 and lag | lag alone': [242, 227, 222, 235], 'known_shift_valid18_w0.8: x11g | x12 | x12 and lag | lag alone': [213, 179, 156, 180], 'known_shift_valid24_w0.55: x11g | x12 | x12 and lag | lag alone': [249, 238, 235, 246], 'mixture_oblique50_s+2_beside_shift18: x11g | x12 | x12 and lag | lag alone': [66, 31, 4, 4], 'mixture_oblique50_s-2_beside_shift18: x11g | x12 | x12 and lag | lag alone': [3, 1, 1, 3]}

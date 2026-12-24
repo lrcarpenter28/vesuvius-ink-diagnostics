@@ -1,0 +1,98 @@
+{
+ "what": "predictions for the station-pair lag line on the worlds of Run E, written before the row table of Run E existed and before any part file of it was read",
+ "written_utc": "2026-12-24T12:11:30Z",
+ "status": "predictions about a description; no bar of Note 008 applies; not a guard, not an arm, not a third design",
+ "row_table_of_run_e_present_when_written": false,
+ "namespace_of_run_e": 10696117,
+ "run_e_design_freeze_sha256": "dce330ceeb7a7ae2f1bd768de82193a34fd3ca8330951dd3a7518c55a44293c3",
+ "share_limit": 0.4,
+ "error_limit_um": 3.0,
+ "search_vx": 5,
+ "station_offsets_vx": [
+  1.75,
+  2.75,
+  3.75,
+  4.75
+ ],
+ "target_disk_radius_um": 95.0,
+ "predictions": [
+  {
+   "key": "I1a",
+   "counted": "oblique unit-materials whose trend share is above 0.4",
+   "on_run_c_seen": "575 of 576",
+   "direction": "at_least",
+   "bound_on_run_e": 565
+  },
+  {
+   "key": "I1b",
+   "counted": "displaced-sheet unit-materials whose trend share is at or below 0.4",
+   "on_run_c_seen": "288 of 288",
+   "direction": "at_least",
+   "bound_on_run_e": 284
+  },
+  {
+   "key": "I2a",
+   "counted": "oblique unit-materials at 80 % of the variance whose lag at zero separation is one voxel or more",
+   "on_run_c_seen": "0 of 480",
+   "direction": "at_most",
+   "bound_on_run_e": 3
+  },
+  {
+   "key": "I2b",
+   "counted": "oblique unit-materials at 50 % of the variance whose lag at zero separation is one voxel or more",
+   "on_run_c_seen": "4 of 96",
+   "direction": "at_most",
+   "bound_on_run_e": 10
+  },
+  {
+   "key": "I3a",
+   "counted": "displaced-sheet unit-materials whose lag at zero separation is more than 3 um from the label",
+   "on_run_c_seen": "8 of 288",
+   "direction": "at_most",
+   "bound_on_run_e": 16
+  },
+  {
+   "key": "I3b",
+   "counted": "displaced-sheet unit-materials whose lag at zero separation is under one voxel",
+   "on_run_c_seen": "1 of 288",
+   "direction": "at_most",
+   "bound_on_run_e": 4
+  },
+  {
+   "key": "I4",
+   "counted": "mixture unit-materials whose lag at zero separation is within 3 um of the real 18 um shift (where I expect the line to fail)",
+   "on_run_c_seen": "8 of 96",
+   "direction": "at_most",
+   "bound_on_run_e": 20
+  }
+ ],
+ "what_i_expect_in_words": "I expect the misses of I1a at 0.5 um per voxel, where the lowest trend share on Run C was 0.403, and at half the variance. I2a and I3a are the two that matter for the lead: if more than 3 oblique unit-materials at 80 % of the variance read a lag at zero separation of one voxel or more, or more than 16 displaced ones read more than 3 um off the label, the line does not tell the two apart as cleanly on fresh worlds as it did on seen ones, and I will say so. I4 is a failure I expect: one best match per pair cannot hold two materials.",
+ "the_same_counts_on_run_c_by_this_code": {
+  "unit_materials": {
+   "oblique": 576,
+   "oblique_80": 480,
+   "oblique_50": 96,
+   "displaced": 288,
+   "mixture": 96
+  },
+  "lines_not_defined": {
+   "oblique": 0,
+   "displaced": 0,
+   "mixture": 0
+  },
+  "I1a": 575,
+  "I1b": 288,
+  "I2a": 0,
+  "I2b": 4,
+  "I3a": 8,
+  "I3b": 1,
+  "I4": 8
+ },
+ "module_sha256": {
+  "n9_prestated_pair_line_on_run_e.py": "ed77065acc97e5090617451f48d311fb64644bc3297bab8d0ea58c94048cf4fc",
+  "n9_posthoc_station_pair_lag_trend.py": "e653504cda2e27ad16dce2fffb790dd4a71c0ba7c1a8e635a395d804f938cc2e",
+  "n9_span_guard_confirmation.py": "25b351e22bef9454cb605db73c73f3dce73f70fa6e10a15932630732b9aa0e46"
+ },
+ "run_c_trend_json_sha256": "ebc5a231a20907afeadc9d9dad5e86f8c97fcc88e6fef5d4579df2246ef383f0"
+}
+n9_prestated_pair_line_on_run_e_predictions.json sha256 7e5c28109108cad803100cad4275929c8d68eb682593d7e3f103832d9bc65dfc

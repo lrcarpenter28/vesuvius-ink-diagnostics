@@ -1,0 +1,67 @@
+[   171.4s] parent 1/24 done p01
+[   290.7s] parent 2/24 done p00
+[   474.0s] parent 3/24 done p02
+[   703.2s] parent 4/24 done p03
+[   705.3s] parent 5/24 done p04
+[  1084.0s] parent 6/24 done p05
+[  1153.7s] parent 7/24 done p06
+[  1358.7s] parent 8/24 done p07
+[  1547.9s] parent 9/24 done p08
+[  1600.0s] parent 10/24 done p09
+[  1766.9s] parent 11/24 done p10
+[  2019.6s] parent 12/24 done p11
+[  2060.5s] parent 13/24 done p12
+[  2434.9s] parent 14/24 done p13
+[  2441.8s] parent 15/24 done p14
+[  2685.4s] parent 16/24 done p16
+[  2743.3s] parent 17/24 done p15
+[  3128.1s] parent 18/24 done p17
+[  3155.3s] parent 19/24 done p18
+[  3414.1s] parent 20/24 done p19
+[  3665.9s] parent 21/24 done p20
+[  3742.3s] parent 22/24 done p21
+[  3934.4s] parent 23/24 done p22
+[  4310.0s] parent 24/24 done p23
+rows 768 failed [] ledger {'started_utc': '2026-12-24T09:14:09Z', 'ended_utc': '2026-12-24T10:26:00Z', 'elapsed_s_this_invocation': 4311.1, 'units_total': 24, 'units_run_in_this_invocation': 24, 'units_reused_from_an_interrupted_invocation': 0, 'workers': 2}
+frozen columns identical to Run B: {'columns_compared_per_row': 124, 'rows_compared': 768, 'rows_in_run_b': 768, 'mismatches': 0}
+FROZEN
+     rows 384
+     signed_decisions_x11g|x12|x13|x13b [65, 57, 42, 44]
+     of_which_correct_x11g|x12|x13|x13b [65, 57, 42, 44]
+     false_decisions_x13|x13b [0, 0]
+     x13b_keeps_of_x11g_decisions [44, 65, 0.6769]
+     x13_keeps_of_x12_decisions [42, 57, 0.7368]
+     x13_keeps_of_x11g_decisions [42, 65, 0.6462]
+     removed_by_the_lag_test {'rows': 15, 'reasons': {'ABSTAIN_OUTER_STATION_IMAGE_LAG_CHECK_UNAVAILABLE': 11, 'ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_IMAGE_LAG': 4}, 'by_cell': {'cell2': 5, 'cell3': 8, 'cell7': 1, 'cell0': 1}, 'by_pitch': {'8.64': 15}, 'verdicts_of_x12': {'SUPPORT': 5, 'CONTRADICT': 10}, 'why_unavailable': {'the lag at the frozen stencil is on the edge of the search window': 20, 'the lag at the reduced stencil is on the edge of the search window': 1}}
+     removed_by_the_lag_test_from_x11g {'rows': 21, 'reasons': {'ABSTAIN_OUTER_STATION_IMAGE_LAG_CHECK_UNAVAILABLE': 16, 'ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_IMAGE_LAG': 5}, 'by_cell': {'cell0': 2, 'cell2': 6, 'cell4': 1, 'cell3': 11, 'cell7': 1}, 'by_pitch': {'8.64': 21}, 'verdicts_of_x11g': {'SUPPORT': 8, 'CONTRADICT': 13}, 'of_which_correct': 21}
+     by_cell_x11g|x12|x13|x13b {'cell0': [6, 5, 4, 4], 'cell1': [0, 0, 0, 0], 'cell2': [8, 7, 2, 2], 'cell3': [13, 10, 2, 2], 'cell4': [8, 5, 5, 7], 'cell5': [13, 13, 13, 13], 'cell6': [7, 7, 7, 7], 'cell7': [10, 10, 9, 9]}
+     R2_correct_core_cells_0_2_x11g|x12|x13|x13b [[12, 96, 0.125], [10, 96, 0.1042], [6, 96, 0.0625], [6, 96, 0.0625]]
+     R2_wrong_core_cell_3_x11g|x12|x13|x13b [[13, 48, 0.2708], [10, 48, 0.2083], [2, 48, 0.0417], [2, 48, 0.0417]]
+     larger_lag_ratio_on_x11g_decisions {'n': 49, 'min': -0.2032, 'q05': -0.1508, 'median': 0.0203, 'q95': 0.5747, 'max': 6.21}
+     larger_lag_ratio_on_x12_decisions {'n': 46, 'min': -0.2032, 'q05': -0.1593, 'median': 0.0234, 'q95': 0.3272, 'max': 1.4096}
+     larger_fit_ratio_on_x11g_decisions {'n': 62, 'min': -0.3369, 'q05': -0.1379, 'median': 0.0333, 'q95': 0.3337, 'max': 1.6044}
+     lag_correlation_on_x11g_decisions {'n': 65, 'min': 0.1963, 'q05': 0.3191, 'median': 0.7486, 'q95': 0.9126, 'max': 0.9476}
+     lag_minus_fit_um_on_x11g_decisions {'n': 65, 'min': 0.6323, 'q05': 1.3044, 'median': 5.0585, 'q95': 74.8102, 'max': 102.4724}
+     lag_test_alone_on_x11g_decisions_by_limit_kept|of {'0.2': [43, 65], '0.25': [44, 65], '0.3': [45, 65], '0.35': [46, 65], '0.4': [46, 65], '0.45': [46, 65], '0.5': [46, 65], '0.6': [46, 65], '0.7': [46, 65]}
+     x12_and_lag_by_limit_kept|of_x12 {'0.2': [41, 57], '0.25': [42, 57], '0.3': [43, 57], '0.35': [44, 57], '0.4': [44, 57], '0.45': [44, 57], '0.5': [44, 57], '0.6': [44, 57], '0.7': [44, 57]}
+NX
+     rows 384
+     signed_decisions_x11g|x12|x13|x13b [134, 123, 96, 102]
+     of_which_correct_x11g|x12|x13|x13b [134, 123, 96, 102]
+     false_decisions_x13|x13b [0, 0]
+     x13b_keeps_of_x11g_decisions [102, 134, 0.7612]
+     x13_keeps_of_x12_decisions [96, 123, 0.7805]
+     x13_keeps_of_x11g_decisions [96, 134, 0.7164]
+     removed_by_the_lag_test {'rows': 27, 'reasons': {'ABSTAIN_OUTER_STATION_IMAGE_LAG_CHECK_UNAVAILABLE': 21, 'ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_IMAGE_LAG': 6}, 'by_cell': {'cell2': 12, 'cell4': 2, 'cell3': 11, 'cell0': 1, 'cell5': 1}, 'by_pitch': {'8.64': 15, '9.362': 12}, 'verdicts_of_x12': {'SUPPORT': 12, 'CONTRADICT': 15}, 'why_unavailable': {'the lag at the frozen stencil is on the edge of the search window': 38, 'the lag at the reduced stencil is on the edge of the search window': 3}}
+     removed_by_the_lag_test_from_x11g {'rows': 32, 'reasons': {'ABSTAIN_OUTER_STATION_IMAGE_LAG_CHECK_UNAVAILABLE': 26, 'ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_IMAGE_LAG': 6}, 'by_cell': {'cell2': 13, 'cell4': 2, 'cell3': 15, 'cell0': 1, 'cell5': 1}, 'by_pitch': {'8.64': 18, '9.362': 14}, 'verdicts_of_x11g': {'SUPPORT': 13, 'CONTRADICT': 19}, 'of_which_correct': 32}
+     by_cell_x11g|x12|x13|x13b {'cell0': [18, 16, 15, 17], 'cell1': [0, 0, 0, 0], 'cell2': [19, 18, 6, 6], 'cell3': [22, 18, 7, 7], 'cell4': [17, 13, 11, 15], 'cell5': [25, 25, 24, 24], 'cell6': [15, 15, 15, 15], 'cell7': [18, 18, 18, 18]}
+     R2_correct_core_cells_0_2_x11g|x12|x13|x13b [[32, 96, 0.3333], [29, 96, 0.3021], [19, 96, 0.1979], [21, 96, 0.2188]]
+     R2_wrong_core_cell_3_x11g|x12|x13|x13b [[22, 48, 0.4583], [18, 48, 0.375], [7, 48, 0.1458], [7, 48, 0.1458]]
+     larger_lag_ratio_on_x11g_decisions {'n': 108, 'min': -0.1759, 'q05': -0.1074, 'median': 0.022, 'q95': 0.2355, 'max': 7.3163}
+     larger_lag_ratio_on_x12_decisions {'n': 102, 'min': -0.1759, 'q05': -0.1129, 'median': 0.0214, 'q95': 0.2511, 'max': 7.3163}
+     larger_fit_ratio_on_x11g_decisions {'n': 129, 'min': -0.2115, 'q05': -0.1091, 'median': 0.0374, 'q95': 0.2473, 'max': 1.0403}
+     lag_correlation_on_x11g_decisions {'n': 134, 'min': 0.1445, 'q05': 0.2248, 'median': 0.7625, 'q95': 0.9296, 'max': 0.9474}
+     lag_minus_fit_um_on_x11g_decisions {'n': 134, 'min': 0.4638, 'q05': 0.7928, 'median': 4.3024, 'q95': 72.8316, 'max': 127.2916}
+     lag_test_alone_on_x11g_decisions_by_limit_kept|of {'0.2': [101, 134], '0.25': [102, 134], '0.3': [104, 134], '0.35': [104, 134], '0.4': [104, 134], '0.45': [104, 134], '0.5': [104, 134], '0.6': [105, 134], '0.7': [105, 134]}
+     x12_and_lag_by_limit_kept|of_x12 {'0.2': [95, 123], '0.25': [96, 123], '0.3': [98, 123], '0.35': [98, 123], '0.4': [98, 123], '0.45': [98, 123], '0.5': [98, 123], '0.6': [99, 123], '0.7': [99, 123]}
+n9_posthoc_x13_on_rehearsal_scenes.json sha256 af74d3342acf45872414e87c11b42271ba4f79f27465a7aa2960cc1be75147eb

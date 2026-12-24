@@ -1,0 +1,108 @@
+{
+  "script": "n9_guard_design_replay",
+  "part": "A",
+  "smoke": true,
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "status": "design data on worlds already seen; no fresh entropy; nothing here is a confirmation",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696109,
+    "replay_of_existing_worlds": true,
+    "reserved_validation_roots_spent": false
+  },
+  "module_sha256": {
+    "gaal12_arm.py": "66409dce90a7dc050bc65764fedd30e217decc205155e8b49fb262ac878e1775",
+    "gaal12_worlds.py": "5332db1389a245cd56f245227f25dbdfbae161c5b4766204da7f649d277e6267",
+    "n9_guard_design_replay.py": "b9eb1fdcb57146d627f2edf0b74a2cb8abb8ea81a312edb45d8aec70d4bdccfc"
+  },
+  "n_rows": 54,
+  "units": 1,
+  "units_failed_to_run": [],
+  "elapsed_s": 176.92,
+  "rows_csv": "n9_guard_design_smoke_partA_rows.csv",
+  "rows_csv_sha256": "aa292e15723ddb13a8e37b8717f452fc0cb0f3f4bff37ad19f54c80f40a39233",
+  "frozen_stencil_reproduces_the_replayed_battery": {
+    "reference_file": "dev10_oblique_structure_pinned_rows.csv",
+    "rows_joined": 54,
+    "rows_here": 54,
+    "mismatches": 0,
+    "first_mismatches": []
+  },
+  "rows_decided_by_exp1010": 14,
+  "of_which_reduced_stencil_available": {
+    "drop1": 14,
+    "drop2": 14
+  },
+  "why_unavailable": {
+    "drop1": [],
+    "drop2": []
+  },
+  "psd_fallback_rows": 0,
+  "evaluator_exception_rows": 0,
+  "layers": {
+    "exp1010": {
+      "decisions": 14,
+      "false_decision_rows": 10,
+      "units_with_any_false_decision": 1,
+      "false_support_rows": 4,
+      "units_with_a_false_support": 1,
+      "vetoes_without_correspondence_rows": 6,
+      "correct_decisions_on_known_shift": 4,
+      "wrong_sign_on_known_shift": 0,
+      "exception_rows": 0
+    },
+    "x11": {
+      "decisions": 13,
+      "false_decision_rows": 9,
+      "units_with_any_false_decision": 1,
+      "false_support_rows": 4,
+      "units_with_a_false_support": 1,
+      "vetoes_without_correspondence_rows": 5,
+      "correct_decisions_on_known_shift": 4,
+      "wrong_sign_on_known_shift": 0,
+      "exception_rows": 0
+    },
+    "x11g": {
+      "decisions": 13,
+      "false_decision_rows": 9,
+      "units_with_any_false_decision": 1,
+      "false_support_rows": 4,
+      "units_with_a_false_support": 1,
+      "vetoes_without_correspondence_rows": 5,
+      "correct_decisions_on_known_shift": 4,
+      "wrong_sign_on_known_shift": 0,
+      "exception_rows": 0
+    },
+    "x12": {
+      "decisions": 13,
+      "false_decision_rows": 9,
+      "units_with_any_false_decision": 1,
+      "false_support_rows": 4,
+      "units_with_a_false_support": 1,
+      "vetoes_without_correspondence_rows": 5,
+      "correct_decisions_on_known_shift": 4,
+      "wrong_sign_on_known_shift": 0,
+      "exception_rows": 0
+    }
+  }
+}

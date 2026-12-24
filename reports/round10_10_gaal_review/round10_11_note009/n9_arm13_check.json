@@ -1,0 +1,97 @@
+{
+  "what": "check of the lag layer on worlds already seen (Run C); not evidence",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "units": [
+    [
+      20,
+      "F3_voronoi_cellular",
+      [
+        "oblique_common50_var_s3",
+        "known_shift_valid18_w0.55"
+      ]
+    ],
+    [
+      13,
+      "F3_voronoi_cellular",
+      [
+        "oblique_common80_var_s3",
+        "known_shift_valid12_w0.55"
+      ]
+    ],
+    [
+      2,
+      "F4_bandpass_warped",
+      [
+        "oblique_common80_var_s2",
+        "mixture_oblique50_s+2_beside_shift18"
+      ]
+    ]
+  ],
+  "units_failed": [],
+  "ledger": {
+    "started_utc": "2026-12-24T09:09:59Z",
+    "ended_utc": "2026-12-24T09:12:46Z",
+    "elapsed_s_this_invocation": 167.1,
+    "units_total": 3,
+    "units_run_in_this_invocation": 3,
+    "units_reused_from_an_interrupted_invocation": 0,
+    "workers": 3
+  },
+  "rows": 60,
+  "rows_csv_sha256": "64acfaa326ce3c82b36850257bba51852995aa26efa96adcb266986c1c7bf637",
+  "module_sha256": {
+    "gaal12_arm.py": "dfea1afea158c9339e04eae13651f5f523542a73b1e77280a68f1e1ddada9281",
+    "gaal12_worlds.py": "5332db1389a245cd56f245227f25dbdfbae161c5b4766204da7f649d277e6267",
+    "gaal13_lag.py": "95a9444cb2c598c343da47ff500d1e5ece3e1f8f963be8e7b21f97d35f65daaa",
+    "n9_arm13_check.py": "6e1a0baabb49d91f67b47101971d451dd03887b6a4c1791189ffcd6c9b896e5b"
+  },
+  "lag_spec_present_when_run": true,
+  "frozen_arm_unchanged": {
+    "columns_compared_per_row": 110,
+    "rows_compared": 60,
+    "mismatches": 0,
+    "first_mismatches": []
+  },
+  "lag_statistics_equal_the_replay": {
+    "rows_in_both": 28,
+    "values_compared": 252,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "largest_absolute_difference": 0.0,
+    "tolerance": 0.002,
+    "ratios_the_layer_withheld_and_the_replay_formed": 0,
+    "withheld_listed": []
+  },
+  "rows_with_lag_statistics": 28,
+  "x13_equals_x12_on_every_row_when_no_lag_spec_exists": null,
+  "layers_decide_as_the_rule_says": {
+    "limit": 0.25,
+    "rows_checked": 60,
+    "mismatches": 0,
+    "first_mismatches": []
+  },
+  "signed_decisions_by_layer_on_these_rows": {
+    "exp1010": 28,
+    "x11": 18,
+    "x11g": 18,
+    "x12": 15,
+    "x13": 13,
+    "x13b": 13
+  },
+  "both_hold": true
+}

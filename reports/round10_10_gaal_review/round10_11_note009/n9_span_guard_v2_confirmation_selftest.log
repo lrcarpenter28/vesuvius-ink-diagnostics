@@ -1,0 +1,53 @@
+[   301.4s] unit 1/2 done w1101_F4
+[   369.7s] unit 2/2 done w1100_F3
+n_rows 120 units 2 ledger {'started_utc': '2026-12-24T09:09:59Z', 'ended_utc': '2026-12-24T09:16:09Z', 'elapsed_s_this_invocation': 370.0, 'units_total': 2, 'units_run_in_this_invocation': 2, 'units_reused_from_an_interrupted_invocation': 0, 'workers': 2} failed []
+E1 x13 {'rows': 84, 'false_support_rows': 0, 'units_with_a_false_support': 0, 'unit_rate_upper95_clopper_pearson': 0.7764, 'vetoes_tabulated_rows': 0, 'units_with_a_veto': 0} | met: True
+   layer exp1010 {'false_support_rows': 0, 'units_with_a_false_support': 0, 'vetoes_tabulated_rows': 0, 'units_with_a_veto': 0}
+   layer x11 {'false_support_rows': 0, 'units_with_a_false_support': 0, 'vetoes_tabulated_rows': 0, 'units_with_a_veto': 0}
+   layer x11g {'false_support_rows': 0, 'units_with_a_false_support': 0, 'vetoes_tabulated_rows': 0, 'units_with_a_veto': 0}
+   layer x12 {'false_support_rows': 0, 'units_with_a_false_support': 0, 'vetoes_tabulated_rows': 0, 'units_with_a_veto': 0}
+   layer x13 {'false_support_rows': 0, 'units_with_a_false_support': 0, 'vetoes_tabulated_rows': 0, 'units_with_a_veto': 0}
+   layer x13b {'false_support_rows': 0, 'units_with_a_false_support': 0, 'vetoes_tabulated_rows': 0, 'units_with_a_veto': 0}
+E1b x13b {'rows': 84, 'false_support_rows': 0, 'units_with_a_false_support': 0, 'unit_rate_upper95_clopper_pearson': 0.7764, 'vetoes_tabulated_rows': 0, 'units_with_a_veto': 0} | met: True
+P {'x11g_units_with_a_false_support': 0, 'prediction_at_least_one_met': False}
+E2 and E2b {'rows': 12, 'x11g_correct': 9, 'x12_correct': 9, 'x13_correct': 9, 'x13b_correct': 9, 'retention_x12_over_x11g': 1.0, 'retention_x13_over_x11g': 1.0, 'retention_x13b_over_x11g': 1.0, 'retention_x13_over_x12': 1.0, 'removed_by_the_lag_test_from_x12_reasons': {}, 'removed_by_the_lag_test_from_x11g_reasons': {}, 'bar_x13': 0.85, 'met_x13': True, 'bar_x13b': 0.9, 'met_x13b': True}
+S0 {'x13': {'rows': 0, 'units': 0}, 'x13b': {'rows': 0, 'units': 0}}
+each test alone {'oblique_rows_exp1010_decided': 0, 'units': 0, 'of_which_SUPPORT': 0, 'pass_the_fit_test|units|SUPPORT': [0, 0, 0], 'pass_the_lag_test|units|SUPPORT': [0, 0, 0], 'pass_both_tests|units|SUPPORT': [0, 0, 0]}
+    x13, lag limit 0.2 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [7, 9, 0.7778]}
+    x13, lag limit 0.25 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13, lag limit 0.3 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13, lag limit 0.35 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13, lag limit 0.4 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13, lag limit 0.45 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13, lag limit 0.5 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13, lag limit 0.6 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13, lag limit 0.7 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13, lag limit agreement_with_x13_at_the_frozen_limit {'limit': 0.25, 'rows_compared': 120, 'mismatches': 0}
+    x13b, lag limit 0.2 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [7, 9, 0.7778]}
+    x13b, lag limit 0.25 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b, lag limit 0.3 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b, lag limit 0.35 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b, lag limit 0.4 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b, lag limit 0.45 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b, lag limit 0.5 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b, lag limit 0.6 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b, lag limit 0.7 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'oblique_veto_rows': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b, lag limit agreement_with_x13b_at_the_frozen_limit {'limit': 0.25, 'rows_compared': 120, 'mismatches': 0}
+    x13b read two-sided, limit 0.2 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'E2_kept|of|fraction': [7, 9, 0.7778]}
+    x13b read two-sided, limit 0.25 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b read two-sided, limit 0.3 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b read two-sided, limit 0.35 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b read two-sided, limit 0.4 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b read two-sided, limit 0.45 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b read two-sided, limit 0.5 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b read two-sided, limit 0.6 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+    x13b read two-sided, limit 0.7 {'oblique_false_support_rows': 0, 'oblique_units_with_a_false_support': 0, 'E2_kept|of|fraction': [9, 9, 1.0]}
+smaller lag ratio {'known_shift_rows_x11g_decided': [0.0087, 0.0087, 0.0552, 0.078, 0.1044]}
+  D2 mixture_oblique50_s-2_beside_shift18 {'rows': 12, 'exp1010': {'false_support_rows': 0, 'false_veto_rows': 0, 'correct_support_rows': 0, 'correct_veto_rows': 0}, 'x11': {'false_support_rows': 0, 'false_veto_rows': 0, 'correct_support_rows': 0, 'correct_veto_rows': 0}, 'x11g': {'false_support_rows': 0, 'false_veto_rows': 0, 'correct_support_rows': 0, 'correct_veto_rows': 0}, 'x12': {'false_support_rows': 0, 'false_veto_rows': 0, 'correct_support_rows': 0, 'correct_veto_rows': 0}, 'x13': {'false_support_rows': 0, 'false_veto_rows': 0, 'correct_support_rows': 0, 'correct_veto_rows': 0}, 'x13b': {'false_support_rows': 0, 'false_veto_rows': 0, 'correct_support_rows': 0, 'correct_veto_rows': 0}}
+by shift {'12um': {'rows': 0, 'x11g_correct': 0, 'x12_correct': 0, 'x13_correct': 0, 'x13b_correct': 0, 'retention_x12_over_x11g': None, 'retention_x13_over_x11g': None, 'retention_x13b_over_x11g': None, 'retention_x13_over_x12': None, 'removed_by_the_lag_test_from_x12_reasons': {}, 'removed_by_the_lag_test_from_x11g_reasons': {}}, '15um': {'rows': 0, 'x11g_correct': 0, 'x12_correct': 0, 'x13_correct': 0, 'x13b_correct': 0, 'retention_x12_over_x11g': None, 'retention_x13_over_x11g': None, 'retention_x13b_over_x11g': None, 'retention_x13_over_x12': None, 'removed_by_the_lag_test_from_x12_reasons': {}, 'removed_by_the_lag_test_from_x11g_reasons': {}}, '18um': {'rows': 12, 'x11g_correct': 9, 'x12_correct': 9, 'x13_correct': 9, 'x13b_correct': 9, 'retention_x12_over_x11g': 1.0, 'retention_x13_over_x11g': 1.0, 'retention_x13b_over_x11g': 1.0, 'retention_x13_over_x12': 1.0, 'removed_by_the_lag_test_from_x12_reasons': {}, 'removed_by_the_lag_test_from_x11g_reasons': {}}, '24um': {'rows': 0, 'x11g_correct': 0, 'x12_correct': 0, 'x13_correct': 0, 'x13b_correct': 0, 'retention_x12_over_x11g': None, 'retention_x13_over_x11g': None, 'retention_x13b_over_x11g': None, 'retention_x13_over_x12': None, 'removed_by_the_lag_test_from_x12_reasons': {}, 'removed_by_the_lag_test_from_x11g_reasons': {}}}
+other widths {'w0.35': {'rows': 12, 'x11g_correct': 10, 'x12_correct': 10, 'x13_correct': 10, 'x13b_correct': 10, 'retention_x12_over_x11g': 1.0, 'retention_x13_over_x11g': 1.0, 'retention_x13b_over_x11g': 1.0, 'retention_x13_over_x12': 1.0, 'removed_by_the_lag_test_from_x12_reasons': {}, 'removed_by_the_lag_test_from_x11g_reasons': {}}, 'w0.8': {'rows': 0, 'x11g_correct': 0, 'x12_correct': 0, 'x13_correct': 0, 'x13b_correct': 0, 'retention_x12_over_x11g': None, 'retention_x13_over_x11g': None, 'retention_x13b_over_x11g': None, 'retention_x13_over_x12': None, 'removed_by_the_lag_test_from_x12_reasons': {}, 'removed_by_the_lag_test_from_x11g_reasons': {}}}
+lag check {'x13_rows_judged_decisions_of_x12': 19, 'x13_kept': 19, 'x13_abstained_inconsistent': 0, 'x13_abstained_unavailable': 0, 'x13b_rows_judged_decisions_of_x11g': 19, 'x13b_kept': 19, 'x13b_abstained_inconsistent': 0, 'x13b_abstained_unavailable': 0, 'why_unavailable': {}}
+larger lag ratio {'oblique_rows_exp1010_decided': None, 'known_shift_rows_x12_decided': [0.1087, 0.1087, 0.1434, 0.2257, 0.2257], 'known_shift_rows_x11g_decided': [0.1087, 0.1087, 0.1434, 0.2257, 0.2257]}
+lag correlation {'oblique_rows_exp1010_decided': None, 'known_shift_rows_x12_decided': [0.9285, 0.9349, 0.9406, 0.9474, 0.9474]}
+exceptions {'evaluator_raised_rows': 0, 'rows_with_a_fold_fit_exception': 0, 'psd_fallback_rows': 0}
+n9_span_guard_v2_confirmation_selftest_summary.json sha256 bd17ef9d2666a92f68ccbf6b97853cf63d32aeed21ac257b5e0f6807dc1fe87a

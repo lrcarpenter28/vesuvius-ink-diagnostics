@@ -1,0 +1,61 @@
+{
+  "script": "n9_arm_ratio_check",
+  "part": "A",
+  "unit": [
+    1,
+    "F4_bandpass_warped"
+  ],
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "elapsed_s": 219.4,
+  "span_guard_spec_sha256": "17cfaea1cc721e5af2abaca9ad99bba7eb82301377d9d10e1b3b18d5bb18a195",
+  "module_sha256": {
+    "gaal12_arm.py": "dfea1afea158c9339e04eae13651f5f523542a73b1e77280a68f1e1ddada9281",
+    "gaal12_worlds.py": "5332db1389a245cd56f245227f25dbdfbae161c5b4766204da7f649d277e6267",
+    "n9_guard_design_analysis.py": "0a626e80028588549eaf8316b1861af7e2b197fc0afd5844ac5a55c7a3803b2b",
+    "n9_arm_ratio_check.py": "0dee5704d2904108ff77b33d13c673c4b51bb44b9032f6b9c4beb1d44bf98364"
+  },
+  "rows": 54,
+  "rows_csv": "n9_arm_ratio_check_partA_rows.csv",
+  "rows_csv_sha256": "f3549001ad803bfc15138a4e0ce2d67094efc5121ef83bcf5f5f0fc4e86932ba",
+  "1_columns_of_the_replay_reproduced": {
+    "columns_compared": 98,
+    "mismatches": 0,
+    "first": []
+  },
+  "2_span_ratio_equals_the_analysis": {
+    "ratios_compared": 28,
+    "largest_absolute_difference": 6e-06
+  },
+  "3_guard_verdict_is_the_frozen_rule": {
+    "rows_judged": 13,
+    "transitions_truth|x11g->x12": {
+      "CORRECT|SUPPORT->SUPPORT": 3,
+      "WRONG|CONTRADICT->CONTRADICT": 1,
+      "NO_CORRESPONDENCE|CONTRADICT->ABSTAIN": 5,
+      "NO_CORRESPONDENCE|SUPPORT->ABSTAIN": 4
+    },
+    "mismatches": 0,
+    "first": []
+  },
+  "all_three_hold": true
+}

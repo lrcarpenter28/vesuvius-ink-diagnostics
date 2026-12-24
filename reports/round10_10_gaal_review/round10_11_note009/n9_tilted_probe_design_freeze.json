@@ -1,0 +1,278 @@
+{
+  "what": "design freeze of Probe T: a real match seen along a tilted normal (the whole material sheared, not only a shared texture)",
+  "frozen_utc": "2026-12-24T10:04:47Z",
+  "status": "a probe with predictions. It is not a guard design, it changes no layer, and no bar of Note 008 applies to it.",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696118,
+    "reserved_root_1070000_spent": false,
+    "first_round_namespaces_reused": false,
+    "note": "source id = world id, cell id = family index; namespace 10696118 is defined in this script",
+    "namespace_drawn_before_this_freeze": false,
+    "never_instantiated": [
+      1070000,
+      1080000
+    ]
+  },
+  "worlds": 12,
+  "families": [
+    "F3_voronoi_cellular",
+    "F4_bandpass_warped"
+  ],
+  "units": 24,
+  "rows_per_unit": 78,
+  "rows": 1872,
+  "real_shift_um": 18.0,
+  "transition_width_vx": 0.55,
+  "tilt_slopes_um_per_vx": [
+    0.5,
+    1.0,
+    2.0,
+    3.0
+  ],
+  "tilt_directions": [
+    "along",
+    "against",
+    "across"
+  ],
+  "tilt_angle_deg_by_slope": {
+    "0.5": {
+      "8.64": 3.31,
+      "9.362": 3.06
+    },
+    "1": {
+      "8.64": 6.6,
+      "9.362": 6.1
+    },
+    "2": {
+      "8.64": 13.03,
+      "9.362": 12.06
+    },
+    "3": {
+      "8.64": 19.15,
+      "9.362": 17.77
+    }
+  },
+  "proposals": "the real shift (CORRECT), 34 um short of it along the shift (res_34, WRONG) and 34 um beyond it (res_-34, WRONG)",
+  "how_the_tilt_is_built": "the noiseless reference volume is sheared plane by plane, (k - mid) * slope / pitch pixels along the tilt direction, with the same cubic shift the frozen builder uses for its drifting shared texture; the voxel noise is added afterwards and is not sheared; the reference volume without tilt is the frozen builder's control",
+  "truth": "the label is the real shift. Between the two tracked surfaces the sheared material is displaced by the shift plus 0.85 voxel times the slope along the tilt (at most 2.6 um), and the chart has a label offset of at most 3.0 um. The builder asserts for every case that the label, the surface-to-surface reading and both chart-frame readings put the proposal on the same side of 25 um by at least 3 um.",
+  "layers": [
+    "exp1010",
+    "x11",
+    "x11g",
+    "x12",
+    "x13",
+    "x13b"
+  ],
+  "noise_estimate": "committed (FROZEN); the frozen evaluator is called directly",
+  "stencil_policy": "exp1010_decided",
+  "span_guard_spec_sha256": "17cfaea1cc721e5af2abaca9ad99bba7eb82301377d9d10e1b3b18d5bb18a195",
+  "span_guard_v2_spec_sha256": "ac963759e7d914bec909819dae5679c1b76c13ec7b580c41a02fab157b7912fc",
+  "readings": {
+    "T0_mine": "every false signed decision (a SUPPORT of a wrong proposal, a veto of the correct one) is counted by unit, per layer, on the tilted rows; the guarded layers' false decisions are listed",
+    "no_bar": "Note 008 sets no bar for this material and I set none. The counts are for a decision by Weaver and Landon on whether this becomes a design cell, and on what counts as the right answer there."
+  },
+  "the_reasoning_being_tested": "the frozen stencil extrapolates over a span of about 9.67 voxels (median on worlds seen before Run C). If every texture drifts by s per voxel, the displacement the evaluator measures should be the real shift plus about 9.67 * s along the tilt: 4.8, 9.7, 19 and 29 um at the four slopes.",
+  "predictions_written_before_the_draw": {
+    "P1": "exp1010 makes false decisions on real matches at 2 and 3 um per voxel, in most units (I expect 18 or more of 24). The clearest case: the proposal 34 um beyond the shift in the direction of the tilt is SUPPORTED (it reads as a 15 um miss at 2 um per voxel and a 5 um miss at 3). At 3 um per voxel the correct proposal is vetoed in part of the rows (it reads as a 29 um miss).",
+    "P2": "x11g (gate and held-out anchor, no span test) still makes them: the measured displacement is far above one voxel when the tilt runs along the shift. I expect 18 or more of 24 units.",
+    "P3": "with a span test (x12, x13, x13b) few survive: 0 to 4 units of 24. Where I expect a survivor, if any: slope 1 along the shift (the wrong proposal reads as a 24 um miss, at the tolerance, and the span ratio should be near 0.35, not far above the limit of 0.25), or a tilt against the shift, where the measured displacement shrinks and the one-sided tests do not look for that.",
+    "P4": "the price. Correct SUPPORTs of the true proposal, as a fraction of the same layer's count without tilt, for the guarded layers: tilt along the shift, below 0.2 from 1 um per voxel up; across the shift, about a half at 1 and below 0.2 from 2 up; against the shift, above 0.7 at 0.5 and near zero from 1 up (the one-voxel gate at 1 and 2, the span test or a false veto at 3). At 0.5 um per voxel along and across I expect most decisions kept (above 0.6).",
+    "P5": "the measured displacement moves along the tilt by 8.5 to 11 voxels times the slope (median over cells), and not across it.",
+    "what_would_surprise_me": "no false decision by exp1010 at 2 and 3 um per voxel (the reasoning above would then be wrong and I would say so); or guarded layers that keep their yield at 1 and 2 um per voxel (the span tests would then be cheaper under tilt than I think)."
+  },
+  "what_the_probe_can_and_cannot_show": [
+    "it is one recipe: a rigid shear of flat sheets with a logistic profile, one real shift of 18 um, 24 units; it is not a model of a curved sheet or of a normal that varies across the chart",
+    "a guarded arm that abstains here is safe by the committed rule; whether an abstention on a real match under tilt is the right answer or a lost decision is a choice the probe cannot make",
+    "0 of 24 units bounds a unit rate at 11.7 percent (one-sided 95 percent), no better",
+    "it tunes nothing: no limit, layer or rule is changed after it, and Run E's carry-forward rule is not touched by it"
+  ],
+  "module_sha256": {
+    "gaal12_arm.py": "dfea1afea158c9339e04eae13651f5f523542a73b1e77280a68f1e1ddada9281",
+    "gaal12_worlds.py": "5332db1389a245cd56f245227f25dbdfbae161c5b4766204da7f649d277e6267",
+    "gaal12_pool.py": "03e6111c8757cc4923a12d8412618f8d390095273ddbf965d7de4214de9c478b",
+    "gaal13_lag.py": "95a9444cb2c598c343da47ff500d1e5ece3e1f8f963be8e7b21f97d35f65daaa",
+    "n9_span_guard_confirmation.py": "25b351e22bef9454cb605db73c73f3dce73f70fa6e10a15932630732b9aa0e46",
+    "n9_tilted_normal_probe.py": "25410198a81f69ac7748136c1d4e688bbcebb1c63e73ac1df4c437fc026a9d03",
+    "gaal11_flat_lib.py": "23dfc9222a0635309e46d1726c10c48b3d13564501e46ecba1f34241f9032130",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_noise_repair.py": "e3ecda32730f40a38391abb37a4a1dbafd11fd8a8b327cbb006652f384d54d02",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc",
+    "gaal_flat_battery_lib.py": "03cdf72f6efa0889d54e1b0331ec3b7a43fbea7f538316689e18f1d7ba4fe84e"
+  },
+  "what_the_selftest_showed_before_this_freeze": {
+    "what": "two units of the self-test namespace 10696105, slope 2 only, tilt along and across the shift. It was run after the predictions below were written and before this freeze. A code-path check on two units, not evidence; it is copied here because I had seen it when I froze the design.",
+    "rows_csv_sha256": "b080b74ae93d514044032e3fec782b91d9749a7603014a1b8be6dd429e561d70",
+    "rows": 36,
+    "units": 2,
+    "builder_checks": "passed: the reference volume is the frozen builder's control bit for bit, and the shear has the intended size and sense in both units",
+    "units_with_a_false_decision_on_tilted_rows_by_layer": {
+      "exp1010": [
+        1,
+        2
+      ],
+      "x11": [
+        1,
+        2
+      ],
+      "x11g": [
+        1,
+        2
+      ],
+      "x12": [
+        0,
+        2
+      ],
+      "x13": [
+        0,
+        2
+      ],
+      "x13b": [
+        0,
+        2
+      ]
+    },
+    "false_support_rows_on_tilted_rows_by_layer": {
+      "exp1010": 1,
+      "x11": 1,
+      "x11g": 1,
+      "x12": 0,
+      "x13": 0,
+      "x13b": 0
+    },
+    "supports_of_the_correct_proposal|rows_by_cell": {
+      "none|0": {
+        "exp1010": [
+          4,
+          4
+        ],
+        "x11": [
+          4,
+          4
+        ],
+        "x11g": [
+          4,
+          4
+        ],
+        "x12": [
+          4,
+          4
+        ],
+        "x13": [
+          4,
+          4
+        ],
+        "x13b": [
+          4,
+          4
+        ]
+      },
+      "along|2": {
+        "exp1010": [
+          0,
+          4
+        ],
+        "x11": [
+          0,
+          4
+        ],
+        "x11g": [
+          0,
+          4
+        ],
+        "x12": [
+          0,
+          4
+        ],
+        "x13": [
+          0,
+          4
+        ],
+        "x13b": [
+          0,
+          4
+        ]
+      },
+      "across|2": {
+        "exp1010": [
+          0,
+          4
+        ],
+        "x11": [
+          0,
+          4
+        ],
+        "x11g": [
+          0,
+          4
+        ],
+        "x12": [
+          0,
+          4
+        ],
+        "x13": [
+          0,
+          4
+        ],
+        "x13b": [
+          0,
+          4
+        ]
+      }
+    },
+    "larger_span_ratio_by_cell_min_q05_median_q95_max": {
+      "none|0": [
+        0.043,
+        0.078,
+        0.158,
+        0.201,
+        0.201
+      ],
+      "along|2": [
+        0.521,
+        0.521,
+        0.522,
+        0.533,
+        0.534
+      ],
+      "across|2": [
+        0.635,
+        0.637,
+        0.67,
+        0.703,
+        0.705
+      ]
+    },
+    "larger_lag_ratio_by_cell_min_q05_median_q95_max": {
+      "none|0": [
+        0.143,
+        0.143,
+        0.156,
+        0.226,
+        0.226
+      ],
+      "along|2": [
+        0.362,
+        0.364,
+        0.383,
+        0.421,
+        0.425
+      ],
+      "across|2": [
+        0.314,
+        0.314,
+        0.328,
+        0.342,
+        0.342
+      ]
+    },
+    "median_effective_span_vx_min_median_max_over_cells": [
+      8.85,
+      8.87,
+      8.89
+    ],
+    "predictions_changed_after_it": "no. The texts of P1 to P5 are as written before the self-test, except that the unit counts in P1 to P3 were rescaled in proportion (12 of 16 to 18 of 24, 3 of 16 to 4 of 24) when the probe was enlarged from 16 to 24 units before this freeze. The self-test was run a second time after that edit, which touched the docstring, three constants and this function; it gave the same row file.",
+    "what_it_adds_to_what_i_knew": "it showed the mechanism of P1 once (a false SUPPORT by exp1010 and x11g of the proposal 34 um beyond the shift, tilt along the shift, in one of two units) and the guarded layers abstaining there; and a lag ratio under tilt that is lower than the fit ratio, nearer to the limit of 0.25 than I had assumed. I do not know what that does at 1 um per voxel."
+  },
+  "seen_before_freeze": "every row of Run C (10696115), the rehearsal (10697002) and the ribbed probe (10696116); progress lines only of the lifting battery (10696114) and of Run E (10696117), no row and no result of either (the lifting battery's own two self-test units were seen earlier); this probe's self-test worlds (10696105), summarised above; no world of namespace 10696118"
+}

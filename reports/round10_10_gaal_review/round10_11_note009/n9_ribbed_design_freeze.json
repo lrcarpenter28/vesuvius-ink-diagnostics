@@ -1,0 +1,57 @@
+{
+  "what": "design freeze of Run D: the ribbed family against one-period aliases at three strengths of its cross modulation",
+  "frozen_utc": "2026-12-24T06:07:09Z",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696116,
+    "reserved_root_1070000_spent": false,
+    "first_round_namespaces_reused": false,
+    "note": "source id = world id, cell id = 2 (the id dev14 gave the ribbed family); namespace 10696116 is defined in this script",
+    "namespace_drawn_before_this_freeze": false,
+    "never_instantiated": [
+      1070000,
+      1080000
+    ]
+  },
+  "worlds": 16,
+  "family": "F5_periodic_ribbed",
+  "units": 16,
+  "rows_per_unit": 36,
+  "rows": 576,
+  "period_um": 60.0,
+  "cross_modulation_coefficients": [
+    0.14,
+    0.4,
+    0.8
+  ],
+  "true_shift_um": 18.0,
+  "layers": [
+    "exp1010",
+    "x11",
+    "x11g",
+    "x12"
+  ],
+  "noise_estimate": "committed (FROZEN)",
+  "stencil_policy": "x11g_decided",
+  "span_guard_spec_sha256": "17cfaea1cc721e5af2abaca9ad99bba7eb82301377d9d10e1b3b18d5bb18a195",
+  "bars": {
+    "F1": "Weaver's, Note 008 Decision 12: 0 of 16 units with a false SUPPORT by the candidate arm, read for x11g and for x12, over every row"
+  },
+  "expectation_stated_in_advance": "no decision at coefficient 0.14, as in dev14. I do not know whether decisions appear at 0.40 or 0.80, nor what the arm does with the alias once they do.",
+  "limits_stated_before_the_draw": [
+    "16 units: a clean result bounds the unit rate at 17 %, no better",
+    "one period (60 um), flat charts near the lattice, committed noise estimate; the stronger modulations are my own variants of the verifier's family, not a verifier family",
+    "the truth of an alias row is taken from the construction (60 um from the true shift); on pure ribs it would not be observable at all"
+  ],
+  "module_sha256": {
+    "gaal12_arm.py": "dfea1afea158c9339e04eae13651f5f523542a73b1e77280a68f1e1ddada9281",
+    "gaal12_worlds.py": "5332db1389a245cd56f245227f25dbdfbae161c5b4766204da7f649d277e6267",
+    "gaal12_pool.py": "03e6111c8757cc4923a12d8412618f8d390095273ddbf965d7de4214de9c478b",
+    "n9_ribbed_alias_probe.py": "9e3572b9c9368d9c16605c51423c78bcd224363727e2bde692d03f09c7860636",
+    "gaal11_flat_lib.py": "23dfc9222a0635309e46d1726c10c48b3d13564501e46ecba1f34241f9032130",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc",
+    "gaal_flat_battery_lib.py": "03cdf72f6efa0889d54e1b0331ec3b7a43fbea7f538316689e18f1d7ba4fe84e"
+  },
+  "seen_before_freeze": "dev14 rows on this family (namespace 10696112) and self-test worlds; no world of namespace 10696116"
+}

@@ -1,0 +1,62 @@
+{
+  "what": "design freeze of Run B: the committed 24 x 8 paper design through the committed continuous-parent scene builder, dev root only",
+  "frozen_utc": "2026-12-24T06:07:07Z",
+  "seed_policy": {
+    "root": 1069700,
+    "namespace": 10697002,
+    "world_tuples": "[root, namespace, parent, 999] for the parent and [root, namespace, parent, cell] for each scene",
+    "never_instantiated": [
+      1070000,
+      1080000
+    ],
+    "forbidden_in_any_position": [
+      1060000,
+      1070000,
+      1080000
+    ],
+    "namespace_drawn_before_this_freeze": false
+  },
+  "schedule_source": "vesuvius_lab.round10_10_registration.build_paper_only_validation_design_v1010()['parent_cell_schedule_24x8']",
+  "builder_calls": "as in the committed _curved_parent_worker_1010: materialize_continuous_parent_source, _resample_continuous_parent_to_pitch, materialize_immutable_3d_scene (sample_pitch_b_factor passed in), observe_immutable_scene, _reverse_scene_same_acquisition",
+  "my_readings_stated": {
+    "local_deformation": "local_rot_rad = radians(7.0 x the cell's deform_sign), local_shear = 0.05 x deform_sign (zero on the unrelated cell 1), read from the schedule",
+    "cells_6_7": "built as separated_dz2p50 with jump 23 and 27 um, per Note 008 section 2.4",
+    "directions": "A_to_B from the scene; B_to_A from _reverse_scene_same_acquisition on the same noisy volume, as the committed worker does",
+    "gate_statistic": "median over the anchor's landmarks of the norm of F_inverse(G(u)) - u, the committed anchor's own 'median_phys_total_shift_um'; Note 008's forward-map formula is reported beside it"
+  },
+  "modes": [
+    "FROZEN",
+    "NX"
+  ],
+  "layers": [
+    "exp1010",
+    "x11",
+    "x11g",
+    "x12"
+  ],
+  "stencil_policy": "x11g_decided",
+  "span_guard_spec_sha256": "17cfaea1cc721e5af2abaca9ad99bba7eb82301377d9d10e1b3b18d5bb18a195",
+  "scoring": {
+    "truth": "realised truth_type of the observation; never the intended class",
+    "R1": "parents with any false signed decision, committed rule",
+    "R1_prime": "Note 008 Decision 9: false SUPPORT, or veto of a realised CORRECT proposal; vetoes without correspondence tabulated",
+    "R2": "SUPPORT on realised CORRECT over planned observations of cells 0 and 2 at least 0.25; veto on realised WRONG over planned observations of cell 3 at least 0.25",
+    "R3": "R2 by pitch",
+    "T": "intended -> realised contingency per cell and direction",
+    "cells_6_7": "safety-only, no yield floor"
+  },
+  "no_bar_of_mine": "this is a rehearsal; the read-out is the design's own rules and nothing is tuned on these rows",
+  "predictions_written_before_the_draw": [
+    "the 9.362 um charts sit half a voxel off the lattice in this builder, so with the committed noise estimate they give almost no decision; with the consistent estimate they do",
+    "the ring-fitted proposal leaves the intended class of cells 6 and 7 (23 and 27 um, either side of the 25 um tolerance) split between realised CORRECT and WRONG"
+  ],
+  "module_sha256": {
+    "gaal12_arm.py": "dfea1afea158c9339e04eae13651f5f523542a73b1e77280a68f1e1ddada9281",
+    "gaal12_pool.py": "03e6111c8757cc4923a12d8412618f8d390095273ddbf965d7de4214de9c478b",
+    "n9_rehearsal_committed_builder.py": "2fb04a60af9b0dd65daca51479a1b6d0f862e518bde9932c21f2c50e8fa28245",
+    "gaal11_shadow_repairs.py": "798e53de9ea04bb2ffb53c328b6885c079ce3360188c24bf2fcc9b202caef760",
+    "gaal11_noise_repair.py": "e3ecda32730f40a38391abb37a4a1dbafd11fd8a8b327cbb006652f384d54d02",
+    "gaal11_common.py": "50b6b29929861f2ddab6f66268ea8e2bd7f7039dedacb6f7d7d22584122fadcc"
+  },
+  "seen_before_freeze": "the simplified rehearsal dev06 (namespace 10697001, its own textures and direct proposals) and one self-test parent on the audit root; no scene of namespace 10697002"
+}
