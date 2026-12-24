@@ -8,6 +8,8 @@ compiled `vesuvius_fast` `abi3-py312` extension module is installed.
 from __future__ import annotations
 
 import importlib
+import multiprocessing
+import os
 from types import ModuleType
 from typing import Any
 
@@ -15,9 +17,20 @@ _CACHED_MOD: ModuleType | None | bool = False
 
 
 def get_vesuvius_fast_module(*, required: bool = False) -> ModuleType | None:
-    """Return the compiled `vesuvius_fast` module if installed, else None (or raise if required)."""
+    """Return the compiled `vesuvius_fast` module if installed, else None (or raise if required).
+
+    Multi-worker pool safety: when imported inside a spawned `multiprocessing` child worker and
+    `RAYON_NUM_THREADS` is not explicitly set, defaults `RAYON_NUM_THREADS=1` before initializing
+    Rayon's global pool so `N` worker processes never oversubscribe `N * n_cores` OS threads.
+    """
     global _CACHED_MOD
     if _CACHED_MOD is False:
+        if "RAYON_NUM_THREADS" not in os.environ:
+            try:
+                if multiprocessing.current_process().name != "MainProcess":
+                    os.environ["RAYON_NUM_THREADS"] = "1"
+            except Exception:
+                pass
         try:
             _CACHED_MOD = importlib.import_module("vesuvius_fast")
         except ImportError:

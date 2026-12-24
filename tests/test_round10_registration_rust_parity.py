@@ -59,6 +59,7 @@ def test_voronoi_cellular_field_exact_bit_and_rng_parity(
 ) -> None:
     cv = load_coscientist_verifier_readonly()
     rng_py = np.random.default_rng(np.random.SeedSequence([DEV_RUST_TEST_NS, ny, nx]))
+    rng_sc = np.random.default_rng(np.random.SeedSequence([DEV_RUST_TEST_NS, ny, nx]))
     rng_rs = np.random.default_rng(np.random.SeedSequence([DEV_RUST_TEST_NS, ny, nx]))
 
     f_py = cv._generate_2d_texture_field(
@@ -70,6 +71,15 @@ def test_voronoi_cellular_field_exact_bit_and_rng_parity(
         fiber_angle_rad=angle_rad,
         contrast_scale=contrast,
     )
+    f_sc = accel.generate_voronoi_cellular_field_dual(
+        rng_sc,
+        ny,
+        nx,
+        pitch_um,
+        fiber_angle_rad=angle_rad,
+        contrast_scale=contrast,
+        backend="scipy_fast",
+    )
     f_rs = accel.generate_voronoi_cellular_field_dual(
         rng_rs,
         ny,
@@ -80,11 +90,130 @@ def test_voronoi_cellular_field_exact_bit_and_rng_parity(
         backend="rust",
     )
 
-    max_diff = float(np.max(np.abs(f_py - f_rs)))
-    assert max_diff <= 1e-14, f"Voronoi field drifted: max_diff={max_diff}"
-    # RNG state after texture generation MUST be 100% identical!
-    assert rng_py.bit_generator.state == rng_rs.bit_generator.state
-    assert float(rng_py.standard_normal()) == float(rng_rs.standard_normal())
+    max_diff_sc = float(np.max(np.abs(f_py - f_sc)))
+    max_diff_rs = float(np.max(np.abs(f_py - f_rs)))
+    assert max_diff_sc == 0.0, f"SciPy cKDTree Voronoi field not bit-identical: max_diff={max_diff_sc}"
+    assert max_diff_rs <= 1e-14, f"Rust Voronoi field drifted: max_diff={max_diff_rs}"
+    # RNG state after texture generation MUST be 100% identical across all three!
+    assert rng_py.bit_generator.state == rng_sc.bit_generator.state == rng_rs.bit_generator.state
+    nxt = float(rng_py.standard_normal())
+    assert float(rng_sc.standard_normal()) == nxt
+    assert float(rng_rs.standard_normal()) == nxt
+
+
+def test_round10_11_whitening_free_psd_fallback_and_frozen_manifest_integrity() -> None:
+    """Verify committed `round10_11_registration` PSD fallback handles singular/ill-conditioned matrices
+    without altering a single byte of `round10_5`..`round10_10` pinned in Round 10.10's manifest.
+    """
+    import hashlib
+    import json
+    from vesuvius_lab import round10_6_registration as r10_6
+    from vesuvius_lab import round10_11_registration as r10_11
+
+    man = json.loads(Path("reports/round10_10_registration/manifest.json").read_text(encoding="utf-8"))
+    for rel_p, exp_sha in man["source_sha256"].items():
+        actual_sha = hashlib.sha256(Path(rel_p).read_bytes()).hexdigest()
+        assert actual_sha == exp_sha, f"Pinned Round 10.10 source modified: {rel_p}"
+
+    rng = np.random.default_rng(DEV_RUST_TEST_NS + 55)
+    # 1. Well-conditioned pair -> exact bit-identity with committed `loewner_psd_upper_envelope`
+    q1, _ = np.linalg.qr(rng.standard_normal((6, 6)))
+    q2, _ = np.linalg.qr(rng.standard_normal((6, 6)))
+    A_ok = (q1 * np.array([2.0, 1.2, 0.8, 0.5, 0.3, 0.2])) @ q1.T
+    B_ok = (q2 * np.array([1.5, 1.0, 0.7, 0.4, 0.25, 0.15])) @ q2.T
+    m_strict, aud_strict = r10_6.loewner_psd_upper_envelope(A_ok, B_ok, eps=1e-12)
+    m_v1011, aud_v1011 = r10_11.loewner_psd_upper_envelope_v1011(A_ok, B_ok, eps=1e-12)
+    assert np.array_equal(m_strict, m_v1011)
+    assert aud_strict == aud_v1011
+
+    # 2. Clipped singular/ill-conditioned matrices (exact-zero eigenvalues, scale 1.0) where whitened congruence raises
+    raised_strict = 0
+    for _ in range(80):
+        qa, _ = np.linalg.qr(rng.standard_normal((6, 6)))
+        qb, _ = np.linalg.qr(rng.standard_normal((6, 6)))
+        da = np.array([1.0, 0.3, 0.1, 0.03, 0.0, 0.0])
+        db = rng.uniform(0.05, 1.0, size=6)
+        A_bad = (qa * da) @ qa.T
+        B_bad = (qb * db) @ qb.T
+        try:
+            r10_6.loewner_psd_upper_envelope(A_bad, B_bad, eps=1e-12)
+        except AssertionError:
+            raised_strict += 1
+            st: dict[str, object] = {}
+            M_fb, aud_fb = r10_11.loewner_psd_upper_envelope_v1011(A_bad, B_bad, eps=1e-12, stats_out=st)
+            assert aud_fb.get("whitening_free_fallback") == 1.0
+            assert st.get("fallback_used") == 1
+            assert float(np.min(np.linalg.eigvalsh(0.5 * ((M_fb - A_bad) + (M_fb - A_bad).T)))) >= -1e-9
+            assert float(np.min(np.linalg.eigvalsh(0.5 * ((M_fb - B_bad) + (M_fb - B_bad).T)))) >= -1e-9
+    assert raised_strict > 0, "Expected at least one singular Bartlett matrix to trigger whitened assertion"
+
+    # 3. Non-finite matrix -> raises `CovarianceEnvelopeNonPSDError` (converted to named abstention by v1011 wrapper)
+    with pytest.raises(r10_11.CovarianceEnvelopeNonPSDError):
+        r10_11.loewner_psd_upper_envelope_v1011(np.full((6, 6), np.nan), B_ok, eps=1e-12)
+
+
+def test_buffered_zncc_precompute_and_3d_operator_null_rust_parity() -> None:
+    """Verify the three v2 Rust kernels (`buffered_zncc_surface_scan_f64`, `precompute_vectorized_shifts_f64`,
+    and `project_3d_chart_to_surfaces_f64`) match Python to IEEE-754 precision.
+    """
+    from vesuvius_lab import round10_7_registration as r10_7
+    from vesuvius_lab import round10_8_registration as r10_8
+
+    cv = load_coscientist_verifier_readonly()
+    rng = np.random.default_rng(DEV_RUST_TEST_NS + 66)
+    pitch = 8.640
+    nz, n_xy, mid, dz = 12, 128, 5.5, 1.85
+    tex = accel.generate_voronoi_cellular_field_dual(rng, n_xy, n_xy, pitch, fiber_angle_rad=0.7, backend="rust")
+    shifted = ndi.shift(tex, (12.0 / pitch, -10.0 / pitch), order=3, mode="reflect")
+    p_z = (1.0 / (1.0 + np.exp(-(np.arange(nz) - mid) / 0.50)))[:, None, None]
+    vol = (1.0 - p_z) * tex + p_z * shifted + rng.normal(0.0, 0.30, size=(nz, n_xy, n_xy))
+
+    sa = cv._build_surface_grid("A", vol, pitch, pitch, 400.0, pitch * (mid - 0.5 * dz))
+    sb = cv._build_surface_grid("B", vol, pitch, 1.08 * pitch, 400.0, pitch * (mid + 0.5 * dz))
+    tgt = cv._make_target_mask(sa.uv_coords_um, "disk", 95.0)
+    prop = cv.ProposalFit("A_to_B", np.eye(2), np.array([3.0, -2.0]), float("nan"), float("nan"), 0, np.empty(0, dtype=np.int64))
+    _, ma, mb = trace_buffered_target_evaluation_voxels(sa, sb, tgt, prop)
+
+    for use_dog in (True, False):
+        s_py = _evaluate_buffered_zncc_surface_harmonized(
+            cv, sa, sb, tgt, prop, use_dog=use_dog, search_radius_um=65.0, min_joint_pixels=64, src_filter_mask=ma, dst_filter_mask=mb
+        )
+        s_rs = accel.evaluate_buffered_zncc_surface_harmonized_rust(
+            cv, sa, sb, tgt, prop, use_dog=use_dog, search_radius_um=65.0, min_joint_pixels=64, src_filter_mask=ma, dst_filter_mask=mb
+        )
+        assert s_py["valid"] == s_rs["valid"]
+        assert s_py["n_ov0"] == s_rs["n_ov0"]
+        assert np.array_equal(s_py["n_ov_grid"], s_rs["n_ov_grid"])
+        assert np.array_equal(s_py["ov_at_0_2d"], s_rs["ov_at_0_2d"])
+        assert s_py["shift_grid_coords"] == s_rs["shift_grid_coords"]
+        fin = np.isfinite(s_py["zncc_grid"])
+        assert np.array_equal(fin, np.isfinite(s_rs["zncc_grid"]))
+        assert float(np.max(np.abs(s_py["zncc_grid"][fin] - s_rs["zncc_grid"][fin]))) <= 1e-13
+        assert float(np.max(np.abs(s_py["dst_at_0_2d"] - s_rs["dst_at_0_2d"]))) <= 1e-13
+
+        pv_py = r10_7._precompute_vectorized_shifts(s_py, sb)
+        pv_rs = accel.precompute_vectorized_shifts_rust(s_rs, sb)
+        assert pv_py["n_shifts"] == pv_rs["n_shifts"]
+        for key in ("iu_arr", "iv_arr", "seg_starts", "a_idx_cat", "r0_cat", "c0_cat"):
+            assert np.array_equal(pv_py[key], pv_rs[key]), f"Mismatch in {key}"
+        for key in ("counts", "w00_cat", "w01_cat", "w10_cat", "w11_cat"):
+            assert float(np.max(np.abs(pv_py[key] - pv_rs[key]))) <= 1e-14, f"Float drift in {key}"
+
+    dog_s = _evaluate_buffered_zncc_surface_harmonized(
+        cv, sa, sb, tgt, prop, use_dog=True, search_radius_um=65.0, min_joint_pixels=64, src_filter_mask=ma, dst_filter_mask=mb
+    )
+    raw_s = _evaluate_buffered_zncc_surface_harmonized(
+        cv, sa, sb, tgt, prop, use_dog=False, search_radius_um=65.0, min_joint_pixels=64, src_filter_mask=ma, dst_filter_mask=mb
+    )
+    null_py = r10_8.compute_unified_surface_chart_3d_operator_null_v108(
+        cv, sa, sb, prop, ma, mb, dog_s, raw_surf=raw_s, surrogate_seed=7711, n_surrogates=19, run_dual_channel=True
+    )
+    null_rs = accel.compute_unified_surface_chart_3d_operator_null_v108_rust(
+        cv, sa, sb, prop, ma, mb, dog_s, raw_surf=raw_s, surrogate_seed=7711, n_surrogates=19, run_dual_channel=True
+    )
+    assert null_py["valid"] == null_rs["valid"]
+    assert float(np.max(np.abs(null_py["null_t_joint_arr"] - null_rs["null_t_joint_arr"]))) <= 1e-11
+    assert float(np.max(np.abs(null_py["null_r_quad_arr"] - null_rs["null_r_quad_arr"]))) <= 1e-12
 
 
 def test_d2_exact_stencil_var_factor_parity() -> None:

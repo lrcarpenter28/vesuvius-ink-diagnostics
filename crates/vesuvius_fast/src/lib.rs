@@ -3342,6 +3342,432 @@ fn context_search_null_maxima_f64<'py>(
     Ok(PyArray1::from_vec(py, out))
 }
 
+/// Fused 2D lag ZNCC surface scan matching `_evaluate_buffered_zncc_surface_harmonized`
+/// (`round10_5_registration.py:2080-2120`) without building unused per-lag `shift_vecs` arrays.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn buffered_zncc_surface_scan_f64<'py>(
+    py: Python<'py>,
+    src_vals: PyReadonlyArray1<'py, f64>,
+    base_dst_uv: PyReadonlyArray2<'py, f64>,
+    field_dst: PyReadonlyArray2<'py, f64>,
+    valid_dst: PyReadonlyArray2<'py, bool>,
+    offsets_1d: PyReadonlyArray1<'py, f64>,
+    u0_o: f64,
+    v0_o: f64,
+    inv_sp: f64,
+    max_r2: f64,
+    center_idx: usize,
+    min_joint_pixels: usize,
+) -> PyResult<(
+    Bound<'py, PyArray1<f64>>,
+    Bound<'py, PyArray1<i64>>,
+    Bound<'py, PyArray1<f64>>,
+    Bound<'py, PyArray1<bool>>,
+    Bound<'py, PyArray1<i32>>,
+    Bound<'py, PyArray1<i32>>,
+)> {
+    let sv_arr = src_vals.as_array();
+    let bduv_arr = base_dst_uv.as_array();
+    let fd_arr = field_dst.as_array();
+    let vd_arr = valid_dst.as_array();
+    let off_arr = offsets_1d.as_array();
+    let m_pts = sv_arr.len();
+    let n_grid = off_arr.len();
+    if bduv_arr.shape() != [m_pts, 2] {
+        return Err(PyValueError::new_err("base_dst_uv must have shape (M, 2)"));
+    }
+    let (hb, wb) = (fd_arr.shape()[0], fd_arr.shape()[1]);
+    if vd_arr.shape() != [hb, wb] {
+        return Err(PyValueError::new_err("valid_dst shape must match field_dst"));
+    }
+    let sv_s = sv_arr.as_slice().ok_or_else(|| PyValueError::new_err("src_vals must be contiguous"))?;
+    let bduv_s = bduv_arr.as_slice().ok_or_else(|| PyValueError::new_err("base_dst_uv must be contiguous"))?;
+    let fd_s = fd_arr.as_slice().ok_or_else(|| PyValueError::new_err("field_dst must be contiguous"))?;
+    let vd_s = vd_arr.as_slice().ok_or_else(|| PyValueError::new_err("valid_dst must be contiguous"))?;
+    let off_s = off_arr.as_slice().ok_or_else(|| PyValueError::new_err("offsets_1d must be contiguous"))?;
+
+    let (zncc_flat, nov_flat, dst0_vec, ov0_vec, sc_u, sc_v) = py.detach(|| {
+        let mut zncc = vec![f64::NAN; n_grid * n_grid];
+        let mut nov = vec![0i64; n_grid * n_grid];
+        let mut dst0 = vec![0.0f64; m_pts];
+        let mut ov0 = vec![false; m_pts];
+        let mut coords_u = Vec::<i32>::with_capacity(n_grid * n_grid);
+        let mut coords_v = Vec::<i32>::with_capacity(n_grid * n_grid);
+
+        if hb < 2 || wb < 2 || m_pts == 0 {
+            return (zncc, nov, dst0, ov0, coords_u, coords_v);
+        }
+        let h_max_in = (hb as f64) - 1.0 - 1e-9;
+        let w_max_in = (wb as f64) - 1.0 - 1e-9;
+        let h_clip_hi = (hb - 2) as f64;
+        let w_clip_hi = (wb - 2) as f64;
+
+        let mut va_buf = Vec::<f64>::with_capacity(m_pts);
+        let mut vb_buf = Vec::<f64>::with_capacity(m_pts);
+
+        for (iu, &du) in off_s.iter().enumerate() {
+            for (iv, &dv) in off_s.iter().enumerate() {
+                if du * du + dv * dv > max_r2 {
+                    continue;
+                }
+                let is_center = iu == center_idx && iv == center_idx;
+                va_buf.clear();
+                vb_buf.clear();
+                let mut sum_a = 0.0f64;
+                let mut sum_b = 0.0f64;
+
+                for k in 0..m_pts {
+                    let cc = (bduv_s[2 * k] + du - u0_o) * inv_sp;
+                    let rr = (bduv_s[2 * k + 1] + dv - v0_o) * inv_sp;
+                    let in_b = rr >= 0.0 && rr <= h_max_in && cc >= 0.0 && cc <= w_max_in;
+                    if !in_b {
+                        continue;
+                    }
+                    let rc = rr.clamp(0.0, h_clip_hi);
+                    let cc_c = cc.clamp(0.0, w_clip_hi);
+                    let r0f = rc.floor();
+                    let c0f = cc_c.floor();
+                    let r0 = r0f as usize;
+                    let c0 = c0f as usize;
+                    let fr = (rr - r0f).clamp(0.0, 1.0);
+                    let fc = (cc - c0f).clamp(0.0, 1.0);
+                    let w00 = (1.0 - fr) * (1.0 - fc);
+                    let w01 = (1.0 - fr) * fc;
+                    let w10 = fr * (1.0 - fc);
+                    let w11 = fr * fc;
+                    let idx00 = r0 * wb + c0;
+                    let idx01 = idx00 + 1;
+                    let idx10 = idx00 + wb;
+                    let idx11 = idx10 + 1;
+                    let ok = (w00 <= 1e-12 || vd_s[idx00])
+                        && (w01 <= 1e-12 || vd_s[idx01])
+                        && (w10 <= 1e-12 || vd_s[idx10])
+                        && (w11 <= 1e-12 || vd_s[idx11]);
+                    if !ok {
+                        continue;
+                    }
+                    let bv = w00 * fd_s[idx00]
+                        + w01 * fd_s[idx01]
+                        + w10 * fd_s[idx10]
+                        + w11 * fd_s[idx11];
+                    if is_center {
+                        dst0[k] = bv;
+                        ov0[k] = true;
+                    }
+                    let av = sv_s[k];
+                    sum_a += av;
+                    sum_b += bv;
+                    va_buf.push(av);
+                    vb_buf.push(bv);
+                }
+
+                let n_ok = va_buf.len();
+                nov[iu * n_grid + iv] = n_ok as i64;
+                if n_ok < min_joint_pixels {
+                    continue;
+                }
+                let inv_n = 1.0 / (n_ok as f64);
+                let mean_a = sum_a * inv_n;
+                let mean_b = sum_b * inv_n;
+                let mut da = 0.0f64;
+                let mut db = 0.0f64;
+                let mut dot = 0.0f64;
+                for i in 0..n_ok {
+                    let ma = va_buf[i] - mean_a;
+                    let mb = vb_buf[i] - mean_b;
+                    da += ma * ma;
+                    db += mb * mb;
+                    dot += ma * mb;
+                }
+                if da <= 1e-12 || db <= 1e-12 {
+                    continue;
+                }
+                zncc[iu * n_grid + iv] = (dot / (da * db).sqrt()).clamp(-1.0, 1.0);
+                coords_u.push(iu as i32);
+                coords_v.push(iv as i32);
+            }
+        }
+        (zncc, nov, dst0, ov0, coords_u, coords_v)
+    });
+
+    Ok((
+        PyArray1::from_vec(py, zncc_flat),
+        PyArray1::from_vec(py, nov_flat),
+        PyArray1::from_vec(py, dst0_vec),
+        PyArray1::from_vec(py, ov0_vec),
+        PyArray1::from_vec(py, sc_u),
+        PyArray1::from_vec(py, sc_v),
+    ))
+}
+
+/// Fused concatenated bilinear gather builder matching `_precompute_vectorized_shifts`
+/// (`round10_7_registration.py`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn precompute_vectorized_shifts_f64<'py>(
+    py: Python<'py>,
+    valid_dst: PyReadonlyArray2<'py, bool>,
+    offsets_1d: PyReadonlyArray1<'py, f64>,
+    base_dst_uv: PyReadonlyArray2<'py, f64>,
+    shift_iu: PyReadonlyArray1<'py, i32>,
+    shift_iv: PyReadonlyArray1<'py, i32>,
+    u0_o: f64,
+    v0_o: f64,
+    inv_sp: f64,
+) -> PyResult<(
+    Bound<'py, PyArray1<i32>>,
+    Bound<'py, PyArray1<i32>>,
+    Bound<'py, PyArray1<i64>>,
+    Bound<'py, PyArray1<f64>>,
+    Bound<'py, PyArray1<i32>>,
+    Bound<'py, PyArray1<i32>>,
+    Bound<'py, PyArray1<i32>>,
+    Bound<'py, PyArray1<f64>>,
+    Bound<'py, PyArray1<f64>>,
+    Bound<'py, PyArray1<f64>>,
+    Bound<'py, PyArray1<f64>>,
+)> {
+    let vd_arr = valid_dst.as_array();
+    let off_arr = offsets_1d.as_array();
+    let bduv_arr = base_dst_uv.as_array();
+    let siu_arr = shift_iu.as_array();
+    let siv_arr = shift_iv.as_array();
+    let (hb, wb) = (vd_arr.shape()[0], vd_arr.shape()[1]);
+    let m_pts = bduv_arr.shape()[0];
+    let n_sh = siu_arr.len();
+    if bduv_arr.shape()[1] != 2 || siv_arr.len() != n_sh {
+        return Err(PyValueError::new_err("Invalid shapes in precompute_vectorized_shifts_f64"));
+    }
+    let vd_s = vd_arr.as_slice().ok_or_else(|| PyValueError::new_err("valid_dst must be contiguous"))?;
+    let off_s = off_arr.as_slice().ok_or_else(|| PyValueError::new_err("offsets_1d must be contiguous"))?;
+    let bduv_s = bduv_arr.as_slice().ok_or_else(|| PyValueError::new_err("base_dst_uv must be contiguous"))?;
+    let siu_s = siu_arr.as_slice().ok_or_else(|| PyValueError::new_err("shift_iu must be contiguous"))?;
+    let siv_s = siv_arr.as_slice().ok_or_else(|| PyValueError::new_err("shift_iv must be contiguous"))?;
+
+    let (iu_out, iv_out, starts, counts, a_idx, r0_cat, c0_cat, w00_cat, w01_cat, w10_cat, w11_cat) = py.detach(|| {
+        let cap = n_sh * m_pts;
+        let mut iu_l = Vec::<i32>::with_capacity(n_sh);
+        let mut iv_l = Vec::<i32>::with_capacity(n_sh);
+        let mut starts_l = Vec::<i64>::with_capacity(n_sh);
+        let mut counts_l = Vec::<f64>::with_capacity(n_sh);
+        let mut a_l = Vec::<i32>::with_capacity(cap);
+        let mut r0_l = Vec::<i32>::with_capacity(cap);
+        let mut c0_l = Vec::<i32>::with_capacity(cap);
+        let mut w00_l = Vec::<f64>::with_capacity(cap);
+        let mut w01_l = Vec::<f64>::with_capacity(cap);
+        let mut w10_l = Vec::<f64>::with_capacity(cap);
+        let mut w11_l = Vec::<f64>::with_capacity(cap);
+        if hb < 2 || wb < 2 || m_pts == 0 || n_sh == 0 {
+            return (iu_l, iv_l, starts_l, counts_l, a_l, r0_l, c0_l, w00_l, w01_l, w10_l, w11_l);
+        }
+        let h_max_in = (hb as f64) - 1.0 - 1e-9;
+        let w_max_in = (wb as f64) - 1.0 - 1e-9;
+        let h_clip_hi = (hb - 2) as f64;
+        let w_clip_hi = (wb - 2) as f64;
+
+        let mut cur = 0i64;
+        let mut tmp_a = Vec::<i32>::with_capacity(m_pts);
+        let mut tmp_r0 = Vec::<i32>::with_capacity(m_pts);
+        let mut tmp_c0 = Vec::<i32>::with_capacity(m_pts);
+        let mut tmp_w00 = Vec::<f64>::with_capacity(m_pts);
+        let mut tmp_w01 = Vec::<f64>::with_capacity(m_pts);
+        let mut tmp_w10 = Vec::<f64>::with_capacity(m_pts);
+        let mut tmp_w11 = Vec::<f64>::with_capacity(m_pts);
+
+        for s_i in 0..n_sh {
+            let iu = siu_s[s_i] as usize;
+            let iv = siv_s[s_i] as usize;
+            let du = off_s[iu];
+            let dv = off_s[iv];
+            tmp_a.clear();
+            tmp_r0.clear();
+            tmp_c0.clear();
+            tmp_w00.clear();
+            tmp_w01.clear();
+            tmp_w10.clear();
+            tmp_w11.clear();
+
+            for k in 0..m_pts {
+                let cc = (bduv_s[2 * k] + du - u0_o) * inv_sp;
+                let rr = (bduv_s[2 * k + 1] + dv - v0_o) * inv_sp;
+                if !(rr >= 0.0 && rr <= h_max_in && cc >= 0.0 && cc <= w_max_in) {
+                    continue;
+                }
+                let r0f = rr.clamp(0.0, h_clip_hi).floor();
+                let c0f = cc.clamp(0.0, w_clip_hi).floor();
+                let r0 = r0f as usize;
+                let c0 = c0f as usize;
+                let fr = (rr - r0f).clamp(0.0, 1.0);
+                let fc = (cc - c0f).clamp(0.0, 1.0);
+                let w00 = (1.0 - fr) * (1.0 - fc);
+                let w01 = (1.0 - fr) * fc;
+                let w10 = fr * (1.0 - fc);
+                let w11 = fr * fc;
+                let idx00 = r0 * wb + c0;
+                let ok = (w00 <= 1e-12 || vd_s[idx00])
+                    && (w01 <= 1e-12 || vd_s[idx00 + 1])
+                    && (w10 <= 1e-12 || vd_s[idx00 + wb])
+                    && (w11 <= 1e-12 || vd_s[idx00 + wb + 1]);
+                if !ok {
+                    continue;
+                }
+                tmp_a.push(k as i32);
+                tmp_r0.push(r0 as i32);
+                tmp_c0.push(c0 as i32);
+                tmp_w00.push(w00);
+                tmp_w01.push(w01);
+                tmp_w10.push(w10);
+                tmp_w11.push(w11);
+            }
+            if tmp_a.len() < 2 {
+                continue;
+            }
+            let cnt = tmp_a.len();
+            iu_l.push(siu_s[s_i]);
+            iv_l.push(siv_s[s_i]);
+            starts_l.push(cur);
+            counts_l.push(cnt as f64);
+            cur += cnt as i64;
+            a_l.extend_from_slice(&tmp_a);
+            r0_l.extend_from_slice(&tmp_r0);
+            c0_l.extend_from_slice(&tmp_c0);
+            w00_l.extend_from_slice(&tmp_w00);
+            w01_l.extend_from_slice(&tmp_w01);
+            w10_l.extend_from_slice(&tmp_w10);
+            w11_l.extend_from_slice(&tmp_w11);
+        }
+        (iu_l, iv_l, starts_l, counts_l, a_l, r0_l, c0_l, w00_l, w01_l, w10_l, w11_l)
+    });
+
+    Ok((
+        PyArray1::from_vec(py, iu_out),
+        PyArray1::from_vec(py, iv_out),
+        PyArray1::from_vec(py, starts),
+        PyArray1::from_vec(py, counts),
+        PyArray1::from_vec(py, a_idx),
+        PyArray1::from_vec(py, r0_cat),
+        PyArray1::from_vec(py, c0_cat),
+        PyArray1::from_vec(py, w00_cat),
+        PyArray1::from_vec(py, w01_cat),
+        PyArray1::from_vec(py, w10_cat),
+        PyArray1::from_vec(py, w11_cat),
+    ))
+}
+
+/// Zero-allocation 3D chart trilinear gather + multi-station linear footprint projection
+/// for the 99-draw 3D operator null (`compute_unified_surface_chart_3d_operator_null_v108`).
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn project_3d_chart_to_surfaces_f64<'py>(
+    py: Python<'py>,
+    slices: PyReadonlyArray3<'py, f64>,
+    i_nu: PyReadonlyArray1<'py, i32>,
+    i_t1: PyReadonlyArray1<'py, i32>,
+    i_t2: PyReadonlyArray1<'py, i32>,
+    f_nu: PyReadonlyArray1<'py, f64>,
+    f_t1: PyReadonlyArray1<'py, f64>,
+    f_t2: PyReadonlyArray1<'py, f64>,
+    idx_a: PyReadonlyArray2<'py, i32>,
+    wa_clean: PyReadonlyArray2<'py, f64>,
+    idx_b: PyReadonlyArray2<'py, i32>,
+    wb_clean: PyReadonlyArray2<'py, f64>,
+) -> PyResult<(Bound<'py, PyArray1<f64>>, Bound<'py, PyArray1<f64>>)> {
+    let sl_arr = slices.as_array();
+    let inu_arr = i_nu.as_array();
+    let it1_arr = i_t1.as_array();
+    let it2_arr = i_t2.as_array();
+    let fnu_arr = f_nu.as_array();
+    let ft1_arr = f_t1.as_array();
+    let ft2_arr = f_t2.as_array();
+    let ia_arr = idx_a.as_array();
+    let wa_arr = wa_clean.as_array();
+    let ib_arr = idx_b.as_array();
+    let wb_arr = wb_clean.as_array();
+
+    let (n_nu, h_t, w_t) = (sl_arr.shape()[0], sl_arr.shape()[1], sl_arr.shape()[2]);
+    let n_act = inu_arr.len();
+    if it1_arr.len() != n_act || it2_arr.len() != n_act || fnu_arr.len() != n_act || ft1_arr.len() != n_act || ft2_arr.len() != n_act {
+        return Err(PyValueError::new_err("Active voxel coordinate vectors must have identical length"));
+    }
+    let (n_a, k_a) = (ia_arr.shape()[0], ia_arr.shape()[1]);
+    let (n_b, k_b) = (ib_arr.shape()[0], ib_arr.shape()[1]);
+    if wa_arr.shape() != [n_a, k_a] || wb_arr.shape() != [n_b, k_b] {
+        return Err(PyValueError::new_err("Footprint index/weight shape mismatch"));
+    }
+
+    let sl_s = sl_arr.as_slice().ok_or_else(|| PyValueError::new_err("slices must be contiguous"))?;
+    let inu_s = inu_arr.as_slice().ok_or_else(|| PyValueError::new_err("i_nu must be contiguous"))?;
+    let it1_s = it1_arr.as_slice().ok_or_else(|| PyValueError::new_err("i_t1 must be contiguous"))?;
+    let it2_s = it2_arr.as_slice().ok_or_else(|| PyValueError::new_err("i_t2 must be contiguous"))?;
+    let fnu_s = fnu_arr.as_slice().ok_or_else(|| PyValueError::new_err("f_nu must be contiguous"))?;
+    let ft1_s = ft1_arr.as_slice().ok_or_else(|| PyValueError::new_err("f_t1 must be contiguous"))?;
+    let ft2_s = ft2_arr.as_slice().ok_or_else(|| PyValueError::new_err("f_t2 must be contiguous"))?;
+    let ia_s = ia_arr.as_slice().ok_or_else(|| PyValueError::new_err("idx_a must be contiguous"))?;
+    let wa_s = wa_arr.as_slice().ok_or_else(|| PyValueError::new_err("wa_clean must be contiguous"))?;
+    let ib_s = ib_arr.as_slice().ok_or_else(|| PyValueError::new_err("idx_b must be contiguous"))?;
+    let wb_s = wb_arr.as_slice().ok_or_else(|| PyValueError::new_err("wb_clean must be contiguous"))?;
+
+    let (vals_a, vals_b) = py.detach(|| {
+        let s_nu = h_t * w_t;
+        let mut u_act = vec![0.0f64; n_act];
+        for v in 0..n_act {
+            let z0 = (inu_s[v] as usize).min(n_nu.saturating_sub(2));
+            let y0 = (it1_s[v] as usize).min(h_t.saturating_sub(2));
+            let x0 = (it2_s[v] as usize).min(w_t.saturating_sub(2));
+            let fz = fnu_s[v];
+            let fy = ft1_s[v];
+            let fx = ft2_s[v];
+            let wz0 = 1.0 - fz;
+            let wy0 = 1.0 - fy;
+            let wx0 = 1.0 - fx;
+            let base = z0 * s_nu + y0 * w_t + x0;
+            // Exact same 8-corner summation order as Python `for d0.. for d1.. for d2..`
+            let mut acc = 0.0f64;
+            acc += (wz0 * wy0 * wx0) * sl_s[base];
+            acc += (wz0 * wy0 * fx) * sl_s[base + 1];
+            acc += (wz0 * fy * wx0) * sl_s[base + w_t];
+            acc += (wz0 * fy * fx) * sl_s[base + w_t + 1];
+            let base1 = base + s_nu;
+            acc += (fz * wy0 * wx0) * sl_s[base1];
+            acc += (fz * wy0 * fx) * sl_s[base1 + 1];
+            acc += (fz * fy * wx0) * sl_s[base1 + w_t];
+            acc += (fz * fy * fx) * sl_s[base1 + w_t + 1];
+            u_act[v] = acc;
+        }
+
+        let mut out_a = vec![0.0f64; n_a];
+        for p in 0..n_a {
+            let off = p * k_a;
+            let mut acc = 0.0f64;
+            for k in 0..k_a {
+                let w = wa_s[off + k];
+                if w != 0.0 {
+                    acc += w * u_act[ia_s[off + k] as usize];
+                }
+            }
+            out_a[p] = acc;
+        }
+
+        let mut out_b = vec![0.0f64; n_b];
+        for q in 0..n_b {
+            let off = q * k_b;
+            let mut acc = 0.0f64;
+            for k in 0..k_b {
+                let w = wb_s[off + k];
+                if w != 0.0 {
+                    acc += w * u_act[ib_s[off + k] as usize];
+                }
+            }
+            out_b[q] = acc;
+        }
+
+        (out_a, out_b)
+    });
+
+    Ok((PyArray1::from_vec(py, vals_a), PyArray1::from_vec(py, vals_b)))
+}
+
 /// Return coordinate-free build metadata for parity and benchmark manifests.
 #[pyfunction]
 fn build_metadata<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
@@ -3374,6 +3800,9 @@ fn vesuvius_fast(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(weighted_gauss_newton_affine_refit_f64, m)?)?;
     m.add_function(wrap_pyfunction!(context_decoy_zncc_maxima_f64, m)?)?;
     m.add_function(wrap_pyfunction!(context_search_null_maxima_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(buffered_zncc_surface_scan_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(precompute_vectorized_shifts_f64, m)?)?;
+    m.add_function(wrap_pyfunction!(project_3d_chart_to_surfaces_f64, m)?)?;
     m.add_function(wrap_pyfunction!(build_metadata, m)?)?;
     Ok(())
 }
