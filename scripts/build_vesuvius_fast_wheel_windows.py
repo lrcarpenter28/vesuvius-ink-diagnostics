@@ -184,7 +184,7 @@ def main() -> int:
         uv_exe = shutil.which("uv")
         if uv_exe:
             subprocess.run(
-                [uv_exe, "pip", "install", "--python", sys.executable, "--no-deps", "--reinstall", str(wheel_path)],
+                [uv_exe, "pip", "install", "--python", sys.executable, "--offline", "--no-deps", "--reinstall", str(wheel_path)],
                 cwd=str(REPO_ROOT),
                 check=True,
             )
@@ -239,7 +239,8 @@ def main() -> int:
                 "panic-location paths and standardize on rustup's bundled linker."
             ),
         },
-        "offline_install_cmd": "python -m pip install --no-index --no-deps --force-reinstall crates/vesuvius_fast/wheels/vesuvius_fast-0.1.0-cp312-abi3-win_amd64.whl",
+        "offline_install_cmd": "uv pip install --python .venv/Scripts/python.exe --offline --no-deps --reinstall crates/vesuvius_fast/wheels/vesuvius_fast-0.1.0-cp312-abi3-win_amd64.whl",
+        "offline_install_cmd_pip_fallback": "python -m pip install --no-index --no-deps --force-reinstall crates/vesuvius_fast/wheels/vesuvius_fast-0.1.0-cp312-abi3-win_amd64.whl",
         "self_verify_cmd": "python -B -W error::RuntimeWarning scripts/verify_gaal_accel_parity.py --backend auto",
     }
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

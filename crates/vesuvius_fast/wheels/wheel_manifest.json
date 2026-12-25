@@ -34,6 +34,7 @@
     "pyd_timestamp_zeroed_sha256": "43747587ede0accd100f6f9a7a6e6dc54b1a09377855336f5da262f8b563c597",
     "c_runtime_and_linker_explanation": "Built with the same rustc 1.100.1 (20ddd0171) + maturin 1.16.0, which automatically resolved external WinGet MartinStorsjo.LLVM-MinGW.UCRT (llvm-mingw-20261215-ucrt-x86_64, clang 23.1.8 commit 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3) from PATH, linking its ~20 KB UCRT MinGW startup/unwinder/printf runtime instead of rustup's bundled rust-mingw. All 1,113 Rust functions (733,408 bytes) were identical (verified in reports/round10_10_gaal_review/round10_11_rebuild_check/). Superseded by the canonical rust-lld + --remap-path-prefix build above to eliminate the 42 cargo-home panic-location paths and standardize on rustup's bundled linker."
   },
-  "offline_install_cmd": "python -m pip install --no-index --no-deps --force-reinstall crates/vesuvius_fast/wheels/vesuvius_fast-0.1.0-cp312-abi3-win_amd64.whl",
+  "offline_install_cmd": "uv pip install --python .venv/Scripts/python.exe --offline --no-deps --reinstall crates/vesuvius_fast/wheels/vesuvius_fast-0.1.0-cp312-abi3-win_amd64.whl",
+  "offline_install_cmd_pip_fallback": "python -m pip install --no-index --no-deps --force-reinstall crates/vesuvius_fast/wheels/vesuvius_fast-0.1.0-cp312-abi3-win_amd64.whl",
   "self_verify_cmd": "python -B -W error::RuntimeWarning scripts/verify_gaal_accel_parity.py --backend auto"
 }
