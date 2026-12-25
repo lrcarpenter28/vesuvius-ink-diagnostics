@@ -1,0 +1,30 @@
+Round 10.12 Co-Scientist Methods Tournament: Bounded-Envelope Oblique-vs-Shift Identifiability & Exact Smoothed-Stencil Covariance
+
+Design and test solutions to two tightly coupled mathematical problems for CT-only local registration between closely spaced papyrus surfaces (native pitches 8.640 and 9.362 um/vx, planar and curved charts, unequal 1.08x sampling density, trilinear 3D CT sampling, white and correlated 3D noise with sigma_corr = 0.6 vx). Synthetic inputs only. No private data, coordinates, weights, neural training, paid compute, or repository access.
+
+Problem A — Oblique Shared Structure vs True Shift Inside d_A, d_B <= 3.75 vx
+
+Because adjacent papyrus wraps sit 10-113 um apart (median 34.6 um, ~3.7-4.0 vx), outward normal sampling per side is strictly bounded to d_A, d_B <= 3.75 vx. Stepping 6-8 vx outward is disqualified.
+
+Under H0, unrelated textures T_A perp T_B share an oblique 3D physical structure C(x - z*g) at variance share in {0.35, 0.50, 0.65, 0.80} and slope g in {0.5, 1.0, 2.0, 3.0} um/vx (along or across the proposal). Under H1, true correspondence (12-18 um shift) can be pure, beside 0.35 static common, superimposed on oblique shared structure (shift_on_oblique, along/across), or viewed along a tilted normal (0.5-3.0 um/vx, along/across).
+
+A 4-station symmetric cross-sheet lag-drop ratio (lag(d) - lag(0.75))/predicted_span > 0.25 leaked false SUPPORTs in the continuous correlated-noise tail at share = 0.50 (ratios 0.115-0.173; 1/48 unseen parents, 95% bound 9.5%), and negative lag-drop ratios down to -4.11 occurred frequently. A 4-pair linear-intercept gate lag(sep) = d + g*sep also leaked (6 false decisions in 2/48 parents; 2 even intersected with the lag-drop ratio).
+
+Develop >= 3 genuinely distinct approaches inside d_A, d_B <= 3.75 vx:
+1. Within-side + cross-side joint subspace / residual-projection test (estimating and projecting out C(x - z*g) from A(0) vs A(-d) and B(0) vs B(+d) before testing residual cross-sheet correspondence).
+2. Full 5x5 cross-sheet station-pair lag/coherence matrix over (d_A, d_B) in {0.0, 0.75, 1.75, 2.75, 3.75}^2 exploiting (0,0) anchoring and asymmetric pairs (d_A != d_B).
+3. Local spatial-patch / spectral phase-slope / non-identifiability operator proving where H0 and H1 become indistinguishable inside <= 3.75 vx and forcing principled abstention.
+
+Satisfy all four clauses:
+(a) Multi-draw tail false-SUPPORT hazard across many independent (texture, noise) draws per scene (>= 200/cell) at share in {0.35, 0.50, 0.65, 0.80}, slope in {0.5, 1.0, 2.0, 3.0} um/vx, white + correlated noise, both lattice phases (on_centres/half_way), both directions (A_to_B/B_to_A). Target < 0.5% per-parent oblique false-SUPPORT risk.
+(b) Matched yield and tilt cost on pure shifts (12, 15, 18 um), shifts beside 0.35 static common, shift_on_oblique (along/across), and tilted real shifts. Target >= 0.25 core yield (>= 0.15 correlated at 9.362 um).
+(c) Principled derivation / null calibration — zero ad-hoc threshold fitting to a single seen failure.
+(d) Explicit mathematical & physical explanation of negative lag-drop ratios (ratio << 0, down to -4.11: VIF amplification, inner-peak sharpening, peak jumping, demixing instability) and exact one-sided/two-sided/regression semantics.
+
+Problem B — Exact 2D-Smoothed 3D-Stencil Covariance (Sigma_E, Sigma_O)
+
+Even/odd profiles E_k = 0.5*(G_norm(A_k) + G_norm(B_k)) and O_k = 0.5*(G_norm(A_k) - G_norm(B_k)) apply 2D mask-normalized Gaussian smoothing (sigma = 1.35 px) after 3D trilinear sampling with known 8-voxel stencils (ids, wts) under white and separable 3D exponential noise (lambda_par, lambda_perp). The current code multiplies single-pixel trilinear overlap 0.25*(c_AA + c_BB +/- c_AB +/- c_BA) by scalar smoothing energy kern_e. This double-counts high-frequency attenuation whenever src is more strongly interpolated than dst, causing a ~3.5x (lattice_phase x direction) swing in gof_even_joint / gof_odd_joint on 1.08x unequal grids.
+
+Derive a fast, exact (or < 2% Frobenius error) n_st x n_st smoothed-stencil covariance operator invariant across ({on_centres, half_way} x {A_to_B, B_to_A}), with input-conditioned PSD guarding (min_eig/max_eig < 1e-6), verified against >= 5,000 Monte Carlo 3D noise draws, and analyze how fixing variance underestimation shifts Problem A oblique false-SUPPORT exposure.
+
+Deliverables: analytical derivations, runnable NumPy/SciPy reference code, deterministic seeded generator (with y - d(y) = x landmark checks), unit tests, CPU runtime/memory scaling, falsification criteria, smallest decisive local experiment distinguishing the top two Problem A methods, and a ranked recommendation separating computed outcomes from predictions (including explicit abstention boundaries). Synthetic data only.
