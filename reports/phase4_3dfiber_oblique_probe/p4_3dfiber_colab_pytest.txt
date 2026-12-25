@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0 -- /content/villa/vesuvius/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /content
+plugins: platformdirs-4.16.0, zarr-3.5.0, anyio-4.16.0, huggingface_hub-2.8.0
+collecting ... collected 6 items
+
+../../p4_3dfiber/tests/test_fiber3d_oblique_probe.py::test_sample_sheet_envelope_matches_scipy_trilinear PASSED [ 16%]
+../../p4_3dfiber/tests/test_fiber3d_oblique_probe.py::test_structure_tensor_tilted_fibrous_sheet_analytical PASSED [ 33%]
+../../p4_3dfiber/tests/test_fiber3d_oblique_probe.py::test_5x5_residual_projection_separates_oblique_h0_from_shift_h1 PASSED [ 50%]
+../../p4_3dfiber/tests/test_fiber3d_oblique_probe.py::test_find_adjacent_sheet_pairs_outward_signs PASSED [ 66%]
+../../p4_3dfiber/tests/test_fiber3d_oblique_probe.py::test_cuda_smoke_128_vram_under_3gb PASSED [ 83%]
+../../p4_3dfiber/tests/test_fiber3d_oblique_probe.py::test_sanitize_coordinate_free_blocks_leaky_keys PASSED [100%]
+
+============================== 6 passed in 4.00s ===============================
