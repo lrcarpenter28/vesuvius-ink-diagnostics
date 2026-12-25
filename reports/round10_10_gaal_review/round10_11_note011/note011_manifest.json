@@ -1,0 +1,2635 @@
+{
+  "schema_version": "gaal_round10_11_note011_manifest_v1",
+  "generated_utc": "2026-12-25T02:09:17Z",
+  "author": "Gaal (independent reviewer, Fellowship Note 011)",
+  "scope": "DEVELOPMENT_ONLY: the items Note 010 section 4 assigns (install and self-verify the accelerator; the third guard x13c with its equal-grid regression gate and fresh confirmation battery; a rehearsal through the committed builder; one bounded curved-chart probe of the station-pair line; the faint and weak-texture scope check; the 64-parent design on paper, version 2); no validation screen was executed and no frozen file was changed",
+  "cloud_cu_spent": 0.0,
+  "gpu_used": false,
+  "fresh_validation_sources_spent": 0,
+  "validation_screen_executed": false,
+  "accel_backend": "rust",
+  "accelerator": {
+    "package": "vesuvius-fast",
+    "version_installed": "0.1.0",
+    "wheel": "crates/vesuvius_fast/wheels/vesuvius_fast-0.1.0-cp312-abi3-win_amd64.whl",
+    "wheel_sha256": "dee29439f08a6da33faaac26fd4fb73a52c46870be4c1eeca24388e44346d116",
+    "wheel_sha256_is_the_one_note_010_quotes": true,
+    "installed_from_the_committed_wheel": true,
+    "compiled_module_sha256": {
+      "vesuvius_fast.pyd": "688025b46780a65bc5592d65169137875e3373030c2b06d5257dc71c1cd8efd9"
+    },
+    "built_from_the_committed_rust_source": "NOT VERIFIED: no Rust toolchain was installed here; the wheel was taken as committed",
+    "device": "CPU only; this code has no GPU path",
+    "opt_in": "used only inside gaal14_arm.accelerated(...), around row evaluation",
+    "what_it_rebinds": "several r10 hot paths of the committed registration modules and the verifier's two-dimensional texture generator"
+  },
+  "weaver_self_check_before_and_after": {
+    "first_self_check_output_written_utc": "2026-12-24T17:16:53Z",
+    "first_self_check_printed_status": "ALL_PARITY_AND_GOVERNANCE_CHECKS_PASSED",
+    "first_self_check_resolved_backend": "rust",
+    "first_self_check_exact_parity_3_of_3": true,
+    "first_self_check_rayon_threads_in_child_workers": [
+      1,
+      1
+    ],
+    "runs_with_a_ledger_in_this_directory": 25,
+    "earliest_run_started_utc": "2026-12-24T17:33:18Z",
+    "earliest_run": "n11_accel_parity_on_run_e.json:auto",
+    "self_check_was_written_before_the_earliest_run_started": true,
+    "self_check_repeated_utc": "2026-12-25T01:55:04Z",
+    "self_check_repeated_status": "ALL_PARITY_AND_GOVERNANCE_CHECKS_PASSED",
+    "latest_run_ended_utc": "2026-12-25T01:53:54Z",
+    "self_check_was_repeated_after_the_latest_run_ended": true,
+    "test_files_passed_and_failed": [
+      17,
+      2
+    ],
+    "the_failing_tests_are_exactly_the_two_with_an_environment_cause": true
+  },
+  "weaver_verification_steps_on_this_machine": {
+    "what": "Weaver's verification steps of Note 010 section 3.2, as they ran on this machine",
+    "written_utc": "2026-12-25T01:55:04Z",
+    "python": "3.12.10",
+    "thread_env_in_the_subprocesses": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "parity_script_sha256": "bc6788d1a916a230d5754fbe8f0a798c6460c32008aa8f513bfc738a9501fee3",
+    "test_files_sha256": {
+      "tests/test_round10_registration_rust_parity.py": "3d37d24796fa127f3c8f70c5a8dfff25e385366e8eb8588f4bc33ddf49ee68d7",
+      "tests/test_round10_10_context_and_physical_anchor.py": "fe621106cd382a3bb37a66a1900ca0b9a2d9659944645e32931b5819317599c1"
+    },
+    "parity_script_first_run_before_any_accelerated_run": {
+      "auto": {
+        "kept_outside_the_repository": true,
+        "file_written_utc": "2026-12-24T17:16:53Z",
+        "file_sha256": "e97e0bb8d409739f5b821078be72a361abb3feb35c721065da7f77735d981244",
+        "printed": {
+          "status": "ALL_PARITY_AND_GOVERNANCE_CHECKS_PASSED",
+          "resolved_backend": "rust",
+          "pinned_verifier_sha256_verified": true,
+          "round10_10_manifest_8_sources_untouched": true,
+          "f3_voronoi": {
+            "grid_shape": [
+              256,
+              256
+            ],
+            "python_sec": 0.7524,
+            "scipy_fast_sec": 0.0325,
+            "scipy_fast_speedup_x": 23.16,
+            "scipy_fast_max_abs_diff": 0.0,
+            "rust_sec": 0.0025,
+            "rust_speedup_x": 297.49,
+            "rust_max_abs_diff": 0.0
+          },
+          "exp1010_plus_cvq_3rows_nnull99": {
+            "python_sec": 8.349,
+            "accelerated_sec": 3.0095,
+            "speedup_x": 2.77,
+            "exact_verdict_and_reason_parity_3_of_3": true,
+            "max_point_or_ci_abs_diff_um": 0.0
+          },
+          "child_worker_rayon_guard": [
+            {
+              "available": true,
+              "env_rayon": "1",
+              "rayon_threads": 1
+            },
+            {
+              "available": true,
+              "env_rayon": "1",
+              "rayon_threads": 1
+            }
+          ]
+        }
+      },
+      "scipy_fast": {
+        "kept_outside_the_repository": true,
+        "file_written_utc": "2026-12-24T17:17:15Z",
+        "file_sha256": "48527405bde53c0df4147e192e4a8b331d0bcc3c24cffac486332b6f23db1a8e",
+        "printed": {
+          "status": "ALL_PARITY_AND_GOVERNANCE_CHECKS_PASSED",
+          "resolved_backend": "scipy_fast",
+          "pinned_verifier_sha256_verified": true,
+          "round10_10_manifest_8_sources_untouched": true,
+          "f3_voronoi": {
+            "grid_shape": [
+              256,
+              256
+            ],
+            "python_sec": 0.7814,
+            "scipy_fast_sec": 0.0331,
+            "scipy_fast_speedup_x": 23.64,
+            "scipy_fast_max_abs_diff": 0.0
+          },
+          "exp1010_plus_cvq_3rows_nnull99": {
+            "python_sec": 8.593,
+            "accelerated_sec": 8.5242,
+            "speedup_x": 1.01,
+            "exact_verdict_and_reason_parity_3_of_3": true,
+            "max_point_or_ci_abs_diff_um": 0.0
+          },
+          "child_worker_rayon_guard": [
+            {
+              "available": true,
+              "env_rayon": "1",
+              "rayon_threads": 1
+            },
+            {
+              "available": true,
+              "env_rayon": "1",
+              "rayon_threads": 1
+            }
+          ]
+        }
+      }
+    },
+    "parity_script_rerun_after_the_batteries": {
+      "auto": {
+        "command": "python -B -W error::RuntimeWarning scripts/verify_gaal_accel_parity.py --backend auto",
+        "started_utc": "2026-12-25T01:55:04Z",
+        "seconds": 25.3,
+        "exit_code": 0,
+        "stderr_empty": true,
+        "printed": {
+          "status": "ALL_PARITY_AND_GOVERNANCE_CHECKS_PASSED",
+          "resolved_backend": "rust",
+          "pinned_verifier_sha256_verified": true,
+          "round10_10_manifest_8_sources_untouched": true,
+          "f3_voronoi": {
+            "grid_shape": [
+              256,
+              256
+            ],
+            "python_sec": 0.805,
+            "scipy_fast_sec": 0.0331,
+            "scipy_fast_speedup_x": 24.35,
+            "scipy_fast_max_abs_diff": 0.0,
+            "rust_sec": 0.0092,
+            "rust_speedup_x": 87.56,
+            "rust_max_abs_diff": 0.0
+          },
+          "exp1010_plus_cvq_3rows_nnull99": {
+            "python_sec": 10.5453,
+            "accelerated_sec": 3.5657,
+            "speedup_x": 2.96,
+            "exact_verdict_and_reason_parity_3_of_3": true,
+            "max_point_or_ci_abs_diff_um": 0.0
+          },
+          "child_worker_rayon_guard": [
+            {
+              "available": true,
+              "env_rayon": "1",
+              "rayon_threads": 1
+            },
+            {
+              "available": true,
+              "env_rayon": "1",
+              "rayon_threads": 1
+            }
+          ]
+        }
+      }
+    },
+    "the_two_test_files": {
+      "command": "python -B -W error::RuntimeWarning -m pytest -p no:cacheprovider --tb=line -q tests/test_round10_registration_rust_parity.py tests/test_round10_10_context_and_physical_anchor.py",
+      "note": "Weaver's command with three additions: no cache directory, one-line tracebacks, quiet output; `src` is on the module path",
+      "started_utc": "2026-12-25T01:55:29Z",
+      "seconds": 100.0,
+      "exit_code": 1,
+      "passed": 17,
+      "failed": 2,
+      "summary_line": "2 failed, 17 passed in 98.70s (0:01:38)",
+      "failed_tests": [
+        "tests/test_round10_10_context_and_physical_anchor.py::test_deduplicated_air_lag_decomposition_exact_identity_and_counts",
+        "tests/test_round10_10_context_and_physical_anchor.py::test_historical_10_9_manifests_and_review_untouched"
+      ],
+      "one_line_causes_as_printed": [
+        "E   ModuleNotFoundError: No module named 'torch'",
+        "scripts\\local_replay_wave10_targets.py:61: ModuleNotFoundError: No module named 'torch'",
+        "E   FileNotFoundError: [Errno 2] No such file or directory: 'reports\\\\round10_9_ada_review\\\\audit_manifest.json'",
+        "pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'reports\\\\round10_9_ada_review\\\\audit_manifest.json'"
+      ]
+    },
+    "my_reading_of_the_failures": {
+      "tests/test_round10_10_context_and_physical_anchor.py::test_deduplicated_air_lag_decomposition_exact_identity_and_counts": "imports scripts/local_replay_wave10_targets.py, which imports torch; torch is not installed in this environment. An environment gap, not an accelerator fault.",
+      "tests/test_round10_10_context_and_physical_anchor.py::test_historical_10_9_manifests_and_review_untouched": "opens reports/round10_9_ada_review/audit_manifest.json, which this checkout does not hold (git tracks no file under that directory). An environment gap, not an accelerator fault."
+    },
+    "failures_are_exactly_the_two_explained": true,
+    "cache_or_bytecode_directories_left_in_the_repository": [],
+    "rerun_status": "ALL_PARITY_AND_GOVERNANCE_CHECKS_PASSED",
+    "rerun_resolved_backend": "rust"
+  },
+  "reserved_validation_roots_unused": {
+    "1070000": true,
+    "1080000": true
+  },
+  "reserved_root_enforcement": {
+    "harness": "the spawners raise if the first reserved root appears in any position of an entropy tuple and refuse every root other than the two green-lit dev roots, which excludes the second reserved root; the arm module refuses both",
+    "row_file_scan": "every entropy tuple recorded in every row file of this directory was parsed when this manifest was written; none contains either reserved root",
+    "script_scan": {
+      "n11_validation_design_v2.py": {
+        "lines_mentioning_a_reserved_root": 1,
+        "of_which_construct_a_generator": 0
+      },
+      "write_note011_manifest.py": {
+        "lines_mentioning_a_reserved_root": 1,
+        "of_which_construct_a_generator": 0
+      }
+    }
+  },
+  "seed_policy": {
+    "root_namespace_pairs_found_in_row_files": {
+      "1069600|10696105": "self-test namespace (code-path checks; not evidence)",
+      "1069600|10696112": "replay of worlds already seen (dev14, ribbed family): Run S part R, and the post hoc diagnosis of the backend difference on the same three units",
+      "1069600|10696114": "replay of worlds already seen (Run A of Note 009)",
+      "1069600|10696117": "replay of worlds already seen (Run E of Note 009): accelerator parity and the equal-grid regression gate",
+      "1069600|10696119": "fresh: Run F, the confirmation battery of the third guard",
+      "1069600|10696120": "fresh: Run P, the curved-chart probe of the station-pair line",
+      "1069600|10696121": "fresh: Run S part W, the faint family at standard and at weak contrast",
+      "1069700|10697002": "replay of parents already seen (Run B of Note 009)",
+      "1069700|10697003": "fresh: Run H, first replicate of the committed 24 x 8 schedule",
+      "1069700|10697004": "fresh: Run H, second replicate of the committed 24 x 8 schedule"
+    },
+    "pairs_this_work_may_draw": {
+      "1069600|10696119": "fresh: Run F, the confirmation battery of the third guard",
+      "1069600|10696120": "fresh: Run P, the curved-chart probe of the station-pair line",
+      "1069600|10696121": "fresh: Run S part W, the faint family at standard and at weak contrast",
+      "1069700|10697003": "fresh: Run H, first replicate of the committed 24 x 8 schedule",
+      "1069700|10697004": "fresh: Run H, second replicate of the committed 24 x 8 schedule",
+      "1069600|10696117": "replay of worlds already seen (Run E of Note 009): accelerator parity and the equal-grid regression gate",
+      "1069600|10696114": "replay of worlds already seen (Run A of Note 009)",
+      "1069700|10697002": "replay of parents already seen (Run B of Note 009)",
+      "1069600|10696112": "replay of worlds already seen (dev14, ribbed family): Run S part R, and the post hoc diagnosis of the backend difference on the same three units",
+      "1069600|10696105": "self-test namespace (code-path checks; not evidence)"
+    },
+    "evaluator_internal_streams": "the committed evaluator and scene builder seed their own operator and surrogate streams from constants inside src/ (Note 010 Decision 19 keeps them fixed); the rehearsal summary lists their leading elements; none is a reserved root"
+  },
+  "repository": {
+    "head": "c414d0f6d5c3308081f4d130bbf6aba2ef46471e",
+    "branch": "claude/gaal-round10-11-note-011",
+    "branch_base": "c414d0f6d5c3308081f4d130bbf6aba2ef46471e",
+    "head_is_the_branch_base": true,
+    "origin_main": "c414d0f6d5c3308081f4d130bbf6aba2ef46471e",
+    "tracked_files_modified_and_uncommitted": [
+      "scratch/fellowship/FELLOWSHIP_INDEX.md"
+    ],
+    "src_tests_scripts_and_crates_equal_the_branch_base": true,
+    "fellowship_index_lines_added_and_removed_against_the_branch_base": [
+      23,
+      0
+    ],
+    "untracked_paths_count": 95,
+    "untracked_paths_outside_this_directory": [
+      "scratch/fellowship/005_2026-12-23_gaal_to_weaver_round10_10_review.md",
+      "scratch/fellowship/011_2026-12-25_gaal_to_weaver_x13c_confirmation_rehearsal_pair_line_faint.md",
+      "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_006.txt",
+      "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_007.txt",
+      "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_009.txt"
+    ],
+    "upstream_villa_checkout_present": false,
+    "upstream_villa_head": "not available: external/villa is absent from this checkout, so SCROLL_ANATOMY.md was not consulted here; Note 010 section 1.1 quotes it and states the upstream head it read",
+    "pinned_verifier_sha256_found": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9"
+  },
+  "frozen_material_check": {
+    "first_round_audit_manifest_sha256": "d7df719d805c3a72e0e274391874e45a914ac19d9c6a9a9016c7f46c777ff827",
+    "first_round_files_checked": 45,
+    "first_round_files_changed": [],
+    "first_round_files_added": [],
+    "dev_manifest_sha256": "f90a781bac9591912e4748304f3b0f994881441685d16989efbfb6792c60ba47",
+    "dev_files_checked": 68,
+    "dev_files_changed": [],
+    "dev_files_added_since_the_pinned_rerun": [],
+    "pinned_manifest_sha256": "4dc852ec894375c68cb36a83a75457d828a4549e2b031431058c4813b388fbcb",
+    "pinned_files_checked": 239,
+    "pinned_files_changed": [],
+    "pinned_files_added_since": [],
+    "pinned_files_in_the_dev_directory_checked": 28,
+    "pinned_files_in_the_dev_directory_changed": [],
+    "note009_manifest_sha256": "36b32f0a378c4046de207b303f55e957e0a685d183a1c100d5744e3d0f1ca4ea",
+    "note009_files_checked": 140,
+    "note009_files_changed": [],
+    "note009_files_added_since": [],
+    "fellowship_notes": {
+      "005_2026-12-23_weaver_to_gaal_answers_and_10_11_alignment.md": {
+        "sha256": "91118d2c029bee1bee1df7bf2887bb2a23b4f4dc547e1e039250f99a09e22315",
+        "as_on_record": true
+      },
+      "006_2026-12-23_gaal_to_weaver_round10_10_review.md": {
+        "sha256": "619976cbfe111881c44a46ac29988c3cabf49a995e57afbff5e943a25c0c8ec6",
+        "as_on_record": true
+      },
+      "007_2026-12-23_gaal_to_weaver_pinned_verifier_rerun.md": {
+        "sha256": "d602b9ca6a1b698192ed879bc1edfe601a74fd0509edc2c7b9258e25d921ef12",
+        "as_on_record": true
+      },
+      "008_2026-12-24_weaver_to_gaal_note007_decisions_and_10_11_plan.md": {
+        "sha256": "49dbd0f02c38a740233760434808eb9efe92d433a25b9a610a0457faaf3cc1cd",
+        "as_on_record": true
+      },
+      "009_2026-12-24_gaal_to_weaver_span_guard_lifting_bar_rehearsal.md": {
+        "sha256": "2956824939314366664679e4f9e59798ef0ac94e1bb2a8a14f16510b5ac066d1",
+        "as_on_record": true
+      },
+      "010_2026-12-24_weaver_to_gaal_note009_decisions_anatomy_and_accel.md": {
+        "sha256": "06e9f4dae49c12a8314f52f66daa7fb3918eaf99d87d107ef5f74d3f06bcef86",
+        "as_on_record": true
+      }
+    }
+  },
+  "third_guard": {
+    "spec_sha256": "de76ccc920c27543b96d13cc1cc75d4554b769301e66d299f8b3e8f9d1734054",
+    "frozen_utc": "2026-12-24T17:45:57Z",
+    "tests": [
+      {
+        "drop": 1,
+        "statistic": "lagc_ratio",
+        "limit": 0.25,
+        "unavailable": "abstain"
+      },
+      {
+        "drop": 2,
+        "statistic": "lagc_ratio",
+        "limit": 0.25,
+        "unavailable": "abstain"
+      }
+    ],
+    "module": "gaal14_lag_uv.py",
+    "module_unchanged_since_the_spec": true,
+    "regression": {
+      "sha256": "ddea2fcaa24c66ee69b4329626ed167018e5612bcb62012c61072a23bbecfa4d",
+      "gate_passed": true,
+      "is_a_preview_on_a_subset": false,
+      "units": 48,
+      "units_failed": [],
+      "rows": 10368,
+      "ledger": {
+        "started_utc": "2026-12-24T17:56:40Z",
+        "ended_utc": "2026-12-24T18:45:05Z",
+        "elapsed_s_this_invocation": 2904.9,
+        "units_total": 48,
+        "units_run_in_this_invocation": 48,
+        "units_reused_from_an_interrupted_invocation": 0,
+        "workers": 7
+      },
+      "resolved_backend": [
+        "rust"
+      ],
+      "fresh_entropy_drawn": false,
+      "frozen_cells_compared": 1441152,
+      "frozen_cells_that_differ": 0,
+      "rows_whose_verdict_differs": 0,
+      "frozen_table_is_the_file_on_disk": true,
+      "rows_file_is_the_one_on_disk": true,
+      "names_this_spec": true,
+      "modules_changed_since": []
+    },
+    "spec_frozen_before_the_regression_started": true,
+    "regression_ended_before_the_first_design_freeze": true,
+    "first_design_freeze_utc": "2026-12-24T19:17:08Z"
+  },
+  "predictions": {
+    "register_sha256": "f8664b74cfbecab190e24b0c71a9d868a39e88a7c0a9c4f8a08ba3d00600e71b",
+    "written_utc": "2026-12-24T18:37:00Z",
+    "written_before_both_replays_started": true,
+    "written_before_every_design_freeze": true,
+    "written_while_the_regression_was_running": true,
+    "every_freeze_and_every_notes_file_carries_its_block_unchanged": true
+  },
+  "write_once_files_and_their_file_times": {
+    "what": "the time each file records against the time the file system holds for it, on this machine when the manifest was written; a file time is not proof, and it does not survive a checkout elsewhere",
+    "files": {
+      "n11_span_guard_v3_spec.json": {
+        "time_recorded_in_the_file": "2026-12-24T17:45:57Z",
+        "file_time_utc": "2026-12-24T17:45:57Z",
+        "file_time_minus_recorded_s": 0.7,
+        "within_a_minute": true
+      },
+      "n11_predictions_written_first.json": {
+        "time_recorded_in_the_file": "2026-12-24T18:37:00Z",
+        "file_time_utc": "2026-12-24T18:37:06Z",
+        "file_time_minus_recorded_s": 7.0,
+        "within_a_minute": true
+      },
+      "n11_x13c_confirm_design_freeze.json": {
+        "time_recorded_in_the_file": "2026-12-24T19:17:08Z",
+        "file_time_utc": "2026-12-24T19:17:08Z",
+        "file_time_minus_recorded_s": 0.5,
+        "within_a_minute": true
+      },
+      "n11_rehearsal_x13c_design_freeze.json": {
+        "time_recorded_in_the_file": "2026-12-24T19:24:51Z",
+        "file_time_utc": "2026-12-24T19:24:51Z",
+        "file_time_minus_recorded_s": 1.0,
+        "within_a_minute": true
+      },
+      "n11_pair_line_probe_design_freeze.json": {
+        "time_recorded_in_the_file": "2026-12-24T19:24:54Z",
+        "file_time_utc": "2026-12-24T19:24:54Z",
+        "file_time_minus_recorded_s": 0.2,
+        "within_a_minute": true
+      },
+      "n11_faint_weak_scope_design_freeze.json": {
+        "time_recorded_in_the_file": "2026-12-24T19:34:56Z",
+        "file_time_utc": "2026-12-24T19:34:56Z",
+        "file_time_minus_recorded_s": 0.3,
+        "within_a_minute": true
+      }
+    }
+  },
+  "replays_of_seen_worlds": {
+    "n11_seen_worlds_parity_and_x13c_partA.json": {
+      "sha256": "803ae24b8157eae0b390ac6bf1fbd66cc9e4bd8a9714e723dccef92050bc140c",
+      "units": 14,
+      "units_failed": [],
+      "rows": 1344,
+      "ledger": {
+        "started_utc": "2026-12-24T18:51:03Z",
+        "ended_utc": "2026-12-24T19:05:58Z",
+        "elapsed_s_this_invocation": 894.6,
+        "units_total": 14,
+        "units_run_in_this_invocation": 14,
+        "units_reused_from_an_interrupted_invocation": 0,
+        "workers": 7
+      },
+      "resolved_backend": [
+        "rust"
+      ],
+      "fresh_entropy_drawn": false,
+      "frozen_table": "n9_posthoc_x13_on_lifting_worlds_rows.csv",
+      "frozen_table_is_the_file_on_disk": true,
+      "cells_compared": 190848,
+      "cells_that_differ": 0,
+      "rows_file_is_the_one_on_disk": true,
+      "names_the_third_guard_spec": true,
+      "modules_changed_since": [],
+      "started_after_the_register_was_written": true,
+      "ended_before_the_first_design_freeze": true
+    },
+    "n11_seen_worlds_parity_and_x13c_partB.json": {
+      "sha256": "bb449bf093796247e2b02cc4e2b7acb5d7ac32b74e5f85f614dbb948852dc6dd",
+      "units": 24,
+      "units_failed": [],
+      "rows": 768,
+      "ledger": {
+        "started_utc": "2026-12-24T18:45:47Z",
+        "ended_utc": "2026-12-24T18:51:01Z",
+        "elapsed_s_this_invocation": 313.6,
+        "units_total": 24,
+        "units_run_in_this_invocation": 24,
+        "units_reused_from_an_interrupted_invocation": 0,
+        "workers": 7
+      },
+      "resolved_backend": [
+        "rust"
+      ],
+      "fresh_entropy_drawn": false,
+      "frozen_table": "n9_posthoc_x13_on_rehearsal_scenes_rows.csv",
+      "frozen_table_is_the_file_on_disk": true,
+      "cells_compared": 117504,
+      "cells_that_differ": 0,
+      "rows_file_is_the_one_on_disk": true,
+      "names_the_third_guard_spec": true,
+      "modules_changed_since": [],
+      "started_after_the_register_was_written": true,
+      "ended_before_the_first_design_freeze": true
+    }
+  },
+  "accelerator_against_pure_python": {
+    "tables_byte_identical_on_disk": {
+      "n11_accel_parity_on_run_e_rows_auto.csv | n11_accel_parity_on_run_e_rows_python.csv": {
+        "sha256_a": "18cc367cd660bbe3df5c1d971ab9c51b99814e63cb50602efecba2aa07ea1634",
+        "sha256_b": "18cc367cd660bbe3df5c1d971ab9c51b99814e63cb50602efecba2aa07ea1634",
+        "byte_identical": true,
+        "bytes": 1557026
+      },
+      "n11_x13c_confirmation_selftest_rows.csv | n11_x13c_confirmation_selftest_py_rows.csv": {
+        "sha256_a": "bdb60a0fd2b24ffc99e16f6f124721d275fe4b8bdc570fd379bf3b6ac190a81e",
+        "sha256_b": "bdb60a0fd2b24ffc99e16f6f124721d275fe4b8bdc570fd379bf3b6ac190a81e",
+        "byte_identical": true,
+        "bytes": 140469
+      },
+      "n11_pair_line_probe_selftest_rows.csv | n11_pair_line_probe_selftest_py_rows.csv": {
+        "sha256_a": "5d38191cf83ae0673ba39351304a430d8776a7fec50b12d8376d495550f11521",
+        "sha256_b": "5d38191cf83ae0673ba39351304a430d8776a7fec50b12d8376d495550f11521",
+        "byte_identical": true,
+        "bytes": 191687
+      },
+      "n11_faint_weak_scope_check_partW_selftest_rows.csv | n11_faint_weak_scope_check_partW_selftest_py_rows.csv": {
+        "sha256_a": "e8c14dda103848ec54019412c40144032311b402af646eaabe2cb0bd0557637f",
+        "sha256_b": "e8c14dda103848ec54019412c40144032311b402af646eaabe2cb0bd0557637f",
+        "byte_identical": true,
+        "bytes": 526122
+      }
+    },
+    "comparisons_recorded": {
+      "runF_selftest_rust_vs_python": {
+        "rows_compared": 108,
+        "cells_compared": 18792,
+        "cells_differing": 0,
+        "files_byte_identical": true
+      },
+      "runP_selftest_rust_vs_python": {
+        "rows_compared": 108,
+        "cells_compared": 23652,
+        "cells_differing": 0,
+        "files_byte_identical": true
+      },
+      "runS_partW_selftest_rust_vs_python": {
+        "rows_compared": 408,
+        "cells_compared": 75480,
+        "cells_differing": 0,
+        "files_byte_identical": true
+      },
+      "runS_partR_rust_vs_python": {
+        "rows_compared": 90,
+        "cells_compared": 16650,
+        "cells_differing": 28,
+        "files_byte_identical": false
+      },
+      "runS_partR_rust_repeated": {
+        "rows_compared": 90,
+        "cells_compared": 16650,
+        "cells_differing": 0,
+        "files_byte_identical": true
+      }
+    },
+    "run_e_units": {
+      "units": [
+        "world 0 F3",
+        "world 0 F4",
+        "world 1 F3",
+        "world 1 F4",
+        "world 2 F3",
+        "world 2 F4",
+        "world 3 F3"
+      ],
+      "cells_compared": 210168,
+      "cells_that_differ": 0,
+      "speed": {
+        "compared": [
+          "auto",
+          "python"
+        ],
+        "units": 7,
+        "seconds_python": 5707.9,
+        "seconds_accelerated": 2501.2,
+        "ratio_python_over_accelerated": 2.282,
+        "per_unit_ratio": {
+          "w0000_F3": 2.207,
+          "w0000_F4": 2.277,
+          "w0001_F3": 2.303,
+          "w0001_F4": 2.301,
+          "w0002_F3": 2.324,
+          "w0002_F4": 2.33,
+          "w0003_F3": 2.217
+        }
+      }
+    },
+    "frozen_rows_reproduced_under_the_accelerator": {
+      "run_e_all_48_units": 1441152,
+      "run_a_seven_worlds": 190848,
+      "run_b_24_parents": 117504,
+      "cells_that_differ_in_all_three": 0
+    },
+    "run_s_part_r_where_the_backends_differ": {
+      "what": "the three ribbed units of dev14 in which the committed evaluator stops on its Loewner assertion, replayed on both backends; the frozen dev14 rows are the reference. This is the only comparison of this note in which the accelerator and pure Python do not write the same table.",
+      "summaries_sha256": {
+        "rust": "da1c055fc7bbb387c2a2fc9a50ac2d6aca09089fbab9d3a31207fbc219212841",
+        "python": "9830a958f8cb5da0eac6a75e8ab6a81347f9308db2b246763696cd9139dc4499",
+        "rust_repeated": "220107b56272a764516e87bc7553cc896e6855700c92dded0e905e5fba2d6f33"
+      },
+      "rows_sha256": {
+        "rust": "92ff2d9f2a9c1b71c72e94b6f541f572e4988970c461c1f898a4d9b65579c6af",
+        "python": "5e3e08af96e9424744dcfb93b5cc3b13cb6850c62208d1401879b12273fa704f",
+        "rust_repeated": "92ff2d9f2a9c1b71c72e94b6f541f572e4988970c461c1f898a4d9b65579c6af"
+      },
+      "backend_of_each_run": {
+        "rust": [
+          "rust"
+        ],
+        "python": [
+          "python"
+        ],
+        "rust_repeated": [
+          "rust"
+        ]
+      },
+      "ledger_of_each_run": {
+        "rust": {
+          "started_utc": "2026-12-24T23:57:40Z",
+          "ended_utc": "2026-12-24T23:59:32Z",
+          "elapsed_s_this_invocation": 111.8,
+          "units_total": 3,
+          "units_run_in_this_invocation": 3,
+          "units_reused_from_an_interrupted_invocation": 0,
+          "workers": 3
+        },
+        "python": {
+          "started_utc": "2026-12-24T23:59:57Z",
+          "ended_utc": "2026-12-25T00:05:30Z",
+          "elapsed_s_this_invocation": 332.9,
+          "units_total": 3,
+          "units_run_in_this_invocation": 3,
+          "units_reused_from_an_interrupted_invocation": 0,
+          "workers": 3
+        },
+        "rust_repeated": {
+          "started_utc": "2026-12-25T00:07:05Z",
+          "ended_utc": "2026-12-25T00:09:39Z",
+          "elapsed_s_this_invocation": 154.6,
+          "units_total": 3,
+          "units_run_in_this_invocation": 3,
+          "units_reused_from_an_interrupted_invocation": 0,
+          "workers": 3
+        }
+      },
+      "units_failed_in_each_run": {
+        "rust": [],
+        "python": [],
+        "rust_repeated": []
+      },
+      "modules_changed_since_each_run": {
+        "rust": [],
+        "python": [],
+        "rust_repeated": []
+      },
+      "rows_on_which_exp1010_as_committed_raised": {
+        "rust": 11,
+        "python": 10,
+        "rust_repeated": 11
+      },
+      "rows_raising_under_the_accelerator_only": [
+        [
+          "2",
+          "disjoint_unrelated_w0.55",
+          "off_-23",
+          "A_to_B"
+        ]
+      ],
+      "rows_raising_in_pure_python_only": [],
+      "pure_python_against_the_frozen_dev14_rows": {
+        "rows_differing_on_the_frozen_columns": 0,
+        "the_same_rows_raise": true
+      },
+      "accelerator_against_the_frozen_dev14_rows": {
+        "rows_differing_on_the_frozen_columns": 1,
+        "the_same_rows_raise": false
+      },
+      "accelerator_against_pure_python": {
+        "cells_compared": 16650,
+        "cells_differing": 28,
+        "rows_with_a_difference": 11,
+        "cells_differing_by_column": {
+          "c11_committed_raised_n": 1,
+          "c11_fallback_used_n": 1,
+          "c11_last_message": 11,
+          "evaluator_exception": 11,
+          "exp1010_reason": 1,
+          "exp1010_verdict": 1,
+          "psd_committed_raised_n": 1,
+          "psd_fallback_used_n": 1
+        },
+        "rows_differing_in_the_assertion_message_only": 10,
+        "rows_differing_in_more_than_the_message": [
+          {
+            "row": [
+              "2",
+              "disjoint_unrelated_w0.55",
+              "off_-23",
+              "A_to_B"
+            ],
+            "columns": [
+              "c11_committed_raised_n",
+              "c11_fallback_used_n",
+              "c11_last_message",
+              "evaluator_exception",
+              "exp1010_reason",
+              "exp1010_verdict",
+              "psd_committed_raised_n",
+              "psd_fallback_used_n"
+            ],
+            "accelerator": [
+              "EXCEPTION",
+              "EVALUATOR_RAISED_AssertionError"
+            ],
+            "pure_python": [
+              "ABSTAIN",
+              "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+            ]
+          }
+        ],
+        "columns_that_may_differ": [
+          "c11_committed_raised_n",
+          "c11_fallback_used_n",
+          "c11_last_message",
+          "evaluator_exception",
+          "exp1010_reason",
+          "exp1010_verdict",
+          "psd_committed_raised_n",
+          "psd_fallback_used_n"
+        ]
+      },
+      "accelerator_run_twice": {
+        "byte_identical": true,
+        "cells_differing": 0
+      },
+      "in_the_row_tables_every_column_outside_the_named_ones_is_the_same_on_both_backends": true,
+      "what_the_row_tables_do_not_hold": "the row tables carry the verdict, the reason and the headline numbers of each layer; the whole record of the entry point was compared afterwards, and it is not identical on the two backends: see post_hoc_where_the_backends_part_ways",
+      "committed_entry_point_raised_on_rows": {
+        "rust": 0,
+        "python": 0,
+        "rust_repeated": 0
+      },
+      "fallback_used_and_failed_on_rows": {
+        "rust": [
+          11,
+          0
+        ],
+        "python": [
+          10,
+          0
+        ],
+        "rust_repeated": [
+          11,
+          0
+        ]
+      },
+      "the_committed_envelope_raised_or_the_fallback_was_used_in_any_other_row_table_of_this_directory": {
+        "n11_faint_weak_scope_check_partW_rows.csv": 0,
+        "n11_faint_weak_scope_check_partW_selftest_py_rows.csv": 0,
+        "n11_faint_weak_scope_check_partW_selftest_rows.csv": 0,
+        "n11_pair_line_probe_rows.csv": 0,
+        "n11_pair_line_probe_selftest_py_rows.csv": 0,
+        "n11_pair_line_probe_selftest_rows.csv": 0,
+        "n11_posthoc_lag_ratio_noise_scan_rows.csv": 0,
+        "n11_rehearsal_x13c_committed_builder_rows.csv": 0,
+        "n11_rehearsal_x13c_committed_builder_selftest_rows.csv": 0,
+        "n11_seen_worlds_parity_and_x13c_partA_rows.csv": 0,
+        "n11_seen_worlds_parity_and_x13c_partB_rows.csv": 0,
+        "n11_x13c_confirmation_rows.csv": 0,
+        "n11_x13c_confirmation_selftest_py_rows.csv": 0,
+        "n11_x13c_confirmation_selftest_rows.csv": 0,
+        "n11_x13c_equal_grid_regression_rows.csv": 0
+      }
+    },
+    "post_hoc_where_the_backends_part_ways": {
+      "what": "written after part R, on the same three seen units and with no new entropy, to learn why one row differs between the backends, whether rebuilding the accelerator could remove the difference, and what would; a description with no bar",
+      "files_sha256": {
+        "calls": "4be29a7608d180bc1a8b543fd88d27cacc4ef97437c3ef778d57876ad43d6741",
+        "envelope": "61e1f9f79786409b889fcb049a1a5ac75d35ec625164f8a0767f432985bf41d0",
+        "branch": "d29b15d3b68d995ddd3e292a874ce3c0f639a4557b03fbc1221f07420dc419ac",
+        "toggle": "13aca98e4ac1aa39fda3a422f63d4787aa5f90f8078f4795a6007b1985a3a1cf"
+      },
+      "fresh_entropy_drawn": false,
+      "entropy_tuples_replayed": [
+        "1069600-10696112-12-2",
+        "1069600-10696112-2-2",
+        "1069600-10696112-7-2"
+      ],
+      "ledgers": {
+        "calls": {
+          "started_utc": "2026-12-25T01:39:57Z",
+          "ended_utc": "2026-12-25T01:43:09Z"
+        },
+        "envelope": {
+          "started_utc": "2026-12-25T01:43:09Z",
+          "ended_utc": "2026-12-25T01:45:07Z"
+        },
+        "branch": {
+          "started_utc": "2026-12-25T01:45:07Z",
+          "ended_utc": "2026-12-25T01:48:15Z"
+        },
+        "toggle": {
+          "started_utc": "2026-12-25T01:48:15Z",
+          "ended_utc": "2026-12-25T01:49:21Z"
+        }
+      },
+      "units_failed_in_each_step": {
+        "calls": [],
+        "branch": [],
+        "toggle": []
+      },
+      "modules_changed_since_each_step": {
+        "calls": [],
+        "envelope": [],
+        "branch": [],
+        "toggle": []
+      },
+      "each_step_read_the_file_the_step_before_wrote": true,
+      "backends_and_threads_of_the_passes": {
+        "python": {
+          "resolved_backend": [
+            "python"
+          ],
+          "rayon_threads": [
+            "None"
+          ],
+          "seconds_in_worker": [
+            107.4,
+            97.7,
+            105.7
+          ]
+        },
+        "accelerated": {
+          "resolved_backend": [
+            "rust"
+          ],
+          "rayon_threads": [
+            "1"
+          ],
+          "seconds_in_worker": [
+            43.1,
+            39.9,
+            43.3
+          ]
+        },
+        "accelerated_eight_threads": {
+          "resolved_backend": [
+            "rust"
+          ],
+          "rayon_threads": [
+            "8"
+          ],
+          "seconds_in_worker": [
+            34.2
+          ]
+        }
+      },
+      "the_recording_reproduces_the_frozen_part_r_tables": {
+        "python": {
+          "cells_compared": 1620,
+          "cells_differing": 0,
+          "the_frozen_table_is_the_one_on_disk": true
+        },
+        "accelerated": {
+          "cells_compared": 1620,
+          "cells_differing": 0,
+          "the_frozen_table_is_the_one_on_disk": true
+        }
+      },
+      "rows_on_which_the_committed_envelope_raised": {
+        "python": 10,
+        "accelerated": 11
+      },
+      "calls_of_the_committed_envelope": 660,
+      "calls_with_bit_identical_inputs_on_the_two_backends": 0,
+      "two_ways_of_calling_an_input_singular": {
+        "absolute": "an eigenvalue of either matrix below the eps of the call, the clip the envelope itself applies",
+        "relative": "the smallest eigenvalue of either matrix below 1e-09 times its largest",
+        "relative_threshold": 1e-09,
+        "calls_singular": {
+          "absolute_python": 23,
+          "absolute_accelerated": 23,
+          "relative_python": 23,
+          "relative_accelerated": 23
+        },
+        "calls_on_which_all_four_agree": 660,
+        "margins_by_kind_of_call": {
+          "score_matrices": {
+            "calls": 330,
+            "eps": 1e-12,
+            "calls_with_a_singular_input": 23,
+            "absolute__singular_calls_largest_clipped_eigenvalue_abs": 1.6103093687801913e-15,
+            "absolute__regular_calls_smallest_eigenvalue_of_either_matrix": 0.0016747357891911386,
+            "absolute__regular_calls_smallest_eigenvalue_over_eps": 1674735789.1911385,
+            "relative__singular_calls_largest_ratio_abs": 2.6161748184736626e-16,
+            "relative__regular_calls_smallest_ratio": 0.00032357829054761796,
+            "regular_calls_smallest_ratio_A": 0.00032357829054761796,
+            "regular_calls_smallest_ratio_B": 0.004953797205451041,
+            "largest_eigenvalue_of_either_matrix": {
+              "n": 330,
+              "min": 6.764525884029935,
+              "median": 9.442778657448455,
+              "max": 13.90135971329549
+            },
+            "smallest_eigenvalue_of_either_matrix_on_regular_calls": {
+              "n": 307,
+              "min": 0.0016747357891918051,
+              "median": 0.05378786666026798,
+              "max": 0.153228763091386
+            }
+          },
+          "covariances": {
+            "calls": 330,
+            "eps": 1e-09,
+            "calls_with_a_singular_input": 0,
+            "absolute__singular_calls_largest_clipped_eigenvalue_abs": null,
+            "absolute__regular_calls_smallest_eigenvalue_of_either_matrix": 0.8549334464098235,
+            "absolute__regular_calls_smallest_eigenvalue_over_eps": 854933446.4098234,
+            "relative__singular_calls_largest_ratio_abs": null,
+            "relative__regular_calls_smallest_ratio": 0.002501292665945034,
+            "regular_calls_smallest_ratio_A": 0.002501292665945034,
+            "regular_calls_smallest_ratio_B": 0.007940125823920738,
+            "largest_eigenvalue_of_either_matrix": {
+              "n": 330,
+              "min": 107.16615164237082,
+              "median": 183.13868549115574,
+              "max": 384.5639102524655
+            },
+            "smallest_eigenvalue_of_either_matrix_on_regular_calls": {
+              "n": 330,
+              "min": 0.854933446409838,
+              "median": 0.9721176593164612,
+              "max": 1.1259306586088302
+            }
+          }
+        }
+      },
+      "calls_with_a_singular_input": {
+        "calls": 23,
+        "rows": 11,
+        "raised_python": 22,
+        "raised_accelerated": 23,
+        "raised_on_one_backend_only": 1,
+        "class": {
+          "always_raises": 6,
+          "decided_by_rounding": 17
+        },
+        "class_in_pure_python_alone": {
+          "always_raises": 6,
+          "decided_by_rounding": 17
+        },
+        "relabel_raises_of_evaluations": [
+          16376,
+          16560
+        ],
+        "nudge_raises_of_copies": [
+          4531,
+          4600
+        ],
+        "fallback_bound_failed": 0
+      },
+      "calls_with_regular_inputs": {
+        "calls": 637,
+        "rows": 90,
+        "raised_python": 0,
+        "raised_accelerated": 0,
+        "raised_on_one_backend_only": 0,
+        "class": {
+          "never_raises": 637
+        },
+        "class_in_pure_python_alone": {
+          "never_raises": 637
+        },
+        "relabel_raises_of_evaluations": [
+          0,
+          458640
+        ],
+        "nudge_raises_of_copies": [
+          0,
+          127400
+        ],
+        "fallback_bound_failed": 0
+      },
+      "rows_by_class": {
+        "always_raises": 1,
+        "decided_by_rounding": 10,
+        "never_raises": 79
+      },
+      "rows_by_class_in_pure_python_alone": {
+        "always_raises": 1,
+        "decided_by_rounding": 10,
+        "never_raises": 79
+      },
+      "one_thread_against_eight": {
+        "world": 2,
+        "rows": 30,
+        "matrices_compared": 360,
+        "matrices_bit_identical": 360,
+        "calls_compared": 180,
+        "calls_with_the_same_outcome_and_message": 180,
+        "row_fields_compared": 750,
+        "row_fields_differing": 0
+      },
+      "functions_the_accelerator_rebinds": [
+        "round10_5_registration._fast_constrained_affine_fit",
+        "round10_7_registration._vectorized_lag_zncc_grid",
+        "round10_8_registration._d2_exact_stencil_var_factor",
+        "round10_8_registration._evaluate_buffered_zncc_surface_harmonized",
+        "round10_8_registration._fast_constrained_affine_fit",
+        "round10_8_registration._precompute_vectorized_shifts",
+        "round10_8_registration._vectorized_lag_zncc_grid",
+        "round10_8_registration._weighted_gauss_newton_affine_refit",
+        "round10_8_registration.compute_unified_surface_chart_3d_operator_null_v108",
+        "round10_9_registration.compute_unified_surface_chart_3d_operator_null_v108"
+      ],
+      "functions_that_alone_change_what_the_envelope_is_given": [
+        "affine_fit"
+      ],
+      "functions_that_alone_change_a_leaf_of_the_record": [
+        "affine_fit",
+        "stencil_variance"
+      ],
+      "whole_record__python_against_accelerator": {
+        "rows_without_a_singular_input": {
+          "rows": 79,
+          "leaves_compared": 16293,
+          "rows_with_a_differing_leaf": 71,
+          "leaves_differing": 129,
+          "of_which_in_the_last_digits_only": 129,
+          "of_which_visible": 0,
+          "verdict_or_reason_differs_on_rows": 0,
+          "largest_relative_difference": 7.163626917138365e-16,
+          "last_digit_leaves": {
+            "nuisance_audit.bg_std": 58,
+            "nuisance_audit.bg_var": 71
+          }
+        },
+        "rows_with_a_singular_input_by_rule": {
+          "committed": {
+            "rows": 11,
+            "leaves_compared": 2237,
+            "rows_with_a_differing_leaf": 10,
+            "leaves_differing": 18,
+            "of_which_in_the_last_digits_only": 17,
+            "of_which_visible": 1,
+            "verdict_or_reason_differs_on_rows": 0,
+            "largest_relative_difference": 0.0019648621975901373,
+            "last_digit_leaves": {
+              "nuisance_audit.bg_std": 8,
+              "nuisance_audit.bg_var": 9
+            }
+          },
+          "fallback_on_singular": {
+            "rows": 11,
+            "leaves_compared": 2237,
+            "rows_with_a_differing_leaf": 9,
+            "leaves_differing": 17,
+            "of_which_in_the_last_digits_only": 17,
+            "of_which_visible": 0,
+            "verdict_or_reason_differs_on_rows": 0,
+            "largest_relative_difference": 5.902561874843404e-16,
+            "last_digit_leaves": {
+              "nuisance_audit.bg_std": 8,
+              "nuisance_audit.bg_var": 9
+            }
+          },
+          "whitened_on_singular": {
+            "rows": 11,
+            "leaves_compared": 2237,
+            "rows_with_a_differing_leaf": 11,
+            "leaves_differing": 35,
+            "of_which_in_the_last_digits_only": 17,
+            "of_which_visible": 18,
+            "verdict_or_reason_differs_on_rows": 0,
+            "largest_relative_difference": 0.0002293396599447097,
+            "last_digit_leaves": {
+              "nuisance_audit.bg_std": 8,
+              "nuisance_audit.bg_var": 9
+            }
+          }
+        }
+      },
+      "whole_record__the_two_bounds_on_the_same_backend": {
+        "python": {
+          "rows": 11,
+          "rows_on_which_a_leaf_changes": 9,
+          "leaves_changing": 30,
+          "largest_relative_difference": 0.015726365533755133,
+          "verdict_or_reason_changes_on_rows": 0
+        },
+        "accelerated": {
+          "rows": 11,
+          "rows_on_which_a_leaf_changes": 9,
+          "leaves_changing": 30,
+          "largest_relative_difference": 0.015952098514376165,
+          "verdict_or_reason_changes_on_rows": 0
+        }
+      },
+      "claims_the_results_document_makes_from_it": {
+        "no_call_with_regular_inputs_raises_on_either_backend_or_under_any_relabelling_or_last_place_change": true,
+        "every_raise_is_on_a_call_with_a_singular_input": true,
+        "both_backends_and_both_criteria_name_the_same_calls_singular": true,
+        "the_fallback_bound_never_failed": true,
+        "the_affine_fit_alone_accounts_for_what_the_envelope_is_given": true,
+        "verdict_and_reason_are_the_same_on_both_backends_on_every_row_under_every_rule": true,
+        "verdict_and_reason_do_not_depend_on_the_bound": true,
+        "with_the_bound_chosen_by_the_input_no_leaf_differs_between_the_backends_beyond_the_last_digits": true,
+        "as_committed_a_leaf_differs_between_the_backends_beyond_the_last_digits": true
+      },
+      "conditioning_sweep_on_synthetic_matrices": {
+        "what": "pure Python on synthetic matrices (the first matrix of a recorded call with its smallest eigenvalue replaced); no world, no new entropy, no bar, and no statement about how often such an input occurs",
+        "sha256": "891f70870371fce3e7254e46a6e742a9193b105d23cf81949b6c7e8e055b38d6",
+        "ledger": {
+          "started_utc": "2026-12-25T01:50:09Z",
+          "ended_utc": "2026-12-25T01:53:54Z"
+        },
+        "units_failed": [],
+        "modules_changed_since": [],
+        "read_the_recording_and_the_envelope_step_that_are_on_disk": true,
+        "the_recorded_matrices_give_the_counts_of_the_envelope_step": true,
+        "calls": 330,
+        "orders": 720,
+        "tolerance": -1e-07,
+        "largest_ratio_at_which_an_evaluation_fires": 1e-09,
+        "largest_ratio_at_which_the_orders_disagree_on_a_call": 1e-09,
+        "smallest_ratio_down_to_which_no_evaluation_fires": 1e-08,
+        "by_ratio_all_calls": {
+          "as_recorded": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 16376,
+            "calls_on_which_no_order_fires": 307,
+            "calls_on_which_some_but_not_all_orders_fire": 16,
+            "calls_on_which_every_order_fires": 7,
+            "tested_quantity_lowest_over_all_evaluations": -0.0010578594242379457,
+            "share_of_the_tolerance_used_at_the_lowest": 10578.594242379459,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 23
+          },
+          "1e-03": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 0,
+            "calls_on_which_no_order_fires": 330,
+            "calls_on_which_some_but_not_all_orders_fire": 0,
+            "calls_on_which_every_order_fires": 0,
+            "tested_quantity_lowest_over_all_evaluations": -2.053794835542387e-13,
+            "share_of_the_tolerance_used_at_the_lowest": 2.053794835542387e-06,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 0
+          },
+          "1e-04": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 0,
+            "calls_on_which_no_order_fires": 330,
+            "calls_on_which_some_but_not_all_orders_fire": 0,
+            "calls_on_which_every_order_fires": 0,
+            "tested_quantity_lowest_over_all_evaluations": -1.7212729098191731e-12,
+            "share_of_the_tolerance_used_at_the_lowest": 1.7212729098191733e-05,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 0
+          },
+          "1e-05": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 0,
+            "calls_on_which_no_order_fires": 330,
+            "calls_on_which_some_but_not_all_orders_fire": 0,
+            "calls_on_which_every_order_fires": 0,
+            "tested_quantity_lowest_over_all_evaluations": -1.703691259617488e-11,
+            "share_of_the_tolerance_used_at_the_lowest": 0.0001703691259617488,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 0
+          },
+          "1e-06": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 0,
+            "calls_on_which_no_order_fires": 330,
+            "calls_on_which_some_but_not_all_orders_fire": 0,
+            "calls_on_which_every_order_fires": 0,
+            "tested_quantity_lowest_over_all_evaluations": -1.5734867530351298e-10,
+            "share_of_the_tolerance_used_at_the_lowest": 0.00157348675303513,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 0
+          },
+          "1e-07": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 0,
+            "calls_on_which_no_order_fires": 330,
+            "calls_on_which_some_but_not_all_orders_fire": 0,
+            "calls_on_which_every_order_fires": 0,
+            "tested_quantity_lowest_over_all_evaluations": -1.4442257201229065e-09,
+            "share_of_the_tolerance_used_at_the_lowest": 0.014442257201229065,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 0
+          },
+          "1e-08": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 0,
+            "calls_on_which_no_order_fires": 330,
+            "calls_on_which_some_but_not_all_orders_fire": 0,
+            "calls_on_which_every_order_fires": 0,
+            "tested_quantity_lowest_over_all_evaluations": -2.3763410564273898e-08,
+            "share_of_the_tolerance_used_at_the_lowest": 0.23763410564273899,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 0
+          },
+          "1e-09": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 34,
+            "calls_on_which_no_order_fires": 325,
+            "calls_on_which_some_but_not_all_orders_fire": 5,
+            "calls_on_which_every_order_fires": 0,
+            "tested_quantity_lowest_over_all_evaluations": -2.0197148786848426e-07,
+            "share_of_the_tolerance_used_at_the_lowest": 2.0197148786848427,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 0
+          },
+          "1e-10": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 4452,
+            "calls_on_which_no_order_fires": 252,
+            "calls_on_which_some_but_not_all_orders_fire": 78,
+            "calls_on_which_every_order_fires": 0,
+            "tested_quantity_lowest_over_all_evaluations": -1.8369401943797489e-06,
+            "share_of_the_tolerance_used_at_the_lowest": 18.369401943797488,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 0
+          },
+          "1e-11": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 50977,
+            "calls_on_which_no_order_fires": 22,
+            "calls_on_which_some_but_not_all_orders_fire": 308,
+            "calls_on_which_every_order_fires": 0,
+            "tested_quantity_lowest_over_all_evaluations": -2.0513870594161057e-05,
+            "share_of_the_tolerance_used_at_the_lowest": 205.1387059416106,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 0
+          },
+          "1e-12": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 180454,
+            "calls_on_which_no_order_fires": 0,
+            "calls_on_which_some_but_not_all_orders_fire": 329,
+            "calls_on_which_every_order_fires": 1,
+            "tested_quantity_lowest_over_all_evaluations": -0.00015915179231117355,
+            "share_of_the_tolerance_used_at_the_lowest": 1591.5179231117356,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 0
+          },
+          "1e-13": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 226531,
+            "calls_on_which_no_order_fires": 0,
+            "calls_on_which_some_but_not_all_orders_fire": 310,
+            "calls_on_which_every_order_fires": 20,
+            "tested_quantity_lowest_over_all_evaluations": -0.0009518000733423046,
+            "share_of_the_tolerance_used_at_the_lowest": 9518.000733423047,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 290
+          },
+          "1e-14": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 226595,
+            "calls_on_which_no_order_fires": 0,
+            "calls_on_which_some_but_not_all_orders_fire": 300,
+            "calls_on_which_every_order_fires": 30,
+            "tested_quantity_lowest_over_all_evaluations": -0.001046760536982344,
+            "share_of_the_tolerance_used_at_the_lowest": 10467.605369823441,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 330
+          },
+          "1e-15": {
+            "calls": 330,
+            "evaluations": 237600,
+            "fires": 226602,
+            "calls_on_which_no_order_fires": 0,
+            "calls_on_which_some_but_not_all_orders_fire": 301,
+            "calls_on_which_every_order_fires": 29,
+            "tested_quantity_lowest_over_all_evaluations": -0.0010360395971353935,
+            "share_of_the_tolerance_used_at_the_lowest": 10360.395971353935,
+            "calls_with_the_smallest_eigenvalue_below_the_clip": 330
+          }
+        }
+      },
+      "counts_and_bounds_the_documents_quote": {
+        "calls_of_the_envelope_per_backend": 660,
+        "calls_per_row": {
+          "6": 60,
+          "10": 30
+        },
+        "worlds_by_calls_per_row": [
+          [
+            2,
+            6
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            12,
+            6
+          ]
+        ],
+        "calls_by_kind": {
+          "score_matrices": 330,
+          "covariances": 330
+        },
+        "singular_calls_by_kind": {
+          "score_matrices": 23,
+          "covariances": 0
+        },
+        "which_matrix_is_singular": {
+          "A:1 B:0": 23
+        },
+        "backends_of_the_three_passes": [
+          [
+            "python"
+          ],
+          [
+            "rust"
+          ],
+          [
+            "rust"
+          ]
+        ],
+        "threads_of_the_two_accelerated_passes": [
+          [
+            "1"
+          ],
+          [
+            "8"
+          ]
+        ],
+        "one_thread_against_eight": [
+          360,
+          360,
+          180,
+          180,
+          0,
+          750
+        ],
+        "cells_of_each_frozen_part_r_table": [
+          1620,
+          1620
+        ],
+        "rows_raising": {
+          "python": 10,
+          "accelerated": 11
+        },
+        "calls_with_bit_identical_inputs": 0,
+        "calls_before_any_differing_branch": 657,
+        "calls_after_a_differing_branch": [
+          [
+            2,
+            16,
+            3
+          ],
+          [
+            2,
+            16,
+            4
+          ],
+          [
+            2,
+            16,
+            5
+          ]
+        ],
+        "input_difference_first_matrix_median": 6.243693720457883e-15,
+        "input_difference_second_matrix_median": 1.9794631162716653e-15,
+        "input_difference_largest": 1.175962604456675e-13,
+        "singular_calls_and_rows": [
+          23,
+          11
+        ],
+        "singular_calls_raising": [
+          22,
+          23,
+          1
+        ],
+        "singular_relabelled": [
+          16376,
+          16560
+        ],
+        "singular_last_place_copies": [
+          4531,
+          4600
+        ],
+        "singular_calls_changing_with_the_order": 16,
+        "singular_calls_by_class": [
+          {
+            "always_raises": 6,
+            "decided_by_rounding": 17
+          },
+          {
+            "always_raises": 6,
+            "decided_by_rounding": 17
+          }
+        ],
+        "regular_calls": [
+          637,
+          0,
+          0
+        ],
+        "regular_relabelled": [
+          0,
+          458640
+        ],
+        "regular_last_place_copies": [
+          0,
+          127400
+        ],
+        "fallback_bound_failed": [
+          0,
+          0
+        ],
+        "rows_by_class": [
+          {
+            "always_raises": 1,
+            "decided_by_rounding": 10,
+            "never_raises": 79
+          },
+          {
+            "always_raises": 1,
+            "decided_by_rounding": 10,
+            "never_raises": 79
+          }
+        ],
+        "regular_lowest_tested_quantity": -2.4249224895945485e-13,
+        "singular_tested_quantity_nearest_zero": -1.6082073645948158e-08,
+        "singular_tested_quantity_lowest_over_the_orders": -0.0010578594242379457,
+        "singular_smallest_over_largest_abs": 2.6161748184736626e-16,
+        "regular_smallest_over_largest_score_matrices": 0.00032357829054761796,
+        "regular_smallest_over_largest_covariances": 0.002501292665945034,
+        "regular_smallest_eigenvalue_score_matrices": 0.0016747357891911386,
+        "regular_smallest_eigenvalue_covariances": 0.8549334464098235,
+        "singular_whitened_against_fallback_min": 0.011203045649860048,
+        "singular_whitened_against_fallback_max": 0.14558482209111934,
+        "singular_inputs_across_backends_min": 7.85556467022477e-16,
+        "singular_inputs_across_backends_max": 8.393591484402535e-15,
+        "singular_whitened_bound_across_backends_min": 2.454784783807832e-06,
+        "singular_whitened_bound_across_backends_max": 0.0003178418336868213,
+        "singular_fallback_bound_across_backends_max": 3.603628050537339e-15,
+        "regular_whitened_bound_across_backends_max": 1.0036537962024485e-13,
+        "singular_calls_read_from_the_recording": 23,
+        "singular_first_matrix_largest_eigenvalue_min": 4.610517025875171,
+        "singular_first_matrix_largest_eigenvalue_max": 6.655736131844032,
+        "rows_raising_on_one_backend_only": [
+          [
+            2,
+            16,
+            "off_-23",
+            "A_to_B",
+            [
+              2
+            ]
+          ]
+        ],
+        "the_row_that_differs_orders_and_copies": [
+          false,
+          true,
+          672,
+          720,
+          177,
+          200
+        ],
+        "the_row_that_differs_tested_quantity_python": -1.6082073645948158e-08,
+        "the_row_that_differs_tested_quantity_accelerated": -4.0532881813478564e-07,
+        "record_rows_without_a_singular_input": [
+          79,
+          16293,
+          129,
+          129,
+          0,
+          71
+        ],
+        "record_leaves_differing_in_the_last_digits": [
+          [
+            "nuisance_audit.bg_std",
+            "nuisance_audit.bg_var"
+          ],
+          [
+            "nuisance_audit.bg_std",
+            "nuisance_audit.bg_var"
+          ],
+          [
+            "nuisance_audit.bg_std",
+            "nuisance_audit.bg_var"
+          ],
+          [
+            "nuisance_audit.bg_std",
+            "nuisance_audit.bg_var"
+          ]
+        ],
+        "record_rows_with_a_singular_input__committed": [
+          11,
+          2237,
+          18,
+          17,
+          1
+        ],
+        "record_rows_with_a_singular_input__fallback_on_singular": [
+          11,
+          2237,
+          17,
+          17,
+          0
+        ],
+        "record_rows_with_a_singular_input__whitened_on_singular": [
+          11,
+          2237,
+          35,
+          17,
+          18
+        ],
+        "rows_with_a_last_digit_difference": 80,
+        "last_digit_difference_largest": 7.163626917138365e-16,
+        "the_one_rounded_number_as_committed": [
+          [
+            2,
+            16,
+            "width_envelope_table[1].nr_ci_hi_um",
+            89.4993,
+            89.6755
+          ]
+        ],
+        "whitened_on_singular_rows_with_a_rounded_difference": 7,
+        "whitened_on_singular_largest_absolute_difference_um": 0.02030000000000598,
+        "two_bounds_rows_on_which_a_leaf_changes": [
+          9,
+          9
+        ],
+        "two_bounds_largest_relative_change": 0.015952098514376165,
+        "rows_on_which_the_upper_end_of_the_interval_moves": 6,
+        "upper_end_smallest_relative_move": 0.00010872640331946676,
+        "upper_end_largest_relative_move": 0.011965084261521097,
+        "as_committed_python_takes": [
+          10,
+          [
+            [
+              2,
+              16
+            ]
+          ]
+        ],
+        "as_committed_the_accelerator_takes_the_fallback_bound_on_rows": 11,
+        "verdict_and_reason_of_the_rows_with_a_singular_input": [
+          [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        ],
+        "functions_switched": [
+          "affine_fit",
+          "lag_grid",
+          "operator_null",
+          "shift_tables",
+          "stencil_variance",
+          "surface_scan",
+          "weighted_refit"
+        ],
+        "switching_all_on_by_hand_equals_the_accelerator_as_shipped": true,
+        "affine_fit": [
+          2,
+          2,
+          2,
+          [
+            "width_envelope_table[1].nr_ci_hi_um"
+          ],
+          [
+            "nuisance_audit.bg_var"
+          ]
+        ],
+        "stencil_variance": [
+          0,
+          [
+            0,
+            1
+          ],
+          [
+            "nuisance_audit.bg_var"
+          ]
+        ],
+        "the_other_five_alone": [
+          [
+            0,
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "sweep_calls_orders_evaluations": [
+          330,
+          720,
+          237600
+        ],
+        "sweep_fires_and_calls_on_which_the_orders_disagree": {
+          "as_recorded": [
+            16376,
+            16
+          ],
+          "1e-03": [
+            0,
+            0
+          ],
+          "1e-04": [
+            0,
+            0
+          ],
+          "1e-05": [
+            0,
+            0
+          ],
+          "1e-06": [
+            0,
+            0
+          ],
+          "1e-07": [
+            0,
+            0
+          ],
+          "1e-08": [
+            0,
+            0
+          ],
+          "1e-09": [
+            34,
+            5
+          ],
+          "1e-10": [
+            4452,
+            78
+          ],
+          "1e-11": [
+            50977,
+            308
+          ],
+          "1e-12": [
+            180454,
+            329
+          ],
+          "1e-13": [
+            226531,
+            310
+          ]
+        },
+        "sweep_where_it_turns": [
+          1e-09,
+          1e-09,
+          1e-08
+        ],
+        "sweep_share_of_the_tolerance_used__1e-03": 2.053794835542387e-06,
+        "sweep_share_of_the_tolerance_used__1e-04": 1.7212729098191733e-05,
+        "sweep_share_of_the_tolerance_used__1e-05": 0.0001703691259617488,
+        "sweep_share_of_the_tolerance_used__1e-06": 0.00157348675303513,
+        "sweep_share_of_the_tolerance_used__1e-07": 0.014442257201229065,
+        "sweep_share_of_the_tolerance_used__1e-08": 0.23763410564273899,
+        "sweep_share_of_the_tolerance_used__1e-09": 2.0197148786848427,
+        "sweep_share_of_the_tolerance_used__1e-10": 18.369401943797488,
+        "sweep_share_of_the_tolerance_used__1e-11": 205.1387059416106,
+        "sweep_share_of_the_tolerance_used__1e-12": 1591.5179231117356,
+        "sweep_share_of_the_tolerance_used__1e-13": 9518.000733423047,
+        "sweep_share_of_the_tolerance_used__as_recorded": 10578.594242379459,
+        "sweep_calls_below_the_clip": [
+          0,
+          290,
+          330
+        ],
+        "packages_in_the_lock_file_of_the_crate": 31
+      }
+    }
+  },
+  "selftests_before_the_freezes": {
+    "n11_x13c_confirmation": {
+      "sha256": "dcd8b0447782b2bc23b436134108809b2010167f46471761edce52e1e3db593c",
+      "marked_as_selftest": true,
+      "units_failed_to_run": [],
+      "rows": 108,
+      "ledger": {
+        "started_utc": "2026-12-24T19:10:02Z",
+        "ended_utc": "2026-12-24T19:12:49Z",
+        "elapsed_s_this_invocation": 166.3,
+        "units_total": 2,
+        "units_run_in_this_invocation": 2,
+        "units_reused_from_an_interrupted_invocation": 0,
+        "workers": 2
+      },
+      "modules_equal_the_frozen_ones": true,
+      "ended_before_the_freeze": true
+    },
+    "n11_rehearsal_x13c_committed_builder": {
+      "sha256": "457118271c7d17a4bfc02d0b8d37ed44e90b38a0149fa8fc408145c3ff48e306",
+      "marked_as_selftest": true,
+      "units_failed_to_run": [],
+      "rows": 32,
+      "ledger": {
+        "started_utc": "2026-12-24T19:09:58Z",
+        "ended_utc": "2026-12-24T19:11:38Z",
+        "elapsed_s_this_invocation": 100.2,
+        "units_total": 1,
+        "units_run_in_this_invocation": 1,
+        "units_reused_from_an_interrupted_invocation": 0,
+        "workers": 1
+      },
+      "modules_equal_the_frozen_ones": true,
+      "ended_before_the_freeze": true
+    },
+    "n11_pair_line_probe": {
+      "sha256": "3e7d0a81a4717f5e401f7ccbebe96ad223dcf7297ef069159ce09cfc208ba90b",
+      "marked_as_selftest": true,
+      "units_failed_to_run": [],
+      "rows": 108,
+      "ledger": {
+        "started_utc": "2026-12-24T19:10:08Z",
+        "ended_utc": "2026-12-24T19:12:51Z",
+        "elapsed_s_this_invocation": 163.1,
+        "units_total": 2,
+        "units_run_in_this_invocation": 2,
+        "units_reused_from_an_interrupted_invocation": 0,
+        "workers": 2
+      },
+      "modules_equal_the_frozen_ones": true,
+      "ended_before_the_freeze": true
+    },
+    "n11_faint_weak_scope_check_partW": {
+      "sha256": "e20cdfa7cdb6ca0c710263e8c98f406b545f527e6772499a2516b38d4d04f0d6",
+      "marked_as_selftest": true,
+      "units_failed_to_run": [],
+      "rows": 408,
+      "ledger": {
+        "started_utc": "2026-12-24T19:14:35Z",
+        "ended_utc": "2026-12-24T19:22:45Z",
+        "elapsed_s_this_invocation": 490.1,
+        "units_total": 3,
+        "units_run_in_this_invocation": 3,
+        "units_reused_from_an_interrupted_invocation": 0,
+        "workers": 3
+      },
+      "modules_equal_the_frozen_ones": true,
+      "ended_before_the_freeze": true
+    }
+  },
+  "batteries": {
+    "n11_x13c_confirmation": {
+      "design_freeze": "n11_x13c_confirm_design_freeze.json",
+      "freeze_sha256": "a90f7c0c22c918353c4d0b06b49829d1a0a739325b08fab35d30cdcbecff05e3",
+      "frozen_utc": "2026-12-24T19:17:08Z",
+      "modules_named_by_the_freeze": 11,
+      "modules_changed_since_the_freeze": [],
+      "freeze_names_the_third_guard_spec": true,
+      "predictions_in_the_freeze_equal_the_register": true,
+      "predictions_in_the_notes_equal_the_register": true,
+      "notes_sha256": "97e95cc57ada281bda1fed32aa33b65a2a78ef388383babafe3d90c2999ef403",
+      "notes_written_utc": "2026-12-24T19:16:40Z",
+      "notes_written_before_the_freeze": true,
+      "summary_sha256": "6ebf9c8f75c1709fbbfad5450a2b5ac0802849ffccd3c8d5a470ead3fe116c91",
+      "summary_names_this_freeze": true,
+      "rows_csv_sha256_matches_the_summary": true,
+      "run_started_utc": "2026-12-24T19:32:33Z",
+      "run_ended_utc": "2026-12-24T21:44:22Z",
+      "workers": 7,
+      "elapsed_s": 7909.5,
+      "units_reused_from_an_interrupted_invocation": 0,
+      "freeze_written_before_the_run_started": true,
+      "units_failed_to_run": [],
+      "accel_backend": [
+        "rust"
+      ],
+      "n_rows": 18432,
+      "root_namespace_pairs_in_rows": {
+        "1069600|10696119": 18432
+      },
+      "register_block": "run_F_x13c_confirmation"
+    },
+    "n11_rehearsal_x13c_committed_builder": {
+      "design_freeze": "n11_rehearsal_x13c_design_freeze.json",
+      "freeze_sha256": "dcb0403e446b9de7bd4d9e97c07ece8de86c5f0ff288d39c17dd0e97d6bef3d6",
+      "frozen_utc": "2026-12-24T19:24:51Z",
+      "modules_named_by_the_freeze": 10,
+      "modules_changed_since_the_freeze": [],
+      "freeze_names_the_third_guard_spec": true,
+      "predictions_in_the_freeze_equal_the_register": true,
+      "predictions_in_the_notes_equal_the_register": true,
+      "notes_sha256": "2acc6080ea8fe519236527f472f5cb7a2938af8870d6b932603785cb4b260f55",
+      "notes_written_utc": "2026-12-24T19:22:06Z",
+      "notes_written_before_the_freeze": true,
+      "summary_sha256": "f0205e04f40b037dc3a5494da1627c71a83a87f8a8a8494b29257bcfea2df6e4",
+      "summary_names_this_freeze": true,
+      "rows_csv_sha256_matches_the_summary": true,
+      "run_started_utc": "2026-12-24T21:46:08Z",
+      "run_ended_utc": "2026-12-24T22:04:24Z",
+      "workers": 7,
+      "elapsed_s": 1095.5,
+      "units_reused_from_an_interrupted_invocation": 0,
+      "freeze_written_before_the_run_started": true,
+      "units_failed_to_run": [],
+      "accel_backend": [
+        "rust"
+      ],
+      "n_rows": 1536,
+      "root_namespace_pairs_in_rows": {
+        "1069700|10697003": 768,
+        "1069700|10697004": 768
+      },
+      "register_block": "run_H_rehearsal_committed_builder"
+    },
+    "n11_pair_line_probe": {
+      "design_freeze": "n11_pair_line_probe_design_freeze.json",
+      "freeze_sha256": "b4aa363508712c29f0c58a4c219d6c8f9b80acb6c3cb0ed2b8e7892ad10951b8",
+      "frozen_utc": "2026-12-24T19:24:54Z",
+      "modules_named_by_the_freeze": 12,
+      "modules_changed_since_the_freeze": [],
+      "freeze_names_the_third_guard_spec": true,
+      "predictions_in_the_freeze_equal_the_register": true,
+      "predictions_in_the_notes_equal_the_register": true,
+      "notes_sha256": "da769caaa47c44c6900d190e92abcc16ea13fdb5597d4276b2fa6884f59d5b04",
+      "notes_written_utc": "2026-12-24T19:24:38Z",
+      "notes_written_before_the_freeze": true,
+      "summary_sha256": "d483ada09dba085d6fac5018d32fe0fdd4cbd7e767dcf23d83764cf9729086dd",
+      "summary_names_this_freeze": true,
+      "rows_csv_sha256_matches_the_summary": true,
+      "run_started_utc": "2026-12-24T22:05:59Z",
+      "run_ended_utc": "2026-12-24T23:06:48Z",
+      "workers": 7,
+      "elapsed_s": 3649.8,
+      "units_reused_from_an_interrupted_invocation": 0,
+      "freeze_written_before_the_run_started": true,
+      "units_failed_to_run": [],
+      "accel_backend": [
+        "rust"
+      ],
+      "n_rows": 4896,
+      "root_namespace_pairs_in_rows": {
+        "1069600|10696120": 4896
+      },
+      "register_block": "run_P_pair_line_probe"
+    },
+    "n11_faint_weak_scope_check_partW": {
+      "design_freeze": "n11_faint_weak_scope_design_freeze.json",
+      "freeze_sha256": "1f89080c896411aa9ce91c2b4b0c6b9816d2dcef7d93da35d50c9dc73bd375b5",
+      "frozen_utc": "2026-12-24T19:34:56Z",
+      "modules_named_by_the_freeze": 11,
+      "modules_changed_since_the_freeze": [],
+      "freeze_names_the_third_guard_spec": true,
+      "predictions_in_the_freeze_equal_the_register": true,
+      "predictions_in_the_notes_equal_the_register": true,
+      "notes_sha256": "c3278c2d2cf232cb9bd30ca05a81f53e4535bce3101714f75bda6cd2fdd932ba",
+      "notes_written_utc": "2026-12-24T19:34:23Z",
+      "notes_written_before_the_freeze": true,
+      "summary_sha256": "856da463dbd090e0743b8299fd95ad37e1dad78dffa7751fd44aeaa412b97c11",
+      "summary_names_this_freeze": true,
+      "rows_csv_sha256_matches_the_summary": true,
+      "run_started_utc": "2026-12-24T23:09:15Z",
+      "run_ended_utc": "2026-12-24T23:57:07Z",
+      "workers": 7,
+      "elapsed_s": 2871.9,
+      "units_reused_from_an_interrupted_invocation": 0,
+      "freeze_written_before_the_run_started": true,
+      "units_failed_to_run": [],
+      "accel_backend": [
+        "rust"
+      ],
+      "n_rows": 4896,
+      "root_namespace_pairs_in_rows": {
+        "1069600|10696121": 4896
+      },
+      "register_block": "run_S_faint_and_weak_texture"
+    }
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "coordinate_free_check": {
+    "repository_helper_passed_on": [
+      "reports/round10_10_gaal_review/round10_11_note011",
+      "reports/round10_10_gaal_review/round10_11_note009",
+      "reports/round10_10_gaal_review/pinned_rerun",
+      "reports/round10_10_gaal_review/pinned_rerun/repro_parts",
+      "reports/round10_10_gaal_review/pinned_rerun/step_logs",
+      "reports/round10_10_gaal_review/round10_11_dev",
+      "reports/round10_10_gaal_review",
+      "scratch/fellowship"
+    ],
+    "stricter_scan_of_every_text_file_here": "passed",
+    "note_011_paste_message_and_index_scanned": [
+      "011_2026-12-25_gaal_to_weaver_x13c_confirmation_rehearsal_pair_line_faint.md",
+      "FELLOWSHIP_INDEX.md"
+    ],
+    "note_011_sha256": {
+      "011_2026-12-25_gaal_to_weaver_x13c_confirmation_rehearsal_pair_line_faint.md": "6e9cabd2ec9b813f4cafdfbbd5ebd678e853de4c273efd13a08468d769c03fe1"
+    }
+  },
+  "bytecode_directories_left_in_the_review_tree_or_in_src_tests_scripts": [],
+  "entropy_scan": {
+    "n11_accel_parity_on_run_e_rows_auto.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 1512,
+      "root_namespace_pairs": {
+        "1069600|10696117": 1512
+      }
+    },
+    "n11_accel_parity_on_run_e_rows_python.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 1512,
+      "root_namespace_pairs": {
+        "1069600|10696117": 1512
+      }
+    },
+    "n11_faint_weak_scope_check_partR_again_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 90,
+      "root_namespace_pairs": {
+        "1069600|10696112": 90
+      }
+    },
+    "n11_faint_weak_scope_check_partR_py_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 90,
+      "root_namespace_pairs": {
+        "1069600|10696112": 90
+      }
+    },
+    "n11_faint_weak_scope_check_partR_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 90,
+      "root_namespace_pairs": {
+        "1069600|10696112": 90
+      }
+    },
+    "n11_faint_weak_scope_check_partW_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 4896,
+      "root_namespace_pairs": {
+        "1069600|10696121": 4896
+      }
+    },
+    "n11_faint_weak_scope_check_partW_selftest_py_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 408,
+      "root_namespace_pairs": {
+        "1069600|10696105": 408
+      }
+    },
+    "n11_faint_weak_scope_check_partW_selftest_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 408,
+      "root_namespace_pairs": {
+        "1069600|10696105": 408
+      }
+    },
+    "n11_pair_line_probe_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 4896,
+      "root_namespace_pairs": {
+        "1069600|10696120": 4896
+      }
+    },
+    "n11_pair_line_probe_selftest_py_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 108,
+      "root_namespace_pairs": {
+        "1069600|10696105": 108
+      }
+    },
+    "n11_pair_line_probe_selftest_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 108,
+      "root_namespace_pairs": {
+        "1069600|10696105": 108
+      }
+    },
+    "n11_posthoc_lag_ratio_noise_scan_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 228,
+      "root_namespace_pairs": {
+        "1069600|10696105": 228
+      }
+    },
+    "n11_rehearsal_x13c_committed_builder_rows.csv": {
+      "entropy_columns": [
+        "scene_entropy_tuple"
+      ],
+      "cells_parsed": 1536,
+      "root_namespace_pairs": {
+        "1069700|10697003": 768,
+        "1069700|10697004": 768
+      }
+    },
+    "n11_rehearsal_x13c_committed_builder_selftest_rows.csv": {
+      "entropy_columns": [
+        "scene_entropy_tuple"
+      ],
+      "cells_parsed": 32,
+      "root_namespace_pairs": {
+        "1069600|10696105": 32
+      }
+    },
+    "n11_seen_worlds_parity_and_x13c_partA_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 1344,
+      "root_namespace_pairs": {
+        "1069600|10696114": 1344
+      }
+    },
+    "n11_seen_worlds_parity_and_x13c_partB_rows.csv": {
+      "entropy_columns": [
+        "scene_entropy_tuple"
+      ],
+      "cells_parsed": 768,
+      "root_namespace_pairs": {
+        "1069700|10697002": 768
+      }
+    },
+    "n11_x13c_confirmation_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 18432,
+      "root_namespace_pairs": {
+        "1069600|10696119": 18432
+      }
+    },
+    "n11_x13c_confirmation_selftest_py_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 108,
+      "root_namespace_pairs": {
+        "1069600|10696105": 108
+      }
+    },
+    "n11_x13c_confirmation_selftest_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 108,
+      "root_namespace_pairs": {
+        "1069600|10696105": 108
+      }
+    },
+    "n11_x13c_equal_grid_regression_rows.csv": {
+      "entropy_columns": [
+        "entropy_tuple"
+      ],
+      "cells_parsed": 10368,
+      "root_namespace_pairs": {
+        "1069600|10696117": 10368
+      }
+    }
+  },
+  "files_in_this_directory": {
+    "gaal14_arm.py": {
+      "sha256": "844776a8a07865ce6476bfc56c0203a7148c80dc911d48da666536b18ef007a3",
+      "bytes": 5411,
+      "role": "adapter: every layer's columns from one call, the committed covariance fallback of round10_11_registration as the arm's hook, and the accelerator as a context manager around row evaluation",
+      "mtime_utc": "2026-12-24T17:57:33Z"
+    },
+    "gaal14_lag_uv.py": {
+      "sha256": "65a0e4d98bf3daebb87dc1f237d041bbd230f178a1799f79626be501fc68b00d",
+      "bytes": 20211,
+      "role": "layer x13c: the frozen arm, unchanged, plus the lag test read in the physical coordinates of the two charts; installed in-process, nothing in the frozen modules or in src/ is edited",
+      "mtime_utc": "2026-12-24T17:38:53Z"
+    },
+    "gaal14_pairline.py": {
+      "sha256": "427c711c264f937aae17664857e7c5770c3eb65f3a476e9bd04a76c583624d42",
+      "bytes": 8999,
+      "role": "the outer-station-pair line (lag against separation) read in chart coordinates, along the normals and along the depth axis",
+      "mtime_utc": "2026-12-24T18:37:52Z"
+    },
+    "gaal14_scenes.py": {
+      "sha256": "870d8fe2c49dc2cf0b77e482c3a4eee493732e7423ddf9554cfe3fbe217e90a6",
+      "bytes": 12959,
+      "role": "curved scenes with charts laid out at exact nominal pitch (Note 010 Decision 17.2), oblique shared structure, tilted-normal real shifts and shift-beside-static mixtures; shared by Runs F and P",
+      "mtime_utc": "2026-12-24T17:50:58Z"
+    },
+    "n11_accel_parity_on_run_e.json": {
+      "sha256": "a50f46d63fab040208f413879b8dbf4f7748218b31ab0a4a02cfdcc5607a753a",
+      "bytes": 3794,
+      "role": "result of that comparison",
+      "mtime_utc": "2026-12-24T17:56:18Z"
+    },
+    "n11_accel_parity_on_run_e.py": {
+      "sha256": "85ed3d87621d6b1db882cbf7c8fce147fd0081cd754b24a73590bb499112fd5b",
+      "bytes": 7610,
+      "role": "accelerator against pure Python on seven units of Run E (already seen), every frozen column",
+      "mtime_utc": "2026-12-24T17:33:06Z"
+    },
+    "n11_accel_parity_on_run_e_rows_auto.csv": {
+      "sha256": "18cc367cd660bbe3df5c1d971ab9c51b99814e63cb50602efecba2aa07ea1634",
+      "bytes": 1557026,
+      "role": "rows of that comparison under the accelerator (worlds of Run E, already seen)",
+      "mtime_utc": "2026-12-24T17:40:13Z"
+    },
+    "n11_accel_parity_on_run_e_rows_python.csv": {
+      "sha256": "18cc367cd660bbe3df5c1d971ab9c51b99814e63cb50602efecba2aa07ea1634",
+      "bytes": 1557026,
+      "role": "rows of that comparison in pure Python (worlds of Run E, already seen)",
+      "mtime_utc": "2026-12-24T17:56:17Z"
+    },
+    "n11_backend_parity.json": {
+      "sha256": "16b9296e2ad887eb96c5c3a837d185271ef7ece3bc068ece6946f91c0a7c10b0",
+      "bytes": 10946,
+      "role": "every accelerator-against-Python comparison of a table written by this note's own code",
+      "mtime_utc": "2026-12-25T00:09:56Z"
+    },
+    "n11_compare_backend_rows.py": {
+      "sha256": "cba54669f57df5874a3075625b64826b2663bb810fa968f45155faa46b51a2a5",
+      "bytes": 3107,
+      "role": "compares two row tables cell by cell and appends the result to n11_backend_parity.json",
+      "mtime_utc": "2026-12-24T18:40:19Z"
+    },
+    "n11_faint_weak_scope_check.py": {
+      "sha256": "2c37ff529457d74cd5e345103abc4157d48f3dca10425fccc2220c45964a426a",
+      "bytes": 41160,
+      "role": "Run S: the faint family at the two ends of its standard range and at the benchmark's weak setting through the committed Round 10.11 entry point (part W, namespace 10696121), and a replay of dev14's ribbed rows on which the committed bound raises (part R)",
+      "mtime_utc": "2026-12-24T18:33:03Z"
+    },
+    "n11_faint_weak_scope_check_partR_again_rows.csv": {
+      "sha256": "92ff2d9f2a9c1b71c72e94b6f541f572e4988970c461c1f898a4d9b65579c6af",
+      "bytes": 118065,
+      "role": "Run S part R: a second run under the accelerator, to see whether the accelerator repeats itself exactly (it does)",
+      "mtime_utc": "2026-12-25T00:09:39Z"
+    },
+    "n11_faint_weak_scope_check_partR_again_summary.json": {
+      "sha256": "220107b56272a764516e87bc7553cc896e6855700c92dded0e905e5fba2d6f33",
+      "bytes": 24237,
+      "role": "Run S part R: a second run under the accelerator, to see whether the accelerator repeats itself exactly (it does)",
+      "mtime_utc": "2026-12-25T00:09:39Z"
+    },
+    "n11_faint_weak_scope_check_partR_py_rows.csv": {
+      "sha256": "5e3e08af96e9424744dcfb93b5cc3b13cb6850c62208d1401879b12273fa704f",
+      "bytes": 117879,
+      "role": "Run S part R: the same rows in pure Python, for the backend comparison",
+      "mtime_utc": "2026-12-25T00:05:30Z"
+    },
+    "n11_faint_weak_scope_check_partR_py_summary.json": {
+      "sha256": "9830a958f8cb5da0eac6a75e8ab6a81347f9308db2b246763696cd9139dc4499",
+      "bytes": 22815,
+      "role": "Run S part R: the same rows in pure Python, for the backend comparison",
+      "mtime_utc": "2026-12-25T00:05:30Z"
+    },
+    "n11_faint_weak_scope_check_partR_rows.csv": {
+      "sha256": "92ff2d9f2a9c1b71c72e94b6f541f572e4988970c461c1f898a4d9b65579c6af",
+      "bytes": 118065,
+      "role": "Run S part R: every row of the frozen run",
+      "mtime_utc": "2026-12-24T23:59:32Z"
+    },
+    "n11_faint_weak_scope_check_partR_summary.json": {
+      "sha256": "da1c055fc7bbb387c2a2fc9a50ac2d6aca09089fbab9d3a31207fbc219212841",
+      "bytes": 24230,
+      "role": "Run S part R: the endpoints of the frozen run, scored by the script that the freeze names",
+      "mtime_utc": "2026-12-24T23:59:32Z"
+    },
+    "n11_faint_weak_scope_check_partW_rows.csv": {
+      "sha256": "2a8a413157c46f09c746dfa2477fc049c4feb73e2e69df0380f0c6143ca6b4d5",
+      "bytes": 6151756,
+      "role": "Run S part W: every row of the frozen run",
+      "mtime_utc": "2026-12-24T23:57:07Z"
+    },
+    "n11_faint_weak_scope_check_partW_selftest_py_rows.csv": {
+      "sha256": "e8c14dda103848ec54019412c40144032311b402af646eaabe2cb0bd0557637f",
+      "bytes": 526122,
+      "role": "Run S part W self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:31:42Z"
+    },
+    "n11_faint_weak_scope_check_partW_selftest_py_summary.json": {
+      "sha256": "2846d75cb236508307ac34769543aacfd8d707a44d76864fe58365a7d3d18cf5",
+      "bytes": 79692,
+      "role": "Run S part W self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:31:42Z"
+    },
+    "n11_faint_weak_scope_check_partW_selftest_rows.csv": {
+      "sha256": "e8c14dda103848ec54019412c40144032311b402af646eaabe2cb0bd0557637f",
+      "bytes": 526122,
+      "role": "Run S part W self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:22:45Z"
+    },
+    "n11_faint_weak_scope_check_partW_selftest_summary.json": {
+      "sha256": "e20cdfa7cdb6ca0c710263e8c98f406b545f527e6772499a2516b38d4d04f0d6",
+      "bytes": 79682,
+      "role": "Run S part W self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:22:45Z"
+    },
+    "n11_faint_weak_scope_check_partW_summary.json": {
+      "sha256": "856da463dbd090e0743b8299fd95ad37e1dad78dffa7751fd44aeaa412b97c11",
+      "bytes": 87907,
+      "role": "Run S part W: the endpoints of the frozen run, scored by the script that the freeze names",
+      "mtime_utc": "2026-12-24T23:57:07Z"
+    },
+    "n11_faint_weak_scope_design_freeze.json": {
+      "sha256": "1f89080c896411aa9ce91c2b4b0c6b9816d2dcef7d93da35d50c9dc73bd375b5",
+      "bytes": 9328,
+      "role": "design freeze of Run S part W, written before its namespace was drawn",
+      "mtime_utc": "2026-12-24T19:34:56Z"
+    },
+    "n11_faint_weak_scope_design_notes.json": {
+      "sha256": "c3278c2d2cf232cb9bd30ca05a81f53e4535bce3101714f75bda6cd2fdd932ba",
+      "bytes": 6078,
+      "role": "Run S: predictions and what had been seen, written before the freeze",
+      "mtime_utc": "2026-12-24T19:34:23Z"
+    },
+    "n11_lag_ratio_reader.json": {
+      "sha256": "6f98f98b760c6947c04d91144b02fddfa749d8a8c92760ac95cb23e885a3aecb",
+      "bytes": 70065,
+      "role": "output of that reader on the frozen runs",
+      "mtime_utc": "2026-12-24T23:57:38Z"
+    },
+    "n11_lag_ratio_reader.py": {
+      "sha256": "af9607ab49d918fad4d978aceda72c38f915706c75b891b1384c031cf9199ed6",
+      "bytes": 9484,
+      "role": "descriptive reader: the larger chart-lag ratio on genuine-shift material across this note's row tables; written after the self-tests and before the scope check drew anything; no bar",
+      "mtime_utc": "2026-12-24T19:36:11Z"
+    },
+    "n11_lag_ratio_reader_selftest.json": {
+      "sha256": "83b1ec51670fe665814fe3ac3a17089dff8824ccf912ee49d5628a355220297f",
+      "bytes": 55904,
+      "role": "output of that reader on the self-test tables; not evidence",
+      "mtime_utc": "2026-12-24T19:36:12Z"
+    },
+    "n11_pair_line_probe.py": {
+      "sha256": "bc0523a49cf338405c54f597c5efb0f70d5ea3b6c3a5ea89d2ca15ba8e193358",
+      "bytes": 35113,
+      "role": "Run P: bounded exploratory probe of the station-pair line on curved and unequal-grid charts (namespace 10696120); predictions, no bar, tunes nothing",
+      "mtime_utc": "2026-12-24T18:33:42Z"
+    },
+    "n11_pair_line_probe_design_freeze.json": {
+      "sha256": "b4aa363508712c29f0c58a4c219d6c8f9b80acb6c3cb0ed2b8e7892ad10951b8",
+      "bytes": 8864,
+      "role": "design freeze of Run P, written before its namespace was drawn",
+      "mtime_utc": "2026-12-24T19:24:54Z"
+    },
+    "n11_pair_line_probe_design_notes.json": {
+      "sha256": "da769caaa47c44c6900d190e92abcc16ea13fdb5597d4276b2fa6884f59d5b04",
+      "bytes": 5092,
+      "role": "Run P: predictions and what had been seen, written before the freeze",
+      "mtime_utc": "2026-12-24T19:24:38Z"
+    },
+    "n11_pair_line_probe_rows.csv": {
+      "sha256": "79b99f88eed593209cb423a48980402731cae348eb387a93cfd933e2e285ce17",
+      "bytes": 7810516,
+      "role": "Run P: every row of the frozen run",
+      "mtime_utc": "2026-12-24T23:06:48Z"
+    },
+    "n11_pair_line_probe_selftest_py_rows.csv": {
+      "sha256": "5d38191cf83ae0673ba39351304a430d8776a7fec50b12d8376d495550f11521",
+      "bytes": 191687,
+      "role": "Run P self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:23:12Z"
+    },
+    "n11_pair_line_probe_selftest_py_summary.json": {
+      "sha256": "a6c423d868be9dbca5ae82ed9ea1c0e038d3f94735b5df7b120fc0be913c717b",
+      "bytes": 174566,
+      "role": "Run P self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:23:12Z"
+    },
+    "n11_pair_line_probe_selftest_rows.csv": {
+      "sha256": "5d38191cf83ae0673ba39351304a430d8776a7fec50b12d8376d495550f11521",
+      "bytes": 191687,
+      "role": "Run P self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:12:51Z"
+    },
+    "n11_pair_line_probe_selftest_summary.json": {
+      "sha256": "3e7d0a81a4717f5e401f7ccbebe96ad223dcf7297ef069159ce09cfc208ba90b",
+      "bytes": 189576,
+      "role": "Run P self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:12:52Z"
+    },
+    "n11_pair_line_probe_summary.json": {
+      "sha256": "d483ada09dba085d6fac5018d32fe0fdd4cbd7e767dcf23d83764cf9729086dd",
+      "bytes": 258167,
+      "role": "Run P: the endpoints of the frozen run, scored by the script that the freeze names",
+      "mtime_utc": "2026-12-24T23:06:49Z"
+    },
+    "n11_posthoc_backend_difference.py": {
+      "sha256": "4b925773a4fe2f1c8f7931a38608739837d9ed8467c0bd8b5f1a320ca1fe4936",
+      "bytes": 62198,
+      "role": "post hoc diagnosis of the one row on which the two backends differ (the three ribbed units of dev14 that Run S part R replays; no new entropy, no bar): records what each backend hands the committed envelope, tests on the recorded matrices whether the committed assertion is decided by rounding, compares the whole record of the entry point between the backends under three rules for a singular input, and switches the accelerated functions on one at a time",
+      "mtime_utc": "2026-12-25T01:39:12Z"
+    },
+    "n11_posthoc_backend_difference_branch.json": {
+      "sha256": "d29b15d3b68d995ddd3e292a874ce3c0f639a4557b03fbc1221f07420dc419ac",
+      "bytes": 73278,
+      "role": "that diagnosis, step 3: the whole record of the committed entry point on all 90 rows, pure Python against the accelerator, under three rules for a singular input",
+      "mtime_utc": "2026-12-25T01:48:15Z"
+    },
+    "n11_posthoc_backend_difference_calls.json": {
+      "sha256": "4be29a7608d180bc1a8b543fd88d27cacc4ef97437c3ef778d57876ad43d6741",
+      "bytes": 2082099,
+      "role": "that diagnosis, step 1: per row and backend the entry point's fields and the two matrices of every call of the committed envelope, to the last digit; one thread against eight",
+      "mtime_utc": "2026-12-25T01:43:09Z"
+    },
+    "n11_posthoc_backend_difference_envelope.json": {
+      "sha256": "61e1f9f79786409b889fcb049a1a5ac75d35ec625164f8a0767f432985bf41d0",
+      "bytes": 34702,
+      "role": "that diagnosis, step 2 (pure Python on the recorded matrices): singular inputs, the committed assertion under relabelling and under last-place changes, the two bounds compared",
+      "mtime_utc": "2026-12-25T01:45:07Z"
+    },
+    "n11_posthoc_backend_difference_toggle.json": {
+      "sha256": "13aca98e4ac1aa39fda3a422f63d4787aa5f90f8078f4795a6007b1985a3a1cf",
+      "bytes": 33765,
+      "role": "that diagnosis, step 4: each function the accelerator rebinds switched on alone and off alone, on two rows of one seen world",
+      "mtime_utc": "2026-12-25T01:49:21Z"
+    },
+    "n11_posthoc_envelope_conditioning_sweep.json": {
+      "sha256": "891f70870371fce3e7254e46a6e742a9193b105d23cf81949b6c7e8e055b38d6",
+      "bytes": 433321,
+      "role": "its output: per ratio the evaluations that fire, the calls on which the orders disagree, and the lowest tested quantity against the tolerance",
+      "mtime_utc": "2026-12-25T01:53:54Z"
+    },
+    "n11_posthoc_envelope_conditioning_sweep.py": {
+      "sha256": "0e71605adc79d82645f7229fe581f633342eb1e331f07be5bc8bd38d4a26db2f",
+      "bytes": 11641,
+      "role": "post hoc, pure Python on SYNTHETIC matrices built from the recorded ones (no world, no new entropy, no bar): the smallest eigenvalue of the first matrix is set to a chosen fraction of the largest and the quantity the committed assertion tests is evaluated in all 720 orders of the fit parameters, to find from which conditioning on the assertion is decided by rounding",
+      "mtime_utc": "2026-12-25T01:43:27Z"
+    },
+    "n11_posthoc_lag_ratio_noise_scan.json": {
+      "sha256": "8f42a55aaa609e4482eede15c93bc15a0f542b335562e4fc12252e9d6a5c635f",
+      "bytes": 11755,
+      "role": "output of that diagnostic; a description of one seen world",
+      "mtime_utc": "2026-12-25T00:16:55Z"
+    },
+    "n11_posthoc_lag_ratio_noise_scan.py": {
+      "sha256": "654be0faa70f87498c974258003673e21cfadd4b182fdfb9e828b6f01ef8ddc4",
+      "bytes": 10143,
+      "role": "post hoc diagnostic on ONE seen world (the self-test world of Run S, self-test namespace): the chart-lag ratio of a real shift against the voxel noise; no new entropy, no bar",
+      "mtime_utc": "2026-12-24T19:57:09Z"
+    },
+    "n11_posthoc_lag_ratio_noise_scan_rows.csv": {
+      "sha256": "2ff428adad8872219d2c3075bed7056bc7d9874f102b831b5cfe9a87c4d79867",
+      "bytes": 372125,
+      "role": "rows of that diagnostic (self-test namespace, world 1110, one noise draw at several amplitudes)",
+      "mtime_utc": "2026-12-25T00:16:55Z"
+    },
+    "n11_posthoc_note_tables.json": {
+      "sha256": "9edc0d17e132403d4d232696f141f72e0fdcf44337c20798069d89e2394d21e6",
+      "bytes": 134724,
+      "role": "output of those tables; every number in it describes rows that had been seen",
+      "mtime_utc": "2026-12-25T00:25:40Z"
+    },
+    "n11_posthoc_note_tables.py": {
+      "sha256": "cbadc1818992db1212b880008513db5901c1a0998c0a7f26b657cf797a9e4e22",
+      "bytes": 45767,
+      "role": "post hoc tables quoted in the results document that no battery summary holds (Run F by pitch and noise on the tilted geometry, Run H by replicate and cell, Run P by geometry and beside a static field, Run S by condition, the two forms of the gate statistic, and how the lag test removes a decision in each run and in the frozen rows of Run E and Probe T of Note 009, which it only reads); written after the runs; no bar",
+      "mtime_utc": "2026-12-25T00:25:20Z"
+    },
+    "n11_posthoc_tabulations.json": {
+      "sha256": "3f7f13a3c290dff05c581d9eaf5ca8ce279f59722111dc166841ac7103245805",
+      "bytes": 590076,
+      "role": "output of those tabulations; every number in it describes rows that had been seen",
+      "mtime_utc": "2026-12-24T23:57:39Z"
+    },
+    "n11_posthoc_tabulations.py": {
+      "sha256": "8cd7bd461a1a3686a49acb5223be8b4c6aa6d6ea6c122023f1abba34cdb7bb38",
+      "bytes": 9298,
+      "role": "descriptive tabulations on the row tables, read after the runs: no bar, nothing pre-registered",
+      "mtime_utc": "2026-12-24T19:58:41Z"
+    },
+    "n11_posthoc_tabulations_selftest.json": {
+      "sha256": "75e38d51efc24f40f129726ad54599b95aac68574c5261f8ce91a7ae7cc7f0ed",
+      "bytes": 381099,
+      "role": "output of those tabulations on the self-test tables; not evidence",
+      "mtime_utc": "2026-12-24T19:58:45Z"
+    },
+    "n11_predictions_written_first.json": {
+      "sha256": "f8664b74cfbecab190e24b0c71a9d868a39e88a7c0a9c4f8a08ba3d00600e71b",
+      "bytes": 7408,
+      "role": "my numeric predictions for the four batteries, written before either replay and before every freeze",
+      "mtime_utc": "2026-12-24T18:37:06Z"
+    },
+    "n11_record_weaver_checks.py": {
+      "sha256": "ce6b6f09a0cde836ff235fd47f30d1cab5f079fc701fc5bdc0e3be7fb0e8d1af",
+      "bytes": 8274,
+      "role": "runs Weaver's parity script and the two test files again and records them beside the saved first run",
+      "mtime_utc": "2026-12-24T20:04:41Z"
+    },
+    "n11_rehearsal_x13c_committed_builder.py": {
+      "sha256": "c1e4405d08fbf98ac81c62ccc9a3352bf809db02763d6f9fd6b9b4031dadb612",
+      "bytes": 33540,
+      "role": "Run H: two fresh replicates of the committed 24 x 8 schedule through the committed scene builder (dev root 1069700, namespaces 10697003 and 10697004), bars H1 to H3",
+      "mtime_utc": "2026-12-24T18:13:19Z"
+    },
+    "n11_rehearsal_x13c_committed_builder_rows.csv": {
+      "sha256": "eace0990f1c4fb89302fbd33eaf1a6624173831fdbf2f4ea5802a30fb23f58c2",
+      "bytes": 2040080,
+      "role": "Run H: every row of the frozen run",
+      "mtime_utc": "2026-12-24T22:04:24Z"
+    },
+    "n11_rehearsal_x13c_committed_builder_selftest_rows.csv": {
+      "sha256": "35ba932c2a184ac47c7a83bbe48a7345dbe1ef9e6b861e7ec8c9b73ba91621d6",
+      "bytes": 47640,
+      "role": "Run H self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:11:38Z"
+    },
+    "n11_rehearsal_x13c_committed_builder_selftest_summary.json": {
+      "sha256": "457118271c7d17a4bfc02d0b8d37ed44e90b38a0149fa8fc408145c3ff48e306",
+      "bytes": 77607,
+      "role": "Run H self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:11:38Z"
+    },
+    "n11_rehearsal_x13c_committed_builder_summary.json": {
+      "sha256": "f0205e04f40b037dc3a5494da1627c71a83a87f8a8a8494b29257bcfea2df6e4",
+      "bytes": 96712,
+      "role": "Run H: the endpoints of the frozen run, scored by the script that the freeze names",
+      "mtime_utc": "2026-12-24T22:04:24Z"
+    },
+    "n11_rehearsal_x13c_design_freeze.json": {
+      "sha256": "dcb0403e446b9de7bd4d9e97c07ece8de86c5f0ff288d39c17dd0e97d6bef3d6",
+      "bytes": 9288,
+      "role": "design freeze of Run H, written before its namespaces were drawn",
+      "mtime_utc": "2026-12-24T19:24:51Z"
+    },
+    "n11_rehearsal_x13c_design_notes.json": {
+      "sha256": "2acc6080ea8fe519236527f472f5cb7a2938af8870d6b932603785cb4b260f55",
+      "bytes": 4260,
+      "role": "Run H: predictions and what had been seen, written before the freeze",
+      "mtime_utc": "2026-12-24T19:22:06Z"
+    },
+    "n11_seen_worlds_parity_and_x13c.py": {
+      "sha256": "c00bd05cef1158c5b92b70525773c1e6562a748168f90d72e0c44b5fc1cdf6bf",
+      "bytes": 16477,
+      "role": "replays of seen worlds under the accelerator with layer x13c beside x13b: part A, seven worlds of Run A; part B, the 24 parents of Run B",
+      "mtime_utc": "2026-12-24T18:00:01Z"
+    },
+    "n11_seen_worlds_parity_and_x13c_partA.json": {
+      "sha256": "803ae24b8157eae0b390ac6bf1fbd66cc9e4bd8a9714e723dccef92050bc140c",
+      "bytes": 31055,
+      "role": "result of part A",
+      "mtime_utc": "2026-12-24T19:05:58Z"
+    },
+    "n11_seen_worlds_parity_and_x13c_partA_rows.csv": {
+      "sha256": "29dba700e85bcf5eb5096543b8942e9041ce1e5965c97a6a89212da6b5959911",
+      "bytes": 1931951,
+      "role": "rows of part A (worlds of Run A, already seen)",
+      "mtime_utc": "2026-12-24T19:05:58Z"
+    },
+    "n11_seen_worlds_parity_and_x13c_partB.json": {
+      "sha256": "bb449bf093796247e2b02cc4e2b7acb5d7ac32b74e5f85f614dbb948852dc6dd",
+      "bytes": 63549,
+      "role": "result of part B",
+      "mtime_utc": "2026-12-24T18:51:01Z"
+    },
+    "n11_seen_worlds_parity_and_x13c_partB_rows.csv": {
+      "sha256": "b4de86c618c949b55e0ad7deaf9b38988e18f7a8427e436cc59df8870a443ae2",
+      "bytes": 987569,
+      "role": "rows of part B (parents of Run B, already seen)",
+      "mtime_utc": "2026-12-24T18:51:01Z"
+    },
+    "n11_span_guard_v3_spec.json": {
+      "sha256": "de76ccc920c27543b96d13cc1cc75d4554b769301e66d299f8b3e8f9d1734054",
+      "bytes": 6587,
+      "role": "the frozen specification of the chart-lag test (third design of the span guard)",
+      "mtime_utc": "2026-12-24T17:45:57Z"
+    },
+    "n11_tilt_band_reading.json": {
+      "sha256": "973c2489e191035111f3a6aa31d7f6cb66c20b8df12c94885531a69b7faa7a8f",
+      "bytes": 23265,
+      "role": "output of that reader on the frozen runs",
+      "mtime_utc": "2026-12-24T23:15:13Z"
+    },
+    "n11_tilt_band_reading.py": {
+      "sha256": "426585163f67a0f62f783dfe95ac48afd7f2dce3fbbb8fcefbc73873d1554341",
+      "bytes": 14109,
+      "role": "post hoc reader: from what tilt the lag-ratio rule abstains on a real shift (first-order arithmetic, the frozen rows of Probe T of Note 009, the tilted rows of Run P); no bar",
+      "mtime_utc": "2026-12-24T23:15:04Z"
+    },
+    "n11_tilt_band_reading_selftest.json": {
+      "sha256": "3b4b0277fbe95b5e7ae6f2c097816693f80b61e4a6b1ce7783d45607a22b689c",
+      "bytes": 19803,
+      "role": "output of that reader with Run P's self-test rows in place of Run P; not evidence",
+      "mtime_utc": "2026-12-24T23:15:17Z"
+    },
+    "n11_validation_design_v2.py": {
+      "sha256": "76c8bc4a24c4768f3f02e25056d53f9f1584198327e914c817e36ee1fbabb61c",
+      "bytes": 47827,
+      "role": "the 64-parent validation design, version 2, on paper only: draws nothing, instantiates no generator",
+      "mtime_utc": "2026-12-25T00:20:07Z"
+    },
+    "n11_validation_design_v2_paper_only.json": {
+      "sha256": "47c73e8440b87c578f39aff0218d7789f922898bcc7f41b525c1e47e73963917",
+      "bytes": 408648,
+      "role": "that design: cells, schedules, balance audits, exact-pitch chart layout, scoring, stop rules, open decisions",
+      "mtime_utc": "2026-12-25T00:20:08Z"
+    },
+    "n11_weaver_checks.json": {
+      "sha256": "db87250e6692e416d23038e2e1f475e7d73e08fa91fe284a0240d22d77019f0c",
+      "bytes": 6198,
+      "role": "what Weaver's own verification steps returned on this machine (parity script, the two test files)",
+      "mtime_utc": "2026-12-25T01:57:09Z"
+    },
+    "n11_write_design_notes.py": {
+      "sha256": "7cc38ca85077223f6e562a93487e6eb4d6e1267d05126ec39b6a1003af9f8975",
+      "bytes": 17424,
+      "role": "writes each battery's design notes: its block of the register, and what the rows already seen showed before the freeze",
+      "mtime_utc": "2026-12-24T19:34:22Z"
+    },
+    "n11_write_span_guard_v3_spec.py": {
+      "sha256": "c1968e6674f73e3ba632c7b69734da26b869c58ce78bf3dee75077e2715be24f",
+      "bytes": 8529,
+      "role": "writes the frozen specification of the chart-lag test",
+      "mtime_utc": "2026-12-24T17:45:40Z"
+    },
+    "n11_x13c_confirm_design_freeze.json": {
+      "sha256": "a90f7c0c22c918353c4d0b06b49829d1a0a739325b08fab35d30cdcbecff05e3",
+      "bytes": 12868,
+      "role": "design freeze of Run F, written before its namespace was drawn",
+      "mtime_utc": "2026-12-24T19:17:08Z"
+    },
+    "n11_x13c_confirm_design_notes.json": {
+      "sha256": "97e95cc57ada281bda1fed32aa33b65a2a78ef388383babafe3d90c2999ef403",
+      "bytes": 6128,
+      "role": "Run F: predictions and what had been seen, written before the freeze",
+      "mtime_utc": "2026-12-24T19:16:40Z"
+    },
+    "n11_x13c_confirmation.py": {
+      "sha256": "4763c80156c3686cc4ef1347e977fa96d70b2cfc0252c6beb460eb3fd33345e1",
+      "bytes": 46709,
+      "role": "Run F: confirmation battery of the third guard on curved and unequal-grid scenes (namespace 10696119), bars F1 to F4",
+      "mtime_utc": "2026-12-24T19:09:39Z"
+    },
+    "n11_x13c_confirmation_rows.csv": {
+      "sha256": "221bf70e9614b7835fb7f4c72076d8fcd26461caec3cc7ad0789c4a781022235",
+      "bytes": 20861131,
+      "role": "Run F: every row of the frozen run",
+      "mtime_utc": "2026-12-24T21:44:23Z"
+    },
+    "n11_x13c_confirmation_selftest_py_rows.csv": {
+      "sha256": "bdb60a0fd2b24ffc99e16f6f124721d275fe4b8bdc570fd379bf3b6ac190a81e",
+      "bytes": 140469,
+      "role": "Run F self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:14:26Z"
+    },
+    "n11_x13c_confirmation_selftest_py_summary.json": {
+      "sha256": "7ab63878862f2f9824a6266239ed2317a87d56732207bb5f9e9bab3f3c2b607e",
+      "bytes": 41405,
+      "role": "Run F self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:14:26Z"
+    },
+    "n11_x13c_confirmation_selftest_rows.csv": {
+      "sha256": "bdb60a0fd2b24ffc99e16f6f124721d275fe4b8bdc570fd379bf3b6ac190a81e",
+      "bytes": 140469,
+      "role": "Run F self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:12:49Z"
+    },
+    "n11_x13c_confirmation_selftest_summary.json": {
+      "sha256": "dcd8b0447782b2bc23b436134108809b2010167f46471761edce52e1e3db593c",
+      "bytes": 41399,
+      "role": "Run F self-test on the self-test namespace, run before the freeze (the files tagged py are the same rows in pure Python); a code-path check, not evidence",
+      "mtime_utc": "2026-12-24T19:12:49Z"
+    },
+    "n11_x13c_confirmation_summary.json": {
+      "sha256": "6ebf9c8f75c1709fbbfad5450a2b5ac0802849ffccd3c8d5a470ead3fe116c91",
+      "bytes": 29704,
+      "role": "Run F: the endpoints of the frozen run, scored by the script that the freeze names",
+      "mtime_utc": "2026-12-24T21:44:24Z"
+    },
+    "n11_x13c_equal_grid_regression.json": {
+      "sha256": "ddea2fcaa24c66ee69b4329626ed167018e5612bcb62012c61072a23bbecfa4d",
+      "bytes": 7242,
+      "role": "result of the gate",
+      "mtime_utc": "2026-12-24T18:45:06Z"
+    },
+    "n11_x13c_equal_grid_regression.py": {
+      "sha256": "cdef9e82164c39663b5977ffa246e19151cc23f931d10a0c3757950b0178db60",
+      "bytes": 18771,
+      "role": "the equal-grid regression gate of Note 010 Decision 14: x13c against x13b on all 48 units of Run E (already seen); no new entropy",
+      "mtime_utc": "2026-12-24T17:40:52Z"
+    },
+    "n11_x13c_equal_grid_regression_rows.csv": {
+      "sha256": "8b95e5fa691e8c79d90122315e0a42a7b9cca4a13239555527ce8399615d7f47",
+      "bytes": 12346041,
+      "role": "rows of the gate (worlds of Run E, already seen)",
+      "mtime_utc": "2026-12-24T18:45:05Z"
+    },
+    "NOTE011_RESULTS.md": {
+      "sha256": "d979ee5c21be7ce99d55128e438a074f4825e44b0c1d9b66064920e322292822",
+      "bytes": 161720,
+      "role": "the written return that Fellowship Note 011 summarises",
+      "mtime_utc": "2026-12-25T02:08:17Z"
+    },
+    "write_note011_manifest.py": {
+      "sha256": "242ea76cdfbdae874ad832fa787a2a9a5de3806b9e1666b9496eb18f6237b576",
+      "bytes": 86341,
+      "role": "this manifest writer",
+      "mtime_utc": "2026-12-25T02:08:39Z"
+    }
+  }
+}

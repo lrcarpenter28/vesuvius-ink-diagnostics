@@ -1,0 +1,2492 @@
+{
+  "script": "n11_posthoc_backend_difference",
+  "step": "branch",
+  "what": "post hoc diagnosis on rows already seen; a description, no bar",
+  "is_post_hoc_on_seen_worlds": true,
+  "fresh_entropy_drawn": false,
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696112,
+    "reserved_root_1070000_spent": false,
+    "first_round_namespaces_reused": false,
+    "note": "replay of tuples dev14 drew (worlds 2, 7 and 12, cell id 2); nothing new is drawn"
+  },
+  "module_sha256": {
+    "n11_faint_weak_scope_check.py": "2c37ff529457d74cd5e345103abc4157d48f3dca10425fccc2220c45964a426a",
+    "gaal14_arm.py": "844776a8a07865ce6476bfc56c0203a7148c80dc911d48da666536b18ef007a3",
+    "gaal14_lag_uv.py": "65a0e4d98bf3daebb87dc1f237d041bbd230f178a1799f79626be501fc68b00d",
+    "gaal13_lag.py": "95a9444cb2c598c343da47ff500d1e5ece3e1f8f963be8e7b21f97d35f65daaa",
+    "gaal12_arm.py": "dfea1afea158c9339e04eae13651f5f523542a73b1e77280a68f1e1ddada9281",
+    "gaal12_pool.py": "03e6111c8757cc4923a12d8412618f8d390095273ddbf965d7de4214de9c478b",
+    "n11_posthoc_backend_difference.py": "4b925773a4fe2f1c8f7931a38608739837d9ed8467c0bd8b5f1a320ca1fe4936"
+  },
+  "ledger": {
+    "started_utc": "2026-12-25T01:45:07Z",
+    "ended_utc": "2026-12-25T01:48:15Z",
+    "elapsed_s_this_invocation": 188.2,
+    "units_total": 6,
+    "units_run_in_this_invocation": 6,
+    "units_reused_from_an_interrupted_invocation": 0,
+    "workers": 3
+  },
+  "units_failed_to_run": [],
+  "input": {
+    "file": "n11_posthoc_backend_difference_envelope.json",
+    "sha256": "61e1f9f79786409b889fcb049a1a5ac75d35ec625164f8a0767f432985bf41d0"
+  },
+  "regimes": {
+    "committed": "as committed: the fallback takes over when the committed assertion fires",
+    "fallback_on_singular": "the committed fallback bound on every call whose input is singular",
+    "whitened_on_singular": "the committed whitened envelope on every such call, assertion or not"
+  },
+  "singular_means": "an eigenvalue of either matrix below the clip the envelope itself applies",
+  "what_is_compared": "every leaf of the record the committed entry point returns, except its own counter block `psd_envelope_fallback_telemetry`",
+  "last_digits_means": "a relative difference below 1e-12",
+  "rows": 90,
+  "rows_with_a_singular_input": 11,
+  "rows_without_a_singular_input__python_against_accelerated": {
+    "rows": 79,
+    "leaves_compared": 16293,
+    "rows_with_a_differing_leaf": 71,
+    "leaves_differing": 129,
+    "of_which_in_the_last_digits_only": 129,
+    "of_which_visible": 0,
+    "verdict_or_reason_differs_on_rows": 0,
+    "largest_relative_difference": 7.163626917138365e-16,
+    "visible": [],
+    "last_digit_leaves": {
+      "nuisance_audit.bg_std": 58,
+      "nuisance_audit.bg_var": 71
+    }
+  },
+  "rows_with_a_singular_input__python_against_accelerated_under_the_same_rule": {
+    "committed": {
+      "rows": 11,
+      "leaves_compared": 2237,
+      "rows_with_a_differing_leaf": 10,
+      "leaves_differing": 18,
+      "of_which_in_the_last_digits_only": 17,
+      "of_which_visible": 1,
+      "verdict_or_reason_differs_on_rows": 0,
+      "largest_relative_difference": 0.0019648621975901373,
+      "visible": [
+        {
+          "world": 2,
+          "row": 16,
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 89.4993,
+          "accelerated": 89.6755,
+          "relative_difference": 0.0019648621975901373
+        }
+      ],
+      "last_digit_leaves": {
+        "nuisance_audit.bg_std": 8,
+        "nuisance_audit.bg_var": 9
+      }
+    },
+    "fallback_on_singular": {
+      "rows": 11,
+      "leaves_compared": 2237,
+      "rows_with_a_differing_leaf": 9,
+      "leaves_differing": 17,
+      "of_which_in_the_last_digits_only": 17,
+      "of_which_visible": 0,
+      "verdict_or_reason_differs_on_rows": 0,
+      "largest_relative_difference": 5.902561874843404e-16,
+      "visible": [],
+      "last_digit_leaves": {
+        "nuisance_audit.bg_std": 8,
+        "nuisance_audit.bg_var": 9
+      }
+    },
+    "whitened_on_singular": {
+      "rows": 11,
+      "leaves_compared": 2237,
+      "rows_with_a_differing_leaf": 11,
+      "leaves_differing": 35,
+      "of_which_in_the_last_digits_only": 17,
+      "of_which_visible": 18,
+      "verdict_or_reason_differs_on_rows": 0,
+      "largest_relative_difference": 0.0002293396599447097,
+      "visible": [
+        {
+          "world": 2,
+          "row": 0,
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "python": 76.3585,
+          "accelerated": 76.3592,
+          "relative_difference": 9.167199237221131e-06
+        },
+        {
+          "world": 2,
+          "row": 0,
+          "leaf": "error_ci_high_um",
+          "python": 76.3585,
+          "accelerated": 76.3592,
+          "relative_difference": 9.167199237221131e-06
+        },
+        {
+          "world": 2,
+          "row": 0,
+          "leaf": "nonrigid_orig_ci_high_um",
+          "python": 76.3585,
+          "accelerated": 76.3592,
+          "relative_difference": 9.167199237221131e-06
+        },
+        {
+          "world": 2,
+          "row": 0,
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "python": 76.1794,
+          "accelerated": 76.1797,
+          "relative_difference": 3.938056988879559e-06
+        },
+        {
+          "world": 2,
+          "row": 0,
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 76.3585,
+          "accelerated": 76.3592,
+          "relative_difference": 9.167199237221131e-06
+        },
+        {
+          "world": 2,
+          "row": 2,
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "python": 81.027,
+          "accelerated": 81.0279,
+          "relative_difference": 1.1107285268425507e-05
+        },
+        {
+          "world": 2,
+          "row": 2,
+          "leaf": "error_ci_high_um",
+          "python": 81.027,
+          "accelerated": 81.0279,
+          "relative_difference": 1.1107285268425507e-05
+        },
+        {
+          "world": 2,
+          "row": 2,
+          "leaf": "nonrigid_orig_ci_high_um",
+          "python": 81.027,
+          "accelerated": 81.0279,
+          "relative_difference": 1.1107285268425507e-05
+        },
+        {
+          "world": 2,
+          "row": 2,
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "python": 81.027,
+          "accelerated": 81.0279,
+          "relative_difference": 1.1107285268425507e-05
+        },
+        {
+          "world": 2,
+          "row": 2,
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 80.7196,
+          "accelerated": 80.7183,
+          "relative_difference": 1.6105134316826683e-05
+        },
+        {
+          "world": 2,
+          "row": 16,
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 89.4993,
+          "accelerated": 89.4996,
+          "relative_difference": 3.3519702880878585e-06
+        },
+        {
+          "world": 2,
+          "row": 20,
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 89.0124,
+          "accelerated": 89.0126,
+          "relative_difference": 2.2468729146956646e-06
+        },
+        {
+          "world": 7,
+          "row": 21,
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "python": 88.4947,
+          "accelerated": 88.515,
+          "relative_difference": 0.0002293396599447097
+        },
+        {
+          "world": 7,
+          "row": 25,
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "python": 88.4772,
+          "accelerated": 88.4787,
+          "relative_difference": 1.695323281204586e-05
+        },
+        {
+          "world": 12,
+          "row": 2,
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "python": 90.1345,
+          "accelerated": 90.1342,
+          "relative_difference": 3.3283592852431435e-06
+        },
+        {
+          "world": 12,
+          "row": 2,
+          "leaf": "error_ci_high_um",
+          "python": 90.1345,
+          "accelerated": 90.1342,
+          "relative_difference": 3.3283592852431435e-06
+        },
+        {
+          "world": 12,
+          "row": 2,
+          "leaf": "nonrigid_orig_ci_high_um",
+          "python": 90.1345,
+          "accelerated": 90.1342,
+          "relative_difference": 3.3283592852431435e-06
+        },
+        {
+          "world": 12,
+          "row": 2,
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 90.1345,
+          "accelerated": 90.1342,
+          "relative_difference": 3.3283592852431435e-06
+        }
+      ],
+      "last_digit_leaves": {
+        "nuisance_audit.bg_std": 8,
+        "nuisance_audit.bg_var": 9
+      }
+    }
+  },
+  "rows_with_a_singular_input__the_two_bounds_on_the_same_backend": {
+    "python": {
+      "rows": 11,
+      "rows_on_which_a_leaf_changes": 9,
+      "leaves_changing": 30,
+      "largest_relative_difference": 0.015726365533755133,
+      "leaves": {
+        "axis_and_mode_audit.feas_r_max_um": 6,
+        "error_ci_high_um": 6,
+        "nonrigid_orig_ci_high_um": 6,
+        "width_envelope_table[0].nr_ci_hi_um": 6,
+        "width_envelope_table[1].nr_ci_hi_um": 5,
+        "width_envelope_table[2].nr_ci_hi_um": 1
+      },
+      "verdict_or_reason_changes_on_rows": 0
+    },
+    "accelerated": {
+      "rows": 11,
+      "rows_on_which_a_leaf_changes": 9,
+      "leaves_changing": 30,
+      "largest_relative_difference": 0.015952098514376165,
+      "leaves": {
+        "axis_and_mode_audit.feas_r_max_um": 6,
+        "error_ci_high_um": 6,
+        "nonrigid_orig_ci_high_um": 6,
+        "width_envelope_table[0].nr_ci_hi_um": 6,
+        "width_envelope_table[1].nr_ci_hi_um": 5,
+        "width_envelope_table[2].nr_ci_hi_um": 1
+      },
+      "verdict_or_reason_changes_on_rows": 0
+    }
+  },
+  "by_row_with_a_singular_input": [
+    {
+      "world": 2,
+      "row": 0,
+      "offset_label": "off_0",
+      "direction": "A_to_B",
+      "leaves_of_the_record": 200,
+      "singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            7.4668,
+            77.2832
+          ],
+          "fallback_on_singular": [
+            7.4668,
+            77.2832
+          ],
+          "whitened_on_singular": [
+            7.4668,
+            76.3585
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            7.4668,
+            77.2832
+          ],
+          "fallback_on_singular": [
+            7.4668,
+            77.2832
+          ],
+          "whitened_on_singular": [
+            7.4668,
+            76.3592
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 77.2832,
+          "whitened_on_singular": 76.3585,
+          "relative_difference": 0.011965084261521097
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 77.2832,
+          "whitened_on_singular": 76.3585,
+          "relative_difference": 0.011965084261521097
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 77.2832,
+          "whitened_on_singular": 76.3585,
+          "relative_difference": 0.011965084261521097
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 77.2832,
+          "whitened_on_singular": 76.1794,
+          "relative_difference": 0.014282534884683768
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "fallback_on_singular": 75.7712,
+          "whitened_on_singular": 76.3585,
+          "relative_difference": 0.007691350668229643
+        }
+      ],
+      "python__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 77.2832,
+          "whitened_on_singular": 76.3592,
+          "relative_difference": 0.011956026665562405
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 77.2832,
+          "whitened_on_singular": 76.3592,
+          "relative_difference": 0.011956026665562405
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 77.2832,
+          "whitened_on_singular": 76.3592,
+          "relative_difference": 0.011956026665562405
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 77.2832,
+          "whitened_on_singular": 76.1797,
+          "relative_difference": 0.014278653057844355
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "fallback_on_singular": 75.7712,
+          "whitened_on_singular": 76.3592,
+          "relative_difference": 0.007700447359322886
+        }
+      ],
+      "accelerated__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "committed__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4787271301968714,
+          "accelerated": 0.47872713019687135,
+          "relative_difference": 1.1595572452396726e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22917966518653227,
+          "accelerated": 0.22917966518653224,
+          "relative_difference": 1.211083696847113e-16
+        }
+      ],
+      "fallback_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4787271301968714,
+          "accelerated": 0.47872713019687135,
+          "relative_difference": 1.1595572452396726e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22917966518653227,
+          "accelerated": 0.22917966518653224,
+          "relative_difference": 1.211083696847113e-16
+        }
+      ],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "python": 76.3585,
+          "accelerated": 76.3592,
+          "relative_difference": 9.167199237221131e-06
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "python": 76.3585,
+          "accelerated": 76.3592,
+          "relative_difference": 9.167199237221131e-06
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "python": 76.3585,
+          "accelerated": 76.3592,
+          "relative_difference": 9.167199237221131e-06
+        },
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4787271301968714,
+          "accelerated": 0.47872713019687135,
+          "relative_difference": 1.1595572452396726e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22917966518653227,
+          "accelerated": 0.22917966518653224,
+          "relative_difference": 1.211083696847113e-16
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "python": 76.1794,
+          "accelerated": 76.1797,
+          "relative_difference": 3.938056988879559e-06
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 76.3585,
+          "accelerated": 76.3592,
+          "relative_difference": 9.167199237221131e-06
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "row": 2,
+      "offset_label": "off_+1pitch_x",
+      "direction": "A_to_B",
+      "leaves_of_the_record": 200,
+      "singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            7.4668,
+            81.6647
+          ],
+          "fallback_on_singular": [
+            7.4668,
+            81.6647
+          ],
+          "whitened_on_singular": [
+            7.4668,
+            81.027
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            7.4668,
+            81.6647
+          ],
+          "fallback_on_singular": [
+            7.4668,
+            81.6647
+          ],
+          "whitened_on_singular": [
+            7.4668,
+            81.0279
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 81.6647,
+          "whitened_on_singular": 81.027,
+          "relative_difference": 0.007808759476248554
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 81.6647,
+          "whitened_on_singular": 81.027,
+          "relative_difference": 0.007808759476248554
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 81.6647,
+          "whitened_on_singular": 81.027,
+          "relative_difference": 0.007808759476248554
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 81.6647,
+          "whitened_on_singular": 81.027,
+          "relative_difference": 0.007808759476248554
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "fallback_on_singular": 80.3629,
+          "whitened_on_singular": 80.7196,
+          "relative_difference": 0.004419001085238326
+        }
+      ],
+      "python__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 81.6647,
+          "whitened_on_singular": 81.0279,
+          "relative_difference": 0.0077977388026894585
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 81.6647,
+          "whitened_on_singular": 81.0279,
+          "relative_difference": 0.0077977388026894585
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 81.6647,
+          "whitened_on_singular": 81.0279,
+          "relative_difference": 0.0077977388026894585
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 81.6647,
+          "whitened_on_singular": 81.0279,
+          "relative_difference": 0.0077977388026894585
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "fallback_on_singular": 80.3629,
+          "whitened_on_singular": 80.7183,
+          "relative_difference": 0.0044029668612941926
+        }
+      ],
+      "accelerated__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "committed__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4788776847633548,
+          "accelerated": 0.47887768476335474,
+          "relative_difference": 1.1591926915260118e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22932383696431102,
+          "accelerated": 0.22932383696431097,
+          "relative_difference": 2.420644620554507e-16
+        }
+      ],
+      "fallback_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4788776847633548,
+          "accelerated": 0.47887768476335474,
+          "relative_difference": 1.1591926915260118e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22932383696431102,
+          "accelerated": 0.22932383696431097,
+          "relative_difference": 2.420644620554507e-16
+        }
+      ],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "python": 81.027,
+          "accelerated": 81.0279,
+          "relative_difference": 1.1107285268425507e-05
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "python": 81.027,
+          "accelerated": 81.0279,
+          "relative_difference": 1.1107285268425507e-05
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "python": 81.027,
+          "accelerated": 81.0279,
+          "relative_difference": 1.1107285268425507e-05
+        },
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4788776847633548,
+          "accelerated": 0.47887768476335474,
+          "relative_difference": 1.1591926915260118e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22932383696431102,
+          "accelerated": 0.22932383696431097,
+          "relative_difference": 2.420644620554507e-16
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "python": 81.027,
+          "accelerated": 81.0279,
+          "relative_difference": 1.1107285268425507e-05
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 80.7196,
+          "accelerated": 80.7183,
+          "relative_difference": 1.6105134316826683e-05
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "row": 4,
+      "offset_label": "off_-1pitch_x",
+      "direction": "A_to_B",
+      "leaves_of_the_record": 200,
+      "singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            7.4668,
+            72.8447
+          ],
+          "fallback_on_singular": [
+            7.4668,
+            72.8447
+          ],
+          "whitened_on_singular": [
+            7.4668,
+            72.2326
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            7.4668,
+            72.8447
+          ],
+          "fallback_on_singular": [
+            7.4668,
+            72.8447
+          ],
+          "whitened_on_singular": [
+            7.4668,
+            72.2326
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 72.8447,
+          "whitened_on_singular": 72.2326,
+          "relative_difference": 0.008402807616751776
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 72.8447,
+          "whitened_on_singular": 72.2326,
+          "relative_difference": 0.008402807616751776
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 72.8447,
+          "whitened_on_singular": 72.2326,
+          "relative_difference": 0.008402807616751776
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 72.8447,
+          "whitened_on_singular": 72.2326,
+          "relative_difference": 0.008402807616751776
+        }
+      ],
+      "python__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 72.8447,
+          "whitened_on_singular": 72.2326,
+          "relative_difference": 0.008402807616751776
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 72.8447,
+          "whitened_on_singular": 72.2326,
+          "relative_difference": 0.008402807616751776
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 72.8447,
+          "whitened_on_singular": 72.2326,
+          "relative_difference": 0.008402807616751776
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 72.8447,
+          "whitened_on_singular": 72.2326,
+          "relative_difference": 0.008402807616751776
+        }
+      ],
+      "accelerated__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "committed__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4784423953366571,
+          "accelerated": 0.47844239533665706,
+          "relative_difference": 1.1602473311796977e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22890712565547808,
+          "accelerated": 0.22890712565547802,
+          "relative_difference": 2.4250512548397535e-16
+        }
+      ],
+      "fallback_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4784423953366571,
+          "accelerated": 0.47844239533665706,
+          "relative_difference": 1.1602473311796977e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22890712565547808,
+          "accelerated": 0.22890712565547802,
+          "relative_difference": 2.4250512548397535e-16
+        }
+      ],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4784423953366571,
+          "accelerated": 0.47844239533665706,
+          "relative_difference": 1.1602473311796977e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22890712565547808,
+          "accelerated": 0.22890712565547802,
+          "relative_difference": 2.4250512548397535e-16
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "row": 16,
+      "offset_label": "off_-23",
+      "direction": "A_to_B",
+      "leaves_of_the_record": 201,
+      "singular_calls": {
+        "python": 1,
+        "accelerated": 1
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 0,
+        "accelerated": 1
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 1,
+            "fallback_used": 1,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 1,
+            "fallback_used": 1,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 1,
+            "fallback_used": 1,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            7.4668,
+            89.6886
+          ],
+          "fallback_on_singular": [
+            7.4668,
+            89.6886
+          ],
+          "whitened_on_singular": [
+            7.4668,
+            89.6886
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            7.4668,
+            89.6886
+          ],
+          "fallback_on_singular": [
+            7.4668,
+            89.6886
+          ],
+          "whitened_on_singular": [
+            7.4668,
+            89.6886
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "fallback_on_singular": 89.6755,
+          "whitened_on_singular": 89.4993,
+          "relative_difference": 0.0019648621975901373
+        }
+      ],
+      "python__committed_equals": [
+        "whitened_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "fallback_on_singular": 89.6755,
+          "whitened_on_singular": 89.4996,
+          "relative_difference": 0.0019615168022480904
+        }
+      ],
+      "accelerated__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "committed__python_against_accelerated": [
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 89.4993,
+          "accelerated": 89.6755,
+          "relative_difference": 0.0019648621975901373
+        }
+      ],
+      "fallback_on_singular__python_against_accelerated": [],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 89.4993,
+          "accelerated": 89.4996,
+          "relative_difference": 3.3519702880878585e-06
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "row": 20,
+      "offset_label": "off_-25",
+      "direction": "A_to_B",
+      "leaves_of_the_record": 201,
+      "singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            7.4668,
+            90.124
+          ],
+          "fallback_on_singular": [
+            7.4668,
+            90.124
+          ],
+          "whitened_on_singular": [
+            7.4668,
+            90.1063
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            7.4668,
+            90.124
+          ],
+          "fallback_on_singular": [
+            7.4668,
+            90.124
+          ],
+          "whitened_on_singular": [
+            7.4668,
+            90.1063
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 90.124,
+          "whitened_on_singular": 90.1063,
+          "relative_difference": 0.00019639607651669616
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 90.124,
+          "whitened_on_singular": 90.1063,
+          "relative_difference": 0.00019639607651669616
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 90.124,
+          "whitened_on_singular": 90.1063,
+          "relative_difference": 0.00019639607651669616
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 90.124,
+          "whitened_on_singular": 89.4017,
+          "relative_difference": 0.008014513337179775
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "fallback_on_singular": 89.2022,
+          "whitened_on_singular": 89.0124,
+          "relative_difference": 0.002127750212438766
+        }
+      ],
+      "python__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 90.124,
+          "whitened_on_singular": 90.1063,
+          "relative_difference": 0.00019639607651669616
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 90.124,
+          "whitened_on_singular": 90.1063,
+          "relative_difference": 0.00019639607651669616
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 90.124,
+          "whitened_on_singular": 90.1063,
+          "relative_difference": 0.00019639607651669616
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 90.124,
+          "whitened_on_singular": 89.4017,
+          "relative_difference": 0.008014513337179775
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "fallback_on_singular": 89.2022,
+          "whitened_on_singular": 89.0126,
+          "relative_difference": 0.0021255081152706844
+        }
+      ],
+      "accelerated__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "committed__python_against_accelerated": [],
+      "fallback_on_singular__python_against_accelerated": [],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 89.0124,
+          "accelerated": 89.0126,
+          "relative_difference": 2.2468729146956646e-06
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "row": 26,
+      "offset_label": "off_+34",
+      "direction": "A_to_B",
+      "leaves_of_the_record": 200,
+      "singular_calls": {
+        "python": 3,
+        "accelerated": 3
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 3,
+        "accelerated": 3
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            3.888,
+            77.1312
+          ],
+          "fallback_on_singular": [
+            3.888,
+            77.1312
+          ],
+          "whitened_on_singular": [
+            3.888,
+            77.1017
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            3.888,
+            77.1312
+          ],
+          "fallback_on_singular": [
+            3.888,
+            77.1312
+          ],
+          "whitened_on_singular": [
+            3.888,
+            77.1017
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 77.1312,
+          "whitened_on_singular": 77.1017,
+          "relative_difference": 0.00038246520214923346
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 77.1312,
+          "whitened_on_singular": 77.1017,
+          "relative_difference": 0.00038246520214923346
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 77.1312,
+          "whitened_on_singular": 77.1017,
+          "relative_difference": 0.00038246520214923346
+        },
+        {
+          "leaf": "width_envelope_table[2].nr_ci_hi_um",
+          "fallback_on_singular": 77.1312,
+          "whitened_on_singular": 77.1017,
+          "relative_difference": 0.00038246520214923346
+        }
+      ],
+      "python__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 77.1312,
+          "whitened_on_singular": 77.1017,
+          "relative_difference": 0.00038246520214923346
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 77.1312,
+          "whitened_on_singular": 77.1017,
+          "relative_difference": 0.00038246520214923346
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 77.1312,
+          "whitened_on_singular": 77.1017,
+          "relative_difference": 0.00038246520214923346
+        },
+        {
+          "leaf": "width_envelope_table[2].nr_ci_hi_um",
+          "fallback_on_singular": 77.1312,
+          "whitened_on_singular": 77.1017,
+          "relative_difference": 0.00038246520214923346
+        }
+      ],
+      "accelerated__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "committed__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4780330880232901,
+          "accelerated": 0.47803308802329,
+          "relative_difference": 2.3224815445642663e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.2285156332450826,
+          "accelerated": 0.2285156332450825,
+          "relative_difference": 3.6438087698614183e-16
+        }
+      ],
+      "fallback_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4780330880232901,
+          "accelerated": 0.47803308802329,
+          "relative_difference": 2.3224815445642663e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.2285156332450826,
+          "accelerated": 0.2285156332450825,
+          "relative_difference": 3.6438087698614183e-16
+        }
+      ],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4780330880232901,
+          "accelerated": 0.47803308802329,
+          "relative_difference": 2.3224815445642663e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.2285156332450826,
+          "accelerated": 0.2285156332450825,
+          "relative_difference": 3.6438087698614183e-16
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "row": 28,
+      "offset_label": "off_-34",
+      "direction": "A_to_B",
+      "leaves_of_the_record": 200,
+      "singular_calls": {
+        "python": 3,
+        "accelerated": 3
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 3,
+        "accelerated": 3
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            3.888,
+            72.2326
+          ],
+          "fallback_on_singular": [
+            3.888,
+            72.2326
+          ],
+          "whitened_on_singular": [
+            3.888,
+            72.2326
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            3.888,
+            72.2326
+          ],
+          "fallback_on_singular": [
+            3.888,
+            72.2326
+          ],
+          "whitened_on_singular": [
+            3.888,
+            72.2326
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [],
+      "python__committed_equals": [
+        "fallback_on_singular",
+        "whitened_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [],
+      "accelerated__committed_equals": [
+        "fallback_on_singular",
+        "whitened_on_singular"
+      ],
+      "committed__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.47829656514131247,
+          "accelerated": 0.4782965651413124,
+          "relative_difference": 1.1606010847026905e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22876760422597775,
+          "accelerated": 0.2287676042259777,
+          "relative_difference": 2.4265302519155486e-16
+        }
+      ],
+      "fallback_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.47829656514131247,
+          "accelerated": 0.4782965651413124,
+          "relative_difference": 1.1606010847026905e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22876760422597775,
+          "accelerated": 0.2287676042259777,
+          "relative_difference": 2.4265302519155486e-16
+        }
+      ],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.47829656514131247,
+          "accelerated": 0.4782965651413124,
+          "relative_difference": 1.1606010847026905e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22876760422597775,
+          "accelerated": 0.2287676042259777,
+          "relative_difference": 2.4265302519155486e-16
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "row": 29,
+      "offset_label": "off_-34",
+      "direction": "B_to_A",
+      "leaves_of_the_record": 200,
+      "singular_calls": {
+        "python": 3,
+        "accelerated": 3
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 3,
+        "accelerated": 3
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 3,
+            "fallback_used": 3,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            3.888,
+            72.2326
+          ],
+          "fallback_on_singular": [
+            3.888,
+            72.2326
+          ],
+          "whitened_on_singular": [
+            3.888,
+            72.2326
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            3.888,
+            72.2326
+          ],
+          "fallback_on_singular": [
+            3.888,
+            72.2326
+          ],
+          "whitened_on_singular": [
+            3.888,
+            72.2326
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [],
+      "python__committed_equals": [
+        "fallback_on_singular",
+        "whitened_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [],
+      "accelerated__committed_equals": [
+        "fallback_on_singular",
+        "whitened_on_singular"
+      ],
+      "committed__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4781073275370026,
+          "accelerated": 0.47810732753700247,
+          "relative_difference": 2.3221209144493443e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22858661664457466,
+          "accelerated": 0.22858661664457458,
+          "relative_difference": 3.6426772515889115e-16
+        }
+      ],
+      "fallback_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4781073275370026,
+          "accelerated": 0.47810732753700247,
+          "relative_difference": 2.3221209144493443e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22858661664457466,
+          "accelerated": 0.22858661664457458,
+          "relative_difference": 3.6426772515889115e-16
+        }
+      ],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.4781073275370026,
+          "accelerated": 0.47810732753700247,
+          "relative_difference": 2.3221209144493443e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22858661664457466,
+          "accelerated": 0.22858661664457458,
+          "relative_difference": 3.6426772515889115e-16
+        }
+      ]
+    },
+    {
+      "world": 7,
+      "row": 21,
+      "offset_label": "off_-25",
+      "direction": "B_to_A",
+      "leaves_of_the_record": 217,
+      "singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            4.2129,
+            90.748
+          ],
+          "fallback_on_singular": [
+            4.2129,
+            90.748
+          ],
+          "whitened_on_singular": [
+            4.2129,
+            90.748
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            4.2129,
+            90.748
+          ],
+          "fallback_on_singular": [
+            4.2129,
+            90.748
+          ],
+          "whitened_on_singular": [
+            4.2129,
+            90.748
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 87.103,
+          "whitened_on_singular": 88.4947,
+          "relative_difference": 0.015726365533755133
+        }
+      ],
+      "python__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 87.103,
+          "whitened_on_singular": 88.515,
+          "relative_difference": 0.015952098514376165
+        }
+      ],
+      "accelerated__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "committed__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.48488622577255347,
+          "accelerated": 0.4848862257725533,
+          "relative_difference": 3.434485139858142e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.23511465194395167,
+          "accelerated": 0.23511465194395154,
+          "relative_difference": 5.902561874843404e-16
+        }
+      ],
+      "fallback_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.48488622577255347,
+          "accelerated": 0.4848862257725533,
+          "relative_difference": 3.434485139858142e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.23511465194395167,
+          "accelerated": 0.23511465194395154,
+          "relative_difference": 5.902561874843404e-16
+        }
+      ],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.48488622577255347,
+          "accelerated": 0.4848862257725533,
+          "relative_difference": 3.434485139858142e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.23511465194395167,
+          "accelerated": 0.23511465194395154,
+          "relative_difference": 5.902561874843404e-16
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "python": 88.4947,
+          "accelerated": 88.515,
+          "relative_difference": 0.0002293396599447097
+        }
+      ]
+    },
+    {
+      "world": 7,
+      "row": 25,
+      "offset_label": "off_-27",
+      "direction": "B_to_A",
+      "leaves_of_the_record": 217,
+      "singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 2,
+        "accelerated": 2
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 2,
+            "fallback_used": 2,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            4.2129,
+            90.3267
+          ],
+          "fallback_on_singular": [
+            4.2129,
+            90.3267
+          ],
+          "whitened_on_singular": [
+            4.2129,
+            90.3267
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            4.2129,
+            90.3267
+          ],
+          "fallback_on_singular": [
+            4.2129,
+            90.3267
+          ],
+          "whitened_on_singular": [
+            4.2129,
+            90.3267
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 89.1485,
+          "whitened_on_singular": 88.4772,
+          "relative_difference": 0.00753013230732993
+        }
+      ],
+      "python__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "fallback_on_singular": 89.1485,
+          "whitened_on_singular": 88.4787,
+          "relative_difference": 0.007513306449351308
+        }
+      ],
+      "accelerated__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "committed__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.48473102764080855,
+          "accelerated": 0.48473102764080844,
+          "relative_difference": 2.290389847806163e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.2349641691577143,
+          "accelerated": 0.2349641691577142,
+          "relative_difference": 3.543805302118038e-16
+        }
+      ],
+      "fallback_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.48473102764080855,
+          "accelerated": 0.48473102764080844,
+          "relative_difference": 2.290389847806163e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.2349641691577143,
+          "accelerated": 0.2349641691577142,
+          "relative_difference": 3.543805302118038e-16
+        }
+      ],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_std",
+          "python": 0.48473102764080855,
+          "accelerated": 0.48473102764080844,
+          "relative_difference": 2.290389847806163e-16
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.2349641691577143,
+          "accelerated": 0.2349641691577142,
+          "relative_difference": 3.543805302118038e-16
+        },
+        {
+          "leaf": "width_envelope_table[0].nr_ci_hi_um",
+          "python": 88.4772,
+          "accelerated": 88.4787,
+          "relative_difference": 1.695323281204586e-05
+        }
+      ]
+    },
+    {
+      "world": 12,
+      "row": 2,
+      "offset_label": "off_+1pitch_x",
+      "direction": "A_to_B",
+      "leaves_of_the_record": 201,
+      "singular_calls": {
+        "python": 1,
+        "accelerated": 1
+      },
+      "committed_assertion_fires_on_singular_calls": {
+        "python": 1,
+        "accelerated": 1
+      },
+      "telemetry": {
+        "python": {
+          "committed": {
+            "committed_raised": 1,
+            "fallback_used": 1,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 1,
+            "fallback_used": 1,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        },
+        "accelerated": {
+          "committed": {
+            "committed_raised": 1,
+            "fallback_used": 1,
+            "fallback_failed": 0
+          },
+          "fallback_on_singular": {
+            "committed_raised": 1,
+            "fallback_used": 1,
+            "fallback_failed": 0
+          },
+          "whitened_on_singular": {
+            "committed_raised": 0,
+            "fallback_used": 0,
+            "fallback_failed": 0
+          }
+        }
+      },
+      "verdict_and_reason": {
+        "python": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "fallback_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ],
+          "whitened_on_singular": [
+            "ABSTAIN",
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+          ]
+        }
+      },
+      "interval_um": {
+        "python": {
+          "committed": [
+            3.888,
+            90.1247
+          ],
+          "fallback_on_singular": [
+            3.888,
+            90.1247
+          ],
+          "whitened_on_singular": [
+            3.888,
+            90.1345
+          ]
+        },
+        "accelerated": {
+          "committed": [
+            3.888,
+            90.1247
+          ],
+          "fallback_on_singular": [
+            3.888,
+            90.1247
+          ],
+          "whitened_on_singular": [
+            3.888,
+            90.1342
+          ]
+        }
+      },
+      "python__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 90.1247,
+          "whitened_on_singular": 90.1345,
+          "relative_difference": 0.00010872640331946676
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 90.1247,
+          "whitened_on_singular": 90.1345,
+          "relative_difference": 0.00010872640331946676
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 90.1247,
+          "whitened_on_singular": 90.1345,
+          "relative_difference": 0.00010872640331946676
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "fallback_on_singular": 90.1247,
+          "whitened_on_singular": 90.1345,
+          "relative_difference": 0.00010872640331946676
+        }
+      ],
+      "python__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "accelerated__fallback_against_whitened": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "fallback_on_singular": 90.1247,
+          "whitened_on_singular": 90.1342,
+          "relative_difference": 0.00010539839483794973
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "fallback_on_singular": 90.1247,
+          "whitened_on_singular": 90.1342,
+          "relative_difference": 0.00010539839483794973
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "fallback_on_singular": 90.1247,
+          "whitened_on_singular": 90.1342,
+          "relative_difference": 0.00010539839483794973
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "fallback_on_singular": 90.1247,
+          "whitened_on_singular": 90.1342,
+          "relative_difference": 0.00010539839483794973
+        }
+      ],
+      "accelerated__committed_equals": [
+        "fallback_on_singular"
+      ],
+      "committed__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22781243226792772,
+          "accelerated": 0.2278124322679277,
+          "relative_difference": 1.2183521039354816e-16
+        }
+      ],
+      "fallback_on_singular__python_against_accelerated": [
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22781243226792772,
+          "accelerated": 0.2278124322679277,
+          "relative_difference": 1.2183521039354816e-16
+        }
+      ],
+      "whitened_on_singular__python_against_accelerated": [
+        {
+          "leaf": "axis_and_mode_audit.feas_r_max_um",
+          "python": 90.1345,
+          "accelerated": 90.1342,
+          "relative_difference": 3.3283592852431435e-06
+        },
+        {
+          "leaf": "error_ci_high_um",
+          "python": 90.1345,
+          "accelerated": 90.1342,
+          "relative_difference": 3.3283592852431435e-06
+        },
+        {
+          "leaf": "nonrigid_orig_ci_high_um",
+          "python": 90.1345,
+          "accelerated": 90.1342,
+          "relative_difference": 3.3283592852431435e-06
+        },
+        {
+          "leaf": "nuisance_audit.bg_var",
+          "python": 0.22781243226792772,
+          "accelerated": 0.2278124322679277,
+          "relative_difference": 1.2183521039354816e-16
+        },
+        {
+          "leaf": "width_envelope_table[1].nr_ci_hi_um",
+          "python": 90.1345,
+          "accelerated": 90.1342,
+          "relative_difference": 3.3283592852431435e-06
+        }
+      ]
+    }
+  ]
+}

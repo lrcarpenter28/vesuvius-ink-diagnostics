@@ -1,0 +1,357 @@
+{
+ "records": [
+  {
+   "cells_compared": 18792,
+   "cells_differing": 0,
+   "columns_compared": 174,
+   "differing_cells_by_column": {},
+   "files_byte_identical": true,
+   "first_differences": [],
+   "key": [
+    "world",
+    "family",
+    "geometry",
+    "noise_model",
+    "material",
+    "direction",
+    "proposal_label"
+   ],
+   "label": "runF_selftest_rust_vs_python",
+   "rows_a": 108,
+   "rows_b": 108,
+   "rows_compared": 108,
+   "rows_in_a_only": 0,
+   "rows_in_b_only": 0,
+   "rows_with_a_difference": 0,
+   "table_a": "n11_x13c_confirmation_selftest_rows.csv",
+   "table_a_sha256": "bdb60a0fd2b24ffc99e16f6f124721d275fe4b8bdc570fd379bf3b6ac190a81e",
+   "table_b": "n11_x13c_confirmation_selftest_py_rows.csv",
+   "table_b_sha256": "bdb60a0fd2b24ffc99e16f6f124721d275fe4b8bdc570fd379bf3b6ac190a81e"
+  },
+  {
+   "cells_compared": 23652,
+   "cells_differing": 0,
+   "columns_compared": 219,
+   "differing_cells_by_column": {},
+   "files_byte_identical": true,
+   "first_differences": [],
+   "key": [
+    "world",
+    "family",
+    "geometry",
+    "noise_model",
+    "material",
+    "direction",
+    "proposal_label"
+   ],
+   "label": "runP_selftest_rust_vs_python",
+   "rows_a": 108,
+   "rows_b": 108,
+   "rows_compared": 108,
+   "rows_in_a_only": 0,
+   "rows_in_b_only": 0,
+   "rows_with_a_difference": 0,
+   "table_a": "n11_pair_line_probe_selftest_rows.csv",
+   "table_a_sha256": "5d38191cf83ae0673ba39351304a430d8776a7fec50b12d8376d495550f11521",
+   "table_b": "n11_pair_line_probe_selftest_py_rows.csv",
+   "table_b_sha256": "5d38191cf83ae0673ba39351304a430d8776a7fec50b12d8376d495550f11521"
+  },
+  {
+   "cells_compared": 75480,
+   "cells_differing": 0,
+   "columns_compared": 185,
+   "differing_cells_by_column": {},
+   "files_byte_identical": true,
+   "first_differences": [],
+   "key": [
+    "world",
+    "family",
+    "condition",
+    "material",
+    "offset_label",
+    "direction",
+    "noise_mode"
+   ],
+   "label": "runS_partW_selftest_rust_vs_python",
+   "rows_a": 408,
+   "rows_b": 408,
+   "rows_compared": 408,
+   "rows_in_a_only": 0,
+   "rows_in_b_only": 0,
+   "rows_with_a_difference": 0,
+   "table_a": "n11_faint_weak_scope_check_partW_selftest_rows.csv",
+   "table_a_sha256": "e8c14dda103848ec54019412c40144032311b402af646eaabe2cb0bd0557637f",
+   "table_b": "n11_faint_weak_scope_check_partW_selftest_py_rows.csv",
+   "table_b_sha256": "e8c14dda103848ec54019412c40144032311b402af646eaabe2cb0bd0557637f"
+  },
+  {
+   "cells_compared": 16650,
+   "cells_differing": 28,
+   "columns_compared": 185,
+   "differing_cells_by_column": {
+    "c11_committed_raised_n": 1,
+    "c11_fallback_used_n": 1,
+    "c11_last_message": 11,
+    "evaluator_exception": 11,
+    "exp1010_reason": 1,
+    "exp1010_verdict": 1,
+    "psd_committed_raised_n": 1,
+    "psd_fallback_used_n": 1
+   },
+   "files_byte_identical": false,
+   "first_differences": [
+    {
+     "a": [
+      "Loewner envelope failed M_env >= A: min_eig=-5.2126067823870044e-05, scale=11.419113317477052",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-5.2126067823870044e-05, scale=11.419113317477052"
+     ],
+     "b": [
+      "Loewner envelope failed M_env >= A: min_eig=-1.1520173641569219e-05, scale=11.419113317477056",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-1.1520173641569219e-05, scale=11.419113317477056"
+     ],
+     "columns": [
+      "c11_last_message",
+      "evaluator_exception"
+     ],
+     "key": [
+      "12",
+      "F5_periodic_ribbed",
+      "dev14_as_drawn_c1p00_n0p45",
+      "disjoint_unrelated_w0.55",
+      "off_+1pitch_x",
+      "A_to_B",
+      "FROZEN"
+     ]
+    },
+    {
+     "a": [
+      "Loewner envelope failed M_env >= A: min_eig=-1.0145346957968187e-05, scale=9.467324078132169",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-1.578592889474517e-05, scale=9.545944668592917"
+     ],
+     "b": [
+      "Loewner envelope failed M_env >= A: min_eig=-2.1318175407438105e-05, scale=9.467324078132153",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-1.6659660255303065e-05, scale=9.545944668592906"
+     ],
+     "columns": [
+      "c11_last_message",
+      "evaluator_exception"
+     ],
+     "key": [
+      "2",
+      "F5_periodic_ribbed",
+      "dev14_as_drawn_c1p00_n0p45",
+      "disjoint_unrelated_w0.55",
+      "off_+1pitch_x",
+      "A_to_B",
+      "FROZEN"
+     ]
+    },
+    {
+     "a": [
+      "Loewner envelope failed M_env >= A: min_eig=-3.692008321177505e-06, scale=9.529147767955953",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-3.2947980431529475e-05, scale=8.766502822671297"
+     ],
+     "b": [
+      "Loewner envelope failed M_env >= A: min_eig=-4.1807208049409335e-06, scale=9.52914776795597",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-1.9446748073924254e-05, scale=8.76650282267129"
+     ],
+     "columns": [
+      "c11_last_message",
+      "evaluator_exception"
+     ],
+     "key": [
+      "2",
+      "F5_periodic_ribbed",
+      "dev14_as_drawn_c1p00_n0p45",
+      "disjoint_unrelated_w0.55",
+      "off_+34",
+      "A_to_B",
+      "FROZEN"
+     ]
+    },
+    {
+     "a": [
+      "Loewner envelope failed M_env >= A: min_eig=-9.100239852715976e-06, scale=9.332706223057157",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-3.894251240556004e-06, scale=9.403824901974042"
+     ],
+     "b": [
+      "Loewner envelope failed M_env >= A: min_eig=-2.028875317613134e-05, scale=9.332706223057155",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-3.126595062866798e-05, scale=9.403824901974039"
+     ],
+     "columns": [
+      "c11_last_message",
+      "evaluator_exception"
+     ],
+     "key": [
+      "2",
+      "F5_periodic_ribbed",
+      "dev14_as_drawn_c1p00_n0p45",
+      "disjoint_unrelated_w0.55",
+      "off_-1pitch_x",
+      "A_to_B",
+      "FROZEN"
+     ]
+    },
+    {
+     "a": [
+      "1",
+      "1",
+      "Loewner envelope failed M_env >= A: min_eig=-3.825865271588607e-06, scale=9.438917492208454",
+      "EXCEPTION",
+      "EVALUATOR_RAISED_AssertionError",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-3.825865271588607e-06, scale=9.438917492208454",
+      "1",
+      "1"
+     ],
+     "b": [
+      "0",
+      "0",
+      "",
+      "ABSTAIN",
+      "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+      "",
+      "0",
+      "0"
+     ],
+     "columns": [
+      "c11_committed_raised_n",
+      "c11_fallback_used_n",
+      "c11_last_message",
+      "exp1010_verdict",
+      "exp1010_reason",
+      "evaluator_exception",
+      "psd_committed_raised_n",
+      "psd_fallback_used_n"
+     ],
+     "key": [
+      "2",
+      "F5_periodic_ribbed",
+      "dev14_as_drawn_c1p00_n0p45",
+      "disjoint_unrelated_w0.55",
+      "off_-23",
+      "A_to_B",
+      "FROZEN"
+     ]
+    },
+    {
+     "a": [
+      "Loewner envelope failed M_env >= A: min_eig=-2.005801170754552e-06, scale=9.741998805050795",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-2.2982162844861123e-06, scale=9.775683137849448"
+     ],
+     "b": [
+      "Loewner envelope failed M_env >= A: min_eig=-1.2168180815434002e-06, scale=9.741998805050796",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-1.0511823140637825e-05, scale=9.775683137849436"
+     ],
+     "columns": [
+      "c11_last_message",
+      "evaluator_exception"
+     ],
+     "key": [
+      "2",
+      "F5_periodic_ribbed",
+      "dev14_as_drawn_c1p00_n0p45",
+      "disjoint_unrelated_w0.55",
+      "off_-25",
+      "A_to_B",
+      "FROZEN"
+     ]
+    },
+    {
+     "a": [
+      "Loewner envelope failed M_env >= A: min_eig=-5.8548922750340665e-06, scale=9.094243547814068",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-8.463804743423887e-06, scale=8.973315725517988"
+     ],
+     "b": [
+      "Loewner envelope failed M_env >= A: min_eig=-8.186572735502048e-06, scale=9.09424354781407",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-1.5663212112367603e-05, scale=8.973315725517988"
+     ],
+     "columns": [
+      "c11_last_message",
+      "evaluator_exception"
+     ],
+     "key": [
+      "2",
+      "F5_periodic_ribbed",
+      "dev14_as_drawn_c1p00_n0p45",
+      "disjoint_unrelated_w0.55",
+      "off_-34",
+      "A_to_B",
+      "FROZEN"
+     ]
+    },
+    {
+     "a": [
+      "Loewner envelope failed M_env >= A: min_eig=-4.604571756095914e-05, scale=11.659715901822587",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-2.439818954761996e-05, scale=11.461135489455975"
+     ],
+     "b": [
+      "Loewner envelope failed M_env >= A: min_eig=-0.00011024848713903635, scale=11.659715901822613",
+      "AssertionError: Loewner envelope failed M_env >= A: min_eig=-5.960279803407993e-05, scale=11.461135489455959"
+     ],
+     "columns": [
+      "c11_last_message",
+      "evaluator_exception"
+     ],
+     "key": [
+      "2",
+      "F5_periodic_ribbed",
+      "dev14_as_drawn_c1p00_n0p45",
+      "disjoint_unrelated_w0.55",
+      "off_-34",
+      "B_to_A",
+      "FROZEN"
+     ]
+    }
+   ],
+   "key": [
+    "world",
+    "family",
+    "condition",
+    "material",
+    "offset_label",
+    "direction",
+    "noise_mode"
+   ],
+   "label": "runS_partR_rust_vs_python",
+   "rows_a": 90,
+   "rows_b": 90,
+   "rows_compared": 90,
+   "rows_in_a_only": 0,
+   "rows_in_b_only": 0,
+   "rows_with_a_difference": 11,
+   "table_a": "n11_faint_weak_scope_check_partR_rows.csv",
+   "table_a_sha256": "92ff2d9f2a9c1b71c72e94b6f541f572e4988970c461c1f898a4d9b65579c6af",
+   "table_b": "n11_faint_weak_scope_check_partR_py_rows.csv",
+   "table_b_sha256": "5e3e08af96e9424744dcfb93b5cc3b13cb6850c62208d1401879b12273fa704f"
+  },
+  {
+   "cells_compared": 16650,
+   "cells_differing": 0,
+   "columns_compared": 185,
+   "differing_cells_by_column": {},
+   "files_byte_identical": true,
+   "first_differences": [],
+   "key": [
+    "world",
+    "family",
+    "condition",
+    "material",
+    "offset_label",
+    "direction",
+    "noise_mode"
+   ],
+   "label": "runS_partR_rust_repeated",
+   "rows_a": 90,
+   "rows_b": 90,
+   "rows_compared": 90,
+   "rows_in_a_only": 0,
+   "rows_in_b_only": 0,
+   "rows_with_a_difference": 0,
+   "table_a": "n11_faint_weak_scope_check_partR_rows.csv",
+   "table_a_sha256": "92ff2d9f2a9c1b71c72e94b6f541f572e4988970c461c1f898a4d9b65579c6af",
+   "table_b": "n11_faint_weak_scope_check_partR_again_rows.csv",
+   "table_b_sha256": "92ff2d9f2a9c1b71c72e94b6f541f572e4988970c461c1f898a4d9b65579c6af"
+  }
+ ],
+ "what": "the same rows on two backends of the accelerator, compared cell by cell; one record per comparison"
+}

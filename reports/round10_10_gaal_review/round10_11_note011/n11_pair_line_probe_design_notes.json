@@ -1,0 +1,38 @@
+{
+ "what": "design notes of battery P of Note 011: predictions copied from the register, and what the rows already seen showed, written before the design freeze",
+ "written_utc": "2026-12-24T19:24:38Z",
+ "predictions_source": {
+  "file": "n11_predictions_written_first.json",
+  "sha256": "f8664b74cfbecab190e24b0c71a9d868a39e88a7c0a9c4f8a08ba3d00600e71b",
+  "written_utc": "2026-12-24T18:37:00Z",
+  "block": "run_P_pair_line_probe",
+  "how_sure": "These are loose. Where I give a range I expect the number inside it about three times in four. A prediction that fails is reported as failed."
+ },
+ "predictions": {
+  "Q1_true_shift": "The intercept d lies within 3 um of the real 18 um shift on at least 80 % of the scene-directions where the line is defined, and the line is defined on at least 90 %. Basis: flat Probe T, within 4.6 um.",
+  "Q2_oblique": "d is under one voxel on at least 80 % of the oblique scene-directions, and the trend share exceeds 0.4 on at least 80 %.",
+  "Q3_tilted_real_shift": "d lies within 5 um of the real shift on at least 70 % and is one voxel or more on at least 90 %. Beside it, x13c removes at least 90 % of the decisions of x11g on these scenes (first-order ratios 0.41 to 0.61 against a limit of 0.25): the line reads the real shift where the lag test abstains.",
+  "Q4_half_static": "With half of the variance static, d is within 3 um of the real shift on fewer than 20 % of scene-directions; its component along the shift has a median between 6 and 13 um. As on flat worlds, the line reads neither part.",
+  "Q5_static_share_0p35": "With 0.35 of the variance static, the component of d along the shift has a median between 9 and 15 um; d is within 3 um of the real shift on fewer than 40 %.",
+  "curved_against_flat": "The three geometries differ little on Q1 and Q2 (each within 15 percentage points of the others). The reading along the depth axis and the reading along the normals agree on the count of Q1 to within 10 percentage points.",
+  "what_would_end_the_lead": "If Q1 holds on fewer than 60 % or Q2a on fewer than 60 %, the intercept is not a usable column on curved charts as built here."
+ },
+ "seen_before_freeze": {
+  "equal_grid_regression_run_E": "48 units, 10,368 rows: 0 of 1,441,152 frozen cells differ under the accelerator; x13c returns the verdict of x13b on every row; the unrounded lag is exactly equal on all 2,206 rows that have one. Gate passed.",
+  "replay_of_run_B_24_parents": "0 of 117,504 frozen cells differ (FROZEN and NX, committed builder, accelerator, committed covariance fallback). Under NX on the unequal-grid cells x13c keeps 18 of 19 (cell 2) and 18 of 22 (cell 3) decisions of x11g, where x13b kept 6 and 7. Over both modes x13c keeps 181 of 199 and x13b 146; all 18 it removes are correct decisions of x11g (10 with the check unavailable, 8 with an inconsistent ratio). On the equal-grid cells the two layers agree on every row.",
+  "replay_of_run_A_7_worlds": "0 of 190,848 frozen cells differ (NX, curved lattice scenes, accelerator). x13c returns the verdict of x13b on every row and keeps 735 of 746 correct decisions of x11g; the 11 it removes are correct decisions (7 with an inconsistent ratio, 4 unavailable).",
+  "all_of_these_rows_were_drawn_and_reported_in_note_009": true,
+  "self_test_reading_on_noiseless_volumes_unit_1100": {
+   "separated_geometry_1p08_chart": "the line returns what the builder put in: intercept within 0.09 um of the 18 um shift with a gradient of 0.002 um per voxel; on the oblique material an intercept of 0.5 to 0.7 um with a gradient of 2.02 against 2; on the tilted real shift the intercept within 0.13 um and the gradient within 0.02; with half the variance static an intercept of 8.6 to 9.1 um",
+   "pinch_and_tilted_geometries": "stations along the normals: intercept within 0.3 to 1.0 um of the shift (oblique: 0.9 to 1.3 um from zero), gradient error up to 0.40 um per voxel; stations along the depth axis: intercept within 0.07 to 0.86 um, gradient error up to 0.12. The builder shears along the depth axis, so the second reading matches it by construction"
+  },
+  "self_test_two_units_with_noise": {
+   "what_it_ran": "worlds 1100 and 1103: white noise, slope 2, half-static mixture; 60 scene-directions, 108 rows",
+   "line": "defined on every scene-direction. Q1 12 of 12 within 3 um; Q2 12 of 12 under one voxel and 12 of 12 with a trend share above 0.4; Q3 24 of 24 within 5 um and 24 of 24 at one voxel or more; Q4 0 of 12 within 3 um of the shift, median along the shift 9.3 um, 5 of 12 under one voxel",
+   "evaluator_beside_it": "true shift: x11g 18 decisions, x13c kept 18, x13b 10; oblique: no decision by x11g; tilted real shift: x11g 7 decisions (1 SUPPORT of a CORRECT proposal, 6 vetoes of WRONG ones), x13c removed all 7 with ratios 0.35 to 0.84; half-static: x11g 10 SUPPORTs of CORRECT proposals, x13c kept 7",
+   "seconds_per_row_in_a_worker": 2.642
+  },
+  "self_test_rows_on_two_backends": "the same 108 rows in pure Python: 0 of 23,652 cells differ",
+  "what_changed_after_the_self_test": "nothing"
+ }
+}

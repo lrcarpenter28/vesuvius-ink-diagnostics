@@ -1,0 +1,134 @@
+{
+  "what": "units of Run E (Note 009, namespace 10696117, already drawn) run again with and without the accelerator; every column compared with the frozen row table",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "namespace_already_drawn": 10696117,
+  "fresh_entropy_drawn": false,
+  "units": [
+    "world 0 F3",
+    "world 0 F4",
+    "world 1 F3",
+    "world 1 F4",
+    "world 2 F3",
+    "world 2 F4",
+    "world 3 F3"
+  ],
+  "frozen_rows_csv_sha256": "01443bde7ac078249d7e4512ed3fed69ac562cb56e98ec52ec72e849b0f1b8a0",
+  "columns_compared_per_row": 139,
+  "workers": 7,
+  "by_backend": {
+    "auto": {
+      "resolved_backend": [
+        "rust"
+      ],
+      "rayon_threads_env_in_workers": [
+        "1"
+      ],
+      "units_run": 7,
+      "units_failed": [],
+      "ledger": {
+        "started_utc": "2026-12-24T17:33:18Z",
+        "ended_utc": "2026-12-24T17:40:13Z",
+        "elapsed_s_this_invocation": 415.2,
+        "units_total": 7,
+        "units_run_in_this_invocation": 7,
+        "units_reused_from_an_interrupted_invocation": 0,
+        "workers": 7
+      },
+      "rows": 1512,
+      "rows_csv": "n11_accel_parity_on_run_e_rows_auto.csv",
+      "rows_csv_sha256": "18cc367cd660bbe3df5c1d971ab9c51b99814e63cb50602efecba2aa07ea1634",
+      "rows_compared": 1512,
+      "rows_not_found_in_the_frozen_table": 0,
+      "cells_compared": 210168,
+      "cells_that_differ": 0,
+      "rows_with_any_difference": 0,
+      "differences_by_column": {},
+      "verdict_cells_that_differ": 0,
+      "first_differences": [],
+      "seconds_per_unit_in_worker": {
+        "w0000_F3": 367.48,
+        "w0000_F4": 383.41,
+        "w0001_F3": 329.67,
+        "w0001_F4": 325.85,
+        "w0002_F3": 386.3,
+        "w0002_F4": 412.57,
+        "w0003_F3": 295.91
+      },
+      "seconds_all_units": 2501.2
+    },
+    "python": {
+      "resolved_backend": [
+        "python"
+      ],
+      "rayon_threads_env_in_workers": [
+        "None"
+      ],
+      "units_run": 7,
+      "units_failed": [],
+      "ledger": {
+        "started_utc": "2026-12-24T17:40:13Z",
+        "ended_utc": "2026-12-24T17:56:17Z",
+        "elapsed_s_this_invocation": 964.5,
+        "units_total": 7,
+        "units_run_in_this_invocation": 7,
+        "units_reused_from_an_interrupted_invocation": 0,
+        "workers": 7
+      },
+      "rows": 1512,
+      "rows_csv": "n11_accel_parity_on_run_e_rows_python.csv",
+      "rows_csv_sha256": "18cc367cd660bbe3df5c1d971ab9c51b99814e63cb50602efecba2aa07ea1634",
+      "rows_compared": 1512,
+      "rows_not_found_in_the_frozen_table": 0,
+      "cells_compared": 210168,
+      "cells_that_differ": 0,
+      "rows_with_any_difference": 0,
+      "differences_by_column": {},
+      "verdict_cells_that_differ": 0,
+      "first_differences": [],
+      "seconds_per_unit_in_worker": {
+        "w0000_F3": 810.85,
+        "w0000_F4": 873.05,
+        "w0001_F3": 759.11,
+        "w0001_F4": 749.88,
+        "w0002_F3": 897.63,
+        "w0002_F4": 961.4,
+        "w0003_F3": 656.0
+      },
+      "seconds_all_units": 5707.9
+    }
+  },
+  "speed": {
+    "compared": [
+      "auto",
+      "python"
+    ],
+    "units": 7,
+    "seconds_python": 5707.9,
+    "seconds_accelerated": 2501.2,
+    "ratio_python_over_accelerated": 2.282,
+    "per_unit_ratio": {
+      "w0000_F3": 2.207,
+      "w0000_F4": 2.277,
+      "w0001_F3": 2.303,
+      "w0001_F4": 2.301,
+      "w0002_F3": 2.324,
+      "w0002_F4": 2.33,
+      "w0003_F3": 2.217
+    }
+  }
+}

@@ -1,0 +1,962 @@
+{
+  "script": "n11_posthoc_backend_difference",
+  "step": "toggle",
+  "what": "post hoc diagnosis on rows already seen; a description, no bar",
+  "is_post_hoc_on_seen_worlds": true,
+  "fresh_entropy_drawn": false,
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696112,
+    "reserved_root_1070000_spent": false,
+    "first_round_namespaces_reused": false,
+    "note": "replay of tuples dev14 drew (worlds 2, 7 and 12, cell id 2); nothing new is drawn"
+  },
+  "module_sha256": {
+    "n11_faint_weak_scope_check.py": "2c37ff529457d74cd5e345103abc4157d48f3dca10425fccc2220c45964a426a",
+    "gaal14_arm.py": "844776a8a07865ce6476bfc56c0203a7148c80dc911d48da666536b18ef007a3",
+    "gaal14_lag_uv.py": "65a0e4d98bf3daebb87dc1f237d041bbd230f178a1799f79626be501fc68b00d",
+    "gaal13_lag.py": "95a9444cb2c598c343da47ff500d1e5ece3e1f8f963be8e7b21f97d35f65daaa",
+    "gaal12_arm.py": "dfea1afea158c9339e04eae13651f5f523542a73b1e77280a68f1e1ddada9281",
+    "gaal12_pool.py": "03e6111c8757cc4923a12d8412618f8d390095273ddbf965d7de4214de9c478b",
+    "n11_posthoc_backend_difference.py": "4b925773a4fe2f1c8f7931a38608739837d9ed8467c0bd8b5f1a320ca1fe4936"
+  },
+  "ledger": {
+    "started_utc": "2026-12-25T01:48:15Z",
+    "ended_utc": "2026-12-25T01:49:21Z",
+    "elapsed_s_this_invocation": 66.0,
+    "units_total": 1,
+    "units_run_in_this_invocation": 1,
+    "units_reused_from_an_interrupted_invocation": 0,
+    "workers": 1
+  },
+  "units_failed_to_run": [],
+  "rayon_threads": 1,
+  "rows": [
+    [
+      2,
+      "off_-23",
+      "A_to_B"
+    ],
+    [
+      2,
+      "off_-23",
+      "B_to_A"
+    ]
+  ],
+  "names_the_accelerator_rebinds": [
+    "round10_5_registration._fast_constrained_affine_fit",
+    "round10_7_registration._vectorized_lag_zncc_grid",
+    "round10_8_registration._d2_exact_stencil_var_factor",
+    "round10_8_registration._evaluate_buffered_zncc_surface_harmonized",
+    "round10_8_registration._fast_constrained_affine_fit",
+    "round10_8_registration._precompute_vectorized_shifts",
+    "round10_8_registration._vectorized_lag_zncc_grid",
+    "round10_8_registration._weighted_gauss_newton_affine_refit",
+    "round10_8_registration.compute_unified_surface_chart_3d_operator_null_v108",
+    "round10_9_registration.compute_unified_surface_chart_3d_operator_null_v108"
+  ],
+  "switching_every_function_on_by_hand_equals_the_accelerator_as_shipped": true,
+  "all_accelerated": [
+    {
+      "matrices": 12,
+      "matrices_bit_identical_to_python": 0,
+      "calls_on_which_the_committed_assertion_fired": [
+        2
+      ],
+      "leaves_of_the_record": 201,
+      "leaves_differing_from_python": 1
+    },
+    {
+      "matrices": 12,
+      "matrices_bit_identical_to_python": 0,
+      "calls_on_which_the_committed_assertion_fired": [],
+      "leaves_of_the_record": 201,
+      "leaves_differing_from_python": 1
+    }
+  ],
+  "by_function": {
+    "affine_fit": {
+      "names": [
+        "round10_5_registration._fast_constrained_affine_fit",
+        "round10_8_registration._fast_constrained_affine_fit"
+      ],
+      "alone_it_changes_a_matrix_on_rows": 2,
+      "alone_it_reproduces_every_matrix_of_the_full_accelerator_on_rows": 2,
+      "without_it_every_matrix_equals_python_on_rows": 2,
+      "alone_leaves_differing_from_python": [
+        1,
+        0
+      ],
+      "alone_which_leaves": [
+        "width_envelope_table[1].nr_ci_hi_um"
+      ],
+      "without_it_leaves_differing_from_python": [
+        0,
+        1
+      ],
+      "without_it_which_leaves": [
+        "nuisance_audit.bg_var"
+      ]
+    },
+    "lag_grid": {
+      "names": [
+        "round10_7_registration._vectorized_lag_zncc_grid",
+        "round10_8_registration._vectorized_lag_zncc_grid"
+      ],
+      "alone_it_changes_a_matrix_on_rows": 0,
+      "alone_it_reproduces_every_matrix_of_the_full_accelerator_on_rows": 0,
+      "without_it_every_matrix_equals_python_on_rows": 0,
+      "alone_leaves_differing_from_python": [
+        0,
+        0
+      ],
+      "alone_which_leaves": [],
+      "without_it_leaves_differing_from_python": [
+        1,
+        1
+      ],
+      "without_it_which_leaves": [
+        "nuisance_audit.bg_var",
+        "width_envelope_table[1].nr_ci_hi_um"
+      ]
+    },
+    "operator_null": {
+      "names": [
+        "round10_8_registration.compute_unified_surface_chart_3d_operator_null_v108",
+        "round10_9_registration.compute_unified_surface_chart_3d_operator_null_v108"
+      ],
+      "alone_it_changes_a_matrix_on_rows": 0,
+      "alone_it_reproduces_every_matrix_of_the_full_accelerator_on_rows": 0,
+      "without_it_every_matrix_equals_python_on_rows": 0,
+      "alone_leaves_differing_from_python": [
+        0,
+        0
+      ],
+      "alone_which_leaves": [],
+      "without_it_leaves_differing_from_python": [
+        1,
+        1
+      ],
+      "without_it_which_leaves": [
+        "nuisance_audit.bg_var",
+        "width_envelope_table[1].nr_ci_hi_um"
+      ]
+    },
+    "shift_tables": {
+      "names": [
+        "round10_8_registration._precompute_vectorized_shifts"
+      ],
+      "alone_it_changes_a_matrix_on_rows": 0,
+      "alone_it_reproduces_every_matrix_of_the_full_accelerator_on_rows": 0,
+      "without_it_every_matrix_equals_python_on_rows": 0,
+      "alone_leaves_differing_from_python": [
+        0,
+        0
+      ],
+      "alone_which_leaves": [],
+      "without_it_leaves_differing_from_python": [
+        1,
+        1
+      ],
+      "without_it_which_leaves": [
+        "nuisance_audit.bg_var",
+        "width_envelope_table[1].nr_ci_hi_um"
+      ]
+    },
+    "stencil_variance": {
+      "names": [
+        "round10_8_registration._d2_exact_stencil_var_factor"
+      ],
+      "alone_it_changes_a_matrix_on_rows": 0,
+      "alone_it_reproduces_every_matrix_of_the_full_accelerator_on_rows": 0,
+      "without_it_every_matrix_equals_python_on_rows": 0,
+      "alone_leaves_differing_from_python": [
+        0,
+        1
+      ],
+      "alone_which_leaves": [
+        "nuisance_audit.bg_var"
+      ],
+      "without_it_leaves_differing_from_python": [
+        1,
+        0
+      ],
+      "without_it_which_leaves": [
+        "width_envelope_table[1].nr_ci_hi_um"
+      ]
+    },
+    "surface_scan": {
+      "names": [
+        "round10_8_registration._evaluate_buffered_zncc_surface_harmonized"
+      ],
+      "alone_it_changes_a_matrix_on_rows": 0,
+      "alone_it_reproduces_every_matrix_of_the_full_accelerator_on_rows": 0,
+      "without_it_every_matrix_equals_python_on_rows": 0,
+      "alone_leaves_differing_from_python": [
+        0,
+        0
+      ],
+      "alone_which_leaves": [],
+      "without_it_leaves_differing_from_python": [
+        1,
+        1
+      ],
+      "without_it_which_leaves": [
+        "nuisance_audit.bg_var",
+        "width_envelope_table[1].nr_ci_hi_um"
+      ]
+    },
+    "weighted_refit": {
+      "names": [
+        "round10_8_registration._weighted_gauss_newton_affine_refit"
+      ],
+      "alone_it_changes_a_matrix_on_rows": 0,
+      "alone_it_reproduces_every_matrix_of_the_full_accelerator_on_rows": 0,
+      "without_it_every_matrix_equals_python_on_rows": 0,
+      "alone_leaves_differing_from_python": [
+        0,
+        0
+      ],
+      "alone_which_leaves": [],
+      "without_it_leaves_differing_from_python": [
+        1,
+        1
+      ],
+      "without_it_which_leaves": [
+        "nuisance_audit.bg_var",
+        "width_envelope_table[1].nr_ci_hi_um"
+      ]
+    }
+  },
+  "by_row": [
+    {
+      "world": 2,
+      "offset_label": "off_-23",
+      "direction": "A_to_B",
+      "configurations": {
+        "python": {
+          "functions_accelerated": [],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 3.08
+        },
+        "all_accelerated": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "operator_null",
+            "shift_tables",
+            "stencil_variance",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 1.553515242498621e-14,
+          "calls_on_which_the_committed_assertion_fired": [
+            2
+          ],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "width_envelope_table[1].nr_ci_hi_um",
+              "python": 89.4993,
+              "this_configuration": 89.6755,
+              "relative_difference": 0.0019648621975901373
+            }
+          ],
+          "seconds": 1.21
+        },
+        "the_accelerator_as_shipped": {
+          "functions_accelerated": "as shipped",
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 1.553515242498621e-14,
+          "calls_on_which_the_committed_assertion_fired": [
+            2
+          ],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "width_envelope_table[1].nr_ci_hi_um",
+              "python": 89.4993,
+              "this_configuration": 89.6755,
+              "relative_difference": 0.0019648621975901373
+            }
+          ],
+          "seconds": 1.25
+        },
+        "only_affine_fit": {
+          "functions_accelerated": [
+            "affine_fit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 1.553515242498621e-14,
+          "calls_on_which_the_committed_assertion_fired": [
+            2
+          ],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "width_envelope_table[1].nr_ci_hi_um",
+              "python": 89.4993,
+              "this_configuration": 89.6755,
+              "relative_difference": 0.0019648621975901373
+            }
+          ],
+          "seconds": 2.85
+        },
+        "only_lag_grid": {
+          "functions_accelerated": [
+            "lag_grid"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 2.8
+        },
+        "only_operator_null": {
+          "functions_accelerated": [
+            "operator_null"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 1.84
+        },
+        "only_shift_tables": {
+          "functions_accelerated": [
+            "shift_tables"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 3.22
+        },
+        "only_stencil_variance": {
+          "functions_accelerated": [
+            "stencil_variance"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 2.99
+        },
+        "only_surface_scan": {
+          "functions_accelerated": [
+            "surface_scan"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 2.58
+        },
+        "only_weighted_refit": {
+          "functions_accelerated": [
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 2.53
+        },
+        "all_but_affine_fit": {
+          "functions_accelerated": [
+            "lag_grid",
+            "operator_null",
+            "shift_tables",
+            "stencil_variance",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 1.0
+        },
+        "all_but_lag_grid": {
+          "functions_accelerated": [
+            "affine_fit",
+            "operator_null",
+            "shift_tables",
+            "stencil_variance",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 1.553515242498621e-14,
+          "calls_on_which_the_committed_assertion_fired": [
+            2
+          ],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "width_envelope_table[1].nr_ci_hi_um",
+              "python": 89.4993,
+              "this_configuration": 89.6755,
+              "relative_difference": 0.0019648621975901373
+            }
+          ],
+          "seconds": 1.17
+        },
+        "all_but_operator_null": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "shift_tables",
+            "stencil_variance",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 1.553515242498621e-14,
+          "calls_on_which_the_committed_assertion_fired": [
+            2
+          ],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "width_envelope_table[1].nr_ci_hi_um",
+              "python": 89.4993,
+              "this_configuration": 89.6755,
+              "relative_difference": 0.0019648621975901373
+            }
+          ],
+          "seconds": 1.44
+        },
+        "all_but_shift_tables": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "operator_null",
+            "stencil_variance",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 1.553515242498621e-14,
+          "calls_on_which_the_committed_assertion_fired": [
+            2
+          ],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "width_envelope_table[1].nr_ci_hi_um",
+              "python": 89.4993,
+              "this_configuration": 89.6755,
+              "relative_difference": 0.0019648621975901373
+            }
+          ],
+          "seconds": 0.98
+        },
+        "all_but_stencil_variance": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "operator_null",
+            "shift_tables",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 1.553515242498621e-14,
+          "calls_on_which_the_committed_assertion_fired": [
+            2
+          ],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "width_envelope_table[1].nr_ci_hi_um",
+              "python": 89.4993,
+              "this_configuration": 89.6755,
+              "relative_difference": 0.0019648621975901373
+            }
+          ],
+          "seconds": 1.1
+        },
+        "all_but_surface_scan": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "operator_null",
+            "shift_tables",
+            "stencil_variance",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 1.553515242498621e-14,
+          "calls_on_which_the_committed_assertion_fired": [
+            2
+          ],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "width_envelope_table[1].nr_ci_hi_um",
+              "python": 89.4993,
+              "this_configuration": 89.6755,
+              "relative_difference": 0.0019648621975901373
+            }
+          ],
+          "seconds": 1.06
+        },
+        "all_but_weighted_refit": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "operator_null",
+            "shift_tables",
+            "stencil_variance",
+            "surface_scan"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 1.553515242498621e-14,
+          "calls_on_which_the_committed_assertion_fired": [
+            2
+          ],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "width_envelope_table[1].nr_ci_hi_um",
+              "python": 89.4993,
+              "this_configuration": 89.6755,
+              "relative_difference": 0.0019648621975901373
+            }
+          ],
+          "seconds": 1.1
+        }
+      }
+    },
+    {
+      "world": 2,
+      "offset_label": "off_-23",
+      "direction": "B_to_A",
+      "configurations": {
+        "python": {
+          "functions_accelerated": [],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 2.61
+        },
+        "all_accelerated": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "operator_null",
+            "shift_tables",
+            "stencil_variance",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 3.29511848007385e-14,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "nuisance_audit.bg_var",
+              "python": 0.22874313173563635,
+              "this_configuration": 0.22874313173563632,
+              "relative_difference": 1.213394929282802e-16
+            }
+          ],
+          "seconds": 1.1
+        },
+        "the_accelerator_as_shipped": {
+          "functions_accelerated": "as shipped",
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 3.29511848007385e-14,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "nuisance_audit.bg_var",
+              "python": 0.22874313173563635,
+              "this_configuration": 0.22874313173563632,
+              "relative_difference": 1.213394929282802e-16
+            }
+          ],
+          "seconds": 1.05
+        },
+        "only_affine_fit": {
+          "functions_accelerated": [
+            "affine_fit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 3.29511848007385e-14,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 2.15
+        },
+        "only_lag_grid": {
+          "functions_accelerated": [
+            "lag_grid"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 2.22
+        },
+        "only_operator_null": {
+          "functions_accelerated": [
+            "operator_null"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 1.35
+        },
+        "only_shift_tables": {
+          "functions_accelerated": [
+            "shift_tables"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 2.6
+        },
+        "only_stencil_variance": {
+          "functions_accelerated": [
+            "stencil_variance"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "nuisance_audit.bg_var",
+              "python": 0.22874313173563635,
+              "this_configuration": 0.22874313173563632,
+              "relative_difference": 1.213394929282802e-16
+            }
+          ],
+          "seconds": 2.61
+        },
+        "only_surface_scan": {
+          "functions_accelerated": [
+            "surface_scan"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 2.56
+        },
+        "only_weighted_refit": {
+          "functions_accelerated": [
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 2.91
+        },
+        "all_but_affine_fit": {
+          "functions_accelerated": [
+            "lag_grid",
+            "operator_null",
+            "shift_tables",
+            "stencil_variance",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 12,
+          "matrices_bit_identical_to_all_accelerated": 0,
+          "largest_relative_difference_from_python_before_any_differing_branch": 0.0,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "nuisance_audit.bg_var",
+              "python": 0.22874313173563635,
+              "this_configuration": 0.22874313173563632,
+              "relative_difference": 1.213394929282802e-16
+            }
+          ],
+          "seconds": 1.23
+        },
+        "all_but_lag_grid": {
+          "functions_accelerated": [
+            "affine_fit",
+            "operator_null",
+            "shift_tables",
+            "stencil_variance",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 3.29511848007385e-14,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "nuisance_audit.bg_var",
+              "python": 0.22874313173563635,
+              "this_configuration": 0.22874313173563632,
+              "relative_difference": 1.213394929282802e-16
+            }
+          ],
+          "seconds": 1.63
+        },
+        "all_but_operator_null": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "shift_tables",
+            "stencil_variance",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 3.29511848007385e-14,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "nuisance_audit.bg_var",
+              "python": 0.22874313173563635,
+              "this_configuration": 0.22874313173563632,
+              "relative_difference": 1.213394929282802e-16
+            }
+          ],
+          "seconds": 1.48
+        },
+        "all_but_shift_tables": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "operator_null",
+            "stencil_variance",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 3.29511848007385e-14,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "nuisance_audit.bg_var",
+              "python": 0.22874313173563635,
+              "this_configuration": 0.22874313173563632,
+              "relative_difference": 1.213394929282802e-16
+            }
+          ],
+          "seconds": 1.09
+        },
+        "all_but_stencil_variance": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "operator_null",
+            "shift_tables",
+            "surface_scan",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 3.29511848007385e-14,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 0,
+          "which_leaves": [],
+          "seconds": 1.1
+        },
+        "all_but_surface_scan": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "operator_null",
+            "shift_tables",
+            "stencil_variance",
+            "weighted_refit"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 3.29511848007385e-14,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "nuisance_audit.bg_var",
+              "python": 0.22874313173563635,
+              "this_configuration": 0.22874313173563632,
+              "relative_difference": 1.213394929282802e-16
+            }
+          ],
+          "seconds": 1.07
+        },
+        "all_but_weighted_refit": {
+          "functions_accelerated": [
+            "affine_fit",
+            "lag_grid",
+            "operator_null",
+            "shift_tables",
+            "stencil_variance",
+            "surface_scan"
+          ],
+          "matrices": 12,
+          "matrices_bit_identical_to_python": 0,
+          "matrices_bit_identical_to_all_accelerated": 12,
+          "largest_relative_difference_from_python_before_any_differing_branch": 3.29511848007385e-14,
+          "calls_on_which_the_committed_assertion_fired": [],
+          "leaves_of_the_record": 201,
+          "leaves_differing_from_python": 1,
+          "which_leaves": [
+            {
+              "leaf": "nuisance_audit.bg_var",
+              "python": 0.22874313173563635,
+              "this_configuration": 0.22874313173563632,
+              "relative_difference": 1.213394929282802e-16
+            }
+          ],
+          "seconds": 1.16
+        }
+      }
+    }
+  ]
+}

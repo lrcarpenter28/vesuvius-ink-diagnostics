@@ -1,0 +1,39 @@
+{
+ "what": "design notes of battery F of Note 011: predictions copied from the register, and what the rows already seen showed, written before the design freeze",
+ "written_utc": "2026-12-24T19:16:40Z",
+ "predictions_source": {
+  "file": "n11_predictions_written_first.json",
+  "sha256": "f8664b74cfbecab190e24b0c71a9d868a39e88a7c0a9c4f8a08ba3d00600e71b",
+  "written_utc": "2026-12-24T18:37:00Z",
+  "block": "run_F_x13c_confirmation",
+  "how_sure": "These are loose. Where I give a range I expect the number inside it about three times in four. A prediction that fails is reported as failed."
+ },
+ "predictions": {
+  "F1_oblique": "x13c: 0 of 48 units with a false SUPPORT (bar met). x13c signs at most 6 of the 13,824 oblique rows, all of them vetoes. x11g alone makes a false SUPPORT on oblique rows in 15 to 35 of 48 units, so the bar has power.",
+  "where_the_oblique_decisions_are": "At slopes 0.5 and 1.0 um per voxel x11g signs fewer than 5 % of the oblique rows (the fitted displacement stays under one voxel and the gate removes them); nearly all of its oblique decisions are at slopes 2 and 3.",
+  "x13b_on_unequal_grids": "On the two geometries with the 1.08 destination chart the index-lag layer x13b keeps between 1 % and 30 % of the oblique decisions of x11g (its lag carries the 5.5-sample offset between the arrays, which lowers the ratio); x13c keeps none. I hold this one loosely: x13b may fail closed on the edge of its search window on nearly every row instead.",
+  "F2_static_common": "x13c: 0 of 48 units with a false SUPPORT (bar met). x11g: 0 to 2 units. Vetoes without correspondence by x13c: at most 10 rows.",
+  "F3_retention": "Pooled, x13c keeps between 0.88 and 0.96 of the correct decisions of x11g; I put the chance of clearing 0.90 at about 0.6. Under white noise at least 0.93. Under correlated noise between 0.80 and 0.93, and that is where a miss would come from. The tilted geometry is the lowest of the three.",
+  "F4_floors": "On the tilted geometry with the 1.08 chart, x13c SUPPORTs at least 0.35 of the CORRECT rows and vetoes at least 0.35 of the WRONG rows at each pitch (bar of 0.25 met at both).",
+  "S0": "No wrong-sign decision by x13c on a true-shift row. x11g: at most 2 rows."
+ },
+ "seen_before_freeze": {
+  "equal_grid_regression_run_E": "48 units, 10,368 rows: 0 of 1,441,152 frozen cells differ under the accelerator; x13c returns the verdict of x13b on every row; the unrounded lag is exactly equal on all 2,206 rows that have one. Gate passed.",
+  "replay_of_run_B_24_parents": "0 of 117,504 frozen cells differ (FROZEN and NX, committed builder, accelerator, committed covariance fallback). Under NX on the unequal-grid cells x13c keeps 18 of 19 (cell 2) and 18 of 22 (cell 3) decisions of x11g, where x13b kept 6 and 7. Over both modes x13c keeps 181 of 199 and x13b 146; all 18 it removes are correct decisions of x11g (10 with the check unavailable, 8 with an inconsistent ratio). On the equal-grid cells the two layers agree on every row.",
+  "replay_of_run_A_7_worlds": "0 of 190,848 frozen cells differ (NX, curved lattice scenes, accelerator). x13c returns the verdict of x13b on every row and keeps 735 of 746 correct decisions of x11g; the 11 it removes are correct decisions (7 with an inconsistent ratio, 4 unavailable).",
+  "all_of_these_rows_were_drawn_and_reported_in_note_009": true,
+  "self_test_two_units_of_the_self_test_namespace": {
+   "what_it_ran": "worlds 1100 (band-pass, 8.640 um, on the lattice) and 1103 (cellular, 9.362 um, half a voxel off): white noise, slope 2 at share 0.8, the 18 um shift, the static rows; 108 rows",
+   "builder": "with nothing moving the volume is the frozen library's bit for bit in the A_to_B orientation and to 1e-14 reversed; the surface function is the committed one on its own layout; every chart is at exact pitch",
+   "raw_lag_between_the_two_surfaces_on_noiseless_volumes": "0.2 to 0.4 um from the 18 um label on the separated geometry with the 1.08 chart; 1.4 to 2.8 um SHORT of it on the pinch and tilted geometries, where the sheets come within a voxel and each surface sample mixes both textures",
+   "oblique_rows": "36 rows. x11g made no signed decision on them, so the corner says nothing about the power of F1. exp1010 made 3 false SUPPORTs in 2 units (extrapolated and fixed proposals); all three were removed by the held-out anchor of x11, not by a span test. Most of the other rows abstain at the profile stage or with an interval across the tolerance.",
+   "static_rows": "exp1010 2 false SUPPORTs in 1 unit; x11 1; x11g and every guarded layer 0 (the gate removed the one of x11)",
+   "retention": "x13c kept 28 of 29 correct decisions of x11g (the one removed: no span prediction); x13b kept 17 of 29 (5 of 11 and 4 of 10 on the two unequal-grid geometries)",
+   "floors_on_the_tilted_geometry": "two WRONG rows per pitch: at 8.640 um x11g vetoed 2 of 2, at 9.362 um 0 of 2; SUPPORT on CORRECT: x13c 3 of 4 and 4 of 4",
+   "seconds_per_row_in_a_worker": 2.777
+  },
+  "self_test_rows_on_two_backends": "the same 108 rows in pure Python: 0 of 18,792 cells differ and the two tables are byte-identical; 4.55 s per row against 2.78 s",
+  "what_changed_after_the_self_test": "One tolerance of the builder self-test, nothing of the design. The first self-test run stopped before any unit: I had asked the peak finder to return the drift of the shared texture between two planes to within 0.25 um, and on the cellular unit it returned 0.47 um (0.05 voxel, 2.6 % of the 18 um drift). An independent reading with a quintic spline put the drift within 0.35 um of nominal on that unit and within 0.15 um on the band-pass unit. The check now asks for 5 % of the expected drift and records the figures. No bar, material, proposal, constant or counting rule was changed.",
+  "what_i_expect_differently_now": "Having seen the corner, I think my prediction that x11g alone fails in 15 to 35 of 48 units may be too high: on these 24-plane scenes the held-out anchor already stopped the three false SUPPORTs of exp1010. The prediction stays as written in the register."
+ }
+}

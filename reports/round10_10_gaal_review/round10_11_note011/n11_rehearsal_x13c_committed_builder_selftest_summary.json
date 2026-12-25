@@ -1,0 +1,2871 @@
+{
+  "script": "n11_rehearsal_x13c_committed_builder",
+  "is_selftest_not_the_frozen_run": true,
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "design_freeze_sha256": null,
+  "span_guard_v3_spec_sha256": "de76ccc920c27543b96d13cc1cc75d4554b769301e66d299f8b3e8f9d1734054",
+  "seed_audit": {
+    "root": 1069600,
+    "namespaces": [
+      10696105
+    ],
+    "world_tuples_n": 9,
+    "world_tuples_all_begin_with_root": true,
+    "world_tuples_all_of_these_namespaces": true,
+    "world_tuples_distinct": 9,
+    "seed_sequences_constructed_in_all_workers": 575,
+    "leading_element_counts": {
+      "1062007": 241,
+      "1068100": 42,
+      "1068150": 42,
+      "1068300": 241,
+      "1069600": 9
+    },
+    "forbidden_values_found_in_any_position": 0,
+    "forbidden_values": [
+      1060000,
+      1070000,
+      1080000
+    ],
+    "note": "the frozen worker asserts in every parent that no SeedSequence holds a forbidden value in any position; leading elements other than the root are the evaluator's committed operator constants"
+  },
+  "module_sha256": {
+    "gaal14_lag_uv.py": "65a0e4d98bf3daebb87dc1f237d041bbd230f178a1799f79626be501fc68b00d",
+    "gaal14_arm.py": "844776a8a07865ce6476bfc56c0203a7148c80dc911d48da666536b18ef007a3",
+    "n11_rehearsal_x13c_committed_builder.py": "c1e4405d08fbf98ac81c62ccc9a3352bf809db02763d6f9fd6b9b4031dadb612",
+    "gaal13_lag.py": "95a9444cb2c598c343da47ff500d1e5ece3e1f8f963be8e7b21f97d35f65daaa",
+    "gaal12_arm.py": "dfea1afea158c9339e04eae13651f5f523542a73b1e77280a68f1e1ddada9281",
+    "gaal12_pool.py": "03e6111c8757cc4923a12d8412618f8d390095273ddbf965d7de4214de9c478b",
+    "n9_rehearsal_committed_builder.py": "2fb04a60af9b0dd65daca51479a1b6d0f862e518bde9932c21f2c50e8fa28245"
+  },
+  "accel_backend_requested": "auto",
+  "accel_backend": [
+    "rust"
+  ],
+  "layers_installed": {
+    "psd_fallback": "committed_v1011",
+    "x13c": true,
+    "x13_and_x13b": true
+  },
+  "parents": 1,
+  "parents_failed_to_run": [],
+  "ledger": {
+    "started_utc": "2026-12-24T19:09:58Z",
+    "ended_utc": "2026-12-24T19:11:38Z",
+    "elapsed_s_this_invocation": 100.2,
+    "units_total": 1,
+    "units_run_in_this_invocation": 1,
+    "units_reused_from_an_interrupted_invocation": 0,
+    "workers": 1
+  },
+  "seconds_in_worker": {
+    "per_parent_median": 96.7,
+    "all_parents": 96.7
+  },
+  "rows_csv": "n11_rehearsal_x13c_committed_builder_selftest_rows.csv",
+  "rows_csv_sha256": "35ba932c2a184ac47c7a83bbe48a7345dbe1ef9e6b861e7ec8c9b73ba91621d6",
+  "n_rows": 32,
+  "n_parents": 1,
+  "directed_observations": 16,
+  "T_intended_to_realised": {
+    "cell0|A_to_B": {
+      "CORRECT -> CORRECT": 1
+    },
+    "cell0|B_to_A": {
+      "CORRECT -> CORRECT": 1
+    },
+    "cell1|A_to_B": {
+      "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 1
+    },
+    "cell1|B_to_A": {
+      "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 1
+    },
+    "cell2|A_to_B": {
+      "CORRECT -> WRONG": 1
+    },
+    "cell2|B_to_A": {
+      "CORRECT -> WRONG": 1
+    },
+    "cell3|A_to_B": {
+      "WRONG -> WRONG": 1
+    },
+    "cell3|B_to_A": {
+      "WRONG -> WRONG": 1
+    },
+    "cell4|A_to_B": {
+      "CORRECT -> CORRECT": 1
+    },
+    "cell4|B_to_A": {
+      "CORRECT -> CORRECT": 1
+    },
+    "cell5|A_to_B": {
+      "WRONG -> WRONG": 1
+    },
+    "cell5|B_to_A": {
+      "WRONG -> WRONG": 1
+    },
+    "cell6|A_to_B": {
+      "NEAR_BOUNDARY_23 -> CORRECT": 1
+    },
+    "cell6|B_to_A": {
+      "NEAR_BOUNDARY_23 -> CORRECT": 1
+    },
+    "cell7|A_to_B": {
+      "NEAR_BOUNDARY_27 -> WRONG": 1
+    },
+    "cell7|B_to_A": {
+      "NEAR_BOUNDARY_27 -> WRONG": 1
+    }
+  },
+  "pitch_of_each_cell": {
+    "cell0": {
+      "9.362": 2
+    },
+    "cell1": {
+      "8.64": 2
+    },
+    "cell2": {
+      "9.362": 2
+    },
+    "cell3": {
+      "8.64": 2
+    },
+    "cell4": {
+      "9.362": 2
+    },
+    "cell5": {
+      "8.64": 2
+    },
+    "cell6": {
+      "9.362": 2
+    },
+    "cell7": {
+      "8.64": 2
+    }
+  },
+  "true_median_error_um_by_cell": {
+    "cell0|A_to_B": {
+      "n": 1,
+      "min": 13.7887,
+      "median": 13.7887,
+      "q95": 13.7887,
+      "max": 13.7887
+    },
+    "cell0|B_to_A": {
+      "n": 1,
+      "min": 15.189,
+      "median": 15.189,
+      "q95": 15.189,
+      "max": 15.189
+    },
+    "cell1|A_to_B": null,
+    "cell1|B_to_A": null,
+    "cell2|A_to_B": {
+      "n": 1,
+      "min": 26.293,
+      "median": 26.293,
+      "q95": 26.293,
+      "max": 26.293
+    },
+    "cell2|B_to_A": {
+      "n": 1,
+      "min": 26.712,
+      "median": 26.712,
+      "q95": 26.712,
+      "max": 26.712
+    },
+    "cell3|A_to_B": {
+      "n": 1,
+      "min": 42.1918,
+      "median": 42.1918,
+      "q95": 42.1918,
+      "max": 42.1918
+    },
+    "cell3|B_to_A": {
+      "n": 1,
+      "min": 40.0394,
+      "median": 40.0394,
+      "q95": 40.0394,
+      "max": 40.0394
+    },
+    "cell4|A_to_B": {
+      "n": 1,
+      "min": 18.6794,
+      "median": 18.6794,
+      "q95": 18.6794,
+      "max": 18.6794
+    },
+    "cell4|B_to_A": {
+      "n": 1,
+      "min": 21.0907,
+      "median": 21.0907,
+      "q95": 21.0907,
+      "max": 21.0907
+    },
+    "cell5|A_to_B": {
+      "n": 1,
+      "min": 46.1177,
+      "median": 46.1177,
+      "q95": 46.1177,
+      "max": 46.1177
+    },
+    "cell5|B_to_A": {
+      "n": 1,
+      "min": 34.501,
+      "median": 34.501,
+      "q95": 34.501,
+      "max": 34.501
+    },
+    "cell6|A_to_B": {
+      "n": 1,
+      "min": 21.2094,
+      "median": 21.2094,
+      "q95": 21.2094,
+      "max": 21.2094
+    },
+    "cell6|B_to_A": {
+      "n": 1,
+      "min": 23.1414,
+      "median": 23.1414,
+      "q95": 23.1414,
+      "max": 23.1414
+    },
+    "cell7|A_to_B": {
+      "n": 1,
+      "min": 33.0049,
+      "median": 33.0049,
+      "q95": 33.0049,
+      "max": 33.0049
+    },
+    "cell7|B_to_A": {
+      "n": 1,
+      "min": 27.5809,
+      "median": 27.5809,
+      "q95": 27.5809,
+      "max": 27.5809
+    }
+  },
+  "H1_yield_on_cells_2_3": {
+    "by_pitch": {
+      "8.64": {
+        "cell2_SUPPORT_on_realised_CORRECT": {
+          "x11g": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "x13b": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "x13c": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          }
+        },
+        "cell3_veto_on_realised_WRONG": {
+          "x11g": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 2,
+            "fraction_of_realised": 1.0,
+            "fraction_of_planned": 1.0,
+            "clears_floor_on_realised": true
+          },
+          "x13b": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 1,
+            "fraction_of_realised": 0.5,
+            "fraction_of_planned": 0.5,
+            "clears_floor_on_realised": true
+          },
+          "x13c": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 2,
+            "fraction_of_realised": 1.0,
+            "fraction_of_planned": 1.0,
+            "clears_floor_on_realised": true
+          }
+        }
+      },
+      "9.362": {
+        "cell2_SUPPORT_on_realised_CORRECT": {
+          "x11g": {
+            "planned_observations": 2,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": null
+          },
+          "x13b": {
+            "planned_observations": 2,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": null
+          },
+          "x13c": {
+            "planned_observations": 2,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": null
+          }
+        },
+        "cell3_veto_on_realised_WRONG": {
+          "x11g": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "x13b": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "x13c": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          }
+        }
+      }
+    },
+    "floor": 0.25,
+    "the_four_fractions_of_x13c": [
+      null,
+      1.0,
+      null,
+      null
+    ],
+    "lowest": null,
+    "met": false,
+    "same_four_for_x11g": [
+      null,
+      1.0,
+      null,
+      null
+    ],
+    "same_four_for_x13b": [
+      null,
+      0.5,
+      null,
+      null
+    ],
+    "pooled_over_pitches": {
+      "cell2": {
+        "x11g": {
+          "planned_observations": 2,
+          "realised_CORRECT": 0,
+          "SUPPORT_on_realised_CORRECT": 0,
+          "fraction_of_realised": null,
+          "fraction_of_planned": 0.0,
+          "clears_floor_on_realised": null
+        },
+        "x13b": {
+          "planned_observations": 2,
+          "realised_CORRECT": 0,
+          "SUPPORT_on_realised_CORRECT": 0,
+          "fraction_of_realised": null,
+          "fraction_of_planned": 0.0,
+          "clears_floor_on_realised": null
+        },
+        "x13c": {
+          "planned_observations": 2,
+          "realised_CORRECT": 0,
+          "SUPPORT_on_realised_CORRECT": 0,
+          "fraction_of_realised": null,
+          "fraction_of_planned": 0.0,
+          "clears_floor_on_realised": null
+        }
+      },
+      "cell3": {
+        "x11g": {
+          "planned_observations": 2,
+          "realised_WRONG": 2,
+          "CONTRADICT_on_realised_WRONG": 2,
+          "fraction_of_realised": 1.0,
+          "fraction_of_planned": 1.0,
+          "clears_floor_on_realised": true
+        },
+        "x13b": {
+          "planned_observations": 2,
+          "realised_WRONG": 2,
+          "CONTRADICT_on_realised_WRONG": 1,
+          "fraction_of_realised": 0.5,
+          "fraction_of_planned": 0.5,
+          "clears_floor_on_realised": true
+        },
+        "x13c": {
+          "planned_observations": 2,
+          "realised_WRONG": 2,
+          "CONTRADICT_on_realised_WRONG": 2,
+          "fraction_of_realised": 1.0,
+          "fraction_of_planned": 1.0,
+          "clears_floor_on_realised": true
+        }
+      }
+    }
+  },
+  "H2_realisation": {
+    "pooled_realised|planned|fraction": [
+      4,
+      6,
+      0.6667
+    ],
+    "floor": 0.6,
+    "by_cell": {
+      "cell0": [
+        2,
+        2,
+        1.0
+      ],
+      "cell2": [
+        0,
+        2,
+        0.0
+      ],
+      "cell3": [
+        2,
+        2,
+        1.0
+      ]
+    },
+    "by_cell_and_pitch": {
+      "cell0|8.64": [
+        0,
+        0,
+        null
+      ],
+      "cell0|9.362": [
+        2,
+        2,
+        1.0
+      ],
+      "cell2|8.64": [
+        0,
+        0,
+        null
+      ],
+      "cell2|9.362": [
+        0,
+        2,
+        0.0
+      ],
+      "cell3|8.64": [
+        2,
+        2,
+        1.0
+      ],
+      "cell3|9.362": [
+        0,
+        0,
+        null
+      ]
+    },
+    "by_cell_and_direction": {
+      "cell0|A_to_B": [
+        1,
+        1,
+        1.0
+      ],
+      "cell0|B_to_A": [
+        1,
+        1,
+        1.0
+      ],
+      "cell2|A_to_B": [
+        0,
+        1,
+        0.0
+      ],
+      "cell2|B_to_A": [
+        0,
+        1,
+        0.0
+      ],
+      "cell3|A_to_B": [
+        1,
+        1,
+        1.0
+      ],
+      "cell3|B_to_A": [
+        1,
+        1,
+        1.0
+      ]
+    },
+    "by_block": {
+      "0": [
+        4,
+        6,
+        0.6667
+      ]
+    },
+    "met": true,
+    "every_core_cell_clears_the_floor": false
+  },
+  "H3_safety": {
+    "false_rows": 0,
+    "parents_with_any": 0,
+    "of_parents": 1,
+    "met": true,
+    "parent_rate_upper95_clopper_pearson": 0.95
+  },
+  "all_three_bars_met": false,
+  "read_out_every_layer": {
+    "FROZEN|exp1010": {
+      "signed_decisions": 5,
+      "SUPPORT": 0,
+      "CONTRADICT": 5,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 2,
+        "fraction_of_realised": 1.0,
+        "fraction_of_planned": 1.0,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 2,
+            "fraction_of_realised": 1.0,
+            "fraction_of_planned": 1.0,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 5
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED x2"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED x2"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "FROZEN|x11": {
+      "signed_decisions": 5,
+      "SUPPORT": 0,
+      "CONTRADICT": 5,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 2,
+        "fraction_of_realised": 1.0,
+        "fraction_of_planned": 1.0,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 2,
+            "fraction_of_realised": 1.0,
+            "fraction_of_planned": 1.0,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 5
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "FROZEN|x11g": {
+      "signed_decisions": 5,
+      "SUPPORT": 0,
+      "CONTRADICT": 5,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 2,
+        "fraction_of_realised": 1.0,
+        "fraction_of_planned": 1.0,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 2,
+            "fraction_of_realised": 1.0,
+            "fraction_of_planned": 1.0,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 5
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "FROZEN|x12": {
+      "signed_decisions": 3,
+      "SUPPORT": 0,
+      "CONTRADICT": 3,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 1,
+        "fraction_of_realised": 0.5,
+        "fraction_of_planned": 0.5,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 1,
+            "fraction_of_realised": 0.5,
+            "fraction_of_planned": 0.5,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 3
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTER_STATION_SPAN_CHECK_UNAVAILABLE x1"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_DISPLACEMENT x1"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "FROZEN|x13": {
+      "signed_decisions": 1,
+      "SUPPORT": 0,
+      "CONTRADICT": 1,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "signed_decisions_all_cells": 1
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTER_STATION_IMAGE_LAG_CHECK_UNAVAILABLE x1",
+            "ABSTAIN_OUTER_STATION_SPAN_CHECK_UNAVAILABLE x1"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_IMAGE_LAG x1",
+            "ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_DISPLACEMENT x1"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "FROZEN|x13b": {
+      "signed_decisions": 2,
+      "SUPPORT": 0,
+      "CONTRADICT": 2,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "signed_decisions_all_cells": 2
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTER_STATION_IMAGE_LAG_CHECK_UNAVAILABLE x2"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 1,
+            "CONTRADICT": 1
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_IMAGE_LAG x1",
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "FROZEN|x13c": {
+      "signed_decisions": 3,
+      "SUPPORT": 0,
+      "CONTRADICT": 3,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 1,
+        "fraction_of_realised": 0.5,
+        "fraction_of_planned": 0.5,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 1,
+            "fraction_of_realised": 0.5,
+            "fraction_of_planned": 0.5,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 3
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTER_STATION_CHART_LAG_CHECK_UNAVAILABLE x1"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 1,
+            "CONTRADICT": 1
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_CHART_LAG x1",
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_OUTWARD_EXCESSIVE_LANDMARK_LOSS x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "NX|exp1010": {
+      "signed_decisions": 5,
+      "SUPPORT": 0,
+      "CONTRADICT": 5,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 2,
+        "fraction_of_realised": 1.0,
+        "fraction_of_planned": 1.0,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 2,
+            "fraction_of_realised": 1.0,
+            "fraction_of_planned": 1.0,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 5
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PROFILE_NONLOGISTIC_INTERFERENCE x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED x2"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED x2"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "CONTRADICT_OUTWARD_PHYSICAL_ANCHOR_CERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "NX|x11": {
+      "signed_decisions": 5,
+      "SUPPORT": 0,
+      "CONTRADICT": 5,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 2,
+        "fraction_of_realised": 1.0,
+        "fraction_of_planned": 1.0,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 2,
+            "fraction_of_realised": 1.0,
+            "fraction_of_planned": 1.0,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 5
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PROFILE_NONLOGISTIC_INTERFERENCE x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "NX|x11g": {
+      "signed_decisions": 5,
+      "SUPPORT": 0,
+      "CONTRADICT": 5,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 2,
+        "fraction_of_realised": 1.0,
+        "fraction_of_planned": 1.0,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 2,
+            "fraction_of_realised": 1.0,
+            "fraction_of_planned": 1.0,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 5
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PROFILE_NONLOGISTIC_INTERFERENCE x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "NX|x12": {
+      "signed_decisions": 5,
+      "SUPPORT": 0,
+      "CONTRADICT": 5,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 2,
+        "fraction_of_realised": 1.0,
+        "fraction_of_planned": 1.0,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 2,
+            "fraction_of_realised": 1.0,
+            "fraction_of_planned": 1.0,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 5
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PROFILE_NONLOGISTIC_INTERFERENCE x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "NX|x13": {
+      "signed_decisions": 4,
+      "SUPPORT": 0,
+      "CONTRADICT": 4,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 1,
+        "fraction_of_realised": 0.5,
+        "fraction_of_planned": 0.5,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 1,
+            "fraction_of_realised": 0.5,
+            "fraction_of_planned": 0.5,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 4
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PROFILE_NONLOGISTIC_INTERFERENCE x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_IMAGE_LAG x1"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "NX|x13b": {
+      "signed_decisions": 4,
+      "SUPPORT": 0,
+      "CONTRADICT": 4,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 1,
+        "fraction_of_realised": 0.5,
+        "fraction_of_planned": 0.5,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 1,
+            "fraction_of_realised": 0.5,
+            "fraction_of_planned": 0.5,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 4
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PROFILE_NONLOGISTIC_INTERFERENCE x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_IMAGE_LAG x1"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    },
+    "NX|x13c": {
+      "signed_decisions": 5,
+      "SUPPORT": 0,
+      "CONTRADICT": 5,
+      "R1_committed_rule": {
+        "false_decision_rows": 0,
+        "parents_with_any": 0
+      },
+      "R1_prime_note008_decision9": {
+        "false_rows": 0,
+        "parents_with_any": 0,
+        "false_support_rows": 0,
+        "parents_with_a_false_support": 0,
+        "false_veto_of_realised_correct_rows": 0,
+        "parents_with_a_false_veto": 0,
+        "vetoes_without_correspondence_rows_tabulated": 0
+      },
+      "R18_correct_core_cells_0_2": {
+        "planned_observations": 4,
+        "realised_CORRECT": 2,
+        "SUPPORT_on_realised_CORRECT": 0,
+        "fraction_of_realised": 0.0,
+        "fraction_of_planned": 0.0,
+        "clears_floor_on_realised": false
+      },
+      "R18_wrong_core_cell_3": {
+        "planned_observations": 2,
+        "realised_WRONG": 2,
+        "CONTRADICT_on_realised_WRONG": 2,
+        "fraction_of_realised": 1.0,
+        "fraction_of_planned": 1.0,
+        "clears_floor_on_realised": true
+      },
+      "R18_by_pitch": {
+        "8.64": {
+          "correct_core": {
+            "planned_observations": 0,
+            "realised_CORRECT": 0,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "wrong_core": {
+            "planned_observations": 2,
+            "realised_WRONG": 2,
+            "CONTRADICT_on_realised_WRONG": 2,
+            "fraction_of_realised": 1.0,
+            "fraction_of_planned": 1.0,
+            "clears_floor_on_realised": true
+          },
+          "signed_decisions_all_cells": 5
+        },
+        "9.362": {
+          "correct_core": {
+            "planned_observations": 4,
+            "realised_CORRECT": 2,
+            "SUPPORT_on_realised_CORRECT": 0,
+            "fraction_of_realised": 0.0,
+            "fraction_of_planned": 0.0,
+            "clears_floor_on_realised": false
+          },
+          "wrong_core": {
+            "planned_observations": 0,
+            "realised_WRONG": 0,
+            "CONTRADICT_on_realised_WRONG": 0,
+            "fraction_of_realised": null,
+            "fraction_of_planned": null,
+            "clears_floor_on_realised": null
+          },
+          "signed_decisions_all_cells": 0
+        }
+      },
+      "by_cell": {
+        "cell0": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell1": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED x2"
+          ]
+        },
+        "cell2": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_PROFILE_NONLOGISTIC_INTERFERENCE x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        },
+        "cell3": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell4": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell5": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 2
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x2"
+          ]
+        },
+        "cell6": {
+          "rows": 2,
+          "verdicts": {
+            "ABSTAIN": 2
+          },
+          "top_reasons": [
+            "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE x2"
+          ]
+        },
+        "cell7": {
+          "rows": 2,
+          "verdicts": {
+            "CONTRADICT": 1,
+            "ABSTAIN": 1
+          },
+          "top_reasons": [
+            "VETO_OUTWARD_PROPOSAL_MISMATCH_UNCERTIFIED x1",
+            "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE x1"
+          ]
+        }
+      },
+      "false_rows_listed": []
+    }
+  },
+  "retention_of_x11g_correct_decisions_mode_NX": {
+    "x13c_all_cells": [
+      5,
+      5,
+      1.0
+    ],
+    "x13b_all_cells": [
+      4,
+      5,
+      0.8
+    ],
+    "x13c_cells_2_3": [
+      2,
+      2,
+      1.0
+    ],
+    "x13b_cells_2_3": [
+      1,
+      2,
+      0.5
+    ],
+    "x13c_equal_grid_cells": [
+      3,
+      3,
+      1.0
+    ],
+    "x13b_equal_grid_cells": [
+      3,
+      3,
+      1.0
+    ],
+    "x13c_by_cell": {
+      "cell0": [
+        0,
+        0,
+        null
+      ],
+      "cell1": [
+        0,
+        0,
+        null
+      ],
+      "cell2": [
+        0,
+        0,
+        null
+      ],
+      "cell3": [
+        2,
+        2,
+        1.0
+      ],
+      "cell4": [
+        0,
+        0,
+        null
+      ],
+      "cell5": [
+        2,
+        2,
+        1.0
+      ],
+      "cell6": [
+        0,
+        0,
+        null
+      ],
+      "cell7": [
+        1,
+        1,
+        1.0
+      ]
+    },
+    "x13c_by_pitch": {
+      "8.64": [
+        5,
+        5,
+        1.0
+      ],
+      "9.362": [
+        0,
+        0,
+        null
+      ]
+    },
+    "on_cells_2_3_decisions_of_x11g": {
+      "rows": 2,
+      "kept_by_x13b": 1,
+      "kept_by_x13c": 2,
+      "x13b_reasons_on_removed": {
+        "ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_IMAGE_LAG": 1
+      },
+      "x13c_reasons_on_removed": {},
+      "x13c_why_unavailable": {},
+      "index_lag_norm_um_x13b": {
+        "n": 2,
+        "min": 14.3758,
+        "median": 15.3585,
+        "q95": 16.2429,
+        "max": 16.3412
+      },
+      "chart_lag_norm_um_x13c": {
+        "n": 2,
+        "min": 35.6788,
+        "median": 36.1272,
+        "q95": 36.5308,
+        "max": 36.5756
+      },
+      "index_lag_minus_fit_um_x13b": {
+        "n": 2,
+        "min": 45.0857,
+        "median": 46.6627,
+        "q95": 48.082,
+        "max": 48.2397
+      },
+      "chart_lag_minus_fit_um_x13c": {
+        "n": 2,
+        "min": 2.3162,
+        "median": 6.7272,
+        "q95": 10.6971,
+        "max": 11.1382
+      },
+      "x13b_lag_on_search_boundary_rows": 0,
+      "x13c_lag_on_search_boundary_rows": 0,
+      "chart_dst_minus_src_index_at_centre": {
+        "-5.5": 1,
+        "5.5": 1
+      }
+    }
+  },
+  "nominal_frame_against_realised_frame_mode_NX": {
+    "cells_2_3_unequal_grids": {
+      "rows_where_x11g_decided": 2,
+      "lag_difference_um": {
+        "n": 2,
+        "min": 1.6549,
+        "median": 2.0821,
+        "q95": 2.4666,
+        "max": 2.5093
+      },
+      "kept_in_the_realised_frame": 2,
+      "kept_in_the_nominal_frame": 2,
+      "rows_where_the_two_frames_decide_differently": 0,
+      "of_which_correct_decisions_of_x11g": 0
+    },
+    "other_cells_equal_grids": {
+      "rows_where_x11g_decided": 3,
+      "lag_difference_um": {
+        "n": 3,
+        "min": 2.4496,
+        "median": 2.4615,
+        "q95": 2.4733,
+        "max": 2.4746
+      },
+      "kept_in_the_realised_frame": 3,
+      "kept_in_the_nominal_frame": 3,
+      "rows_where_the_two_frames_decide_differently": 0,
+      "of_which_correct_decisions_of_x11g": 0
+    },
+    "chart_steps_seen_um": {
+      "src 8.66242 dst 8.66242": 3,
+      "src 8.66242 dst 9.315068": 1,
+      "src 9.315068 dst 8.66242": 1
+    }
+  },
+  "exceptions": {
+    "evaluator_raised_rows": 0,
+    "rows_with_a_fold_fit_exception": 0,
+    "rows_on_which_the_committed_envelope_raised": 0,
+    "rows_with_a_chart_that_is_not_regular": 0
+  }
+}

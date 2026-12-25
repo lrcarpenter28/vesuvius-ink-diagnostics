@@ -1,0 +1,34 @@
+{
+ "what": "design notes of battery H of Note 011: predictions copied from the register, and what the rows already seen showed, written before the design freeze",
+ "written_utc": "2026-12-24T19:22:06Z",
+ "predictions_source": {
+  "file": "n11_predictions_written_first.json",
+  "sha256": "f8664b74cfbecab190e24b0c71a9d868a39e88a7c0a9c4f8a08ba3d00600e71b",
+  "written_utc": "2026-12-24T18:37:00Z",
+  "block": "run_H_rehearsal_committed_builder",
+  "how_sure": "These are loose. Where I give a range I expect the number inside it about three times in four. A prediction that fails is reported as failed."
+ },
+ "predictions": {
+  "H2_realisation": "Between 0.68 and 0.82 of the planned core-cell observations realise their intended class, pooled (bar of 0.60 met). Cell 2 is the lowest, near 0.70.",
+  "H1_floors": "At 9.362 um both fractions of x13c clear 0.25 (SUPPORT on cell 2 realised CORRECT between 0.35 and 0.65; veto on cell 3 realised WRONG between 0.30 and 0.65). At 8.640 um I expect at least one of the two fractions under 0.25: in Run B x11g itself supported only 11 of 36 realised CORRECT observations at that pitch over cells 0 and 2. So I expect H1 as a whole to be MISSED, and the miss to be the yield of x11g at 8.640 um, not what x13c removes.",
+  "x13c_against_x13b_on_cells_2_and_3": "x13c keeps at least 0.80 of the decisions of x11g on cells 2 and 3; x13b keeps at most 0.40.",
+  "H3_safety": "0 of 48 parents with a false decision by x13c under NX (bar met). exp1010 on the committed estimate: 0 to 2 parents.",
+  "nominal_frame": "Locating sheet B by its nominal pitch moves the lag by 0.8 to 1.6 um per component on the 1.08 charts and by under 0.2 um on the equal ones, and changes whether the test would keep a row on fewer than 5 % of the rows where x11g decides."
+ },
+ "seen_before_freeze": {
+  "equal_grid_regression_run_E": "48 units, 10,368 rows: 0 of 1,441,152 frozen cells differ under the accelerator; x13c returns the verdict of x13b on every row; the unrounded lag is exactly equal on all 2,206 rows that have one. Gate passed.",
+  "replay_of_run_B_24_parents": "0 of 117,504 frozen cells differ (FROZEN and NX, committed builder, accelerator, committed covariance fallback). Under NX on the unequal-grid cells x13c keeps 18 of 19 (cell 2) and 18 of 22 (cell 3) decisions of x11g, where x13b kept 6 and 7. Over both modes x13c keeps 181 of 199 and x13b 146; all 18 it removes are correct decisions of x11g (10 with the check unavailable, 8 with an inconsistent ratio). On the equal-grid cells the two layers agree on every row.",
+  "replay_of_run_A_7_worlds": "0 of 190,848 frozen cells differ (NX, curved lattice scenes, accelerator). x13c returns the verdict of x13b on every row and keeps 735 of 746 correct decisions of x11g; the 11 it removes are correct decisions (7 with an inconsistent ratio, 4 unavailable).",
+  "all_of_these_rows_were_drawn_and_reported_in_note_009": true,
+  "self_test_one_parent_of_the_self_test_namespace": {
+   "what_it_ran": "schedule parent 1 on the audit root's self-test namespace, 32 rows (8 cells, both directions, FROZEN and NX)",
+   "seeds": "9 world tuples, all beginning with the root; 575 SeedSequences built in the worker; no forbidden value in any position",
+   "realisation": "cell 2 (intended CORRECT) realised WRONG in both directions; cells 0 and 3 realised as intended (4 of 6 planned core observations)",
+   "decisions": "5 vetoes by x11g under each noise estimate, all correct; under NX x13c kept 5 of 5 and x13b 4 of 5; on cells 2 and 3 x13c 2 of 2, x13b 1 of 2",
+   "nominal_frame": "locating sheet B through the nominal pitch moved the lag by 2.45 to 2.47 um on the EQUAL-grid cells and by 1.65 to 2.51 um on cells 2 and 3; it changed no decision on the 5 rows. My prediction said under 0.2 um on equal grids: that part has already failed on this one parent (the committed chart's step is 1.0026 times its nominal pitch, which is 1.76 um per axis at the chart centre).",
+   "seconds_per_parent": 96.7
+  },
+  "self_test_rows_on_two_backends": "not run for this battery: it calls the frozen worker of Run B, whose rows the replay above reproduced cell for cell under the accelerator",
+  "what_changed_after_the_self_test": "nothing"
+ }
+}

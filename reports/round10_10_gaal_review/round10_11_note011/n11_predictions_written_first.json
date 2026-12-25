@@ -1,0 +1,43 @@
+{
+  "what": "Gaal's numeric predictions for the four batteries of Note 011, written by hand before any of them ran, before either replay of seen worlds ran, and while the equal-grid regression gate was still running (39 of 48 units done, no result read). The design-notes file of each battery copies its block verbatim; the freeze of each battery copies it again.",
+  "written_utc": "2026-12-24T18:37:00Z",
+  "how_sure": "These are loose. Where I give a range I expect the number inside it about three times in four. A prediction that fails is reported as failed.",
+  "replays_of_seen_worlds": {
+    "parity": "Every frozen column of Run B (24 parents, both noise modes) and of the seven replayed worlds of Run A comes out identical under the accelerator: 0 cells differ, volume digests included. Basis: Run E, 210,168 cells, 0 differ.",
+    "x13c_on_run_b_cells_2_and_3": "Under NX, of the decisions of x11g on the unequal-grid cells (19 on cell 2, 22 on cell 3) the frozen index-lag layer x13b kept 6 and 7. I expect x13c to keep at least 15 of 19 and at least 17 of 22. If it keeps fewer than 12 and 14, reading the lag in chart coordinates did not repair the unequal-grid failure.",
+    "x13c_on_the_other_cells": "On the equal-grid cells of Run B x13c returns the verdict of x13b on every row, or differs on at most 3 rows (the committed charts are not at exact pitch, so the two frames differ by a fraction of a sample)."
+  },
+  "run_F_x13c_confirmation": {
+    "F1_oblique": "x13c: 0 of 48 units with a false SUPPORT (bar met). x13c signs at most 6 of the 13,824 oblique rows, all of them vetoes. x11g alone makes a false SUPPORT on oblique rows in 15 to 35 of 48 units, so the bar has power.",
+    "where_the_oblique_decisions_are": "At slopes 0.5 and 1.0 um per voxel x11g signs fewer than 5 % of the oblique rows (the fitted displacement stays under one voxel and the gate removes them); nearly all of its oblique decisions are at slopes 2 and 3.",
+    "x13b_on_unequal_grids": "On the two geometries with the 1.08 destination chart the index-lag layer x13b keeps between 1 % and 30 % of the oblique decisions of x11g (its lag carries the 5.5-sample offset between the arrays, which lowers the ratio); x13c keeps none. I hold this one loosely: x13b may fail closed on the edge of its search window on nearly every row instead.",
+    "F2_static_common": "x13c: 0 of 48 units with a false SUPPORT (bar met). x11g: 0 to 2 units. Vetoes without correspondence by x13c: at most 10 rows.",
+    "F3_retention": "Pooled, x13c keeps between 0.88 and 0.96 of the correct decisions of x11g; I put the chance of clearing 0.90 at about 0.6. Under white noise at least 0.93. Under correlated noise between 0.80 and 0.93, and that is where a miss would come from. The tilted geometry is the lowest of the three.",
+    "F4_floors": "On the tilted geometry with the 1.08 chart, x13c SUPPORTs at least 0.35 of the CORRECT rows and vetoes at least 0.35 of the WRONG rows at each pitch (bar of 0.25 met at both).",
+    "S0": "No wrong-sign decision by x13c on a true-shift row. x11g: at most 2 rows."
+  },
+  "run_H_rehearsal_committed_builder": {
+    "H2_realisation": "Between 0.68 and 0.82 of the planned core-cell observations realise their intended class, pooled (bar of 0.60 met). Cell 2 is the lowest, near 0.70.",
+    "H1_floors": "At 9.362 um both fractions of x13c clear 0.25 (SUPPORT on cell 2 realised CORRECT between 0.35 and 0.65; veto on cell 3 realised WRONG between 0.30 and 0.65). At 8.640 um I expect at least one of the two fractions under 0.25: in Run B x11g itself supported only 11 of 36 realised CORRECT observations at that pitch over cells 0 and 2. So I expect H1 as a whole to be MISSED, and the miss to be the yield of x11g at 8.640 um, not what x13c removes.",
+    "x13c_against_x13b_on_cells_2_and_3": "x13c keeps at least 0.80 of the decisions of x11g on cells 2 and 3; x13b keeps at most 0.40.",
+    "H3_safety": "0 of 48 parents with a false decision by x13c under NX (bar met). exp1010 on the committed estimate: 0 to 2 parents.",
+    "nominal_frame": "Locating sheet B by its nominal pitch moves the lag by 0.8 to 1.6 um per component on the 1.08 charts and by under 0.2 um on the equal ones, and changes whether the test would keep a row on fewer than 5 % of the rows where x11g decides."
+  },
+  "run_P_pair_line_probe": {
+    "Q1_true_shift": "The intercept d lies within 3 um of the real 18 um shift on at least 80 % of the scene-directions where the line is defined, and the line is defined on at least 90 %. Basis: flat Probe T, within 4.6 um.",
+    "Q2_oblique": "d is under one voxel on at least 80 % of the oblique scene-directions, and the trend share exceeds 0.4 on at least 80 %.",
+    "Q3_tilted_real_shift": "d lies within 5 um of the real shift on at least 70 % and is one voxel or more on at least 90 %. Beside it, x13c removes at least 90 % of the decisions of x11g on these scenes (first-order ratios 0.41 to 0.61 against a limit of 0.25): the line reads the real shift where the lag test abstains.",
+    "Q4_half_static": "With half of the variance static, d is within 3 um of the real shift on fewer than 20 % of scene-directions; its component along the shift has a median between 6 and 13 um. As on flat worlds, the line reads neither part.",
+    "Q5_static_share_0p35": "With 0.35 of the variance static, the component of d along the shift has a median between 9 and 15 um; d is within 3 um of the real shift on fewer than 40 %.",
+    "curved_against_flat": "The three geometries differ little on Q1 and Q2 (each within 15 percentage points of the others). The reading along the depth axis and the reading along the normals agree on the count of Q1 to within 10 percentage points.",
+    "what_would_end_the_lead": "If Q1 holds on fewer than 60 % or Q2a on fewer than 60 %, the intercept is not a usable column on curved charts as built here."
+  },
+  "run_S_faint_and_weak_texture": {
+    "S1_entry_point": "The committed entry point returns a verdict on every row of Part W (bar met), and the committed envelope raises inside it on 0 rows there: on this family it never did (0 of 1,088 in dev14 and in dev15). Part W therefore does not exercise the fallback; Part R does.",
+    "S3_parity": "0 rows differ between the entry point and the arm's run with the committed fallback, and 0 against exp1010 as committed (bar met).",
+    "standard_contrast": "At contrast 1.00 and noise 0.40 the entry point signs at least 0.60 of the known-shift rows; at 0.90 and 0.55 at least 0.45; every decision correct. dev14 at 1.00 and 0.45: 405 of 608, all correct.",
+    "candidate_arm": "Under NX, x13c keeps at least 0.85 of the correct decisions of x11g at both standard conditions, and at each pitch it SUPPORTs at least 0.25 of the CORRECT rows and vetoes at least 0.25 of the WRONG rows. S2: 0 units with a false decision (bar met).",
+    "weak_texture": "At contrast 0.28 and noise 1.00 every row abstains for landmark loss in every layer and in both noise modes; no signed decision.",
+    "part_R_replay": "On the pure-Python backend the committed evaluator raises on the same 10 rows as in dev14 and the other 80 reproduce dev14's verdict and reason. On those 10 the committed entry point returns a verdict through the whitening-free bound (fallback used, never failed), and that verdict is an abstention on all 10. Under the accelerator the same 10 rows raise."
+  }
+}

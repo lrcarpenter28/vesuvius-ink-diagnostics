@@ -1,0 +1,49 @@
+{
+ "what": "design notes of battery S of Note 011: predictions copied from the register, and what the rows already seen showed, written before the design freeze",
+ "written_utc": "2026-12-24T19:34:23Z",
+ "predictions_source": {
+  "file": "n11_predictions_written_first.json",
+  "sha256": "f8664b74cfbecab190e24b0c71a9d868a39e88a7c0a9c4f8a08ba3d00600e71b",
+  "written_utc": "2026-12-24T18:37:00Z",
+  "block": "run_S_faint_and_weak_texture",
+  "how_sure": "These are loose. Where I give a range I expect the number inside it about three times in four. A prediction that fails is reported as failed."
+ },
+ "predictions": {
+  "S1_entry_point": "The committed entry point returns a verdict on every row of Part W (bar met), and the committed envelope raises inside it on 0 rows there: on this family it never did (0 of 1,088 in dev14 and in dev15). Part W therefore does not exercise the fallback; Part R does.",
+  "S3_parity": "0 rows differ between the entry point and the arm's run with the committed fallback, and 0 against exp1010 as committed (bar met).",
+  "standard_contrast": "At contrast 1.00 and noise 0.40 the entry point signs at least 0.60 of the known-shift rows; at 0.90 and 0.55 at least 0.45; every decision correct. dev14 at 1.00 and 0.45: 405 of 608, all correct.",
+  "candidate_arm": "Under NX, x13c keeps at least 0.85 of the correct decisions of x11g at both standard conditions, and at each pitch it SUPPORTs at least 0.25 of the CORRECT rows and vetoes at least 0.25 of the WRONG rows. S2: 0 units with a false decision (bar met).",
+  "weak_texture": "At contrast 0.28 and noise 1.00 every row abstains for landmark loss in every layer and in both noise modes; no signed decision.",
+  "part_R_replay": "On the pure-Python backend the committed evaluator raises on the same 10 rows as in dev14 and the other 80 reproduce dev14's verdict and reason. On those 10 the committed entry point returns a verdict through the whitening-free bound (fallback used, never failed), and that verdict is an abstention on all 10. Under the accelerator the same 10 rows raise."
+ },
+ "seen_before_freeze": {
+  "equal_grid_regression_run_E": "48 units, 10,368 rows: 0 of 1,441,152 frozen cells differ under the accelerator; x13c returns the verdict of x13b on every row; the unrounded lag is exactly equal on all 2,206 rows that have one. Gate passed.",
+  "replay_of_run_B_24_parents": "0 of 117,504 frozen cells differ (FROZEN and NX, committed builder, accelerator, committed covariance fallback). Under NX on the unequal-grid cells x13c keeps 18 of 19 (cell 2) and 18 of 22 (cell 3) decisions of x11g, where x13b kept 6 and 7. Over both modes x13c keeps 181 of 199 and x13b 146; all 18 it removes are correct decisions of x11g (10 with the check unavailable, 8 with an inconsistent ratio). On the equal-grid cells the two layers agree on every row.",
+  "replay_of_run_A_7_worlds": "0 of 190,848 frozen cells differ (NX, curved lattice scenes, accelerator). x13c returns the verdict of x13b on every row and keeps 735 of 746 correct decisions of x11g; the 11 it removes are correct decisions (7 with an inconsistent ratio, 4 unavailable).",
+  "all_of_these_rows_were_drawn_and_reported_in_note_009": true,
+  "self_test_one_world_of_the_self_test_namespace": {
+   "what_it_ran": "world 1110 (8.640 um) of the faint family in the three conditions, both noise estimates: 408 rows (68 per condition and estimate)",
+   "texture_over_noise_variance_measured": {
+    "standard_c1p00_n0p40": {
+     "min": 6.2939,
+     "max": 6.2939
+    },
+    "standard_c0p90_n0p55": {
+     "min": 2.711,
+     "max": 2.711
+    },
+    "weak_c0p28_n1p00": {
+     "min": 0.0947,
+     "max": 0.0947
+    }
+   },
+   "committed_entry_point": "raised on 0 of 204 rows and returned exp1010's row on every one (S1 and S3 met in the corner). At contrast 1.00 and noise 0.40: 27 signed decisions on the 38 known-shift rows (SUPPORT 15 of 20 CORRECT proposals, veto 12 of 16 WRONG ones), none false, every interval containing the realised residual. At 0.90 and 0.55: 25 decisions (13 of 20 and 12 of 16), none false, every interval containing the residual. At 0.28 and 1.00: all 68 rows abstain for landmark loss. The 30 rows on unrelated sheets abstain in both standard conditions (anchor: static common unexplained).",
+   "candidate_arm_x13c_under_NX": "kept 27 of 27 and 25 of 25 correct decisions of x11g; no false decision (S2 met in the corner)",
+   "the_chart_lag_ratio_is_close_to_its_limit_on_this_family": "On F3 and F4 the larger ratio on correct decisions had a median of 0.025 (self-test of the confirmation battery). On this faint world it is 0.10 to 0.12 at contrast 1.00 and noise 0.40, and 0.21 to 0.24 at 0.90 and 0.55 under NX, against the limit of 0.25. Under the committed noise estimate the same world gave 0.33 to 0.67 in one direction, and x13c removed 12 of the 25 correct decisions there (one scene-direction, all its proposals). The lag between the two demixed images shortens by 2 to 6 % when outer stations are dropped; the two sheets of this library blend over about half a voxel at the interface, so the inner stations carry both textures and pull the peak toward zero lag.",
+   "seconds_per_row_in_a_worker": 2.467
+  },
+  "self_test_rows_on_two_backends": "the same 408 rows in pure Python: 0 of 75,480 cells differ and the two tables are byte-identical",
+  "what_changed_after_the_self_test": "nothing: no bar, condition, constant or counting rule; the limit of 0.25 stays as frozen in the third guard's specification",
+  "what_i_expect_differently_now": "My register says x13c under NX keeps at least 0.85 of x11g's correct decisions in both standard conditions. After this one world I expect it to hold at 1.00 and 0.40 and to FAIL at 0.90 and 0.55, where a ratio that sits at 0.21 to 0.24 on the first world should cross 0.25 on a good share of the twelve; retention there could be near one half. Whether the floor of 0.25 per pitch survives that is what the run measures. The prediction stays as written in the register."
+ }
+}

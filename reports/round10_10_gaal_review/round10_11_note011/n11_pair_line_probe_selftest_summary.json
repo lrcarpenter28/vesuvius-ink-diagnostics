@@ -1,0 +1,7072 @@
+{
+  "script": "n11_pair_line_probe",
+  "is_selftest_not_the_frozen_run": true,
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Windows",
+    "thread_env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "bytecode_disabled": true,
+    "runtime_warnings_are_errors": true,
+    "compute_units": 0.0,
+    "gpu_used": false
+  },
+  "world_primitives": {
+    "world_primitives": "untouched_coscientist_verifier",
+    "verifier_sha256": "7d708765628ee04432878cde908ab9004415884ac87144b79fb1658795d6d8f9",
+    "is_standin": false
+  },
+  "design_freeze_sha256": null,
+  "span_guard_v3_spec_sha256": "de76ccc920c27543b96d13cc1cc75d4554b769301e66d299f8b3e8f9d1734054",
+  "seed_policy": {
+    "root": 1069600,
+    "namespace": 10696105,
+    "reserved_root_1070000_spent": false,
+    "first_round_namespaces_reused": false,
+    "note": "source id = world id (1100 and 1103 in the self-test), cell id = family index"
+  },
+  "module_sha256": {
+    "gaal14_pairline.py": "427c711c264f937aae17664857e7c5770c3eb65f3a476e9bd04a76c583624d42",
+    "gaal14_lag_uv.py": "65a0e4d98bf3daebb87dc1f237d041bbd230f178a1799f79626be501fc68b00d",
+    "gaal14_arm.py": "844776a8a07865ce6476bfc56c0203a7148c80dc911d48da666536b18ef007a3",
+    "gaal14_scenes.py": "870d8fe2c49dc2cf0b77e482c3a4eee493732e7423ddf9554cfe3fbe217e90a6",
+    "n11_pair_line_probe.py": "bc0523a49cf338405c54f597c5efb0f70d5ea3b6c3a5ea89d2ca15ba8e193358",
+    "gaal13_lag.py": "95a9444cb2c598c343da47ff500d1e5ece3e1f8f963be8e7b21f97d35f65daaa",
+    "gaal12_arm.py": "dfea1afea158c9339e04eae13651f5f523542a73b1e77280a68f1e1ddada9281",
+    "gaal12_pool.py": "03e6111c8757cc4923a12d8412618f8d390095273ddbf965d7de4214de9c478b"
+  },
+  "accel_backend_requested": "auto",
+  "accel_backend": [
+    "rust"
+  ],
+  "layers_installed": {
+    "psd_fallback": "committed_v1011",
+    "x13c": true,
+    "x13_and_x13b": true
+  },
+  "self_test_runs_a_corner_of_the_design_only": true,
+  "selftest_reading_on_noiseless_volumes": {
+    "unit": "world 1100 F4",
+    "pitch_um": 8.64,
+    "separated_dz2p50|known_shift_18um|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "4.5000|6.0000|7.5000|9.0000",
+      "pl_d_norm_um": 18.044,
+      "pl_d_error_um": 0.0867,
+      "pl_g_norm_um_per_vx": 0.0012,
+      "pl_g_error_um_per_vx": 0.0012,
+      "pl_largest_residual_um": 0.0045,
+      "plz_d_norm_um": 18.044,
+      "plz_d_error_um": 0.0867,
+      "plz_g_error_um_per_vx": 0.0012,
+      "pl_corr": "0.9935|0.9935|0.9935|0.9935",
+      "pl_why_undefined": null
+    },
+    "separated_dz2p50|known_shift_18um|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "4.5000|6.0000|7.5000|9.0000",
+      "pl_d_norm_um": 17.9586,
+      "pl_d_error_um": 0.0859,
+      "pl_g_norm_um_per_vx": 0.0017,
+      "pl_g_error_um_per_vx": 0.0017,
+      "pl_largest_residual_um": 0.0031,
+      "plz_d_norm_um": 17.9586,
+      "plz_d_error_um": 0.0859,
+      "plz_g_error_um_per_vx": 0.0017,
+      "pl_corr": "0.9958|0.9958|0.9958|0.9958",
+      "pl_why_undefined": null
+    },
+    "separated_dz2p50|oblique_common80_var_s2|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "4.5000|6.0000|7.5000|9.0000",
+      "pl_d_norm_um": 0.5424,
+      "pl_d_error_um": 0.5425,
+      "pl_g_norm_um_per_vx": 2.0153,
+      "pl_g_error_um_per_vx": 0.0155,
+      "pl_largest_residual_um": 0.0498,
+      "plz_d_norm_um": 0.5424,
+      "plz_d_error_um": 0.5425,
+      "plz_g_error_um_per_vx": 0.0155,
+      "pl_corr": "0.8000|0.7969|0.7969|0.7989",
+      "pl_why_undefined": null
+    },
+    "separated_dz2p50|oblique_common80_var_s2|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "4.5000|6.0000|7.5000|9.0000",
+      "pl_d_norm_um": 0.6524,
+      "pl_d_error_um": 0.6525,
+      "pl_g_norm_um_per_vx": 2.0199,
+      "pl_g_error_um_per_vx": 0.0322,
+      "pl_largest_residual_um": 0.0704,
+      "plz_d_norm_um": 0.6524,
+      "plz_d_error_um": 0.6525,
+      "plz_g_error_um_per_vx": 0.0322,
+      "pl_corr": "0.7918|0.7838|0.7818|0.7826",
+      "pl_why_undefined": null
+    },
+    "separated_dz2p50|tilted_shift18_along_s2|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "4.5000|6.0000|7.5000|9.0000",
+      "pl_d_norm_um": 18.106,
+      "pl_d_error_um": 0.134,
+      "pl_g_norm_um_per_vx": 1.9924,
+      "pl_g_error_um_per_vx": 0.0088,
+      "pl_largest_residual_um": 0.0207,
+      "plz_d_norm_um": 18.106,
+      "plz_d_error_um": 0.134,
+      "plz_g_error_um_per_vx": 0.0088,
+      "pl_corr": "0.9935|0.9932|0.9927|0.9925",
+      "pl_why_undefined": null
+    },
+    "separated_dz2p50|tilted_shift18_along_s2|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "4.5000|6.0000|7.5000|9.0000",
+      "pl_d_norm_um": 17.9807,
+      "pl_d_error_um": 0.1318,
+      "pl_g_norm_um_per_vx": 1.9945,
+      "pl_g_error_um_per_vx": 0.0101,
+      "pl_largest_residual_um": 0.0299,
+      "plz_d_norm_um": 17.9807,
+      "plz_d_error_um": 0.1318,
+      "plz_g_error_um_per_vx": 0.0101,
+      "pl_corr": "0.9949|0.9942|0.9941|0.9938",
+      "pl_why_undefined": null
+    },
+    "separated_dz2p50|tilted_shift18_across_s2|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "4.5000|6.0000|7.5000|9.0000",
+      "pl_d_norm_um": 18.0476,
+      "pl_d_error_um": 0.0714,
+      "pl_g_norm_um_per_vx": 2.0137,
+      "pl_g_error_um_per_vx": 0.0164,
+      "pl_largest_residual_um": 0.0351,
+      "plz_d_norm_um": 18.0476,
+      "plz_d_error_um": 0.0714,
+      "plz_g_error_um_per_vx": 0.0164,
+      "pl_corr": "0.9949|0.9950|0.9951|0.9948",
+      "pl_why_undefined": null
+    },
+    "separated_dz2p50|tilted_shift18_across_s2|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "4.5000|6.0000|7.5000|9.0000",
+      "pl_d_norm_um": 17.9836,
+      "pl_d_error_um": 0.0318,
+      "pl_g_norm_um_per_vx": 1.9963,
+      "pl_g_error_um_per_vx": 0.0104,
+      "pl_largest_residual_um": 0.0602,
+      "plz_d_norm_um": 17.9836,
+      "plz_d_error_um": 0.0318,
+      "plz_g_error_um_per_vx": 0.0104,
+      "pl_corr": "0.9962|0.9960|0.9962|0.9958",
+      "pl_why_undefined": null
+    },
+    "separated_dz2p50|shift18_beside_static50_var|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "4.5000|6.0000|7.5000|9.0000",
+      "pl_d_norm_um": 9.0523,
+      "pl_d_error_um": null,
+      "pl_g_norm_um_per_vx": 0.005,
+      "pl_g_error_um_per_vx": 0.005,
+      "pl_largest_residual_um": 0.0079,
+      "plz_d_norm_um": 9.0523,
+      "plz_d_error_um": null,
+      "plz_g_error_um_per_vx": 0.005,
+      "pl_corr": "0.7559|0.7556|0.7556|0.7556",
+      "pl_why_undefined": null
+    },
+    "separated_dz2p50|shift18_beside_static50_var|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "4.5000|6.0000|7.5000|9.0000",
+      "pl_d_norm_um": 8.5711,
+      "pl_d_error_um": null,
+      "pl_g_norm_um_per_vx": 0.0054,
+      "pl_g_error_um_per_vx": 0.0053,
+      "pl_largest_residual_um": 0.0092,
+      "plz_d_norm_um": 8.5711,
+      "plz_d_error_um": null,
+      "plz_g_error_um_per_vx": 0.0053,
+      "pl_corr": "0.7436|0.7433|0.7433|0.7433",
+      "pl_why_undefined": null
+    },
+    "pinch_fold14|known_shift_18um|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4685|4.9624|6.4562|7.9501",
+      "pl_d_norm_um": 17.7575,
+      "pl_d_error_um": 0.3025,
+      "pl_g_norm_um_per_vx": 0.1262,
+      "pl_g_error_um_per_vx": 0.1262,
+      "pl_largest_residual_um": 0.008,
+      "plz_d_norm_um": 17.9293,
+      "plz_d_error_um": 0.0786,
+      "plz_g_error_um_per_vx": 0.0109,
+      "pl_corr": "0.9969|0.9914|0.9823|0.9694",
+      "pl_why_undefined": null
+    },
+    "pinch_fold14|known_shift_18um|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4685|4.9624|6.4562|7.9501",
+      "pl_d_norm_um": 17.3103,
+      "pl_d_error_um": 0.69,
+      "pl_g_norm_um_per_vx": 0.3152,
+      "pl_g_error_um_per_vx": 0.3152,
+      "pl_largest_residual_um": 0.0253,
+      "plz_d_norm_um": 17.9302,
+      "plz_d_error_um": 0.0709,
+      "plz_g_error_um_per_vx": 0.0102,
+      "pl_corr": "0.9973|0.9921|0.9838|0.9727",
+      "pl_why_undefined": null
+    },
+    "pinch_fold14|oblique_common80_var_s2|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4685|4.9624|6.4562|7.9501",
+      "pl_d_norm_um": 1.1102,
+      "pl_d_error_um": 1.1102,
+      "pl_g_norm_um_per_vx": 1.8597,
+      "pl_g_error_um_per_vx": 0.1438,
+      "pl_largest_residual_um": 0.0925,
+      "plz_d_norm_um": 0.9132,
+      "plz_d_error_um": 0.9132,
+      "plz_g_error_um_per_vx": 0.0256,
+      "pl_corr": "0.7943|0.7824|0.7683|0.7496",
+      "pl_why_undefined": null
+    },
+    "pinch_fold14|oblique_common80_var_s2|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4685|4.9624|6.4562|7.9501",
+      "pl_d_norm_um": 1.02,
+      "pl_d_error_um": 1.02,
+      "pl_g_norm_um_per_vx": 2.0671,
+      "pl_g_error_um_per_vx": 0.0967,
+      "pl_largest_residual_um": 0.0382,
+      "plz_d_norm_um": 0.9459,
+      "plz_d_error_um": 0.9458,
+      "plz_g_error_um_per_vx": 0.0478,
+      "pl_corr": "0.7888|0.7734|0.7540|0.7291",
+      "pl_why_undefined": null
+    },
+    "pinch_fold14|tilted_shift18_along_s2|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4685|4.9624|6.4562|7.9501",
+      "pl_d_norm_um": 18.2335,
+      "pl_d_error_um": 0.4899,
+      "pl_g_norm_um_per_vx": 1.9989,
+      "pl_g_error_um_per_vx": 0.1219,
+      "pl_largest_residual_um": 0.0382,
+      "plz_d_norm_um": 18.2064,
+      "plz_d_error_um": 0.266,
+      "plz_g_error_um_per_vx": 0.0156,
+      "pl_corr": "0.9853|0.9769|0.9645|0.9484",
+      "pl_why_undefined": null
+    },
+    "pinch_fold14|tilted_shift18_along_s2|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4685|4.9624|6.4562|7.9501",
+      "pl_d_norm_um": 17.7445,
+      "pl_d_error_um": 0.3196,
+      "pl_g_norm_um_per_vx": 2.3981,
+      "pl_g_error_um_per_vx": 0.3999,
+      "pl_largest_residual_um": 0.0645,
+      "plz_d_norm_um": 18.5188,
+      "plz_d_error_um": 0.5622,
+      "plz_g_error_um_per_vx": 0.0382,
+      "pl_corr": "0.9835|0.9761|0.9672|0.9580",
+      "pl_why_undefined": null
+    },
+    "pinch_fold14|tilted_shift18_across_s2|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4685|4.9624|6.4562|7.9501",
+      "pl_d_norm_um": 17.6307,
+      "pl_d_error_um": 0.4064,
+      "pl_g_norm_um_per_vx": 2.122,
+      "pl_g_error_um_per_vx": 0.1462,
+      "pl_largest_residual_um": 0.0931,
+      "plz_d_norm_um": 17.8255,
+      "plz_d_error_um": 0.1766,
+      "plz_g_error_um_per_vx": 0.0036,
+      "pl_corr": "0.9919|0.9873|0.9784|0.9651",
+      "pl_why_undefined": null
+    },
+    "pinch_fold14|tilted_shift18_across_s2|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4685|4.9624|6.4562|7.9501",
+      "pl_d_norm_um": 17.0196,
+      "pl_d_error_um": 1.0144,
+      "pl_g_norm_um_per_vx": 2.0503,
+      "pl_g_error_um_per_vx": 0.3366,
+      "pl_largest_residual_um": 0.0833,
+      "plz_d_norm_um": 17.6943,
+      "plz_d_error_um": 0.4693,
+      "plz_g_error_um_per_vx": 0.0167,
+      "pl_corr": "0.9914|0.9875|0.9811|0.9723",
+      "pl_why_undefined": null
+    },
+    "pinch_fold14|shift18_beside_static50_var|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4685|4.9624|6.4562|7.9501",
+      "pl_d_norm_um": 8.3462,
+      "pl_d_error_um": null,
+      "pl_g_norm_um_per_vx": 0.2424,
+      "pl_g_error_um_per_vx": 0.2424,
+      "pl_largest_residual_um": 0.0489,
+      "plz_d_norm_um": 8.7246,
+      "plz_d_error_um": null,
+      "plz_g_error_um_per_vx": 0.0455,
+      "pl_corr": "0.7362|0.7304|0.7233|0.7127",
+      "pl_why_undefined": null
+    },
+    "pinch_fold14|shift18_beside_static50_var|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4685|4.9624|6.4562|7.9501",
+      "pl_d_norm_um": 7.0472,
+      "pl_d_error_um": null,
+      "pl_g_norm_um_per_vx": 0.3974,
+      "pl_g_error_um_per_vx": 0.3974,
+      "pl_largest_residual_um": 0.0639,
+      "plz_d_norm_um": 7.7742,
+      "plz_d_error_um": null,
+      "plz_g_error_um_per_vx": 0.0377,
+      "pl_corr": "0.7209|0.7148|0.7080|0.6982",
+      "pl_why_undefined": null
+    },
+    "tilted_partial_overlap|known_shift_18um|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4175|4.9119|6.4063|7.9007",
+      "pl_d_norm_um": 17.6957,
+      "pl_d_error_um": 0.3077,
+      "pl_g_norm_um_per_vx": 0.0408,
+      "pl_g_error_um_per_vx": 0.0409,
+      "pl_largest_residual_um": 0.0583,
+      "plz_d_norm_um": 17.8001,
+      "plz_d_error_um": 0.2002,
+      "plz_g_error_um_per_vx": 0.0377,
+      "pl_corr": "0.9935|0.9927|0.9908|0.9890",
+      "pl_why_undefined": null
+    },
+    "tilted_partial_overlap|known_shift_18um|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4175|4.9119|6.4063|7.9007",
+      "pl_d_norm_um": 17.744,
+      "pl_d_error_um": 0.2561,
+      "pl_g_norm_um_per_vx": 0.0243,
+      "pl_g_error_um_per_vx": 0.0243,
+      "pl_largest_residual_um": 0.0223,
+      "plz_d_norm_um": 17.8341,
+      "plz_d_error_um": 0.1759,
+      "plz_g_error_um_per_vx": 0.02,
+      "pl_corr": "0.9958|0.9949|0.9928|0.9909",
+      "pl_why_undefined": null
+    },
+    "tilted_partial_overlap|oblique_common80_var_s2|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4175|4.9119|6.4063|7.9007",
+      "pl_d_norm_um": 0.9492,
+      "pl_d_error_um": 0.9492,
+      "pl_g_norm_um_per_vx": 2.1128,
+      "pl_g_error_um_per_vx": 0.1136,
+      "pl_largest_residual_um": 0.0185,
+      "plz_d_norm_um": 0.7714,
+      "plz_d_error_um": 0.7714,
+      "plz_g_error_um_per_vx": 0.0546,
+      "pl_corr": "0.7959|0.7858|0.7840|0.7847",
+      "pl_why_undefined": null
+    },
+    "tilted_partial_overlap|oblique_common80_var_s2|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4175|4.9119|6.4063|7.9007",
+      "pl_d_norm_um": 1.255,
+      "pl_d_error_um": 1.2551,
+      "pl_g_norm_um_per_vx": 2.1586,
+      "pl_g_error_um_per_vx": 0.1602,
+      "pl_largest_residual_um": 0.0674,
+      "plz_d_norm_um": 1.1064,
+      "plz_d_error_um": 1.1064,
+      "plz_g_error_um_per_vx": 0.1177,
+      "pl_corr": "0.7961|0.7818|0.7765|0.7736",
+      "pl_why_undefined": null
+    },
+    "tilted_partial_overlap|tilted_shift18_along_s2|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4175|4.9119|6.4063|7.9007",
+      "pl_d_norm_um": 17.8235,
+      "pl_d_error_um": 0.3862,
+      "pl_g_norm_um_per_vx": 1.9773,
+      "pl_g_error_um_per_vx": 0.0564,
+      "pl_largest_residual_um": 0.0226,
+      "plz_d_norm_um": 17.9018,
+      "plz_d_error_um": 0.2476,
+      "plz_g_error_um_per_vx": 0.0107,
+      "pl_corr": "0.9796|0.9836|0.9840|0.9825",
+      "pl_why_undefined": null
+    },
+    "tilted_partial_overlap|tilted_shift18_along_s2|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4175|4.9119|6.4063|7.9007",
+      "pl_d_norm_um": 18.8746,
+      "pl_d_error_um": 0.8832,
+      "pl_g_norm_um_per_vx": 1.9602,
+      "pl_g_error_um_per_vx": 0.0645,
+      "pl_largest_residual_um": 0.0373,
+      "plz_d_norm_um": 18.7893,
+      "plz_d_error_um": 0.8069,
+      "plz_g_error_um_per_vx": 0.0332,
+      "pl_corr": "0.9857|0.9875|0.9877|0.9856",
+      "pl_why_undefined": null
+    },
+    "tilted_partial_overlap|tilted_shift18_across_s2|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4175|4.9119|6.4063|7.9007",
+      "pl_d_norm_um": 17.8543,
+      "pl_d_error_um": 0.3791,
+      "pl_g_norm_um_per_vx": 2.0168,
+      "pl_g_error_um_per_vx": 0.0381,
+      "pl_largest_residual_um": 0.0666,
+      "plz_d_norm_um": 17.9549,
+      "plz_d_error_um": 0.3208,
+      "plz_g_error_um_per_vx": 0.0587,
+      "pl_corr": "0.9850|0.9841|0.9835|0.9832",
+      "pl_why_undefined": null
+    },
+    "tilted_partial_overlap|tilted_shift18_across_s2|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4175|4.9119|6.4063|7.9007",
+      "pl_d_norm_um": 17.6986,
+      "pl_d_error_um": 0.8826,
+      "pl_g_norm_um_per_vx": 1.9989,
+      "pl_g_error_um_per_vx": 0.009,
+      "pl_largest_residual_um": 0.0288,
+      "plz_d_norm_um": 17.7774,
+      "plz_d_error_um": 0.859,
+      "plz_g_error_um_per_vx": 0.0333,
+      "pl_corr": "0.9856|0.9850|0.9844|0.9840",
+      "pl_why_undefined": null
+    },
+    "tilted_partial_overlap|shift18_beside_static50_var|A_to_B": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4175|4.9119|6.4063|7.9007",
+      "pl_d_norm_um": 8.3932,
+      "pl_d_error_um": null,
+      "pl_g_norm_um_per_vx": 0.0952,
+      "pl_g_error_um_per_vx": 0.0952,
+      "pl_largest_residual_um": 0.1631,
+      "plz_d_norm_um": 8.446,
+      "plz_d_error_um": null,
+      "plz_g_error_um_per_vx": 0.0931,
+      "pl_corr": "0.7629|0.7586|0.7567|0.7575",
+      "pl_why_undefined": null
+    },
+    "tilted_partial_overlap|shift18_beside_static50_var|B_to_A": {
+      "pl_n_pairs_used": 4,
+      "pl_sep_vx": "3.4175|4.9119|6.4063|7.9007",
+      "pl_d_norm_um": 8.0124,
+      "pl_d_error_um": null,
+      "pl_g_norm_um_per_vx": 0.0635,
+      "pl_g_error_um_per_vx": 0.0635,
+      "pl_largest_residual_um": 0.1387,
+      "plz_d_norm_um": 8.0521,
+      "plz_d_error_um": null,
+      "plz_g_error_um_per_vx": 0.0806,
+      "pl_corr": "0.7506|0.7467|0.7451|0.7456",
+      "pl_why_undefined": null
+    }
+  },
+  "worlds": 2,
+  "units": 2,
+  "units_failed_to_run": [],
+  "ledger": {
+    "started_utc": "2026-12-24T19:10:08Z",
+    "ended_utc": "2026-12-24T19:12:51Z",
+    "elapsed_s_this_invocation": 163.1,
+    "units_total": 2,
+    "units_run_in_this_invocation": 2,
+    "units_reused_from_an_interrupted_invocation": 0,
+    "workers": 2
+  },
+  "seconds_in_worker": {
+    "per_unit_median": 142.7,
+    "all_units": 285.4,
+    "per_row": 2.642
+  },
+  "rows_csv": "n11_pair_line_probe_selftest_rows.csv",
+  "rows_csv_sha256": "5d38191cf83ae0673ba39351304a430d8776a7fec50b12d8376d495550f11521",
+  "n_rows": 108,
+  "n_independent_units": 2,
+  "scene_directions": 60,
+  "the_line": {
+    "stations_along_the_normals": {
+      "by_material_class": {
+        "TRUE_SHIFT": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.472,
+            "q05": 17.481,
+            "median": 17.743,
+            "q95": 18.308,
+            "max": 18.388
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.866,
+            "q05": 1.872,
+            "median": 1.994,
+            "q95": 2.08,
+            "max": 2.111
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.199,
+            "q05": 0.225,
+            "median": 0.457,
+            "q95": 1.006,
+            "max": 1.177
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.018,
+            "q05": 0.025,
+            "median": 0.097,
+            "q95": 0.21,
+            "max": 0.256
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.018,
+            "q05": 0.025,
+            "median": 0.097,
+            "q95": 0.21,
+            "max": 0.256
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.08,
+            "q05": -0.05,
+            "median": 0.001,
+            "q95": 0.072,
+            "max": 0.103
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.091,
+            "q05": 0.097,
+            "median": 0.212,
+            "q95": 0.328,
+            "max": 0.38
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 0
+        },
+        "OBLIQUE_COMMON": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 0.362,
+            "q05": 0.518,
+            "median": 1.347,
+            "q95": 2.466,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.039,
+            "q05": 0.055,
+            "median": 0.151,
+            "q95": 0.263,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.362,
+            "q05": 0.518,
+            "median": 1.347,
+            "q95": 2.466,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.604,
+            "q05": 1.678,
+            "median": 1.985,
+            "q95": 2.144,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.055,
+            "q05": 0.066,
+            "median": 0.131,
+            "q95": 0.504,
+            "max": 0.785
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.958,
+            "q05": 0.963,
+            "median": 1.018,
+            "q95": 1.126,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.166,
+            "q05": 0.208,
+            "median": 0.339,
+            "q95": 1.252,
+            "max": 1.976
+          },
+          "d_below_one_voxel": 12,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "TILTED_TRUE_SHIFT": {
+          "scene_directions": 24,
+          "units": 2,
+          "line_defined": 24,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 24
+          },
+          "d_norm_um": {
+            "n": 24,
+            "min": 16.669,
+            "q05": 17.016,
+            "median": 17.649,
+            "q95": 18.962,
+            "max": 19.078
+          },
+          "d_norm_vx": {
+            "n": 24,
+            "min": 1.83,
+            "q05": 1.836,
+            "median": 1.982,
+            "q95": 2.105,
+            "max": 2.145
+          },
+          "d_error_um": {
+            "n": 24,
+            "min": 0.196,
+            "q05": 0.236,
+            "median": 0.739,
+            "q95": 1.404,
+            "max": 2.36
+          },
+          "g_norm_um_per_vx": {
+            "n": 24,
+            "min": 1.759,
+            "q05": 1.872,
+            "median": 2.044,
+            "q95": 2.365,
+            "max": 2.409
+          },
+          "g_error_um_per_vx": {
+            "n": 24,
+            "min": 0.032,
+            "q05": 0.038,
+            "median": 0.105,
+            "q95": 0.403,
+            "max": 0.431
+          },
+          "trend_share": {
+            "n": 24,
+            "min": 0.374,
+            "q05": 0.401,
+            "median": 0.497,
+            "q95": 0.549,
+            "max": 0.564
+          },
+          "largest_residual_um": {
+            "n": 24,
+            "min": 0.079,
+            "q05": 0.092,
+            "median": 0.267,
+            "q95": 0.522,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 24,
+          "d_within_3um_of_what_the_builder_put_in": 24,
+          "d_within_5um_of_what_the_builder_put_in": 24,
+          "trend_share_above_0p4": 23
+        },
+        "SHIFT_BESIDE_STATIC": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 4.872,
+            "q05": 6.052,
+            "median": 9.344,
+            "q95": 11.31,
+            "max": 11.652
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.564,
+            "q05": 0.7,
+            "median": 1.04,
+            "q95": 1.224,
+            "max": 1.245
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.03,
+            "q05": 0.051,
+            "median": 0.221,
+            "q95": 0.565,
+            "max": 0.666
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.03,
+            "q05": 0.051,
+            "median": 0.221,
+            "q95": 0.565,
+            "max": 0.666
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.072,
+            "q05": -0.071,
+            "median": 0.134,
+            "q95": 0.409,
+            "max": 0.52
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.248,
+            "q05": 0.262,
+            "median": 0.382,
+            "q95": 0.79,
+            "max": 0.903
+          },
+          "d_below_one_voxel": 5,
+          "d_one_voxel_or_more": 7,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 1
+        }
+      },
+      "by_material": {
+        "known_shift_18um": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.472,
+            "q05": 17.481,
+            "median": 17.743,
+            "q95": 18.308,
+            "max": 18.388
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.866,
+            "q05": 1.872,
+            "median": 1.994,
+            "q95": 2.08,
+            "max": 2.111
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.199,
+            "q05": 0.225,
+            "median": 0.457,
+            "q95": 1.006,
+            "max": 1.177
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.018,
+            "q05": 0.025,
+            "median": 0.097,
+            "q95": 0.21,
+            "max": 0.256
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.018,
+            "q05": 0.025,
+            "median": 0.097,
+            "q95": 0.21,
+            "max": 0.256
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.08,
+            "q05": -0.05,
+            "median": 0.001,
+            "q95": 0.072,
+            "max": 0.103
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.091,
+            "q05": 0.097,
+            "median": 0.212,
+            "q95": 0.328,
+            "max": 0.38
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 0
+        },
+        "oblique_common80_var_s2": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 0.362,
+            "q05": 0.518,
+            "median": 1.347,
+            "q95": 2.466,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.039,
+            "q05": 0.055,
+            "median": 0.151,
+            "q95": 0.263,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.362,
+            "q05": 0.518,
+            "median": 1.347,
+            "q95": 2.466,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.604,
+            "q05": 1.678,
+            "median": 1.985,
+            "q95": 2.144,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.055,
+            "q05": 0.066,
+            "median": 0.131,
+            "q95": 0.504,
+            "max": 0.785
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.958,
+            "q05": 0.963,
+            "median": 1.018,
+            "q95": 1.126,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.166,
+            "q05": 0.208,
+            "median": 0.339,
+            "q95": 1.252,
+            "max": 1.976
+          },
+          "d_below_one_voxel": 12,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "shift18_beside_static50_var": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 4.872,
+            "q05": 6.052,
+            "median": 9.344,
+            "q95": 11.31,
+            "max": 11.652
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.564,
+            "q05": 0.7,
+            "median": 1.04,
+            "q95": 1.224,
+            "max": 1.245
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.03,
+            "q05": 0.051,
+            "median": 0.221,
+            "q95": 0.565,
+            "max": 0.666
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.03,
+            "q05": 0.051,
+            "median": 0.221,
+            "q95": 0.565,
+            "max": 0.666
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.072,
+            "q05": -0.071,
+            "median": 0.134,
+            "q95": 0.409,
+            "max": 0.52
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.248,
+            "q05": 0.262,
+            "median": 0.382,
+            "q95": 0.79,
+            "max": 0.903
+          },
+          "d_below_one_voxel": 5,
+          "d_one_voxel_or_more": 7,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 1
+        },
+        "tilted_shift18_across_s2": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 16.669,
+            "q05": 16.849,
+            "median": 17.77,
+            "q95": 19.056,
+            "max": 19.078
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.83,
+            "q05": 1.843,
+            "median": 1.982,
+            "q95": 2.081,
+            "max": 2.109
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.196,
+            "q05": 0.211,
+            "median": 1.043,
+            "q95": 1.835,
+            "max": 2.36
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.864,
+            "q05": 1.892,
+            "median": 2.047,
+            "q95": 2.312,
+            "max": 2.409
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.04,
+            "q05": 0.042,
+            "median": 0.127,
+            "q95": 0.416,
+            "max": 0.431
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.374,
+            "q05": 0.389,
+            "median": 0.508,
+            "q95": 0.557,
+            "max": 0.564
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.082,
+            "q05": 0.122,
+            "median": 0.255,
+            "q95": 0.465,
+            "max": 0.525
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 11
+        },
+        "tilted_shift18_along_s2": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.191,
+            "q05": 17.195,
+            "median": 17.523,
+            "q95": 18.349,
+            "max": 18.534
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.836,
+            "q05": 1.837,
+            "median": 1.973,
+            "q95": 2.111,
+            "max": 2.145
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.311,
+            "q05": 0.376,
+            "median": 0.564,
+            "q95": 1.009,
+            "max": 1.048
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.759,
+            "q05": 1.861,
+            "median": 2.035,
+            "q95": 2.241,
+            "max": 2.388
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.032,
+            "q05": 0.035,
+            "median": 0.101,
+            "q95": 0.318,
+            "max": 0.392
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.435,
+            "q05": 0.45,
+            "median": 0.493,
+            "q95": 0.519,
+            "max": 0.521
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.079,
+            "q05": 0.117,
+            "median": 0.269,
+            "q95": 0.651,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        }
+      },
+      "by_material_and_geometry": {
+        "known_shift_18um|separated_dz2p50": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.472,
+            "q05": 17.475,
+            "median": 17.645,
+            "q95": 18.176,
+            "max": 18.243
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.866,
+            "q05": 1.872,
+            "median": 1.963,
+            "q95": 2.098,
+            "max": 2.111
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.469,
+            "q05": 0.481,
+            "median": 0.579,
+            "q95": 0.622,
+            "max": 0.624
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.049,
+            "q05": 0.054,
+            "median": 0.097,
+            "q95": 0.112,
+            "max": 0.113
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.049,
+            "q05": 0.054,
+            "median": 0.097,
+            "q95": 0.112,
+            "max": 0.113
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.025,
+            "q05": -0.02,
+            "median": 0.016,
+            "q95": 0.042,
+            "max": 0.046
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.091,
+            "q05": 0.093,
+            "median": 0.154,
+            "q95": 0.354,
+            "max": 0.38
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 0
+        },
+        "known_shift_18um|pinch_fold14": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.556,
+            "q05": 17.559,
+            "median": 17.665,
+            "q95": 17.85,
+            "max": 17.866
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.877,
+            "q05": 1.882,
+            "median": 1.97,
+            "q95": 2.051,
+            "max": 2.055
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.246,
+            "q05": 0.276,
+            "median": 0.656,
+            "q95": 1.13,
+            "max": 1.177
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.134,
+            "q05": 0.136,
+            "median": 0.16,
+            "q95": 0.243,
+            "max": 0.256
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.134,
+            "q05": 0.136,
+            "median": 0.16,
+            "q95": 0.243,
+            "max": 0.256
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.08,
+            "q05": -0.068,
+            "median": 0.013,
+            "q95": 0.092,
+            "max": 0.103
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.102,
+            "q05": 0.119,
+            "median": 0.226,
+            "q95": 0.26,
+            "max": 0.264
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 0
+        },
+        "known_shift_18um|tilted_partial_overlap": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.731,
+            "q05": 17.731,
+            "median": 17.941,
+            "q95": 18.352,
+            "max": 18.388
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.939,
+            "q05": 1.943,
+            "median": 2.008,
+            "q95": 2.052,
+            "max": 2.052
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.199,
+            "q05": 0.21,
+            "median": 0.303,
+            "q95": 0.381,
+            "max": 0.389
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.018,
+            "q05": 0.02,
+            "median": 0.038,
+            "q95": 0.056,
+            "max": 0.058
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.018,
+            "q05": 0.02,
+            "median": 0.038,
+            "q95": 0.056,
+            "max": 0.058
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.025,
+            "q05": -0.024,
+            "median": -0.013,
+            "q95": 0.003,
+            "max": 0.005
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.172,
+            "q05": 0.173,
+            "median": 0.222,
+            "q95": 0.282,
+            "max": 0.286
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 0
+        },
+        "oblique_common80_var_s2|separated_dz2p50": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 0.79,
+            "q05": 0.821,
+            "median": 1.19,
+            "q95": 2.44,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.091,
+            "q05": 0.095,
+            "median": 0.132,
+            "q95": 0.261,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.79,
+            "q05": 0.821,
+            "median": 1.19,
+            "q95": 2.44,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.909,
+            "q05": 1.916,
+            "median": 1.985,
+            "q95": 2.128,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.055,
+            "q05": 0.062,
+            "median": 0.109,
+            "q95": 0.145,
+            "max": 0.151
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.958,
+            "q05": 0.964,
+            "median": 1.039,
+            "q95": 1.121,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.242,
+            "q05": 0.251,
+            "median": 0.306,
+            "q95": 0.327,
+            "max": 0.33
+          },
+          "d_below_one_voxel": 4,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "oblique_common80_var_s2|pinch_fold14": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 0.362,
+            "q05": 0.503,
+            "median": 1.307,
+            "q95": 2.131,
+            "max": 2.275
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.039,
+            "q05": 0.055,
+            "median": 0.151,
+            "q95": 0.229,
+            "max": 0.243
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.362,
+            "q05": 0.503,
+            "median": 1.307,
+            "q95": 2.131,
+            "max": 2.275
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.604,
+            "q05": 1.624,
+            "median": 1.832,
+            "q95": 2.07,
+            "max": 2.096
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.076,
+            "q05": 0.081,
+            "median": 0.19,
+            "q95": 0.708,
+            "max": 0.785
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.967,
+            "q05": 0.968,
+            "median": 0.98,
+            "q95": 1.01,
+            "max": 1.016
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.349,
+            "q05": 0.353,
+            "median": 0.518,
+            "q95": 1.779,
+            "max": 1.976
+          },
+          "d_below_one_voxel": 4,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "oblique_common80_var_s2|tilted_partial_overlap": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 0.646,
+            "q05": 0.805,
+            "median": 1.862,
+            "q95": 2.288,
+            "max": 2.335
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.069,
+            "q05": 0.088,
+            "median": 0.215,
+            "q95": 0.247,
+            "max": 0.249
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.646,
+            "q05": 0.805,
+            "median": 1.862,
+            "q95": 2.288,
+            "max": 2.335
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.856,
+            "q05": 1.892,
+            "median": 2.114,
+            "q95": 2.139,
+            "max": 2.14
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.099,
+            "q05": 0.107,
+            "median": 0.158,
+            "q95": 0.166,
+            "max": 0.166
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 1.02,
+            "q05": 1.025,
+            "median": 1.062,
+            "q95": 1.116,
+            "max": 1.125
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.166,
+            "q05": 0.182,
+            "median": 0.408,
+            "q95": 0.593,
+            "max": 0.602
+          },
+          "d_below_one_voxel": 4,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "shift18_beside_static50_var|separated_dz2p50": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 8.317,
+            "q05": 8.42,
+            "median": 9.162,
+            "q95": 10.077,
+            "max": 10.21
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.961,
+            "q05": 0.962,
+            "median": 1.021,
+            "q95": 1.089,
+            "max": 1.091
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.068,
+            "q05": 0.075,
+            "median": 0.177,
+            "q95": 0.446,
+            "max": 0.483
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.068,
+            "q05": 0.075,
+            "median": 0.177,
+            "q95": 0.446,
+            "max": 0.483
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.072,
+            "q05": -0.064,
+            "median": 0.075,
+            "q95": 0.296,
+            "max": 0.318
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.37,
+            "q05": 0.373,
+            "median": 0.546,
+            "q95": 0.872,
+            "max": 0.903
+          },
+          "d_below_one_voxel": 2,
+          "d_one_voxel_or_more": 2,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "shift18_beside_static50_var|pinch_fold14": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 4.872,
+            "q05": 5.546,
+            "median": 9.901,
+            "q95": 10.763,
+            "max": 10.821
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.564,
+            "q05": 0.629,
+            "median": 1.078,
+            "q95": 1.2,
+            "max": 1.208
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.192,
+            "q05": 0.2,
+            "median": 0.31,
+            "q95": 0.622,
+            "max": 0.666
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.192,
+            "q05": 0.2,
+            "median": 0.31,
+            "q95": 0.622,
+            "max": 0.666
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.071,
+            "q05": -0.042,
+            "median": 0.176,
+            "q95": 0.478,
+            "max": 0.52
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.282,
+            "q05": 0.287,
+            "median": 0.326,
+            "q95": 0.451,
+            "max": 0.471
+          },
+          "d_below_one_voxel": 1,
+          "d_one_voxel_or_more": 3,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 1
+        },
+        "shift18_beside_static50_var|tilted_partial_overlap": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 7.017,
+            "q05": 7.049,
+            "median": 9.131,
+            "q95": 11.559,
+            "max": 11.652
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.812,
+            "q05": 0.816,
+            "median": 1.008,
+            "q95": 1.235,
+            "max": 1.245
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.03,
+            "q05": 0.041,
+            "median": 0.154,
+            "q95": 0.286,
+            "max": 0.3
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.03,
+            "q05": 0.041,
+            "median": 0.153,
+            "q95": 0.286,
+            "max": 0.3
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.018,
+            "q05": -0.008,
+            "median": 0.101,
+            "q95": 0.226,
+            "max": 0.239
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.248,
+            "q05": 0.252,
+            "median": 0.335,
+            "q95": 0.467,
+            "max": 0.479
+          },
+          "d_below_one_voxel": 2,
+          "d_one_voxel_or_more": 2,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "tilted_shift18_across_s2|separated_dz2p50": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.353,
+            "q05": 17.417,
+            "median": 17.996,
+            "q95": 18.224,
+            "max": 18.226
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.853,
+            "q05": 1.867,
+            "median": 2.002,
+            "q95": 2.102,
+            "max": 2.109
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.223,
+            "q05": 0.248,
+            "median": 0.461,
+            "q95": 0.954,
+            "max": 1.028
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 2.039,
+            "q05": 2.042,
+            "median": 2.068,
+            "q95": 2.156,
+            "max": 2.168
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.04,
+            "q05": 0.043,
+            "median": 0.071,
+            "q95": 0.224,
+            "max": 0.248
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.501,
+            "q05": 0.503,
+            "median": 0.518,
+            "q95": 0.547,
+            "max": 0.552
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.082,
+            "q05": 0.093,
+            "median": 0.176,
+            "q95": 0.381,
+            "max": 0.413
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "tilted_shift18_across_s2|pinch_fold14": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 16.669,
+            "q05": 16.718,
+            "median": 17.063,
+            "q95": 17.995,
+            "max": 18.147
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.83,
+            "q05": 1.845,
+            "median": 1.934,
+            "q95": 1.963,
+            "max": 1.967
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.196,
+            "q05": 0.325,
+            "median": 1.231,
+            "q95": 2.217,
+            "max": 2.36
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.915,
+            "q05": 1.961,
+            "median": 2.227,
+            "q95": 2.382,
+            "max": 2.409
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.205,
+            "q05": 0.213,
+            "median": 0.332,
+            "q95": 0.427,
+            "max": 0.431
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.404,
+            "q05": 0.423,
+            "median": 0.528,
+            "q95": 0.559,
+            "max": 0.564
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.294,
+            "q05": 0.303,
+            "median": 0.382,
+            "q95": 0.509,
+            "max": 0.525
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "tilted_shift18_across_s2|tilted_partial_overlap": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.263,
+            "q05": 17.337,
+            "median": 18.399,
+            "q95": 19.072,
+            "max": 19.078
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.998,
+            "q05": 2.003,
+            "median": 2.036,
+            "q95": 2.053,
+            "max": 2.056
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.76,
+            "q05": 0.826,
+            "median": 1.225,
+            "q95": 1.373,
+            "max": 1.395
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.864,
+            "q05": 1.879,
+            "median": 1.967,
+            "q95": 1.998,
+            "max": 2.003
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.044,
+            "q05": 0.048,
+            "median": 0.081,
+            "q95": 0.149,
+            "max": 0.159
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.374,
+            "q05": 0.378,
+            "median": 0.42,
+            "q95": 0.459,
+            "max": 0.462
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.161,
+            "q05": 0.166,
+            "median": 0.206,
+            "q95": 0.331,
+            "max": 0.351
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 3
+        },
+        "tilted_shift18_along_s2|separated_dz2p50": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.191,
+            "q05": 17.239,
+            "median": 17.523,
+            "q95": 17.924,
+            "max": 17.992
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.836,
+            "q05": 1.842,
+            "median": 1.95,
+            "q95": 2.074,
+            "max": 2.083
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.311,
+            "q05": 0.338,
+            "median": 0.648,
+            "q95": 1.011,
+            "max": 1.048
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 2.022,
+            "q05": 2.026,
+            "median": 2.065,
+            "q95": 2.091,
+            "max": 2.093
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.049,
+            "q05": 0.052,
+            "median": 0.091,
+            "q95": 0.138,
+            "max": 0.142
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.503,
+            "q05": 0.504,
+            "median": 0.515,
+            "q95": 0.521,
+            "max": 0.521
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.148,
+            "q05": 0.155,
+            "median": 0.199,
+            "q95": 0.734,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "tilted_shift18_along_s2|pinch_fold14": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.199,
+            "q05": 17.215,
+            "median": 17.593,
+            "q95": 18.15,
+            "max": 18.198
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.837,
+            "q05": 1.853,
+            "median": 1.973,
+            "q95": 2.06,
+            "max": 2.07
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.43,
+            "q05": 0.454,
+            "median": 0.684,
+            "q95": 0.947,
+            "max": 0.977
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.759,
+            "q05": 1.811,
+            "median": 2.112,
+            "q95": 2.348,
+            "max": 2.388
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.124,
+            "q05": 0.135,
+            "median": 0.226,
+            "q95": 0.372,
+            "max": 0.392
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.435,
+            "q05": 0.443,
+            "median": 0.493,
+            "q95": 0.512,
+            "max": 0.515
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.306,
+            "q05": 0.321,
+            "median": 0.405,
+            "q95": 0.491,
+            "max": 0.506
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "tilted_shift18_along_s2|tilted_partial_overlap": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.449,
+            "q05": 17.452,
+            "median": 17.703,
+            "q95": 18.445,
+            "max": 18.534
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.864,
+            "q05": 1.864,
+            "median": 1.971,
+            "q95": 2.135,
+            "max": 2.145
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.45,
+            "q05": 0.462,
+            "median": 0.536,
+            "q95": 0.692,
+            "max": 0.719
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.944,
+            "q05": 1.949,
+            "median": 1.988,
+            "q95": 2.017,
+            "max": 2.02
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.032,
+            "q05": 0.033,
+            "median": 0.046,
+            "q95": 0.082,
+            "max": 0.087
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.463,
+            "q05": 0.463,
+            "median": 0.467,
+            "q95": 0.474,
+            "max": 0.475
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.079,
+            "q05": 0.099,
+            "median": 0.225,
+            "q95": 0.289,
+            "max": 0.298
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        }
+      },
+      "by_material_class_and_noise": {
+        "TRUE_SHIFT|white": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.472,
+            "q05": 17.481,
+            "median": 17.743,
+            "q95": 18.308,
+            "max": 18.388
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.866,
+            "q05": 1.872,
+            "median": 1.994,
+            "q95": 2.08,
+            "max": 2.111
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.199,
+            "q05": 0.225,
+            "median": 0.457,
+            "q95": 1.006,
+            "max": 1.177
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.018,
+            "q05": 0.025,
+            "median": 0.097,
+            "q95": 0.21,
+            "max": 0.256
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.018,
+            "q05": 0.025,
+            "median": 0.097,
+            "q95": 0.21,
+            "max": 0.256
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.08,
+            "q05": -0.05,
+            "median": 0.001,
+            "q95": 0.072,
+            "max": 0.103
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.091,
+            "q05": 0.097,
+            "median": 0.212,
+            "q95": 0.328,
+            "max": 0.38
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 0
+        },
+        "TRUE_SHIFT|correlated_sigma0p6vx": {
+          "scene_directions": 0,
+          "units": 0,
+          "line_defined": 0,
+          "why_undefined": {},
+          "pairs_used": {},
+          "d_norm_um": null,
+          "d_norm_vx": null,
+          "d_error_um": null,
+          "g_norm_um_per_vx": null,
+          "g_error_um_per_vx": null,
+          "trend_share": null,
+          "largest_residual_um": null,
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "OBLIQUE_COMMON|white": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 0.362,
+            "q05": 0.518,
+            "median": 1.347,
+            "q95": 2.466,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.039,
+            "q05": 0.055,
+            "median": 0.151,
+            "q95": 0.263,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.362,
+            "q05": 0.518,
+            "median": 1.347,
+            "q95": 2.466,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.604,
+            "q05": 1.678,
+            "median": 1.985,
+            "q95": 2.144,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.055,
+            "q05": 0.066,
+            "median": 0.131,
+            "q95": 0.504,
+            "max": 0.785
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.958,
+            "q05": 0.963,
+            "median": 1.018,
+            "q95": 1.126,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.166,
+            "q05": 0.208,
+            "median": 0.339,
+            "q95": 1.252,
+            "max": 1.976
+          },
+          "d_below_one_voxel": 12,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "OBLIQUE_COMMON|correlated_sigma0p6vx": {
+          "scene_directions": 0,
+          "units": 0,
+          "line_defined": 0,
+          "why_undefined": {},
+          "pairs_used": {},
+          "d_norm_um": null,
+          "d_norm_vx": null,
+          "d_error_um": null,
+          "g_norm_um_per_vx": null,
+          "g_error_um_per_vx": null,
+          "trend_share": null,
+          "largest_residual_um": null,
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "TILTED_TRUE_SHIFT|white": {
+          "scene_directions": 24,
+          "units": 2,
+          "line_defined": 24,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 24
+          },
+          "d_norm_um": {
+            "n": 24,
+            "min": 16.669,
+            "q05": 17.016,
+            "median": 17.649,
+            "q95": 18.962,
+            "max": 19.078
+          },
+          "d_norm_vx": {
+            "n": 24,
+            "min": 1.83,
+            "q05": 1.836,
+            "median": 1.982,
+            "q95": 2.105,
+            "max": 2.145
+          },
+          "d_error_um": {
+            "n": 24,
+            "min": 0.196,
+            "q05": 0.236,
+            "median": 0.739,
+            "q95": 1.404,
+            "max": 2.36
+          },
+          "g_norm_um_per_vx": {
+            "n": 24,
+            "min": 1.759,
+            "q05": 1.872,
+            "median": 2.044,
+            "q95": 2.365,
+            "max": 2.409
+          },
+          "g_error_um_per_vx": {
+            "n": 24,
+            "min": 0.032,
+            "q05": 0.038,
+            "median": 0.105,
+            "q95": 0.403,
+            "max": 0.431
+          },
+          "trend_share": {
+            "n": 24,
+            "min": 0.374,
+            "q05": 0.401,
+            "median": 0.497,
+            "q95": 0.549,
+            "max": 0.564
+          },
+          "largest_residual_um": {
+            "n": 24,
+            "min": 0.079,
+            "q05": 0.092,
+            "median": 0.267,
+            "q95": 0.522,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 24,
+          "d_within_3um_of_what_the_builder_put_in": 24,
+          "d_within_5um_of_what_the_builder_put_in": 24,
+          "trend_share_above_0p4": 23
+        },
+        "TILTED_TRUE_SHIFT|correlated_sigma0p6vx": {
+          "scene_directions": 0,
+          "units": 0,
+          "line_defined": 0,
+          "why_undefined": {},
+          "pairs_used": {},
+          "d_norm_um": null,
+          "d_norm_vx": null,
+          "d_error_um": null,
+          "g_norm_um_per_vx": null,
+          "g_error_um_per_vx": null,
+          "trend_share": null,
+          "largest_residual_um": null,
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "SHIFT_BESIDE_STATIC|white": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 4.872,
+            "q05": 6.052,
+            "median": 9.344,
+            "q95": 11.31,
+            "max": 11.652
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.564,
+            "q05": 0.7,
+            "median": 1.04,
+            "q95": 1.224,
+            "max": 1.245
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.03,
+            "q05": 0.051,
+            "median": 0.221,
+            "q95": 0.565,
+            "max": 0.666
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.03,
+            "q05": 0.051,
+            "median": 0.221,
+            "q95": 0.565,
+            "max": 0.666
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.072,
+            "q05": -0.071,
+            "median": 0.134,
+            "q95": 0.409,
+            "max": 0.52
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.248,
+            "q05": 0.262,
+            "median": 0.382,
+            "q95": 0.79,
+            "max": 0.903
+          },
+          "d_below_one_voxel": 5,
+          "d_one_voxel_or_more": 7,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 1
+        },
+        "SHIFT_BESIDE_STATIC|correlated_sigma0p6vx": {
+          "scene_directions": 0,
+          "units": 0,
+          "line_defined": 0,
+          "why_undefined": {},
+          "pairs_used": {},
+          "d_norm_um": null,
+          "d_norm_vx": null,
+          "d_error_um": null,
+          "g_norm_um_per_vx": null,
+          "g_error_um_per_vx": null,
+          "trend_share": null,
+          "largest_residual_um": null,
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        }
+      },
+      "by_material_class_and_direction": {
+        "TRUE_SHIFT|A_to_B": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 17.472,
+            "q05": 17.537,
+            "median": 17.81,
+            "q95": 18.22,
+            "max": 18.243
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 1.866,
+            "q05": 1.877,
+            "median": 1.996,
+            "q95": 2.097,
+            "max": 2.111
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.199,
+            "q05": 0.211,
+            "median": 0.472,
+            "q95": 0.806,
+            "max": 0.867
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.018,
+            "q05": 0.021,
+            "median": 0.11,
+            "q95": 0.163,
+            "max": 0.172
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.018,
+            "q05": 0.021,
+            "median": 0.11,
+            "q95": 0.163,
+            "max": 0.172
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.08,
+            "q05": -0.066,
+            "median": -0.0,
+            "q95": 0.042,
+            "max": 0.046
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.102,
+            "q05": 0.119,
+            "median": 0.226,
+            "q95": 0.351,
+            "max": 0.38
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 6,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 0
+        },
+        "TRUE_SHIFT|B_to_A": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 17.489,
+            "q05": 17.506,
+            "median": 17.653,
+            "q95": 18.241,
+            "max": 18.388
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 1.877,
+            "q05": 1.883,
+            "median": 1.994,
+            "q95": 2.047,
+            "max": 2.052
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.27,
+            "q05": 0.299,
+            "median": 0.457,
+            "q95": 1.02,
+            "max": 1.177
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.044,
+            "q05": 0.045,
+            "median": 0.073,
+            "q95": 0.228,
+            "max": 0.256
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.044,
+            "q05": 0.045,
+            "median": 0.073,
+            "q95": 0.228,
+            "max": 0.256
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.025,
+            "q05": -0.024,
+            "median": 0.005,
+            "q95": 0.082,
+            "max": 0.103
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.091,
+            "q05": 0.094,
+            "median": 0.193,
+            "q95": 0.28,
+            "max": 0.286
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 6,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 0
+        },
+        "OBLIQUE_COMMON|A_to_B": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 0.362,
+            "q05": 0.433,
+            "median": 1.045,
+            "q95": 1.625,
+            "max": 1.706
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.039,
+            "q05": 0.046,
+            "median": 0.119,
+            "q95": 0.186,
+            "max": 0.197
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.362,
+            "q05": 0.433,
+            "median": 1.045,
+            "q95": 1.625,
+            "max": 1.706
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 1.739,
+            "q05": 1.768,
+            "median": 1.917,
+            "q95": 2.109,
+            "max": 2.14
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.076,
+            "q05": 0.083,
+            "median": 0.138,
+            "q95": 0.246,
+            "max": 0.273
+          },
+          "trend_share": {
+            "n": 6,
+            "min": 0.958,
+            "q05": 0.963,
+            "median": 1.001,
+            "q95": 1.07,
+            "max": 1.075
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.166,
+            "q05": 0.185,
+            "median": 0.338,
+            "q95": 0.631,
+            "max": 0.66
+          },
+          "d_below_one_voxel": 6,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 6
+        },
+        "OBLIQUE_COMMON|B_to_A": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 0.999,
+            "q05": 1.077,
+            "median": 2.147,
+            "q95": 2.554,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.116,
+            "q05": 0.125,
+            "median": 0.238,
+            "q95": 0.273,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.999,
+            "q05": 1.077,
+            "median": 2.147,
+            "q95": 2.554,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 1.604,
+            "q05": 1.692,
+            "median": 2.095,
+            "q95": 2.145,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.055,
+            "q05": 0.066,
+            "median": 0.129,
+            "q95": 0.627,
+            "max": 0.785
+          },
+          "trend_share": {
+            "n": 6,
+            "min": 0.967,
+            "q05": 0.976,
+            "median": 1.043,
+            "q95": 1.128,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.273,
+            "q05": 0.283,
+            "median": 0.339,
+            "q95": 1.632,
+            "max": 1.976
+          },
+          "d_below_one_voxel": 6,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 6
+        },
+        "TILTED_TRUE_SHIFT|A_to_B": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 16.995,
+            "q05": 17.103,
+            "median": 17.85,
+            "q95": 18.591,
+            "max": 19.038
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.836,
+            "q05": 1.846,
+            "median": 1.985,
+            "q95": 2.095,
+            "max": 2.109
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.196,
+            "q05": 0.259,
+            "median": 0.739,
+            "q95": 1.142,
+            "max": 1.247
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.759,
+            "q05": 1.845,
+            "median": 1.999,
+            "q95": 2.192,
+            "max": 2.22
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.032,
+            "q05": 0.039,
+            "median": 0.105,
+            "q95": 0.258,
+            "max": 0.259
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.401,
+            "q05": 0.403,
+            "median": 0.481,
+            "q95": 0.537,
+            "max": 0.552
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.079,
+            "q05": 0.081,
+            "median": 0.267,
+            "q95": 0.661,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "TILTED_TRUE_SHIFT|B_to_A": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 16.669,
+            "q05": 16.923,
+            "median": 17.523,
+            "q95": 18.779,
+            "max": 19.078
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.83,
+            "q05": 1.834,
+            "median": 1.972,
+            "q95": 2.104,
+            "max": 2.145
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.223,
+            "q05": 0.314,
+            "median": 0.696,
+            "q95": 1.835,
+            "max": 2.36
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.864,
+            "q05": 1.939,
+            "median": 2.051,
+            "q95": 2.397,
+            "max": 2.409
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.037,
+            "q05": 0.039,
+            "median": 0.096,
+            "q95": 0.416,
+            "max": 0.431
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.374,
+            "q05": 0.422,
+            "median": 0.507,
+            "q95": 0.546,
+            "max": 0.564
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.148,
+            "q05": 0.152,
+            "median": 0.257,
+            "q95": 0.456,
+            "max": 0.506
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 11
+        },
+        "SHIFT_BESIDE_STATIC|A_to_B": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 7.232,
+            "q05": 7.755,
+            "median": 10.323,
+            "q95": 11.444,
+            "max": 11.652
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.837,
+            "q05": 0.898,
+            "median": 1.123,
+            "q95": 1.235,
+            "max": 1.245
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.03,
+            "q05": 0.052,
+            "median": 0.214,
+            "q95": 0.286,
+            "max": 0.3
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.03,
+            "q05": 0.052,
+            "median": 0.214,
+            "q95": 0.286,
+            "max": 0.3
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.072,
+            "q05": -0.071,
+            "median": 0.05,
+            "q95": 0.222,
+            "max": 0.239
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.274,
+            "q05": 0.276,
+            "median": 0.354,
+            "q95": 0.776,
+            "max": 0.903
+          },
+          "d_below_one_voxel": 1,
+          "d_one_voxel_or_more": 5,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "SHIFT_BESIDE_STATIC|B_to_A": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 4.872,
+            "q05": 5.408,
+            "median": 8.659,
+            "q95": 10.614,
+            "max": 11.03
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.564,
+            "q05": 0.626,
+            "median": 0.962,
+            "q95": 1.134,
+            "max": 1.178
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.068,
+            "q05": 0.076,
+            "median": 0.29,
+            "q95": 0.62,
+            "max": 0.666
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.068,
+            "q05": 0.076,
+            "median": 0.29,
+            "q95": 0.62,
+            "max": 0.666
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.022,
+            "q05": -0.004,
+            "median": 0.193,
+            "q95": 0.47,
+            "max": 0.52
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.248,
+            "q05": 0.271,
+            "median": 0.42,
+            "q95": 0.643,
+            "max": 0.697
+          },
+          "d_below_one_voxel": 4,
+          "d_one_voxel_or_more": 2,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 1
+        }
+      },
+      "by_material_class_and_pitch": {
+        "TRUE_SHIFT|8.64": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 17.489,
+            "q05": 17.506,
+            "median": 17.731,
+            "q95": 18.121,
+            "max": 18.243
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 2.024,
+            "q05": 2.026,
+            "median": 2.052,
+            "q95": 2.097,
+            "max": 2.111
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.246,
+            "q05": 0.252,
+            "median": 0.391,
+            "q95": 0.593,
+            "max": 0.607
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.032,
+            "q05": 0.035,
+            "median": 0.081,
+            "q95": 0.225,
+            "max": 0.256
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.032,
+            "q05": 0.035,
+            "median": 0.081,
+            "q95": 0.225,
+            "max": 0.256
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.025,
+            "q05": -0.024,
+            "median": 0.009,
+            "q95": 0.085,
+            "max": 0.103
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.091,
+            "q05": 0.094,
+            "median": 0.168,
+            "q95": 0.28,
+            "max": 0.286
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 6,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 0
+        },
+        "TRUE_SHIFT|9.362": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 17.472,
+            "q05": 17.498,
+            "median": 17.834,
+            "q95": 18.329,
+            "max": 18.388
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 1.866,
+            "q05": 1.869,
+            "median": 1.905,
+            "q95": 1.958,
+            "max": 1.964
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.199,
+            "q05": 0.246,
+            "median": 0.546,
+            "q95": 1.099,
+            "max": 1.177
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.018,
+            "q05": 0.028,
+            "median": 0.097,
+            "q95": 0.166,
+            "max": 0.172
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.018,
+            "q05": 0.028,
+            "median": 0.097,
+            "q95": 0.166,
+            "max": 0.172
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.08,
+            "q05": -0.066,
+            "median": -0.005,
+            "q95": 0.039,
+            "max": 0.046
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.172,
+            "q05": 0.174,
+            "median": 0.212,
+            "q95": 0.351,
+            "max": 0.38
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 6,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 0
+        },
+        "OBLIQUE_COMMON|8.64": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 0.79,
+            "q05": 0.842,
+            "median": 1.307,
+            "q95": 1.94,
+            "max": 2.018
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.091,
+            "q05": 0.097,
+            "median": 0.151,
+            "q95": 0.225,
+            "max": 0.234
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.79,
+            "q05": 0.842,
+            "median": 1.307,
+            "q95": 1.94,
+            "max": 2.018
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 1.909,
+            "q05": 1.913,
+            "median": 2.026,
+            "q95": 2.139,
+            "max": 2.14
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.055,
+            "q05": 0.06,
+            "median": 0.106,
+            "q95": 0.162,
+            "max": 0.166
+          },
+          "trend_share": {
+            "n": 6,
+            "min": 0.958,
+            "q05": 0.963,
+            "median": 1.009,
+            "q95": 1.066,
+            "max": 1.07
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.166,
+            "q05": 0.185,
+            "median": 0.292,
+            "q95": 0.583,
+            "max": 0.66
+          },
+          "d_below_one_voxel": 6,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 6
+        },
+        "OBLIQUE_COMMON|9.362": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 0.362,
+            "q05": 0.433,
+            "median": 1.828,
+            "q95": 2.554,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.039,
+            "q05": 0.046,
+            "median": 0.195,
+            "q95": 0.273,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.362,
+            "q05": 0.433,
+            "median": 1.828,
+            "q95": 2.554,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 1.604,
+            "q05": 1.638,
+            "median": 1.935,
+            "q95": 2.135,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.099,
+            "q05": 0.102,
+            "median": 0.157,
+            "q95": 0.657,
+            "max": 0.785
+          },
+          "trend_share": {
+            "n": 6,
+            "min": 0.967,
+            "q05": 0.97,
+            "median": 1.048,
+            "q95": 1.128,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.3,
+            "q05": 0.307,
+            "median": 0.459,
+            "q95": 1.632,
+            "max": 1.976
+          },
+          "d_below_one_voxel": 6,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 6
+        },
+        "TILTED_TRUE_SHIFT|8.64": {
+          "scene_directions": 12,
+          "units": 1,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 16.669,
+            "q05": 16.849,
+            "median": 17.77,
+            "q95": 18.364,
+            "max": 18.534
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.929,
+            "q05": 1.95,
+            "median": 2.057,
+            "q95": 2.125,
+            "max": 2.145
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.311,
+            "q05": 0.353,
+            "median": 0.562,
+            "q95": 1.295,
+            "max": 1.405
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.966,
+            "q05": 1.972,
+            "median": 2.051,
+            "q95": 2.303,
+            "max": 2.388
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.032,
+            "q05": 0.041,
+            "median": 0.075,
+            "q95": 0.398,
+            "max": 0.405
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.44,
+            "q05": 0.452,
+            "median": 0.508,
+            "q95": 0.528,
+            "max": 0.531
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.082,
+            "q05": 0.122,
+            "median": 0.228,
+            "q95": 0.514,
+            "max": 0.525
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "TILTED_TRUE_SHIFT|9.362": {
+          "scene_directions": 12,
+          "units": 1,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.131,
+            "q05": 17.164,
+            "median": 17.502,
+            "q95": 19.056,
+            "max": 19.078
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.83,
+            "q05": 1.833,
+            "median": 1.869,
+            "q95": 2.035,
+            "max": 2.038
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.196,
+            "q05": 0.211,
+            "median": 0.889,
+            "q95": 1.829,
+            "max": 2.36
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.759,
+            "q05": 1.817,
+            "median": 2.02,
+            "q95": 2.277,
+            "max": 2.409
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.037,
+            "q05": 0.039,
+            "median": 0.133,
+            "q95": 0.335,
+            "max": 0.431
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.374,
+            "q05": 0.389,
+            "median": 0.484,
+            "q95": 0.557,
+            "max": 0.564
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.079,
+            "q05": 0.117,
+            "median": 0.3,
+            "q95": 0.6,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 11
+        },
+        "SHIFT_BESIDE_STATIC|8.64": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 4.872,
+            "q05": 5.408,
+            "median": 7.775,
+            "q95": 10.158,
+            "max": 10.437
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.564,
+            "q05": 0.626,
+            "median": 0.9,
+            "q95": 1.176,
+            "max": 1.208
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.068,
+            "q05": 0.08,
+            "median": 0.226,
+            "q95": 0.574,
+            "max": 0.666
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.068,
+            "q05": 0.08,
+            "median": 0.226,
+            "q95": 0.574,
+            "max": 0.666
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.072,
+            "q05": -0.071,
+            "median": 0.065,
+            "q95": 0.45,
+            "max": 0.52
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.248,
+            "q05": 0.257,
+            "median": 0.434,
+            "q95": 0.851,
+            "max": 0.903
+          },
+          "d_below_one_voxel": 4,
+          "d_one_voxel_or_more": 2,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 1
+        },
+        "SHIFT_BESIDE_STATIC|9.362": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 9.001,
+            "q05": 9.092,
+            "median": 10.515,
+            "q95": 11.497,
+            "max": 11.652
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.961,
+            "q05": 0.971,
+            "median": 1.123,
+            "q95": 1.228,
+            "max": 1.245
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.03,
+            "q05": 0.048,
+            "median": 0.214,
+            "q95": 0.456,
+            "max": 0.483
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.03,
+            "q05": 0.048,
+            "median": 0.214,
+            "q95": 0.456,
+            "max": 0.483
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.018,
+            "q05": -0.001,
+            "median": 0.145,
+            "q95": 0.297,
+            "max": 0.318
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.274,
+            "q05": 0.284,
+            "median": 0.354,
+            "q95": 0.458,
+            "max": 0.479
+          },
+          "d_below_one_voxel": 1,
+          "d_one_voxel_or_more": 5,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        }
+      }
+    },
+    "stations_along_the_depth_axis": {
+      "by_material_class": {
+        "TRUE_SHIFT": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.472,
+            "q05": 17.481,
+            "median": 17.908,
+            "q95": 18.414,
+            "max": 18.448
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.866,
+            "q05": 1.877,
+            "median": 1.997,
+            "q95": 2.119,
+            "max": 2.128
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.111,
+            "q05": 0.142,
+            "median": 0.475,
+            "q95": 0.615,
+            "max": 0.624
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.016,
+            "q05": 0.022,
+            "median": 0.05,
+            "q95": 0.123,
+            "max": 0.136
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.016,
+            "q05": 0.022,
+            "median": 0.05,
+            "q95": 0.123,
+            "max": 0.136
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.055,
+            "q05": -0.041,
+            "median": -0.005,
+            "q95": 0.031,
+            "max": 0.046
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.091,
+            "q05": 0.097,
+            "median": 0.206,
+            "q95": 0.382,
+            "max": 0.384
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 0
+        },
+        "OBLIQUE_COMMON": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 0.485,
+            "q05": 0.496,
+            "median": 1.228,
+            "q95": 2.268,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.052,
+            "q05": 0.053,
+            "median": 0.142,
+            "q95": 0.249,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.485,
+            "q05": 0.496,
+            "median": 1.228,
+            "q95": 2.268,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.606,
+            "q05": 1.65,
+            "median": 2.013,
+            "q95": 2.122,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.035,
+            "q05": 0.041,
+            "median": 0.126,
+            "q95": 0.392,
+            "max": 0.453
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.958,
+            "q05": 0.959,
+            "median": 1.001,
+            "q95": 1.113,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.206,
+            "q05": 0.226,
+            "median": 0.329,
+            "q95": 0.738,
+            "max": 0.946
+          },
+          "d_below_one_voxel": 12,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "TILTED_TRUE_SHIFT": {
+          "scene_directions": 24,
+          "units": 2,
+          "line_defined": 24,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 24
+          },
+          "d_norm_um": {
+            "n": 24,
+            "min": 17.191,
+            "q05": 17.232,
+            "median": 17.755,
+            "q95": 18.649,
+            "max": 18.71
+          },
+          "d_norm_vx": {
+            "n": 24,
+            "min": 1.836,
+            "q05": 1.842,
+            "median": 2.0,
+            "q95": 2.133,
+            "max": 2.154
+          },
+          "d_error_um": {
+            "n": 24,
+            "min": 0.223,
+            "q05": 0.32,
+            "median": 0.652,
+            "q95": 1.065,
+            "max": 1.1
+          },
+          "g_norm_um_per_vx": {
+            "n": 24,
+            "min": 1.898,
+            "q05": 1.973,
+            "median": 2.051,
+            "q95": 2.166,
+            "max": 2.2
+          },
+          "g_error_um_per_vx": {
+            "n": 24,
+            "min": 0.019,
+            "q05": 0.032,
+            "median": 0.084,
+            "q95": 0.213,
+            "max": 0.248
+          },
+          "trend_share": {
+            "n": 24,
+            "min": 0.418,
+            "q05": 0.437,
+            "median": 0.485,
+            "q95": 0.521,
+            "max": 0.552
+          },
+          "largest_residual_um": {
+            "n": 24,
+            "min": 0.082,
+            "q05": 0.105,
+            "median": 0.251,
+            "q95": 0.716,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 24,
+          "d_within_3um_of_what_the_builder_put_in": 24,
+          "d_within_5um_of_what_the_builder_put_in": 24,
+          "trend_share_above_0p4": 24
+        },
+        "SHIFT_BESIDE_STATIC": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 6.689,
+            "q05": 6.777,
+            "median": 9.373,
+            "q95": 11.419,
+            "max": 11.523
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.774,
+            "q05": 0.784,
+            "median": 1.085,
+            "q95": 1.22,
+            "max": 1.231
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.027,
+            "q05": 0.049,
+            "median": 0.158,
+            "q95": 0.425,
+            "max": 0.483
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.027,
+            "q05": 0.049,
+            "median": 0.158,
+            "q95": 0.425,
+            "max": 0.483
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.291,
+            "q05": -0.203,
+            "median": 0.057,
+            "q95": 0.309,
+            "max": 0.318
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.23,
+            "q05": 0.258,
+            "median": 0.393,
+            "q95": 1.49,
+            "max": 2.208
+          },
+          "d_below_one_voxel": 5,
+          "d_one_voxel_or_more": 7,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        }
+      },
+      "by_material": {
+        "known_shift_18um": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.472,
+            "q05": 17.481,
+            "median": 17.908,
+            "q95": 18.414,
+            "max": 18.448
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.866,
+            "q05": 1.877,
+            "median": 1.997,
+            "q95": 2.119,
+            "max": 2.128
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.111,
+            "q05": 0.142,
+            "median": 0.475,
+            "q95": 0.615,
+            "max": 0.624
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.016,
+            "q05": 0.022,
+            "median": 0.05,
+            "q95": 0.123,
+            "max": 0.136
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.016,
+            "q05": 0.022,
+            "median": 0.05,
+            "q95": 0.123,
+            "max": 0.136
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.055,
+            "q05": -0.041,
+            "median": -0.005,
+            "q95": 0.031,
+            "max": 0.046
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.091,
+            "q05": 0.097,
+            "median": 0.206,
+            "q95": 0.382,
+            "max": 0.384
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 0
+        },
+        "oblique_common80_var_s2": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 0.485,
+            "q05": 0.496,
+            "median": 1.228,
+            "q95": 2.268,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.052,
+            "q05": 0.053,
+            "median": 0.142,
+            "q95": 0.249,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.485,
+            "q05": 0.496,
+            "median": 1.228,
+            "q95": 2.268,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.606,
+            "q05": 1.65,
+            "median": 2.013,
+            "q95": 2.122,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.035,
+            "q05": 0.041,
+            "median": 0.126,
+            "q95": 0.392,
+            "max": 0.453
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.958,
+            "q05": 0.959,
+            "median": 1.001,
+            "q95": 1.113,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.206,
+            "q05": 0.226,
+            "median": 0.329,
+            "q95": 0.738,
+            "max": 0.946
+          },
+          "d_below_one_voxel": 12,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "shift18_beside_static50_var": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 6.689,
+            "q05": 6.777,
+            "median": 9.373,
+            "q95": 11.419,
+            "max": 11.523
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.774,
+            "q05": 0.784,
+            "median": 1.085,
+            "q95": 1.22,
+            "max": 1.231
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.027,
+            "q05": 0.049,
+            "median": 0.158,
+            "q95": 0.425,
+            "max": 0.483
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.027,
+            "q05": 0.049,
+            "median": 0.158,
+            "q95": 0.425,
+            "max": 0.483
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.291,
+            "q05": -0.203,
+            "median": 0.057,
+            "q95": 0.309,
+            "max": 0.318
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.23,
+            "q05": 0.258,
+            "median": 0.393,
+            "q95": 1.49,
+            "max": 2.208
+          },
+          "d_below_one_voxel": 5,
+          "d_one_voxel_or_more": 7,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "tilted_shift18_across_s2": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.342,
+            "q05": 17.348,
+            "median": 17.769,
+            "q95": 18.68,
+            "max": 18.71
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.853,
+            "q05": 1.854,
+            "median": 2.003,
+            "q95": 2.093,
+            "max": 2.109
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.223,
+            "q05": 0.314,
+            "median": 0.734,
+            "q95": 1.082,
+            "max": 1.1
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.973,
+            "q05": 1.98,
+            "median": 2.078,
+            "q95": 2.183,
+            "max": 2.2
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.019,
+            "q05": 0.03,
+            "median": 0.084,
+            "q95": 0.233,
+            "max": 0.248
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.418,
+            "q05": 0.428,
+            "median": 0.494,
+            "q95": 0.535,
+            "max": 0.552
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.082,
+            "q05": 0.122,
+            "median": 0.213,
+            "q95": 0.634,
+            "max": 0.741
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "tilted_shift18_along_s2": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.191,
+            "q05": 17.207,
+            "median": 17.645,
+            "q95": 18.531,
+            "max": 18.607
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.836,
+            "q05": 1.838,
+            "median": 1.97,
+            "q95": 2.145,
+            "max": 2.154
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.311,
+            "q05": 0.343,
+            "median": 0.546,
+            "q95": 1.048,
+            "max": 1.048
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.898,
+            "q05": 1.939,
+            "median": 2.029,
+            "q95": 2.101,
+            "max": 2.11
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.031,
+            "q05": 0.034,
+            "median": 0.086,
+            "q95": 0.154,
+            "max": 0.168
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.455,
+            "q05": 0.46,
+            "median": 0.481,
+            "q95": 0.519,
+            "max": 0.521
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.098,
+            "q05": 0.125,
+            "median": 0.263,
+            "q95": 0.688,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        }
+      },
+      "by_material_and_geometry": {
+        "known_shift_18um|separated_dz2p50": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.472,
+            "q05": 17.475,
+            "median": 17.645,
+            "q95": 18.176,
+            "max": 18.243
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.866,
+            "q05": 1.872,
+            "median": 1.963,
+            "q95": 2.098,
+            "max": 2.111
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.469,
+            "q05": 0.481,
+            "median": 0.579,
+            "q95": 0.622,
+            "max": 0.624
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.049,
+            "q05": 0.054,
+            "median": 0.097,
+            "q95": 0.112,
+            "max": 0.113
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.049,
+            "q05": 0.054,
+            "median": 0.097,
+            "q95": 0.112,
+            "max": 0.113
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.025,
+            "q05": -0.02,
+            "median": 0.016,
+            "q95": 0.042,
+            "max": 0.046
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.091,
+            "q05": 0.093,
+            "median": 0.154,
+            "q95": 0.354,
+            "max": 0.38
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 0
+        },
+        "known_shift_18um|pinch_fold14": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.648,
+            "q05": 17.659,
+            "median": 17.915,
+            "q95": 18.344,
+            "max": 18.386
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.885,
+            "q05": 1.886,
+            "median": 1.994,
+            "q95": 2.123,
+            "max": 2.128
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.256,
+            "q05": 0.276,
+            "median": 0.455,
+            "q95": 0.53,
+            "max": 0.532
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.031,
+            "q05": 0.031,
+            "median": 0.042,
+            "q95": 0.123,
+            "max": 0.136
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.031,
+            "q05": 0.031,
+            "median": 0.042,
+            "q95": 0.123,
+            "max": 0.136
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.055,
+            "q05": -0.05,
+            "median": -0.014,
+            "q95": 0.007,
+            "max": 0.01
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.187,
+            "q05": 0.187,
+            "median": 0.196,
+            "q95": 0.357,
+            "max": 0.384
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 0
+        },
+        "known_shift_18um|tilted_partial_overlap": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.903,
+            "q05": 17.904,
+            "median": 18.036,
+            "q95": 18.405,
+            "max": 18.448
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.94,
+            "q05": 1.944,
+            "median": 2.021,
+            "q95": 2.073,
+            "max": 2.073
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.111,
+            "q05": 0.12,
+            "median": 0.192,
+            "q95": 0.442,
+            "max": 0.482
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.016,
+            "q05": 0.017,
+            "median": 0.035,
+            "q95": 0.064,
+            "max": 0.067
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.016,
+            "q05": 0.017,
+            "median": 0.035,
+            "q95": 0.064,
+            "max": 0.067
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.029,
+            "q05": -0.028,
+            "median": -0.01,
+            "q95": -0.0,
+            "max": 0.0
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.2,
+            "q05": 0.201,
+            "median": 0.224,
+            "q95": 0.24,
+            "max": 0.24
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 0
+        },
+        "oblique_common80_var_s2|separated_dz2p50": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 0.79,
+            "q05": 0.821,
+            "median": 1.19,
+            "q95": 2.44,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.091,
+            "q05": 0.095,
+            "median": 0.132,
+            "q95": 0.261,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.79,
+            "q05": 0.821,
+            "median": 1.19,
+            "q95": 2.44,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.909,
+            "q05": 1.916,
+            "median": 1.985,
+            "q95": 2.128,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.055,
+            "q05": 0.062,
+            "median": 0.109,
+            "q95": 0.145,
+            "max": 0.151
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.958,
+            "q05": 0.964,
+            "median": 1.039,
+            "q95": 1.121,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.242,
+            "q05": 0.251,
+            "median": 0.306,
+            "q95": 0.327,
+            "max": 0.33
+          },
+          "d_below_one_voxel": 4,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "oblique_common80_var_s2|pinch_fold14": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 0.485,
+            "q05": 0.496,
+            "median": 0.887,
+            "q95": 1.235,
+            "max": 1.238
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.052,
+            "q05": 0.053,
+            "median": 0.1,
+            "q95": 0.143,
+            "max": 0.143
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.485,
+            "q05": 0.496,
+            "median": 0.887,
+            "q95": 1.235,
+            "max": 1.238
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.606,
+            "q05": 1.618,
+            "median": 1.858,
+            "q95": 2.03,
+            "max": 2.03
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.035,
+            "q05": 0.038,
+            "median": 0.197,
+            "q95": 0.436,
+            "max": 0.453
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.961,
+            "q05": 0.961,
+            "median": 0.981,
+            "q95": 0.999,
+            "max": 1.0
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.329,
+            "q05": 0.332,
+            "median": 0.432,
+            "q95": 0.882,
+            "max": 0.946
+          },
+          "d_below_one_voxel": 4,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "oblique_common80_var_s2|tilted_partial_overlap": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 0.504,
+            "q05": 0.682,
+            "median": 1.811,
+            "q95": 1.969,
+            "max": 1.975
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.054,
+            "q05": 0.075,
+            "median": 0.203,
+            "q95": 0.222,
+            "max": 0.224
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.504,
+            "q05": 0.682,
+            "median": 1.811,
+            "q95": 1.969,
+            "max": 1.975
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.772,
+            "q05": 1.808,
+            "median": 2.054,
+            "q95": 2.099,
+            "max": 2.1
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.046,
+            "q05": 0.06,
+            "median": 0.152,
+            "q95": 0.229,
+            "max": 0.241
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.994,
+            "q05": 1.001,
+            "median": 1.048,
+            "q95": 1.094,
+            "max": 1.101
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.206,
+            "q05": 0.214,
+            "median": 0.387,
+            "q95": 0.561,
+            "max": 0.568
+          },
+          "d_below_one_voxel": 4,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "shift18_beside_static50_var|separated_dz2p50": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 8.317,
+            "q05": 8.42,
+            "median": 9.162,
+            "q95": 10.077,
+            "max": 10.21
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.961,
+            "q05": 0.962,
+            "median": 1.021,
+            "q95": 1.089,
+            "max": 1.091
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.068,
+            "q05": 0.075,
+            "median": 0.177,
+            "q95": 0.446,
+            "max": 0.483
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.068,
+            "q05": 0.075,
+            "median": 0.177,
+            "q95": 0.446,
+            "max": 0.483
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.072,
+            "q05": -0.064,
+            "median": 0.075,
+            "q95": 0.296,
+            "max": 0.318
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.37,
+            "q05": 0.373,
+            "median": 0.546,
+            "q95": 0.872,
+            "max": 0.903
+          },
+          "d_below_one_voxel": 2,
+          "d_one_voxel_or_more": 2,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "shift18_beside_static50_var|pinch_fold14": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 7.123,
+            "q05": 7.468,
+            "median": 9.945,
+            "q95": 11.204,
+            "max": 11.334
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.824,
+            "q05": 0.864,
+            "median": 1.104,
+            "q95": 1.197,
+            "max": 1.211
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.107,
+            "q05": 0.114,
+            "median": 0.158,
+            "q95": 0.296,
+            "max": 0.319
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.107,
+            "q05": 0.114,
+            "median": 0.158,
+            "q95": 0.296,
+            "max": 0.319
+          },
+          "trend_share": {
+            "n": 4,
+            "min": -0.291,
+            "q05": -0.267,
+            "median": -0.036,
+            "q95": 0.086,
+            "max": 0.091
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.281,
+            "q05": 0.295,
+            "median": 0.423,
+            "q95": 1.948,
+            "max": 2.208
+          },
+          "d_below_one_voxel": 1,
+          "d_one_voxel_or_more": 3,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "shift18_beside_static50_var|tilted_partial_overlap": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 6.689,
+            "q05": 6.713,
+            "median": 8.984,
+            "q95": 11.463,
+            "max": 11.523
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 0.774,
+            "q05": 0.777,
+            "median": 0.99,
+            "q95": 1.224,
+            "max": 1.231
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 0.027,
+            "q05": 0.035,
+            "median": 0.196,
+            "q95": 0.367,
+            "max": 0.377
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.027,
+            "q05": 0.035,
+            "median": 0.196,
+            "q95": 0.367,
+            "max": 0.377
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.001,
+            "q05": 0.009,
+            "median": 0.154,
+            "q95": 0.294,
+            "max": 0.301
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.23,
+            "q05": 0.249,
+            "median": 0.374,
+            "q95": 0.432,
+            "max": 0.439
+          },
+          "d_below_one_voxel": 2,
+          "d_one_voxel_or_more": 2,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "tilted_shift18_across_s2|separated_dz2p50": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.353,
+            "q05": 17.417,
+            "median": 17.996,
+            "q95": 18.224,
+            "max": 18.226
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.853,
+            "q05": 1.867,
+            "median": 2.002,
+            "q95": 2.102,
+            "max": 2.109
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.223,
+            "q05": 0.248,
+            "median": 0.461,
+            "q95": 0.954,
+            "max": 1.028
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 2.039,
+            "q05": 2.042,
+            "median": 2.068,
+            "q95": 2.156,
+            "max": 2.168
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.04,
+            "q05": 0.043,
+            "median": 0.071,
+            "q95": 0.224,
+            "max": 0.248
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.501,
+            "q05": 0.503,
+            "median": 0.518,
+            "q95": 0.547,
+            "max": 0.552
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.082,
+            "q05": 0.093,
+            "median": 0.176,
+            "q95": 0.381,
+            "max": 0.413
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "tilted_shift18_across_s2|pinch_fold14": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.342,
+            "q05": 17.345,
+            "median": 17.483,
+            "q95": 17.735,
+            "max": 17.757
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.854,
+            "q05": 1.861,
+            "median": 1.952,
+            "q95": 2.033,
+            "max": 2.038
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.549,
+            "q05": 0.549,
+            "median": 0.648,
+            "q95": 1.019,
+            "max": 1.067
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 2.102,
+            "q05": 2.104,
+            "median": 2.133,
+            "q95": 2.193,
+            "max": 2.2
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.11,
+            "q05": 0.117,
+            "median": 0.163,
+            "q95": 0.213,
+            "max": 0.22
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.473,
+            "q05": 0.475,
+            "median": 0.496,
+            "q95": 0.506,
+            "max": 0.506
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.25,
+            "q05": 0.259,
+            "median": 0.427,
+            "q95": 0.712,
+            "max": 0.741
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "tilted_shift18_across_s2|tilted_partial_overlap": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.496,
+            "q05": 17.565,
+            "median": 18.308,
+            "q95": 18.702,
+            "max": 18.71
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.993,
+            "q05": 1.994,
+            "median": 2.012,
+            "q95": 2.071,
+            "max": 2.079
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.723,
+            "q05": 0.726,
+            "median": 0.765,
+            "q95": 1.053,
+            "max": 1.1
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.973,
+            "q05": 1.975,
+            "median": 1.991,
+            "q95": 2.062,
+            "max": 2.074
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.019,
+            "q05": 0.027,
+            "median": 0.076,
+            "q95": 0.085,
+            "max": 0.086
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.418,
+            "q05": 0.42,
+            "median": 0.437,
+            "q95": 0.455,
+            "max": 0.457
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.182,
+            "q05": 0.185,
+            "median": 0.205,
+            "q95": 0.215,
+            "max": 0.215
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "tilted_shift18_along_s2|separated_dz2p50": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.191,
+            "q05": 17.239,
+            "median": 17.523,
+            "q95": 17.924,
+            "max": 17.992
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.836,
+            "q05": 1.842,
+            "median": 1.95,
+            "q95": 2.074,
+            "max": 2.083
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.311,
+            "q05": 0.338,
+            "median": 0.648,
+            "q95": 1.011,
+            "max": 1.048
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 2.022,
+            "q05": 2.026,
+            "median": 2.065,
+            "q95": 2.091,
+            "max": 2.093
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.049,
+            "q05": 0.052,
+            "median": 0.091,
+            "q95": 0.138,
+            "max": 0.142
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.503,
+            "q05": 0.504,
+            "median": 0.515,
+            "q95": 0.521,
+            "max": 0.521
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.148,
+            "q05": 0.155,
+            "median": 0.199,
+            "q95": 0.734,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "tilted_shift18_along_s2|pinch_fold14": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.299,
+            "q05": 17.367,
+            "median": 17.943,
+            "q95": 18.536,
+            "max": 18.607
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.896,
+            "q05": 1.902,
+            "median": 1.97,
+            "q95": 2.131,
+            "max": 2.154
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.419,
+            "q05": 0.427,
+            "median": 0.588,
+            "q95": 0.795,
+            "max": 0.81
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.898,
+            "q05": 1.909,
+            "median": 1.998,
+            "q95": 2.097,
+            "max": 2.11
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.036,
+            "q05": 0.042,
+            "median": 0.09,
+            "q95": 0.116,
+            "max": 0.118
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.455,
+            "q05": 0.457,
+            "median": 0.467,
+            "q95": 0.49,
+            "max": 0.493
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.252,
+            "q05": 0.264,
+            "median": 0.387,
+            "q95": 0.553,
+            "max": 0.573
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        },
+        "tilted_shift18_along_s2|tilted_partial_overlap": {
+          "scene_directions": 4,
+          "units": 2,
+          "line_defined": 4,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 4
+          },
+          "d_norm_um": {
+            "n": 4,
+            "min": 17.22,
+            "q05": 17.249,
+            "median": 17.746,
+            "q95": 18.41,
+            "max": 18.468
+          },
+          "d_norm_vx": {
+            "n": 4,
+            "min": 1.839,
+            "q05": 1.842,
+            "median": 1.976,
+            "q95": 2.131,
+            "max": 2.138
+          },
+          "d_error_um": {
+            "n": 4,
+            "min": 0.369,
+            "q05": 0.384,
+            "median": 0.533,
+            "q95": 0.981,
+            "max": 1.048
+          },
+          "g_norm_um_per_vx": {
+            "n": 4,
+            "min": 1.976,
+            "q05": 1.982,
+            "median": 2.027,
+            "q95": 2.08,
+            "max": 2.088
+          },
+          "g_error_um_per_vx": {
+            "n": 4,
+            "min": 0.031,
+            "q05": 0.037,
+            "median": 0.083,
+            "q95": 0.158,
+            "max": 0.168
+          },
+          "trend_share": {
+            "n": 4,
+            "min": 0.464,
+            "q05": 0.465,
+            "median": 0.476,
+            "q95": 0.483,
+            "max": 0.483
+          },
+          "largest_residual_um": {
+            "n": 4,
+            "min": 0.098,
+            "q05": 0.121,
+            "median": 0.263,
+            "q95": 0.288,
+            "max": 0.291
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 4,
+          "d_within_3um_of_what_the_builder_put_in": 4,
+          "d_within_5um_of_what_the_builder_put_in": 4,
+          "trend_share_above_0p4": 4
+        }
+      },
+      "by_material_class_and_noise": {
+        "TRUE_SHIFT|white": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.472,
+            "q05": 17.481,
+            "median": 17.908,
+            "q95": 18.414,
+            "max": 18.448
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.866,
+            "q05": 1.877,
+            "median": 1.997,
+            "q95": 2.119,
+            "max": 2.128
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.111,
+            "q05": 0.142,
+            "median": 0.475,
+            "q95": 0.615,
+            "max": 0.624
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.016,
+            "q05": 0.022,
+            "median": 0.05,
+            "q95": 0.123,
+            "max": 0.136
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.016,
+            "q05": 0.022,
+            "median": 0.05,
+            "q95": 0.123,
+            "max": 0.136
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.055,
+            "q05": -0.041,
+            "median": -0.005,
+            "q95": 0.031,
+            "max": 0.046
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.091,
+            "q05": 0.097,
+            "median": 0.206,
+            "q95": 0.382,
+            "max": 0.384
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 0
+        },
+        "TRUE_SHIFT|correlated_sigma0p6vx": {
+          "scene_directions": 0,
+          "units": 0,
+          "line_defined": 0,
+          "why_undefined": {},
+          "pairs_used": {},
+          "d_norm_um": null,
+          "d_norm_vx": null,
+          "d_error_um": null,
+          "g_norm_um_per_vx": null,
+          "g_error_um_per_vx": null,
+          "trend_share": null,
+          "largest_residual_um": null,
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "OBLIQUE_COMMON|white": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 0.485,
+            "q05": 0.496,
+            "median": 1.228,
+            "q95": 2.268,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.052,
+            "q05": 0.053,
+            "median": 0.142,
+            "q95": 0.249,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.485,
+            "q05": 0.496,
+            "median": 1.228,
+            "q95": 2.268,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.606,
+            "q05": 1.65,
+            "median": 2.013,
+            "q95": 2.122,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.035,
+            "q05": 0.041,
+            "median": 0.126,
+            "q95": 0.392,
+            "max": 0.453
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.958,
+            "q05": 0.959,
+            "median": 1.001,
+            "q95": 1.113,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.206,
+            "q05": 0.226,
+            "median": 0.329,
+            "q95": 0.738,
+            "max": 0.946
+          },
+          "d_below_one_voxel": 12,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "OBLIQUE_COMMON|correlated_sigma0p6vx": {
+          "scene_directions": 0,
+          "units": 0,
+          "line_defined": 0,
+          "why_undefined": {},
+          "pairs_used": {},
+          "d_norm_um": null,
+          "d_norm_vx": null,
+          "d_error_um": null,
+          "g_norm_um_per_vx": null,
+          "g_error_um_per_vx": null,
+          "trend_share": null,
+          "largest_residual_um": null,
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "TILTED_TRUE_SHIFT|white": {
+          "scene_directions": 24,
+          "units": 2,
+          "line_defined": 24,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 24
+          },
+          "d_norm_um": {
+            "n": 24,
+            "min": 17.191,
+            "q05": 17.232,
+            "median": 17.755,
+            "q95": 18.649,
+            "max": 18.71
+          },
+          "d_norm_vx": {
+            "n": 24,
+            "min": 1.836,
+            "q05": 1.842,
+            "median": 2.0,
+            "q95": 2.133,
+            "max": 2.154
+          },
+          "d_error_um": {
+            "n": 24,
+            "min": 0.223,
+            "q05": 0.32,
+            "median": 0.652,
+            "q95": 1.065,
+            "max": 1.1
+          },
+          "g_norm_um_per_vx": {
+            "n": 24,
+            "min": 1.898,
+            "q05": 1.973,
+            "median": 2.051,
+            "q95": 2.166,
+            "max": 2.2
+          },
+          "g_error_um_per_vx": {
+            "n": 24,
+            "min": 0.019,
+            "q05": 0.032,
+            "median": 0.084,
+            "q95": 0.213,
+            "max": 0.248
+          },
+          "trend_share": {
+            "n": 24,
+            "min": 0.418,
+            "q05": 0.437,
+            "median": 0.485,
+            "q95": 0.521,
+            "max": 0.552
+          },
+          "largest_residual_um": {
+            "n": 24,
+            "min": 0.082,
+            "q05": 0.105,
+            "median": 0.251,
+            "q95": 0.716,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 24,
+          "d_within_3um_of_what_the_builder_put_in": 24,
+          "d_within_5um_of_what_the_builder_put_in": 24,
+          "trend_share_above_0p4": 24
+        },
+        "TILTED_TRUE_SHIFT|correlated_sigma0p6vx": {
+          "scene_directions": 0,
+          "units": 0,
+          "line_defined": 0,
+          "why_undefined": {},
+          "pairs_used": {},
+          "d_norm_um": null,
+          "d_norm_vx": null,
+          "d_error_um": null,
+          "g_norm_um_per_vx": null,
+          "g_error_um_per_vx": null,
+          "trend_share": null,
+          "largest_residual_um": null,
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "SHIFT_BESIDE_STATIC|white": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 6.689,
+            "q05": 6.777,
+            "median": 9.373,
+            "q95": 11.419,
+            "max": 11.523
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 0.774,
+            "q05": 0.784,
+            "median": 1.085,
+            "q95": 1.22,
+            "max": 1.231
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 0.027,
+            "q05": 0.049,
+            "median": 0.158,
+            "q95": 0.425,
+            "max": 0.483
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.027,
+            "q05": 0.049,
+            "median": 0.158,
+            "q95": 0.425,
+            "max": 0.483
+          },
+          "trend_share": {
+            "n": 12,
+            "min": -0.291,
+            "q05": -0.203,
+            "median": 0.057,
+            "q95": 0.309,
+            "max": 0.318
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.23,
+            "q05": 0.258,
+            "median": 0.393,
+            "q95": 1.49,
+            "max": 2.208
+          },
+          "d_below_one_voxel": 5,
+          "d_one_voxel_or_more": 7,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "SHIFT_BESIDE_STATIC|correlated_sigma0p6vx": {
+          "scene_directions": 0,
+          "units": 0,
+          "line_defined": 0,
+          "why_undefined": {},
+          "pairs_used": {},
+          "d_norm_um": null,
+          "d_norm_vx": null,
+          "d_error_um": null,
+          "g_norm_um_per_vx": null,
+          "g_error_um_per_vx": null,
+          "trend_share": null,
+          "largest_residual_um": null,
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        }
+      },
+      "by_material_class_and_direction": {
+        "TRUE_SHIFT|A_to_B": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 17.472,
+            "q05": 17.534,
+            "median": 18.01,
+            "q95": 18.222,
+            "max": 18.243
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 1.866,
+            "q05": 1.873,
+            "median": 2.006,
+            "q95": 2.108,
+            "max": 2.111
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.168,
+            "q05": 0.18,
+            "median": 0.389,
+            "q95": 0.62,
+            "max": 0.624
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.016,
+            "q05": 0.019,
+            "median": 0.042,
+            "q95": 0.111,
+            "max": 0.113
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.016,
+            "q05": 0.019,
+            "median": 0.042,
+            "q95": 0.111,
+            "max": 0.113
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.025,
+            "q05": -0.024,
+            "median": -0.005,
+            "q95": 0.035,
+            "max": 0.046
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.102,
+            "q05": 0.123,
+            "median": 0.205,
+            "q95": 0.383,
+            "max": 0.384
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 6,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 0
+        },
+        "TRUE_SHIFT|B_to_A": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 17.489,
+            "q05": 17.529,
+            "median": 17.852,
+            "q95": 18.433,
+            "max": 18.448
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 1.885,
+            "q05": 1.889,
+            "median": 1.997,
+            "q95": 2.114,
+            "max": 2.128
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.111,
+            "q05": 0.18,
+            "median": 0.475,
+            "q95": 0.546,
+            "max": 0.55
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.031,
+            "q05": 0.034,
+            "median": 0.058,
+            "q95": 0.123,
+            "max": 0.136
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.031,
+            "q05": 0.034,
+            "median": 0.058,
+            "q95": 0.124,
+            "max": 0.136
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.055,
+            "q05": -0.049,
+            "median": -0.004,
+            "q95": 0.017,
+            "max": 0.018
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.091,
+            "q05": 0.115,
+            "median": 0.206,
+            "q95": 0.24,
+            "max": 0.24
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 6,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 0
+        },
+        "OBLIQUE_COMMON|A_to_B": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 0.504,
+            "q05": 0.517,
+            "median": 1.004,
+            "q95": 1.611,
+            "max": 1.688
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.054,
+            "q05": 0.055,
+            "median": 0.116,
+            "q95": 0.183,
+            "max": 0.195
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.504,
+            "q05": 0.517,
+            "median": 1.004,
+            "q95": 1.611,
+            "max": 1.688
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 1.687,
+            "q05": 1.708,
+            "median": 1.961,
+            "q95": 2.082,
+            "max": 2.1
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.035,
+            "q05": 0.053,
+            "median": 0.138,
+            "q95": 0.317,
+            "max": 0.342
+          },
+          "trend_share": {
+            "n": 6,
+            "min": 0.958,
+            "q05": 0.958,
+            "median": 0.997,
+            "q95": 1.067,
+            "max": 1.075
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.206,
+            "q05": 0.215,
+            "median": 0.314,
+            "q95": 0.851,
+            "max": 0.946
+          },
+          "d_below_one_voxel": 6,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 6
+        },
+        "OBLIQUE_COMMON|B_to_A": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 0.485,
+            "q05": 0.614,
+            "median": 1.586,
+            "q95": 2.464,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.052,
+            "q05": 0.068,
+            "median": 0.177,
+            "q95": 0.266,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.485,
+            "q05": 0.614,
+            "median": 1.586,
+            "q95": 2.464,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 1.606,
+            "q05": 1.693,
+            "median": 2.021,
+            "q95": 2.135,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.046,
+            "q05": 0.047,
+            "median": 0.097,
+            "q95": 0.377,
+            "max": 0.453
+          },
+          "trend_share": {
+            "n": 6,
+            "min": 0.964,
+            "q05": 0.972,
+            "median": 1.029,
+            "q95": 1.122,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.255,
+            "q05": 0.269,
+            "median": 0.338,
+            "q95": 0.518,
+            "max": 0.518
+          },
+          "d_below_one_voxel": 6,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 6
+        },
+        "TILTED_TRUE_SHIFT|A_to_B": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.191,
+            "q05": 17.207,
+            "median": 17.859,
+            "q95": 18.444,
+            "max": 18.71
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.836,
+            "q05": 1.838,
+            "median": 2.0,
+            "q95": 2.1,
+            "max": 2.109
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.311,
+            "q05": 0.343,
+            "median": 0.715,
+            "q95": 1.048,
+            "max": 1.048
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.898,
+            "q05": 1.939,
+            "median": 2.077,
+            "q95": 2.161,
+            "max": 2.168
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.031,
+            "q05": 0.051,
+            "median": 0.107,
+            "q95": 0.204,
+            "max": 0.248
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.436,
+            "q05": 0.437,
+            "median": 0.488,
+            "q95": 0.535,
+            "max": 0.552
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.082,
+            "q05": 0.09,
+            "median": 0.251,
+            "q95": 0.78,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "TILTED_TRUE_SHIFT|B_to_A": {
+          "scene_directions": 12,
+          "units": 2,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.359,
+            "q05": 17.387,
+            "median": 17.679,
+            "q95": 18.629,
+            "max": 18.656
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.854,
+            "q05": 1.857,
+            "median": 2.009,
+            "q95": 2.145,
+            "max": 2.154
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.223,
+            "q05": 0.314,
+            "median": 0.574,
+            "q95": 1.082,
+            "max": 1.1
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.973,
+            "q05": 1.98,
+            "median": 2.044,
+            "q95": 2.152,
+            "max": 2.2
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.019,
+            "q05": 0.029,
+            "median": 0.071,
+            "q95": 0.193,
+            "max": 0.22
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.418,
+            "q05": 0.439,
+            "median": 0.483,
+            "q95": 0.519,
+            "max": 0.521
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.148,
+            "q05": 0.152,
+            "median": 0.231,
+            "q95": 0.485,
+            "max": 0.545
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "SHIFT_BESIDE_STATIC|A_to_B": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 6.848,
+            "q05": 7.467,
+            "median": 9.816,
+            "q95": 11.476,
+            "max": 11.523
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.793,
+            "q05": 0.864,
+            "median": 1.091,
+            "q95": 1.226,
+            "max": 1.231
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.027,
+            "q05": 0.047,
+            "median": 0.177,
+            "q95": 0.363,
+            "max": 0.377
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.027,
+            "q05": 0.047,
+            "median": 0.177,
+            "q95": 0.363,
+            "max": 0.377
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.291,
+            "q05": -0.236,
+            "median": 0.03,
+            "q95": 0.269,
+            "max": 0.301
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.357,
+            "q05": 0.361,
+            "median": 0.417,
+            "q95": 1.882,
+            "max": 2.208
+          },
+          "d_below_one_voxel": 1,
+          "d_one_voxel_or_more": 5,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "SHIFT_BESIDE_STATIC|B_to_A": {
+          "scene_directions": 6,
+          "units": 2,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 6.689,
+            "q05": 6.798,
+            "median": 8.659,
+            "q95": 10.956,
+            "max": 11.119
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.774,
+            "q05": 0.787,
+            "median": 0.962,
+            "q95": 1.17,
+            "max": 1.188
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.068,
+            "q05": 0.072,
+            "median": 0.158,
+            "q95": 0.439,
+            "max": 0.483
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.068,
+            "q05": 0.072,
+            "median": 0.158,
+            "q95": 0.439,
+            "max": 0.483
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.131,
+            "q05": -0.104,
+            "median": 0.073,
+            "q95": 0.302,
+            "max": 0.318
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.23,
+            "q05": 0.243,
+            "median": 0.38,
+            "q95": 0.641,
+            "max": 0.697
+          },
+          "d_below_one_voxel": 4,
+          "d_one_voxel_or_more": 2,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        }
+      },
+      "by_material_class_and_pitch": {
+        "TRUE_SHIFT|8.64": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 17.489,
+            "q05": 17.592,
+            "median": 18.01,
+            "q95": 18.35,
+            "max": 18.386
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 2.024,
+            "q05": 2.036,
+            "median": 2.085,
+            "q95": 2.124,
+            "max": 2.128
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.111,
+            "q05": 0.137,
+            "median": 0.322,
+            "q95": 0.593,
+            "max": 0.607
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.016,
+            "q05": 0.023,
+            "median": 0.05,
+            "q95": 0.13,
+            "max": 0.136
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.016,
+            "q05": 0.023,
+            "median": 0.05,
+            "q95": 0.13,
+            "max": 0.136
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.055,
+            "q05": -0.048,
+            "median": -0.018,
+            "q95": 0.011,
+            "max": 0.014
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.091,
+            "q05": 0.094,
+            "median": 0.208,
+            "q95": 0.348,
+            "max": 0.384
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 6,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 0
+        },
+        "TRUE_SHIFT|9.362": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 17.472,
+            "q05": 17.516,
+            "median": 17.761,
+            "q95": 18.376,
+            "max": 18.448
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 1.866,
+            "q05": 1.871,
+            "median": 1.897,
+            "q95": 1.963,
+            "max": 1.97
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.168,
+            "q05": 0.243,
+            "median": 0.502,
+            "q95": 0.601,
+            "max": 0.624
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.026,
+            "q05": 0.028,
+            "median": 0.05,
+            "q95": 0.102,
+            "max": 0.106
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.026,
+            "q05": 0.028,
+            "median": 0.05,
+            "q95": 0.102,
+            "max": 0.106
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.029,
+            "q05": -0.024,
+            "median": 0.004,
+            "q95": 0.039,
+            "max": 0.046
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.187,
+            "q05": 0.187,
+            "median": 0.203,
+            "q95": 0.344,
+            "max": 0.38
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 6,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 0
+        },
+        "OBLIQUE_COMMON|8.64": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 0.79,
+            "q05": 0.842,
+            "median": 1.228,
+            "q95": 1.872,
+            "max": 1.934
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.091,
+            "q05": 0.097,
+            "median": 0.142,
+            "q95": 0.217,
+            "max": 0.224
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.79,
+            "q05": 0.842,
+            "median": 1.228,
+            "q95": 1.872,
+            "max": 1.934
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 1.909,
+            "q05": 1.921,
+            "median": 2.029,
+            "q95": 2.099,
+            "max": 2.1
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.035,
+            "q05": 0.04,
+            "median": 0.08,
+            "q95": 0.158,
+            "max": 0.164
+          },
+          "trend_share": {
+            "n": 6,
+            "min": 0.958,
+            "q05": 0.968,
+            "median": 1.001,
+            "q95": 1.051,
+            "max": 1.054
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.206,
+            "q05": 0.215,
+            "median": 0.284,
+            "q95": 0.839,
+            "max": 0.946
+          },
+          "d_below_one_voxel": 6,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 6
+        },
+        "OBLIQUE_COMMON|9.362": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 0.485,
+            "q05": 0.49,
+            "median": 0.969,
+            "q95": 2.464,
+            "max": 2.627
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.052,
+            "q05": 0.052,
+            "median": 0.103,
+            "q95": 0.263,
+            "max": 0.281
+          },
+          "d_error_um": {
+            "n": 6,
+            "min": 0.485,
+            "q05": 0.49,
+            "median": 0.969,
+            "q95": 2.464,
+            "max": 2.627
+          },
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 1.606,
+            "q05": 1.626,
+            "median": 1.892,
+            "q95": 2.115,
+            "max": 2.148
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.046,
+            "q05": 0.062,
+            "median": 0.196,
+            "q95": 0.425,
+            "max": 0.453
+          },
+          "trend_share": {
+            "n": 6,
+            "min": 0.961,
+            "q05": 0.961,
+            "median": 1.035,
+            "q95": 1.122,
+            "max": 1.129
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.3,
+            "q05": 0.307,
+            "median": 0.338,
+            "q95": 0.556,
+            "max": 0.568
+          },
+          "d_below_one_voxel": 6,
+          "d_one_voxel_or_more": 0,
+          "d_within_3um_of_what_the_builder_put_in": 6,
+          "d_within_5um_of_what_the_builder_put_in": 6,
+          "trend_share_above_0p4": 6
+        },
+        "TILTED_TRUE_SHIFT|8.64": {
+          "scene_directions": 12,
+          "units": 1,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.299,
+            "q05": 17.323,
+            "median": 17.87,
+            "q95": 18.531,
+            "max": 18.607
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 2.002,
+            "q05": 2.005,
+            "median": 2.068,
+            "q95": 2.145,
+            "max": 2.154
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.311,
+            "q05": 0.343,
+            "median": 0.542,
+            "q95": 0.941,
+            "max": 1.1
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.973,
+            "q05": 1.974,
+            "median": 2.051,
+            "q95": 2.175,
+            "max": 2.2
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.031,
+            "q05": 0.041,
+            "median": 0.077,
+            "q95": 0.184,
+            "max": 0.22
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.438,
+            "q05": 0.449,
+            "median": 0.498,
+            "q95": 0.518,
+            "max": 0.521
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.082,
+            "q05": 0.122,
+            "median": 0.239,
+            "q95": 0.649,
+            "max": 0.741
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "TILTED_TRUE_SHIFT|9.362": {
+          "scene_directions": 12,
+          "units": 1,
+          "line_defined": 12,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 12
+          },
+          "d_norm_um": {
+            "n": 12,
+            "min": 17.191,
+            "q05": 17.207,
+            "median": 17.645,
+            "q95": 18.68,
+            "max": 18.71
+          },
+          "d_norm_vx": {
+            "n": 12,
+            "min": 1.836,
+            "q05": 1.838,
+            "median": 1.885,
+            "q95": 1.995,
+            "max": 1.998
+          },
+          "d_error_um": {
+            "n": 12,
+            "min": 0.223,
+            "q05": 0.331,
+            "median": 0.765,
+            "q95": 1.057,
+            "max": 1.067
+          },
+          "g_norm_um_per_vx": {
+            "n": 12,
+            "min": 1.898,
+            "q05": 1.939,
+            "median": 2.057,
+            "q95": 2.138,
+            "max": 2.168
+          },
+          "g_error_um_per_vx": {
+            "n": 12,
+            "min": 0.019,
+            "q05": 0.029,
+            "median": 0.107,
+            "q95": 0.206,
+            "max": 0.248
+          },
+          "trend_share": {
+            "n": 12,
+            "min": 0.418,
+            "q05": 0.428,
+            "median": 0.481,
+            "q95": 0.535,
+            "max": 0.552
+          },
+          "largest_residual_um": {
+            "n": 12,
+            "min": 0.098,
+            "q05": 0.125,
+            "median": 0.251,
+            "q95": 0.6,
+            "max": 0.828
+          },
+          "d_below_one_voxel": 0,
+          "d_one_voxel_or_more": 12,
+          "d_within_3um_of_what_the_builder_put_in": 12,
+          "d_within_5um_of_what_the_builder_put_in": 12,
+          "trend_share_above_0p4": 12
+        },
+        "SHIFT_BESIDE_STATIC|8.64": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 6.689,
+            "q05": 6.729,
+            "median": 7.72,
+            "q95": 9.397,
+            "max": 9.422
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.774,
+            "q05": 0.779,
+            "median": 0.894,
+            "q95": 1.088,
+            "max": 1.091
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.068,
+            "q05": 0.08,
+            "median": 0.23,
+            "q95": 0.363,
+            "max": 0.377
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.068,
+            "q05": 0.08,
+            "median": 0.23,
+            "q95": 0.363,
+            "max": 0.377
+          },
+          "trend_share": {
+            "n": 6,
+            "min": -0.291,
+            "q05": -0.251,
+            "median": -0.047,
+            "q95": 0.289,
+            "max": 0.301
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.23,
+            "q05": 0.243,
+            "median": 0.568,
+            "q95": 1.882,
+            "max": 2.208
+          },
+          "d_below_one_voxel": 4,
+          "d_one_voxel_or_more": 2,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        },
+        "SHIFT_BESIDE_STATIC|9.362": {
+          "scene_directions": 6,
+          "units": 1,
+          "line_defined": 6,
+          "why_undefined": {},
+          "pairs_used": {
+            "4": 6
+          },
+          "d_norm_um": {
+            "n": 6,
+            "min": 9.001,
+            "q05": 9.303,
+            "median": 10.793,
+            "q95": 11.476,
+            "max": 11.523
+          },
+          "d_norm_vx": {
+            "n": 6,
+            "min": 0.961,
+            "q05": 0.994,
+            "median": 1.153,
+            "q95": 1.226,
+            "max": 1.231
+          },
+          "d_error_um": null,
+          "g_norm_um_per_vx": {
+            "n": 6,
+            "min": 0.027,
+            "q05": 0.041,
+            "median": 0.136,
+            "q95": 0.421,
+            "max": 0.483
+          },
+          "g_error_um_per_vx": {
+            "n": 6,
+            "min": 0.027,
+            "q05": 0.041,
+            "median": 0.136,
+            "q95": 0.421,
+            "max": 0.483
+          },
+          "trend_share": {
+            "n": 6,
+            "min": 0.001,
+            "q05": 0.014,
+            "median": 0.075,
+            "q95": 0.281,
+            "max": 0.318
+          },
+          "largest_residual_um": {
+            "n": 6,
+            "min": 0.357,
+            "q05": 0.36,
+            "median": 0.382,
+            "q95": 0.453,
+            "max": 0.472
+          },
+          "d_below_one_voxel": 1,
+          "d_one_voxel_or_more": 5,
+          "d_within_3um_of_what_the_builder_put_in": 0,
+          "d_within_5um_of_what_the_builder_put_in": 0,
+          "trend_share_above_0p4": 0
+        }
+      }
+    }
+  },
+  "prediction_counts_stations_along_the_normals": {
+    "Q1_true_shift_d_within_3um": [
+      12,
+      12
+    ],
+    "Q2a_oblique_d_below_one_voxel": [
+      12,
+      12
+    ],
+    "Q2b_oblique_trend_share_above_0p4": [
+      12,
+      12
+    ],
+    "Q3a_tilted_d_within_5um": [
+      24,
+      24
+    ],
+    "Q3b_tilted_d_one_voxel_or_more": [
+      24,
+      24
+    ],
+    "Q4_static50_d_within_3um_of_the_shift": [
+      0,
+      12
+    ],
+    "Q4_static50_d_below_one_voxel": [
+      5,
+      12
+    ],
+    "Q5_static35_d_within_3um_of_the_shift": [
+      0,
+      0
+    ],
+    "static50_d_along_the_shift_um": {
+      "n": 12,
+      "min": 4.866,
+      "q05": 6.043,
+      "median": 9.286,
+      "q95": 11.298,
+      "max": 11.637
+    },
+    "static35_d_along_the_shift_um": null,
+    "the_same_counts_stations_along_the_depth_axis": {
+      "Q1": [
+        12,
+        12
+      ],
+      "Q2a": [
+        12,
+        12
+      ],
+      "Q3a": [
+        24,
+        24
+      ]
+    }
+  },
+  "the_evaluator_beside_the_line_mode_NX": {
+    "TRUE_SHIFT": {
+      "rows": 24,
+      "x11g": {
+        "signed_decisions": 18,
+        "SUPPORT_of_a_CORRECT_proposal": 11,
+        "veto_of_a_WRONG_proposal": 7,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13b": {
+        "signed_decisions": 10,
+        "SUPPORT_of_a_CORRECT_proposal": 7,
+        "veto_of_a_WRONG_proposal": 3,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13c": {
+        "signed_decisions": 18,
+        "SUPPORT_of_a_CORRECT_proposal": 11,
+        "veto_of_a_WRONG_proposal": 7,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13c_on_the_decisions_of_x11g": {
+        "rows": 18,
+        "kept": 18,
+        "reasons_on_removed": {},
+        "larger_chart_lag_ratio": {
+          "n": 18,
+          "min": -0.157,
+          "q05": -0.149,
+          "median": 0.03,
+          "q95": 0.142,
+          "max": 0.149
+        }
+      },
+      "line_beside_x13c_on_the_decisions_of_x11g": {
+        "rows_with_a_line": 18,
+        "x13c_keeps|d_one_voxel_or_more": 18,
+        "x13c_keeps|d_below_one_voxel": 0,
+        "x13c_removes|d_one_voxel_or_more": 0,
+        "x13c_removes|d_below_one_voxel": 0,
+        "d_minus_fitted_displacement_um": {
+          "n": 18,
+          "min": 0.585,
+          "q05": 0.608,
+          "median": 0.834,
+          "q95": 1.422,
+          "max": 1.437
+        },
+        "chart_lag_minus_fitted_displacement_um": {
+          "n": 18,
+          "min": 0.088,
+          "q05": 0.108,
+          "median": 0.781,
+          "q95": 2.431,
+          "max": 2.599
+        }
+      }
+    },
+    "OBLIQUE_COMMON": {
+      "rows": 12,
+      "x11g": {
+        "signed_decisions": 0,
+        "SUPPORT_of_a_CORRECT_proposal": 0,
+        "veto_of_a_WRONG_proposal": 0,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13b": {
+        "signed_decisions": 0,
+        "SUPPORT_of_a_CORRECT_proposal": 0,
+        "veto_of_a_WRONG_proposal": 0,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13c": {
+        "signed_decisions": 0,
+        "SUPPORT_of_a_CORRECT_proposal": 0,
+        "veto_of_a_WRONG_proposal": 0,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13c_on_the_decisions_of_x11g": {
+        "rows": 0,
+        "kept": 0,
+        "reasons_on_removed": {},
+        "larger_chart_lag_ratio": null
+      },
+      "line_beside_x13c_on_the_decisions_of_x11g": {
+        "rows_with_a_line": 0,
+        "x13c_keeps|d_one_voxel_or_more": 0,
+        "x13c_keeps|d_below_one_voxel": 0,
+        "x13c_removes|d_one_voxel_or_more": 0,
+        "x13c_removes|d_below_one_voxel": 0,
+        "d_minus_fitted_displacement_um": null,
+        "chart_lag_minus_fitted_displacement_um": null
+      }
+    },
+    "TILTED_TRUE_SHIFT": {
+      "rows": 48,
+      "x11g": {
+        "signed_decisions": 7,
+        "SUPPORT_of_a_CORRECT_proposal": 1,
+        "veto_of_a_WRONG_proposal": 6,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13b": {
+        "signed_decisions": 3,
+        "SUPPORT_of_a_CORRECT_proposal": 1,
+        "veto_of_a_WRONG_proposal": 2,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13c": {
+        "signed_decisions": 0,
+        "SUPPORT_of_a_CORRECT_proposal": 0,
+        "veto_of_a_WRONG_proposal": 0,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13c_on_the_decisions_of_x11g": {
+        "rows": 7,
+        "kept": 0,
+        "reasons_on_removed": {
+          "ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_CHART_LAG": 7
+        },
+        "larger_chart_lag_ratio": {
+          "n": 7,
+          "min": 0.354,
+          "q05": 0.361,
+          "median": 0.433,
+          "q95": 0.76,
+          "max": 0.84
+        }
+      },
+      "line_beside_x13c_on_the_decisions_of_x11g": {
+        "rows_with_a_line": 7,
+        "x13c_keeps|d_one_voxel_or_more": 0,
+        "x13c_keeps|d_below_one_voxel": 0,
+        "x13c_removes|d_one_voxel_or_more": 7,
+        "x13c_removes|d_below_one_voxel": 0,
+        "d_minus_fitted_displacement_um": {
+          "n": 7,
+          "min": 15.041,
+          "q05": 15.235,
+          "median": 15.697,
+          "q95": 17.261,
+          "max": 17.314
+        },
+        "chart_lag_minus_fitted_displacement_um": {
+          "n": 7,
+          "min": 0.198,
+          "q05": 0.202,
+          "median": 1.401,
+          "q95": 2.703,
+          "max": 3.154
+        }
+      }
+    },
+    "SHIFT_BESIDE_STATIC": {
+      "rows": 24,
+      "x11g": {
+        "signed_decisions": 10,
+        "SUPPORT_of_a_CORRECT_proposal": 10,
+        "veto_of_a_WRONG_proposal": 0,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13b": {
+        "signed_decisions": 6,
+        "SUPPORT_of_a_CORRECT_proposal": 6,
+        "veto_of_a_WRONG_proposal": 0,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13c": {
+        "signed_decisions": 7,
+        "SUPPORT_of_a_CORRECT_proposal": 7,
+        "veto_of_a_WRONG_proposal": 0,
+        "false_SUPPORT_rows": 0,
+        "false_veto_of_a_CORRECT_proposal_rows": 0,
+        "units_with_a_false_decision": 0,
+        "vetoes_without_correspondence_tabulated": 0
+      },
+      "x13c_on_the_decisions_of_x11g": {
+        "rows": 10,
+        "kept": 7,
+        "reasons_on_removed": {
+          "ABSTAIN_OUTER_STATION_SPAN_INCONSISTENT_CHART_LAG": 2,
+          "ABSTAIN_OUTER_STATION_CHART_LAG_CHECK_UNAVAILABLE": 1
+        },
+        "larger_chart_lag_ratio": {
+          "n": 9,
+          "min": -0.076,
+          "q05": -0.045,
+          "median": 0.162,
+          "q95": 0.35,
+          "max": 0.376
+        }
+      },
+      "line_beside_x13c_on_the_decisions_of_x11g": {
+        "rows_with_a_line": 10,
+        "x13c_keeps|d_one_voxel_or_more": 5,
+        "x13c_keeps|d_below_one_voxel": 2,
+        "x13c_removes|d_one_voxel_or_more": 1,
+        "x13c_removes|d_below_one_voxel": 2,
+        "d_minus_fitted_displacement_um": {
+          "n": 10,
+          "min": 0.634,
+          "q05": 0.798,
+          "median": 2.696,
+          "q95": 5.366,
+          "max": 6.727
+        },
+        "chart_lag_minus_fitted_displacement_um": {
+          "n": 10,
+          "min": 1.189,
+          "q05": 1.661,
+          "median": 2.755,
+          "q95": 3.807,
+          "max": 4.201
+        }
+      }
+    }
+  },
+  "tilted_rows_by_slope_and_direction": {
+    "along|s2": {
+      "x11g": {
+        "signed_decisions": 2,
+        "false_decisions": 0
+      },
+      "x13b": {
+        "signed_decisions": 0,
+        "false_decisions": 0
+      },
+      "x13c": {
+        "signed_decisions": 0,
+        "false_decisions": 0
+      }
+    },
+    "along|s3": {
+      "x11g": {
+        "signed_decisions": 0,
+        "false_decisions": 0
+      },
+      "x13b": {
+        "signed_decisions": 0,
+        "false_decisions": 0
+      },
+      "x13c": {
+        "signed_decisions": 0,
+        "false_decisions": 0
+      }
+    },
+    "across|s2": {
+      "x11g": {
+        "signed_decisions": 5,
+        "false_decisions": 0
+      },
+      "x13b": {
+        "signed_decisions": 3,
+        "false_decisions": 0
+      },
+      "x13c": {
+        "signed_decisions": 0,
+        "false_decisions": 0
+      }
+    },
+    "across|s3": {
+      "x11g": {
+        "signed_decisions": 0,
+        "false_decisions": 0
+      },
+      "x13b": {
+        "signed_decisions": 0,
+        "false_decisions": 0
+      },
+      "x13c": {
+        "signed_decisions": 0,
+        "false_decisions": 0
+      }
+    }
+  },
+  "exceptions": {
+    "evaluator_raised_rows": 0,
+    "rows_with_a_fold_fit_exception": 0,
+    "rows_on_which_the_committed_envelope_raised": 0
+  }
+}
