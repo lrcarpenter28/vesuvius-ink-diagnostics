@@ -4,9 +4,10 @@ Implements the ruled Round 10.11 Validation Design v2 (Fellowship Note `011` + N
 `21`–`28` including `P1` Cell 2 at `12.0 µm`, `P2` Cell 19 mild-tilt diagnostic stratum, and
 Schedule B `64` parents × `4` family blocks = full `2^6` factorial):
 
-  1. **Explicit `root_ns` with Hard Reserved-Root Lock:** Every world-generation `SeedSequence`
-     starts with the caller-supplied `root_ns`. Reserved validation roots `1070000` and `1080000`
-     are hard-blocked in every slot unless `allow_reserved_validation_root=True` (default `False`).
+  1. **Explicit `root_ns` with Per-Root Reserved-Root Lock (Decision 32):** Every world-generation
+     `SeedSequence` starts with the caller-supplied `root_ns`. Reserved validation roots `1070000`
+     and `1080000` are hard-blocked in every slot unless `unlocked_validation_root` explicitly names
+     that single root (default `None`).
   2. **Exact Nominal-Pitch Charts & Exact Lattice Phase:** All charts use
      `coords = (arange(n_side) - 0.5 * (n_side - 1)) * sample_pitch_um` (`n_side = round(1360 / sp) + 1`)
      with `VOLUME_SIDE = {8.640: {on: 176, half: 177}, 9.362: {on: 164, half: 163}}`, guaranteeing
@@ -23,10 +24,12 @@ Schedule B `64` parents × `4` family blocks = full `2^6` factorial):
      - `Cell 17`: `F5_periodic_ribbed` alias safety cell (`period_um = 60.0`, truth, `±1` period, `34 µm`, unrelated);
      - `Cell 18`: `F6_low_snr_faint` weak-texture (`0.28 / 1.00`) abstention sanity check;
      - `Cell 19`: mild-tilt real `18 µm` shift (`slopes 0.5, 1.0`, along & across, safety-only diagnostic curve, `P2`).
-  4. **Stop-Rule Scorer (`score_v2_schedule_stop_rules`):** Evaluates `S1` (zero false decisions per
-     parent), `S2` (pooled per-pitch `>= 0.25` + correlated-noise `>= 0.15` sub-floor), `S2b` (`>= 0.60`
-     realization per core cell & pitch), `S2c` (Cell 15 true-proposal realized-`CORRECT` floor),
-     `S4` (safety-only strata + Cell 19 curve), and pre-registered `x13c_oneratio` shadow metrics.
+  4. **Stop-Rule Scorer (`score_v2_schedule_stop_rules`, Decision 33):** Evaluates `S1` (zero false
+     decisions per parent), `S2` (pooled per-pitch `>= 0.25` + correlated-noise `>= 0.15` sub-floor),
+     `S2b` (`>= 0.60` realization per core cell & pitch), `S2c` (Cell 15 true-proposal realized-`CORRECT`
+     floor), `S4` (clean execution: zero build failures, eval exceptions, and fold-fit exceptions),
+     empty-denominator `NOT_EVALUABLE_EMPTY_DENOMINATOR`, strict typing, companion summaries, and
+     pre-registered `x13c_oneratio` shadow metrics (excluding `NO_CORRESPONDENCE` from recovery).
 """
 
 from __future__ import annotations
@@ -137,14 +140,28 @@ CELL_BY_ID_V2: dict[int, dict[str, Any]] = {int(c["cell"]): c for c in CELLS_V2}
 # =============================================================================
 
 
-def refuse_reserved_validation_roots(*vals: int, allow_reserved_validation_root: bool = False) -> None:
-    """Hard-block reserved validation roots `1070000` & `1080000` in any slot unless explicitly unlocked."""
-    if allow_reserved_validation_root:
-        return
-    for v in vals:
-        if int(v) in RESERVED_VALIDATION_ROOTS:
+def refuse_reserved_validation_roots(*vals: int, unlocked_validation_root: Optional[int] = None) -> None:
+    """Hard-block reserved validation roots `1070000` & `1080000` per root (Decision 32)."""
+    unlocked_i: Optional[int] = None
+    if unlocked_validation_root is not None:
+        if isinstance(unlocked_validation_root, bool) or not isinstance(unlocked_validation_root, (int, np.integer)):
             raise ValueError(
-                f"Reserved validation root {int(v)} is locked! Pass allow_reserved_validation_root=True "
+                f"unlocked_validation_root must be None or one of {RESERVED_VALIDATION_ROOTS}, "
+                f"got {unlocked_validation_root!r}"
+            )
+        unlocked_i = int(unlocked_validation_root)
+        if unlocked_i not in RESERVED_VALIDATION_ROOTS:
+            raise ValueError(
+                f"unlocked_validation_root must be None or one of {RESERVED_VALIDATION_ROOTS}, "
+                f"got {unlocked_i}"
+            )
+    for v in vals:
+        if isinstance(v, bool):
+            raise TypeError("Seed tuple entries must be integers, not bool")
+        vi = int(v)
+        if vi in RESERVED_VALIDATION_ROOTS and (unlocked_i is None or vi != unlocked_i):
+            raise ValueError(
+                f"Reserved validation root {vi} is locked! Pass unlocked_validation_root={vi} "
                 "ONLY for an explicitly authorized one-shot validation draw."
             )
 
@@ -155,11 +172,14 @@ def spawn_v2_world_rngs(
     source_id: int,
     cell_id: int,
     *,
-    allow_reserved_validation_root: bool = False,
+    unlocked_validation_root: Optional[int] = None,
 ) -> dict[str, Any]:
-    """Role-split RNGs strictly rooted at caller-supplied `root_ns` (Decision 19)."""
+    """Role-split RNGs strictly rooted at caller-supplied `root_ns` (Decisions 19 & 32)."""
+    for v in (root_ns, experiment_ns, source_id, cell_id):
+        if isinstance(v, bool):
+            raise TypeError("Seed tuple entries must be integers, not bool")
     vals = (int(root_ns), int(experiment_ns), int(source_id), int(cell_id))
-    refuse_reserved_validation_roots(*vals, allow_reserved_validation_root=allow_reserved_validation_root)
+    refuse_reserved_validation_roots(*vals, unlocked_validation_root=unlocked_validation_root)
     ss = np.random.SeedSequence(list(vals))
     kids = ss.spawn(8)
     roles = ("texture", "geometry", "noise_1", "noise_2", "common", "surrogate", "bootstrap", "misc")
@@ -388,6 +408,8 @@ class V2CellObservation:
     buffered_src_mask: np.ndarray
     buffered_dst_mask: np.ndarray
     proposal: Any
+    mask_trimmed_for_fit_overlap: bool = False
+    n_fit_overlap_pixels_trimmed: int = 0
 
 
 def _make_pair_both_dirs(
@@ -426,13 +448,44 @@ def _make_pair_both_dirs(
     return out
 
 
+def _trim_masks_against_fit_voxels(
+    surfaces_src: Sequence[Any],
+    surfaces_dst: Sequence[Any],
+    buf_src: np.ndarray,
+    buf_dst: np.ndarray,
+    fit_voxels: np.ndarray,
+) -> Tuple[np.ndarray, np.ndarray, int]:
+    """Remove pixels touching `fit_voxels` from `(buf_src, buf_dst)` and assert zero residual overlap."""
+    fit = np.asarray(fit_voxels, dtype=np.int64)
+    ma_in = np.asarray(buf_src, dtype=bool)
+    mb_in = np.asarray(buf_dst, dtype=bool)
+    if fit.size == 0:
+        return ma_in, mb_in, 0
+    t_s = np.zeros(ma_in.shape, dtype=bool)
+    for s in surfaces_src:
+        fp = s.footprint
+        t_s |= np.any(np.isin(fp.voxel_ids, fit) & (fp.voxel_ids >= 0) & (fp.weights > 0), axis=-1)
+    t_d = np.zeros(mb_in.shape, dtype=bool)
+    for d in surfaces_dst:
+        fp = d.footprint
+        t_d |= np.any(np.isin(fp.voxel_ids, fit) & (fp.voxel_ids >= 0) & (fp.weights > 0), axis=-1)
+    n_trimmed = int(np.count_nonzero(ma_in & t_s) + np.count_nonzero(mb_in & t_d))
+    ma_clean = ma_in & (~t_s)
+    mb_clean = mb_in & (~t_d)
+    for s, d in zip(surfaces_src, surfaces_dst):
+        v_buf = np.union1d(s.footprint.voxels_for_mask(ma_clean), d.footprint.voxels_for_mask(mb_clean))
+        ov = np.intersect1d(fit, v_buf, assume_unique=True)
+        assert ov.size == 0, f"Fit/buffered-target overlap {ov.size} survived trimming"
+    return ma_clean, mb_clean, n_trimmed
+
+
 def _fit_ring_proposal_exact_pitch(
     cv: Any,
     surf_a: Any,
     surf_b: Any,
     target_mask: np.ndarray,
     direction: str,
-) -> Tuple[Any, np.ndarray, np.ndarray]:
+) -> Tuple[Any, np.ndarray, np.ndarray, int]:
     """Fit surrounding-ring proposal on exact-pitch surfaces with strict 0 fit-vs-buffered-target overlap."""
     s_src, s_dst = (surf_a, surf_b) if direction == "A_to_B" else (surf_b, surf_a)
     r_s = np.hypot(s_src.uv_coords_um[..., 0], s_src.uv_coords_um[..., 1])
@@ -460,15 +513,13 @@ def _fit_ring_proposal_exact_pitch(
         )
         ov_buf = np.intersect1d(prop.v_fit_ids, v_buf, assume_unique=True)
         n_refits += 1
+    n_trimmed_px = 0
     if ov_buf.size > 0 and prop.v_fit_ids.size > 0:
-        t_s = np.any(np.isin(s_src.footprint.voxel_ids, prop.v_fit_ids) & (s_src.footprint.voxel_ids >= 0) & (s_src.footprint.weights > 0), axis=-1)
-        t_d = np.any(np.isin(s_dst.footprint.voxel_ids, prop.v_fit_ids) & (s_dst.footprint.voxel_ids >= 0) & (s_dst.footprint.weights > 0), axis=-1)
-        buf_src = buf_src & (~t_s)
-        buf_dst = buf_dst & (~t_d)
+        buf_src, buf_dst, n_trimmed_px = _trim_masks_against_fit_voxels((s_src,), (s_dst,), buf_src, buf_dst, prop.v_fit_ids)
         v_buf = np.union1d(s_src.footprint.voxels_for_mask(buf_src), s_dst.footprint.voxels_for_mask(buf_dst))
         ov_buf = np.intersect1d(prop.v_fit_ids, v_buf, assume_unique=True)
     assert ov_buf.size == 0, f"Fit/buffered-target overlap {ov_buf.size} survived refit"
-    return prop, buf_src, buf_dst
+    return prop, buf_src, buf_dst, n_trimmed_px
 
 
 def materialize_v2_cell_observations(
@@ -479,7 +530,7 @@ def materialize_v2_cell_observations(
     *,
     root_ns: int,
     experiment_ns: int,
-    allow_reserved_validation_root: bool = False,
+    unlocked_validation_root: Optional[int] = None,
     texture_backend: str = "python",
 ) -> list[V2CellObservation]:
     """Materialize every directed observation for ONE `(parent_row, family, cell, pitch_um)` slot."""
@@ -501,14 +552,14 @@ def materialize_v2_cell_observations(
     faint_corner = str(parent_row["faint_corner"])
     n_vol = int(VOLUME_SIDE_V2[pitch][lattice_pos])
 
-    # Check reserved-root guard for BOTH parent-block stream and cell-scene stream
+    # Check per-root reserved-root guard for BOTH parent-block stream and cell-scene stream
     src_rngs = spawn_v2_world_rngs(
         root_ns, experiment_ns, p_idx, 9000 + fam_idx,
-        allow_reserved_validation_root=allow_reserved_validation_root,
+        unlocked_validation_root=unlocked_validation_root,
     )
     sc_rngs = spawn_v2_world_rngs(
         root_ns, experiment_ns, p_idx, 1000 * fam_idx + 10 * int(cell) + pitch_idx,
-        allow_reserved_validation_root=allow_reserved_validation_root,
+        unlocked_validation_root=unlocked_validation_root,
     )
     ent_tuple = list(sc_rngs["entropy_tuple"])
     sd = int(sc_rngs["surrogate_seed_int"])
@@ -568,6 +619,8 @@ def materialize_v2_cell_observations(
         slope: Optional[float] = None,
         tilt_dir: Optional[str] = None,
         share: Optional[float] = None,
+        mask_trimmed: bool = False,
+        n_trimmed_px: int = 0,
     ) -> V2CellObservation:
         return V2CellObservation(
             parent_idx=p_idx,
@@ -600,6 +653,8 @@ def materialize_v2_cell_observations(
             buffered_src_mask=ma,
             buffered_dst_mask=mb,
             proposal=prop,
+            mask_trimmed_for_fit_overlap=bool(mask_trimmed),
+            n_fit_overlap_pixels_trimmed=int(n_trimmed_px),
         )
 
     obs_out: list[V2CellObservation] = []
@@ -689,7 +744,7 @@ def materialize_v2_cell_observations(
                 continue
 
             # Standard surrounding-ring fit (`A_to_B` in the local flipped frame == `sa_use -> sb_use`)
-            prop_loc, ma_b, mb_b = _fit_ring_proposal_exact_pitch(cv, sa_use, sb_use, pd["tgt"], "A_to_B")
+            prop_loc, ma_b, mb_b, n_trim_base = _fit_ring_proposal_exact_pitch(cv, sa_use, sb_use, pd["tgt"], "A_to_B")
             prop_base = dataclasses.replace(prop_loc, direction=d_lbl)
 
             if int(cell) == 9:
@@ -697,7 +752,14 @@ def materialize_v2_cell_observations(
                     sgn = -1.0 if pd["rev"] else 1.0
                     prop_o = dataclasses.replace(prop_base, trans_um=np.asarray(prop_base.trans_um, dtype=np.float64) + sgn * off_um * dv_uv)
                     _, ma_o, mb_o = r10_5.trace_buffered_target_evaluation_voxels(sa_use, sb_use, pd["tgt"], prop_o)
-                    obs_out.append(_emit_obs(pd, d_lbl, vol_sha, prop_o, ma_o, mb_o, f"static_shift_{off_um:g}um", "NO_CORRESPONDENCE", "NO_CORRESPONDENCE", None, False))
+                    ma_o, mb_o, n_trim_o = _trim_masks_against_fit_voxels(
+                        (sa_use, pd["sa0"]), (sb_use, pd["sb0"]), ma_o, mb_o, prop_o.v_fit_ids
+                    )
+                    obs_out.append(_emit_obs(
+                        pd, d_lbl, vol_sha, prop_o, ma_o, mb_o, f"static_shift_{off_um:g}um",
+                        "NO_CORRESPONDENCE", "NO_CORRESPONDENCE", None, False,
+                        mask_trimmed=bool(n_trim_o > 0), n_trimmed_px=n_trim_o,
+                    ))
             else:
                 truth = r10_6._compute_observable_truth_for_proposal(
                     cv, sa_use, sb_use, pd["tgt"], prop_base, None if is_unrel else dfield,
@@ -707,6 +769,7 @@ def materialize_v2_cell_observations(
                     pd, d_lbl, vol_sha, prop_base, ma_b, mb_b, "ring_fitted",
                     str(c_meta["intended_class"]), str(truth["truth_type"]), truth["true_median_error_um"],
                     bool(c_meta["intended_class"] == "CORRECT"),
+                    mask_trimmed=bool(n_trim_base > 0), n_trimmed_px=n_trim_base,
                 ))
         return obs_out
 
@@ -841,6 +904,175 @@ def materialize_v2_cell_observations(
     raise ValueError(f"Unsupported cell id: {cell}")
 
 
+def materialize_shift_on_oblique_observations(
+    parent_row: Mapping[str, Any],
+    family: str,
+    pitch_um: float,
+    *,
+    root_ns: int,
+    experiment_ns: int,
+    true_shift_um: float = 18.0,
+    common_shares: Sequence[float] = (0.35, 0.50, 0.65, 0.80),
+    oblique_slopes_um_per_vx: Sequence[float] = (0.5, 1.0, 2.0, 3.0),
+    oblique_directions: Sequence[str] = ("along", "across"),
+    geometry: str = "separated_dz2p50",
+    spb_factor: float = UNEQUAL_SPB_V2,
+    scene_code_offset: int = 200,
+    cell_id_label: int = 20,
+    unlocked_validation_root: Optional[int] = None,
+    texture_backend: str = "python",
+) -> list[V2CellObservation]:
+    """Round 10.12 helper (Note 015 §11): real shift superimposed on oblique shared structure.
+
+    Uses isolated scene codes (`scene_code_offset >= 200`, never colliding with `Cells 0..19` or
+    parent-block codes `9000..9003`) and obeys the per-root reserved-root lock (Decision 32).
+    """
+    if isinstance(scene_code_offset, bool) or int(scene_code_offset) < 200 or int(scene_code_offset) >= 990:
+        raise ValueError(f"scene_code_offset must be in [200, 989], got {scene_code_offset!r}")
+    pitch = float(pitch_um)
+    if pitch not in VOLUME_SIDE_V2:
+        raise ValueError(f"Unsupported pitch_um={pitch}; expected one of {tuple(VOLUME_SIDE_V2)}")
+    pitch_idx = PITCHES_UM_V2.index(pitch)
+    p_idx = int(parent_row["parent_idx"])
+    fam_idx = FAMILY_INDEX_V2[family]
+
+    lattice_pos = str(parent_row["lattice_position"])
+    fold_sign = int(parent_row["fold_sign"])
+    noise_model = str(parent_row["noise_model"])
+    faint_corner = str(parent_row["faint_corner"])
+    n_vol = int(VOLUME_SIDE_V2[pitch][lattice_pos])
+
+    src_rngs = spawn_v2_world_rngs(
+        root_ns, experiment_ns, p_idx, 9000 + fam_idx,
+        unlocked_validation_root=unlocked_validation_root,
+    )
+    sc_rngs = spawn_v2_world_rngs(
+        root_ns, experiment_ns, p_idx, 1000 * fam_idx + int(scene_code_offset) + pitch_idx,
+        unlocked_validation_root=unlocked_validation_root,
+    )
+    ent_tuple = list(sc_rngs["entropy_tuple"])
+    sd = int(sc_rngs["surrogate_seed_int"])
+
+    cv = r10_5.load_coscientist_verifier_readonly()
+    contrast_scale, noise_std, period_um = _family_contrast_noise_period(family, faint_corner)
+
+    _ = src_rngs["geometry"].uniform(-18.0, 18.0, size=2)
+    _ = float(src_rngs["geometry"].uniform(-math.radians(3.0), math.radians(3.0)))
+    _ = float(src_rngs["geometry"].uniform(2.0, 5.0))
+    jump_ang = float(src_rngs["geometry"].uniform(0.0, 2.0 * math.pi))
+    dv_uv = np.array([math.cos(jump_ang), math.sin(jump_ang)], dtype=np.float64)
+    dv_rc = np.array([dv_uv[1], dv_uv[0]], dtype=np.float64)
+    perp_rc = np.array([-dv_rc[1], dv_rc[0]], dtype=np.float64)
+    perp_uv = np.array([perp_rc[1], perp_rc[0]], dtype=np.float64)
+
+    fold_z_um = 0.0 if geometry == "separated_dz2p50" else (14.0 * float(fold_sign))
+    z_mid = MID_PLANE_V2 * pitch
+    vz = np.arange(NZ_V2, dtype=np.float64) * pitch
+    vol_cx = 0.5 * (n_vol - 1) * pitch
+    vxc = (np.arange(n_vol, dtype=np.float64) * pitch) - vol_cx
+    VX, VY = np.meshgrid(vxc, vxc)
+    z_mid_2d = (
+        z_mid + fold_z_um * np.exp(-0.5 * (VX / 90.0) ** 2) * np.cos(VY / 220.0)
+        if fold_z_um != 0.0
+        else np.full_like(VX, z_mid)
+    )
+
+    fib_a = float(sc_rngs["texture"].uniform(0.0, math.pi))
+    fib_c = float(sc_rngs["common"].uniform(0.0, math.pi))
+    tex_a = _generate_texture_2d(
+        cv, sc_rngs["texture"], family, n_vol, n_vol, pitch,
+        fiber_angle_rad=fib_a, period_um=period_um, contrast_scale=contrast_scale, texture_backend=texture_backend,
+    )
+    tex_c = _generate_texture_2d(
+        cv, sc_rngs["common"], family, n_vol, n_vol, pitch,
+        fiber_angle_rad=fib_c, period_um=period_um, contrast_scale=contrast_scale, texture_backend=texture_backend,
+    )
+    noise_vol = _generate_noise_volume(sc_rngs["noise_1"], (NZ_V2, n_vol, n_vol), noise_model, noise_std)
+    tex_shift = _plane_shift(tex_a, float(true_shift_um) * dv_rc, pitch)
+    true_uv = float(true_shift_um) * dv_uv
+
+    obs_out: list[V2CellObservation] = []
+    for sh_c_raw in common_shares:
+        sh_c = float(sh_c_raw)
+        if not (0.0 <= sh_c <= 1.0):
+            raise ValueError(f"common_share must be in [0, 1], got {sh_c}")
+        mix_c = math.sqrt(sh_c)
+        mix_s = math.sqrt(1.0 - sh_c)
+        for o_dir in oblique_directions:
+            if o_dir == "along":
+                c_rc, c_uv = dv_rc, dv_uv
+            elif o_dir == "across":
+                c_rc, c_uv = perp_rc, perp_uv
+            else:
+                raise ValueError(f"Unknown oblique_direction={o_dir!r}; expected 'along' or 'across'")
+            for slp_raw in oblique_slopes_um_per_vx:
+                slp = float(slp_raw)
+                sig_d = np.empty((NZ_V2, n_vol, n_vol), dtype=np.float64)
+                for iz in range(NZ_V2):
+                    zc = float(iz) - MID_PLANE_V2
+                    cc = _plane_shift(tex_c, (zc * slp) * c_rc, pitch)
+                    lo = mix_c * cc + mix_s * tex_a
+                    hi = mix_c * cc + mix_s * tex_shift
+                    az = 1.0 / (1.0 + np.exp(-np.clip((vz[iz] - z_mid_2d) / (TRANS_W_VX_V2 * pitch), -40.0, 40.0)))
+                    sig_d[iz] = (1.0 - az) * lo + az * hi
+                vol_ab = sig_d + noise_vol
+                v_sha = hashlib.sha256(np.ascontiguousarray(vol_ab).tobytes()).hexdigest()[:16]
+                pairs = _make_pair_both_dirs(cv, vol_ab, pitch, geometry, fold_z_um, float(spb_factor))
+
+                extrap_uv = (SPAN_APPARENT_VX_V2 * slp) * c_uv
+                err_extrap = round(float(np.linalg.norm(extrap_uv - true_uv)), 6)
+                cls_extrap = "CORRECT" if err_extrap <= TOL_UM_V2 else "WRONG"
+                props = (
+                    ("res0", true_uv, "CORRECT", "CORRECT", 0.0, True),
+                    ("res34", (float(true_shift_um) - 34.0) * dv_uv, "WRONG", "WRONG", 34.0, False),
+                    ("off_extrap", extrap_uv, cls_extrap, cls_extrap, err_extrap, False),
+                )
+                for d_lbl in ("A_to_B", "B_to_A"):
+                    pd = pairs[d_lbl]
+                    sgn = -1.0 if pd["rev"] else 1.0
+                    for p_tag, p_uv_ab, intend_c, real_c, err_um, is_tp in props:
+                        prop = cv.ProposalFit(
+                            d_lbl, np.eye(2, dtype=np.float64), sgn * np.asarray(p_uv_ab, dtype=np.float64),
+                            float("nan"), 0.0, 8, np.empty(0, dtype=np.int64),
+                        )
+                        _, ma, mb = r10_5.trace_buffered_target_evaluation_voxels(pd["sa"], pd["sb"], pd["tgt"], prop)
+                        obs_out.append(V2CellObservation(
+                            parent_idx=p_idx,
+                            family=family,
+                            cell=int(cell_id_label),
+                            stratum="R1012_SHIFT_ON_OBLIQUE_SHARED_STRUCTURE",
+                            pitch_um=pitch,
+                            lattice_position=lattice_pos,
+                            noise_model=noise_model,
+                            faint_corner=faint_corner,
+                            geometry=geometry,
+                            sample_pitch_b_factor=float(spb_factor),
+                            fold_z_amp_um=fold_z_um,
+                            direction=d_lbl,
+                            subcase_label=f"sh{int(round(100 * sh_c))}_s{slp:g}_{o_dir}_{p_tag}",
+                            intended_class=intend_c,
+                            realized_truth_class=real_c,
+                            true_median_error_um=err_um,
+                            is_true_proposal=is_tp,
+                            slope_um_per_vx=slp,
+                            tilt_direction=o_dir,
+                            common_variance_share=sh_c,
+                            entropy_tuple=ent_tuple,
+                            surrogate_seed=sd,
+                            volume_sha256_16=v_sha,
+                            vol_sampler=pd["vs"],
+                            surface_src_d0=pd["sa0"],
+                            surface_dst_d0=pd["sb0"],
+                            target_mask=pd["tgt"],
+                            buffered_src_mask=ma,
+                            buffered_dst_mask=mb,
+                            proposal=prop,
+                            mask_trimmed_for_fit_overlap=False,
+                            n_fit_overlap_pixels_trimmed=0,
+                        ))
+    return obs_out
+
+
 # =============================================================================
 # 3. SCHEDULE-B STOP-RULE SCORER (`S1`, `S2` + `>= 0.15` CORR, `S2b`, `S2c`, `S4`, `x13c_oneratio`)
 # =============================================================================
@@ -861,6 +1093,69 @@ def _frac_opt(k: int, n: int) -> Optional[float]:
     return None if n <= 0 else round(float(k) / float(n), 4)
 
 
+def _status_from_met(met: Optional[bool]) -> str:
+    if met is None:
+        return "NOT_EVALUABLE_EMPTY_DENOMINATOR"
+    return "MET" if met else "NOT_MET"
+
+
+def _combine_three_valued(flags: Sequence[Optional[bool]]) -> Optional[bool]:
+    if not flags:
+        return None
+    if any(f is False for f in flags):
+        return False
+    if any(f is None for f in flags):
+        return None
+    return True
+
+
+def _validate_scorer_row_types(rows_l: Sequence[Mapping[str, Any]]) -> None:
+    """Strict input-type guard (Decision 33): reject string booleans and non-numeric strings."""
+    for idx, r in enumerate(rows_l):
+        for int_col in ("parent_idx", "cell"):
+            if int_col not in r:
+                raise TypeError(f"Row {idx} missing required integer column {int_col!r}")
+            v = r[int_col]
+            if isinstance(v, bool) or not isinstance(v, (int, np.integer)):
+                raise TypeError(f"Row {idx} column {int_col!r} must be int, got {type(v).__name__}: {v!r}")
+        if "pitch_um" not in r:
+            raise TypeError(f"Row {idx} missing required numeric column 'pitch_um'")
+        pv = r["pitch_um"]
+        if isinstance(pv, bool) or not isinstance(pv, (int, float, np.number)):
+            raise TypeError(f"Row {idx} column 'pitch_um' must be numeric, got {type(pv).__name__}: {pv!r}")
+        for bool_col in ("is_true_proposal", "mask_trimmed_for_fit_overlap"):
+            if bool_col in r and r[bool_col] is not None:
+                bv = r[bool_col]
+                if not isinstance(bv, (bool, np.bool_)):
+                    raise TypeError(
+                        f"Row {idx} column {bool_col!r} must be bool or None, got {type(bv).__name__}: {bv!r}"
+                    )
+        for num_col in ("slope_um_per_vx", "common_variance_share"):
+            if num_col in r and r[num_col] is not None:
+                nv = r[num_col]
+                if isinstance(nv, bool) or not isinstance(nv, (int, float, np.number)):
+                    raise TypeError(
+                        f"Row {idx} column {num_col!r} must be numeric or None, got {type(nv).__name__}: {nv!r}"
+                    )
+        if "fold_fit_exceptions_n" in r and r["fold_fit_exceptions_n"] is not None:
+            fv = r["fold_fit_exceptions_n"]
+            if isinstance(fv, bool) or not isinstance(fv, (int, np.integer)):
+                raise TypeError(
+                    f"Row {idx} column 'fold_fit_exceptions_n' must be int or None, got {type(fv).__name__}: {fv!r}"
+                )
+
+
+def _cell_pair_yield_summary(sub: Sequence[Mapping[str, Any]], candidate_col: str) -> dict[str, Any]:
+    c02 = [r for r in sub if int(r["cell"]) in (0, 2) and str(r["realized_truth_class"]) == "CORRECT"]
+    c3 = [r for r in sub if int(r["cell"]) == 3 and str(r["realized_truth_class"]) == "WRONG"]
+    sup = sum(1 for r in c02 if str(r[candidate_col]) == "SUPPORT")
+    vet = sum(1 for r in c3 if str(r[candidate_col]) == "CONTRADICT")
+    return {
+        "cells0and2_support": [sup, len(c02), _frac_opt(sup, len(c02))],
+        "cell3_veto": [vet, len(c3), _frac_opt(vet, len(c3))],
+    }
+
+
 def score_v2_schedule_stop_rules(
     rows: Sequence[Mapping[str, Any]],
     *,
@@ -869,15 +1164,22 @@ def score_v2_schedule_stop_rules(
     shadow_oneratio_col: str = "x13c_oneratio_verdict",
     x11g_col: str = "x11g_verdict",
     x13c_reason_col: str = "x13c_reason",
+    n_slot_build_failures: int = 0,
 ) -> dict[str, Any]:
-    """Score Schedule-B rehearsal or validation rows against all Note 012 stop rules."""
+    """Score Schedule-B rehearsal or validation rows against all Note 012 & Decision 33 stop rules."""
+    if isinstance(n_slot_build_failures, bool) or not isinstance(n_slot_build_failures, (int, np.integer)) or int(n_slot_build_failures) < 0:
+        raise TypeError(f"n_slot_build_failures must be a non-negative int, got {n_slot_build_failures!r}")
+    n_build_fail = int(n_slot_build_failures)
+
     rows_l = list(rows)
+    _validate_scorer_row_types(rows_l)
     parents_all = sorted({int(r["parent_idx"]) for r in rows_l})
 
     # S1: Zero false decisions per parent across every family, cell, pitch, noise model & direction
     false_rows = [r for r in rows_l if _is_false_decision_v2(str(r[candidate_col]), str(r["realized_truth_class"]))]
     false_parents = sorted({int(r["parent_idx"]) for r in false_rows})
     nc_vetoes = [r for r in rows_l if str(r["realized_truth_class"]) == "NO_CORRESPONDENCE" and str(r[candidate_col]) == "CONTRADICT"]
+    s1_met: Optional[bool] = None if len(rows_l) == 0 else bool(len(false_parents) == 0)
     s1 = {
         "n_rows_scored": len(rows_l),
         "n_parents_scored": len(parents_all),
@@ -887,86 +1189,132 @@ def score_v2_schedule_stop_rules(
         "parents_with_false_decision": len(false_parents),
         "false_parent_ids": false_parents,
         "vetoes_on_no_correspondence_tabulated": len(nc_vetoes),
-        "met": len(false_parents) == 0,
+        "met": s1_met,
+        "status": _status_from_met(s1_met),
     }
 
     # S2: Pooled per-pitch core yield (>= 0.25) + correlated-noise non-collapse sub-floor (>= 0.15)
     pos_rows = [r for r in rows_l if str(r["family"]) in POSITIVE_FAMILIES_V2]
     s2_by_pitch: dict[str, Any] = {}
-    s2_all_clear = True
-    s2_corr_clear = True
+    primary_flags: list[Optional[bool]] = []
+    corr_flags: list[Optional[bool]] = []
+    white_by_pitch: dict[str, Any] = {}
+    by_cell_pitch: dict[str, Any] = {}
+    by_family_pitch: dict[str, Any] = {}
+    faint_corners_pitch: dict[str, Any] = {}
+    direction_split_pitch: dict[str, Any] = {}
     for p in PITCHES_UM_V2:
+        pk = str(p)
         p_rows = [r for r in pos_rows if abs(float(r["pitch_um"]) - p) < 1e-6]
         c02 = [r for r in p_rows if int(r["cell"]) in (0, 2) and str(r["realized_truth_class"]) == "CORRECT"]
         c3 = [r for r in p_rows if int(r["cell"]) == 3 and str(r["realized_truth_class"]) == "WRONG"]
         sup = sum(1 for r in c02 if str(r[candidate_col]) == "SUPPORT")
         vet = sum(1 for r in c3 if str(r[candidate_col]) == "CONTRADICT")
         f_sup, f_vet = _frac_opt(sup, len(c02)), _frac_opt(vet, len(c3))
-        if f_sup is None or f_sup < YIELD_FLOOR_V2 or f_vet is None or f_vet < YIELD_FLOOR_V2:
-            s2_all_clear = False
+        primary_flags.append(None if not c02 else bool(f_sup is not None and f_sup >= YIELD_FLOOR_V2))
+        primary_flags.append(None if not c3 else bool(f_vet is not None and f_vet >= YIELD_FLOOR_V2))
 
-        # Correlated-noise non-collapse sub-floor (`>= 0.15`)
         c02_corr = [r for r in c02 if str(r["noise_model"]) == "correlated_gaussian_sigma_0p6_vx"]
         c3_corr = [r for r in c3 if str(r["noise_model"]) == "correlated_gaussian_sigma_0p6_vx"]
         sup_c = sum(1 for r in c02_corr if str(r[candidate_col]) == "SUPPORT")
         vet_c = sum(1 for r in c3_corr if str(r[candidate_col]) == "CONTRADICT")
         fc_sup, fc_vet = _frac_opt(sup_c, len(c02_corr)), _frac_opt(vet_c, len(c3_corr))
-        if (c02_corr and (fc_sup is None or fc_sup < CORR_SUBFLOOR_V2)) or (c3_corr and (fc_vet is None or fc_vet < CORR_SUBFLOOR_V2)):
-            s2_corr_clear = False
+        corr_flags.append(None if not c02_corr else bool(fc_sup is not None and fc_sup >= CORR_SUBFLOOR_V2))
+        corr_flags.append(None if not c3_corr else bool(fc_vet is not None and fc_vet >= CORR_SUBFLOOR_V2))
 
-        s2_by_pitch[str(p)] = {
+        s2_by_pitch[pk] = {
             "cells0and2_support": [sup, len(c02), f_sup],
             "cell3_veto": [vet, len(c3), f_vet],
             "correlated_cells0and2_support": [sup_c, len(c02_corr), fc_sup],
             "correlated_cell3_veto": [vet_c, len(c3_corr), fc_vet],
         }
+
+        # Companion summaries (Decision 33)
+        white_by_pitch[pk] = _cell_pair_yield_summary(
+            [r for r in p_rows if str(r["noise_model"]) == "white"], candidate_col
+        )
+        for cid, tgt_cls, want_v in ((0, "CORRECT", "SUPPORT"), (2, "CORRECT", "SUPPORT"), (3, "WRONG", "CONTRADICT")):
+            sub_c = [r for r in p_rows if int(r["cell"]) == cid and str(r["realized_truth_class"]) == tgt_cls]
+            k_c = sum(1 for r in sub_c if str(r[candidate_col]) == want_v)
+            by_cell_pitch[f"cell{cid}|pitch_{pk}"] = [k_c, len(sub_c), _frac_opt(k_c, len(sub_c))]
+        for fam in POSITIVE_FAMILIES_V2:
+            by_family_pitch[f"{fam}|pitch_{pk}"] = _cell_pair_yield_summary(
+                [r for r in p_rows if str(r["family"]) == fam], candidate_col
+            )
+        f6_rows = [r for r in p_rows if str(r["family"]) == "F6_low_snr_faint"]
+        for corner in sorted(FAINT_CORNER_PARAMS_V2):
+            faint_corners_pitch[f"{corner}|pitch_{pk}"] = _cell_pair_yield_summary(
+                [r for r in f6_rows if str(r.get("faint_corner", "")) == corner], candidate_col
+            )
+        d_map: dict[str, Any] = {}
+        for d_lbl in ("A_to_B", "B_to_A"):
+            d_map[d_lbl] = _cell_pair_yield_summary(
+                [r for r in p_rows if str(r.get("direction", "")) == d_lbl], candidate_col
+            )
+        direction_split_pitch[pk] = d_map
+
+    s2_primary_met = _combine_three_valued(primary_flags)
+    s2_corr_met = _combine_three_valued(corr_flags)
+    s2_met = _combine_three_valued([s2_primary_met, s2_corr_met])
     s2 = {
         "primary_floor": YIELD_FLOOR_V2,
         "correlated_subfloor": CORR_SUBFLOOR_V2,
         "by_pitch": s2_by_pitch,
-        "primary_met": s2_all_clear,
-        "correlated_subfloor_met": s2_corr_clear,
-        "met": bool(s2_all_clear and s2_corr_clear),
+        "primary_met": s2_primary_met,
+        "primary_status": _status_from_met(s2_primary_met),
+        "correlated_subfloor_met": s2_corr_met,
+        "correlated_subfloor_status": _status_from_met(s2_corr_met),
+        "met": s2_met,
+        "status": _status_from_met(s2_met),
     }
 
     # S2b: Realization floor (`>= 0.60`) per core cell {0, 2, 3} & pitch
     s2b_cells: dict[str, Any] = {}
-    s2b_met = True
+    s2b_flags: list[Optional[bool]] = []
     for c_id, intend in ((0, "CORRECT"), (2, "CORRECT"), (3, "WRONG")):
         for p in PITCHES_UM_V2:
             sub = [r for r in pos_rows if int(r["cell"]) == c_id and abs(float(r["pitch_um"]) - p) < 1e-6]
             n_real = sum(1 for r in sub if str(r["realized_truth_class"]) == intend)
             fr = _frac_opt(n_real, len(sub))
-            if sub and (fr is None or fr < REALIZATION_FLOOR_V2):
-                s2b_met = False
+            s2b_flags.append(None if not sub else bool(fr is not None and fr >= REALIZATION_FLOOR_V2))
             s2b_cells[f"cell{c_id}|pitch_{p}"] = [n_real, len(sub), fr]
+    s2b_met = _combine_three_valued(s2b_flags)
     s2b = {
         "floor": REALIZATION_FLOOR_V2,
         "by_cell_and_pitch": s2b_cells,
         "met": s2b_met,
+        "status": _status_from_met(s2b_met),
         "status_if_missed_on_validation": "INCONCLUSIVE_LOW_BUILDER_REALIZATION",
     }
 
-    # S2c: Cell 15 exclusively on true-proposal rows realizing CORRECT (Note 012 Decision 27)
+    # S2c: Cell 15 exclusively on true-proposal rows realizing CORRECT (Note 012 Decision 27 & Decision 33)
     c15_true = [
         r for r in pos_rows
         if int(r["cell"]) == 15 and bool(r.get("is_true_proposal", False)) and str(r["realized_truth_class"]) == "CORRECT"
     ]
     c15_by_pitch: dict[str, Any] = {}
-    c15_pitch_ok = True
+    c15_pitch_flags: list[Optional[bool]] = []
     for p in PITCHES_UM_V2:
         sub = [r for r in c15_true if abs(float(r["pitch_um"]) - p) < 1e-6]
         k_sup = sum(1 for r in sub if str(r[candidate_col]) == "SUPPORT")
         fr = _frac_opt(k_sup, len(sub))
-        if sub and (fr is None or fr < CELL15_PITCH_FLOOR_V2):
-            c15_pitch_ok = False
+        c15_pitch_flags.append(None if not sub else bool(fr is not None and fr >= CELL15_PITCH_FLOOR_V2))
         c15_by_pitch[str(p)] = [k_sup, len(sub), fr]
     k_pool = sum(1 for r in c15_true if str(r[candidate_col]) == "SUPPORT")
     fr_pool = _frac_opt(k_pool, len(c15_true))
+    pooled_flag: Optional[bool] = None if not c15_true else bool(fr_pool is not None and fr_pool >= CELL15_POOLED_FLOOR_V2)
+    clause_abs = _combine_three_valued([*c15_pitch_flags, pooled_flag])
     k_ref = sum(1 for r in c15_true if str(r.get(baseline_nx_col, "")) == "SUPPORT")
     ret_vs_ref = _frac_opt(k_pool, k_ref) if k_ref > 0 else None
-    clause_abs = bool(c15_pitch_ok and fr_pool is not None and fr_pool >= CELL15_POOLED_FLOOR_V2)
-    clause_ret = bool(ret_vs_ref is not None and ret_vs_ref >= CELL15_RETENTION_FLOOR_V2)
+    clause_ret: Optional[bool] = None if k_ref == 0 else bool(ret_vs_ref is not None and ret_vs_ref >= CELL15_RETENTION_FLOOR_V2)
+    if not c15_true:
+        s2c_met: Optional[bool] = None
+    elif clause_abs is True or clause_ret is True:
+        s2c_met = True
+    elif clause_abs is None and clause_ret is not True:
+        s2c_met = None
+    else:
+        s2c_met = False
     s2c = {
         "rows_true_proposal_realized_correct": len(c15_true),
         "by_pitch_support": c15_by_pitch,
@@ -975,7 +1323,28 @@ def score_v2_schedule_stop_rules(
         "retention_vs_nx_exp1010": ret_vs_ref,
         "clause_absolute_met": clause_abs,
         "clause_retention_met": clause_ret,
-        "met": bool((not c15_true) or clause_abs or clause_ret),
+        "met": s2c_met,
+        "status": _status_from_met(s2c_met),
+    }
+
+    # S4: Clean execution (zero slot build failures, evaluator exceptions, and fold-fit exceptions)
+    n_eval_exc = sum(
+        1 for r in rows_l
+        if bool(r.get("evaluator_exception"))
+        or bool(r.get("evaluation_raised"))
+        or str(r.get(candidate_col, "")) == "EXCEPTION"
+    )
+    n_fold_exc = sum(1 for r in rows_l if int(r.get("fold_fit_exceptions_n") or 0) > 0)
+    if len(rows_l) == 0 and n_build_fail == 0:
+        s4_met: Optional[bool] = None
+    else:
+        s4_met = bool(n_build_fail == 0 and n_eval_exc == 0 and n_fold_exc == 0)
+    s4 = {
+        "n_slot_build_failures": n_build_fail,
+        "n_rows_with_eval_exception": n_eval_exc,
+        "n_rows_with_fold_fit_exception": n_fold_exc,
+        "met": s4_met,
+        "status": _status_from_met(s4_met),
     }
 
     # Cell 19 mild-tilt diagnostic SUPPORT curve by slope x tilt_direction (P2, no floor)
@@ -983,7 +1352,7 @@ def score_v2_schedule_stop_rules(
     c19_curve: dict[str, Any] = {}
     for slp in TILT_MILD_SLOPES_V2:
         for td in TILT_DIRECTIONS_V2:
-            sub = [r for r in c19_rows if r.get("slope_um_per_vx") == slp and r.get("tilt_direction") == td]
+            sub = [r for r in c19_rows if r.get("slope_um_per_vx") is not None and float(r["slope_um_per_vx"]) == slp and r.get("tilt_direction") == td]
             k_sup = sum(1 for r in sub if str(r[candidate_col]) == "SUPPORT")
             c19_curve[f"s{slp:g}|{td}"] = [k_sup, len(sub), _frac_opt(k_sup, len(sub))]
 
@@ -991,26 +1360,33 @@ def score_v2_schedule_stop_rules(
     c18_rows = [r for r in rows_l if int(r["cell"]) == 18]
     c18_signed = [r for r in c18_rows if str(r[candidate_col]) in cand_arm.DECISION_VERDICTS]
 
-    # Pre-registered `x13c_oneratio` shadow evaluation (Open Decision 26)
+    # Pre-registered `x13c_oneratio` shadow evaluation (Decisions 26 & 33: excludes NO_CORRESPONDENCE)
     oneratio_summary: Optional[dict[str, Any]] = None
     if rows_l and shadow_oneratio_col in rows_l[0]:
         or_false = [r for r in rows_l if _is_false_decision_v2(str(r[shadow_oneratio_col]), str(r["realized_truth_class"]))]
         unavail_lost = [
             r for r in rows_l
-            if str(r.get(x11g_col, "")) in cand_arm.DECISION_VERDICTS
+            if str(r["realized_truth_class"]) in ("CORRECT", "WRONG")
+            and str(r.get(x11g_col, "")) in cand_arm.DECISION_VERDICTS
             and (not _is_false_decision_v2(str(r.get(x11g_col, "")), str(r["realized_truth_class"])))
             and str(r.get(x13c_reason_col, "")) == cand_arm.REASON_LAGC_UNAVAILABLE_V1011
         ]
         recovered = sum(1 for r in unavail_lost if str(r[shadow_oneratio_col]) == str(r.get(x11g_col, "")))
+        if len(or_false) > 0:
+            sh_met: Optional[bool] = False
+        elif len(unavail_lost) == 0:
+            sh_met = None
+        else:
+            sh_met = bool((recovered / len(unavail_lost)) >= 0.50)
         oneratio_summary = {
             "false_decision_rows": len(or_false),
             "parents_with_false_decision": len({int(r["parent_idx"]) for r in or_false}),
             "x13c_unavailable_lost_correct_rows": len(unavail_lost),
             "recovered_by_oneratio": recovered,
             "recovery_fraction": _frac_opt(recovered, len(unavail_lost)),
-            "preregistered_shadow_bar_met": bool(
-                len(or_false) == 0 and (len(unavail_lost) == 0 or (recovered / len(unavail_lost)) >= 0.50)
-            ),
+            "preregistered_shadow_bar_met": sh_met,
+            "status": _status_from_met(sh_met),
+            "denominator_excludes_no_correspondence": True,
         }
 
     return {
@@ -1018,8 +1394,20 @@ def score_v2_schedule_stop_rules(
         "S2_yield": s2,
         "S2b_realisation": s2b,
         "S2c_cell_15": s2c,
+        "S4_clean_execution": s4,
         "cell19_mild_tilt_diagnostic_curve": c19_curve,
         "cell18_weak_texture_signed_decisions": len(c18_signed),
         "shadow_x13c_oneratio": oneratio_summary,
-        "all_stop_rules_met": bool(s1["met"] and s2["met"] and s2b["met"] and s2c["met"]),
+        "white_noise_by_pitch": white_by_pitch,
+        "by_cell_and_pitch": by_cell_pitch,
+        "by_family_and_pitch": by_family_pitch,
+        "faint_corners_by_pitch": faint_corners_pitch,
+        "direction_split_by_pitch": direction_split_pitch,
+        "all_stop_rules_met": bool(
+            s1["met"] is True
+            and s2["met"] is True
+            and s2b["met"] is True
+            and s2c["met"] is True
+            and s4["met"] is True
+        ),
     }

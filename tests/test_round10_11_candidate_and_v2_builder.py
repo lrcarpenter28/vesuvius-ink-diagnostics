@@ -327,3 +327,133 @@ def test_v2_builder_all_20_cells_smoke_and_stop_rule_scorer() -> None:
     assert summary["S1_safety"]["n_rows_scored"] == len(scored_rows)
     assert summary["cell18_weak_texture_signed_decisions"] == 0
     assert summary["shadow_x13c_oneratio"] is not None
+    assert "S4_clean_execution" in summary
+    assert "white_noise_by_pitch" in summary
+    assert "by_cell_and_pitch" in summary
+    assert "by_family_and_pitch" in summary
+    assert "faint_corners_by_pitch" in summary
+    assert "direction_split_by_pitch" in summary
+
+
+def test_v2_builder_decision32_per_root_lock() -> None:
+    """Decision 32: unlocking one reserved root keeps the other hard-locked; bool/invalid rejected."""
+    import inspect
+
+    assert "allow_reserved_validation_root" not in inspect.signature(v2b.refuse_reserved_validation_roots).parameters
+    assert "allow_reserved_validation_root" not in inspect.signature(v2b.spawn_v2_world_rngs).parameters
+    assert "allow_reserved_validation_root" not in inspect.signature(v2b.materialize_v2_cell_observations).parameters
+
+    # Unlocking 1070000 permits 1070000 only; 1080000 remains locked (and vice versa).
+    v2b.refuse_reserved_validation_roots(1070000, 1, 0, 0, unlocked_validation_root=1070000)
+    with pytest.raises(ValueError, match="1080000"):
+        v2b.refuse_reserved_validation_roots(1080000, 1, 0, 0, unlocked_validation_root=1070000)
+    with pytest.raises(ValueError, match="1080000"):
+        v2b.refuse_reserved_validation_roots(1070000, 1080000, 0, 0, unlocked_validation_root=1070000)
+
+    v2b.refuse_reserved_validation_roots(1080000, 1, 0, 0, unlocked_validation_root=1080000)
+    with pytest.raises(ValueError, match="1070000"):
+        v2b.refuse_reserved_validation_roots(1070000, 1, 0, 0, unlocked_validation_root=1080000)
+
+    for bad in (True, False, 1069700, 999999, "1070000"):
+        with pytest.raises(ValueError, match="unlocked_validation_root"):
+            v2b.refuse_reserved_validation_roots(1069700, 1, 0, 0, unlocked_validation_root=bad)  # type: ignore[arg-type]
+    with pytest.raises(TypeError, match="bool"):
+        v2b.spawn_v2_world_rngs(True, 1, 0, 0)  # type: ignore[arg-type]
+
+
+def test_v2_builder_decision30_31_cell9_zero_overlap_and_trim_flags() -> None:
+    """Decisions 30 & 31: Cell 9 displaced proposals have 0 fit-voxel overlap and carry trim flags."""
+    parent0 = v2b.build_validation_schedule_v2_schedule_b()[0]
+    obs9 = v2b.materialize_v2_cell_observations(
+        parent0, "F3_voronoi_cellular", 9, 8.640,
+        root_ns=v2b.DEV_REHEARSAL_ROOT_V1011, experiment_ns=10697005,
+    )
+    assert len(obs9) == 6
+    assert any(o.mask_trimmed_for_fit_overlap and o.n_fit_overlap_pixels_trimmed > 0 for o in obs9)
+    for o in obs9:
+        fit = np.asarray(o.proposal.v_fit_ids, dtype=np.int64)
+        v_buf = np.union1d(
+            o.surface_src_d0.footprint.voxels_for_mask(o.buffered_src_mask),
+            o.surface_dst_d0.footprint.voxels_for_mask(o.buffered_dst_mask),
+        )
+        assert int(np.intersect1d(fit, v_buf, assume_unique=True).size) == 0
+        assert o.mask_trimmed_for_fit_overlap == (o.n_fit_overlap_pixels_trimmed > 0)
+
+
+def test_v2_scorer_decision33_empty_sets_strict_types_s4_and_shadow_denominator() -> None:
+    """Decision 33: empty denominators -> None, string bool/num rejected, S4 enforced, NC excluded."""
+    empty_res = v2b.score_v2_schedule_stop_rules([])
+    assert empty_res["S1_safety"]["met"] is None
+    assert empty_res["S1_safety"]["status"] == "NOT_EVALUABLE_EMPTY_DENOMINATOR"
+    assert empty_res["S2_yield"]["met"] is None
+    assert empty_res["S2b_realisation"]["met"] is None
+    assert empty_res["S2c_cell_15"]["met"] is None
+    assert empty_res["S4_clean_execution"]["met"] is None
+    assert empty_res["all_stop_rules_met"] is False
+
+    # Strict typing rejects string booleans and non-numeric strings.
+    base_row = {
+        "parent_idx": 0, "family": "F3_voronoi_cellular", "cell": 15, "pitch_um": 8.64,
+        "noise_model": "white", "faint_corner": "contrast_1p00_noise_0p40", "direction": "A_to_B",
+        "realized_truth_class": "CORRECT", "is_true_proposal": True, "slope_um_per_vx": 0.5,
+        "tilt_direction": "along", "x13c_verdict": "SUPPORT", "x13c_reason": "SUPPORTED",
+        "x11g_verdict": "SUPPORT", "exp1010_psdfb_verdict": "SUPPORT", "x13c_oneratio_verdict": "SUPPORT",
+        "fold_fit_exceptions_n": 0,
+    }
+    with pytest.raises(TypeError, match="is_true_proposal"):
+        v2b.score_v2_schedule_stop_rules([{**base_row, "is_true_proposal": "False"}])
+    with pytest.raises(TypeError, match="slope_um_per_vx"):
+        v2b.score_v2_schedule_stop_rules([{**base_row, "slope_um_per_vx": "0.5"}])
+    with pytest.raises(TypeError, match="parent_idx"):
+        v2b.score_v2_schedule_stop_rules([{**base_row, "parent_idx": True}])
+
+    # NO_CORRESPONDENCE excluded from shadow recovery denominator & S4 catches build/eval/fold failures.
+    rows_sh = [
+        {
+            **base_row, "cell": 10, "realized_truth_class": "NO_CORRESPONDENCE",
+            "x11g_verdict": "CONTRADICT", "x13c_verdict": "ABSTAIN",
+            "x13c_reason": cand_arm.REASON_LAGC_UNAVAILABLE_V1011, "x13c_oneratio_verdict": "CONTRADICT",
+        },
+        {
+            **base_row, "cell": 19, "realized_truth_class": "CORRECT",
+            "x11g_verdict": "SUPPORT", "x13c_verdict": "ABSTAIN",
+            "x13c_reason": cand_arm.REASON_LAGC_UNAVAILABLE_V1011, "x13c_oneratio_verdict": "SUPPORT",
+        },
+    ]
+    res_sh = v2b.score_v2_schedule_stop_rules(rows_sh, n_slot_build_failures=1)
+    assert res_sh["shadow_x13c_oneratio"]["x13c_unavailable_lost_correct_rows"] == 1
+    assert res_sh["shadow_x13c_oneratio"]["recovered_by_oneratio"] == 1
+    assert res_sh["shadow_x13c_oneratio"]["denominator_excludes_no_correspondence"] is True
+    assert res_sh["S4_clean_execution"]["met"] is False
+    assert res_sh["all_stop_rules_met"] is False
+
+
+def test_round10_12_shift_on_oblique_helper() -> None:
+    """Note 015 §11 helper: exact pitch, isolated tuple, reserved-root lock, exact truth classes."""
+    parent0 = v2b.build_validation_schedule_v2_schedule_b()[0]
+    with pytest.raises(ValueError, match="1070000"):
+        v2b.materialize_shift_on_oblique_observations(
+            parent0, "F4_bandpass_warped", 8.640,
+            root_ns=1070000, experiment_ns=1,
+            common_shares=(0.50,), oblique_slopes_um_per_vx=(1.0,), oblique_directions=("along",),
+        )
+    obs = v2b.materialize_shift_on_oblique_observations(
+        parent0, "F4_bandpass_warped", 8.640,
+        root_ns=1069600, experiment_ns=10696199,
+        common_shares=(0.50,), oblique_slopes_um_per_vx=(1.0,), oblique_directions=("along", "across"),
+    )
+    assert len(obs) == 2 * 2 * 3  # 2 directions x 2 obs dirs x 3 proposals
+    assert all(o.entropy_tuple == [1069600, 10696199, 0, 1200] for o in obs)
+    assert {o.realized_truth_class for o in obs} == {"CORRECT", "WRONG"}
+    for o in obs:
+        if o.subcase_label.endswith("_res0"):
+            assert o.is_true_proposal is True and o.true_median_error_um == 0.0 and o.realized_truth_class == "CORRECT"
+        if o.subcase_label.endswith("_res34"):
+            assert o.is_true_proposal is False and o.true_median_error_um == 34.0 and o.realized_truth_class == "WRONG"
+        assert o.mask_trimmed_for_fit_overlap is False and o.n_fit_overlap_pixels_trimmed == 0
+        for sf in (o.surface_src_d0, o.surface_dst_d0):
+            uv = np.asarray(sf.uv_coords_um, dtype=np.float64)
+            rr, cc = sf.uv_to_rc(uv.reshape(-1, 2))
+            ii, jj = np.meshgrid(np.arange(uv.shape[0]), np.arange(uv.shape[0]), indexing="ij")
+            assert float(np.max(np.abs(np.asarray(rr) - ii.ravel()))) < 1e-9
+            assert float(np.max(np.abs(np.asarray(cc) - jj.ravel()))) < 1e-9
