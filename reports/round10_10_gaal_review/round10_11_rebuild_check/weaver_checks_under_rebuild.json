@@ -1,0 +1,77 @@
+{
+ "what_this_is": "Weaver's verification steps of Note 010 section 3.2, run under a rebuilt accelerator binary that is loaded from a folder outside the project environment. 0.00 CU.",
+ "binary_the_child_processes_load": {
+  "started_utc": "2026-12-25T03:04:13Z",
+  "seconds": 0.1,
+  "exit_code": 0,
+  "binary_sha256": "0b1ba2657f643e4606f9c1bef07d2ffc518bb3f65c9bc6c9ddca70630c0cc020",
+  "binary_bytes": 1247744,
+  "binary_in_site_packages": false
+ },
+ "parity_script": {
+  "command": "python -B -W error::RuntimeWarning scripts/verify_gaal_accel_parity.py --backend auto",
+  "started_utc": "2026-12-25T03:04:13Z",
+  "seconds": 27.5,
+  "exit_code": 0,
+  "stderr_empty": true,
+  "printed": {
+   "status": "ALL_PARITY_AND_GOVERNANCE_CHECKS_PASSED",
+   "resolved_backend": "rust",
+   "pinned_verifier_sha256_verified": true,
+   "round10_10_manifest_8_sources_untouched": true,
+   "f3_voronoi": {
+    "grid_shape": [
+     256,
+     256
+    ],
+    "python_sec": 1.0591,
+    "scipy_fast_sec": 0.0387,
+    "scipy_fast_speedup_x": 27.39,
+    "scipy_fast_max_abs_diff": 0.0,
+    "rust_sec": 0.0048,
+    "rust_speedup_x": 222.95,
+    "rust_max_abs_diff": 0.0
+   },
+   "exp1010_plus_cvq_3rows_nnull99": {
+    "python_sec": 12.6209,
+    "accelerated_sec": 5.3816,
+    "speedup_x": 2.35,
+    "exact_verdict_and_reason_parity_3_of_3": true,
+    "max_point_or_ci_abs_diff_um": 0.0
+   },
+   "child_worker_rayon_guard": [
+    {
+     "available": true,
+     "env_rayon": "1",
+     "rayon_threads": 1
+    },
+    {
+     "available": true,
+     "env_rayon": "1",
+     "rayon_threads": 1
+    }
+   ]
+  }
+ },
+ "the_two_test_files": {
+  "command": "python -B -W error::RuntimeWarning -m pytest -p no:cacheprovider --tb=line -q tests/test_round10_registration_rust_parity.py tests/test_round10_10_context_and_physical_anchor.py",
+  "started_utc": "2026-12-25T03:04:41Z",
+  "seconds": 95.8,
+  "exit_code": 1,
+  "passed": 17,
+  "failed": 2,
+  "summary_line": "2 failed, 17 passed in 94.74s (0:01:34)",
+  "failed_tests": [
+   "tests/test_round10_10_context_and_physical_anchor.py::test_deduplicated_air_lag_decomposition_exact_identity_and_counts",
+   "tests/test_round10_10_context_and_physical_anchor.py::test_historical_10_9_manifests_and_review_untouched"
+  ],
+  "one_line_causes_as_printed": [
+   "E   ModuleNotFoundError: No module named 'torch'",
+   "scripts\\local_replay_wave10_targets.py:61: ModuleNotFoundError: No module named 'torch'",
+   "E   FileNotFoundError: [Errno 2] No such file or directory: 'audit_manifest.json'",
+   "pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'audit_manifest.json'"
+  ]
+ },
+ "cache_or_bytecode_directories_left_in_the_repository": [],
+ "written_utc": "2026-12-25T03:06:16Z"
+}

@@ -1,0 +1,1602 @@
+{
+ "what_this_is": "A check, made on 2026-12-25 after Fellowship Note 011 was committed, of whether the accelerator wheel committed in the repository is what the committed source builds. Development evidence at 0.00 CU on local CPU. No world was drawn that had not been drawn before; no reserved root was used; nothing here is validation evidence.",
+ "written_utc": "2026-12-25T03:06:51Z",
+ "repository": {
+  "head": "b777062bd1ed3b894021dab2ec9a9dd6c0c4d8b3",
+  "commit_that_added_the_wheel": "c414d0f6d5c3308081f4d130bbf6aba2ef46471e",
+  "lib_rs_sha256": "db625936ab4e70e7a3761e00bb2a846cc76b7192b51345e0b64a1ca264d3c3ee",
+  "cargo_lock_sha256": "d796685db7bccc4008d7492c77352af5c894384ea9c6f4733f6ab09bf3b58820",
+  "packages_in_the_lock_file": 31
+ },
+ "tools": {
+  "rustc": {
+   "binary": "rustc",
+   "commit-hash": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+   "commit-date": "2026-11-25",
+   "host": "x86_64-pc-windows-gnullvm",
+   "release": "1.100.1",
+   "LLVM version": "23.1.5",
+   "version_line": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "rustup": "rustup 1.29.4 (373310ae7 2026-12-15)",
+  "maturin": "maturin 1.16.0",
+  "installed_toolchains": [
+   "1.100.1-x86_64-pc-windows-gnullvm"
+  ],
+  "installed_components": [
+   "cargo-x86_64-pc-windows-gnullvm",
+   "rust-mingw-x86_64-pc-windows-gnullvm",
+   "rust-std-x86_64-pc-windows-gnullvm",
+   "rustc-x86_64-pc-windows-gnullvm"
+  ],
+  "release_manifest": {
+   "file_sha256": "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273",
+   "date": "2026-11-27",
+   "rust": "1.100.1 (20ddd0171 2026-11-25)",
+   "components": {
+    "rustc": {
+     "archive": "rustc-1.100.1-x86_64-pc-windows-gnullvm.tar.xz",
+     "sha256": "e50918a280ca25e47a72db6c696b9f84af2c70343b764d59deca9d5847d051ac"
+    },
+    "cargo": {
+     "archive": "cargo-1.100.1-x86_64-pc-windows-gnullvm.tar.xz",
+     "sha256": "69416f0b99f31caab3b0456a220bb53b1375aef2cfb98f4f21c8bda5260e70cf"
+    },
+    "rust-std": {
+     "archive": "rust-std-1.100.1-x86_64-pc-windows-gnullvm.tar.xz",
+     "sha256": "3bb7db0c0ccd10dd6f4c4f15929d0a0f7552e6972a3957121c3252d69369d3d7"
+    },
+    "rust-mingw": {
+     "archive": "rust-mingw-1.100.1-x86_64-pc-windows-gnullvm.tar.xz",
+     "sha256": "a63c7279ce292c600744bbfac11c108e9f8712bf4c7e24f671cd56826bae3488"
+    }
+   }
+  },
+  "rustup_installer": {
+   "file": "rustup-init.exe",
+   "bytes": 12873728,
+   "sha256": "0dc87b5146cae6cc2f7dd73ba0c44d5937cdbb50b3937d6a5bb3b9a8f303876b"
+  }
+ },
+ "how_the_rebuild_was_made": {
+  "source": "git archive of crates/vesuvius_fast at HEAD, unpacked outside the repository",
+  "command": "maturin build --release --locked --offline --out <scratch>/out_wheel, run in an export of crates/vesuvius_fast at HEAD, with CARGO_TARGET_DIR outside the repository, CARGO_BUILD_JOBS=6 and the linker of the target set to rust-lld (first build: by environment variable; second build: by the user's cargo configuration)",
+  "linker": "rust-lld, which ships in the toolchain, with the C runtime of its rust-mingw component",
+  "dependencies": "the 30 crates of the committed lock file, fetched with --locked; the build itself ran with --offline"
+ },
+ "wheels": {
+  "shipped": {
+   "wheel_sha256": "dee29439f08a6da33faaac26fd4fb73a52c46870be4c1eeca24388e44346d116",
+   "wheel_bytes": 496294,
+   "generator": "maturin (1.16.0)",
+   "binary_sha256": "688025b46780a65bc5592d65169137875e3373030c2b06d5257dc71c1cd8efd9",
+   "binary_bytes": 1270272,
+   "binary_sha256_with_the_timestamp_zeroed": "43747587ede0accd100f6f9a7a6e6dc54b1a09377855336f5da262f8b563c597",
+   "linked_at_utc": "2026-12-24T14:33:14Z",
+   "linker_version_field": "14.0",
+   "compiler_commits_named_in_the_binary": [
+    "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf"
+   ],
+   "sections": [
+    {
+     "name": ".text",
+     "bytes": 767190
+    },
+    {
+     "name": ".rdata",
+     "bytes": 140932
+    },
+    {
+     "name": ".data",
+     "bytes": 6549
+    },
+    {
+     "name": ".pdata",
+     "bytes": 12744
+    },
+    {
+     "name": ".tls",
+     "bytes": 184
+    },
+    {
+     "name": ".reloc",
+     "bytes": 2552
+    }
+   ],
+   "coff_symbols": 3594,
+   "paths_of_the_build_machine_in_the_binary": {
+    "paths_under_a_user_folder": 42,
+    "of_which_under_the_cargo_folder": 42,
+    "distinct_user_folder_names": 1,
+    "the_name_is_that_of_the_user_running_this_check": true,
+    "other_occurrences_of_the_name_of_the_user_running_this_check": 0
+   },
+   "paths_of_the_build_machine_in_the_other_members_of_the_wheel": {
+    "paths_under_a_user_folder": 0,
+    "of_which_under_the_cargo_folder": 0,
+    "distinct_user_folder_names": 0,
+    "the_name_is_that_of_the_user_running_this_check": null,
+    "other_occurrences_of_the_name_of_the_user_running_this_check": 0
+   },
+   "folder_the_crate_was_built_in_by_the_bundled_dependency_list": "C:/projectVesuvius/crates/vesuvius_fast"
+  },
+  "rebuilt": {
+   "wheel_sha256": "88cf1d4b924124c02842d6a6ad4f045e602b26cf40d98633cc77f705285ed1ef",
+   "wheel_bytes": 485204,
+   "generator": "maturin (1.16.0)",
+   "binary_sha256": "0b1ba2657f643e4606f9c1bef07d2ffc518bb3f65c9bc6c9ddca70630c0cc020",
+   "binary_bytes": 1247744,
+   "binary_sha256_with_the_timestamp_zeroed": "feba19219d2e2bb6a7f08c58a275dd0cc45d5d395655ecf649985a58b84a6db9",
+   "linked_at_utc": "2026-12-25T02:33:22Z",
+   "linker_version_field": "14.0",
+   "compiler_commits_named_in_the_binary": [
+    "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf"
+   ],
+   "sections": [
+    {
+     "name": ".text",
+     "bytes": 748422
+    },
+    {
+     "name": ".rdata",
+     "bytes": 138292
+    },
+    {
+     "name": ".data",
+     "bytes": 4101
+    },
+    {
+     "name": ".pdata",
+     "bytes": 12480
+    },
+    {
+     "name": ".tls",
+     "bytes": 184
+    },
+    {
+     "name": ".reloc",
+     "bytes": 2552
+    }
+   ],
+   "coff_symbols": 3560,
+   "paths_of_the_build_machine_in_the_binary": {
+    "paths_under_a_user_folder": 42,
+    "of_which_under_the_cargo_folder": 42,
+    "distinct_user_folder_names": 1,
+    "the_name_is_that_of_the_user_running_this_check": true,
+    "other_occurrences_of_the_name_of_the_user_running_this_check": 0
+   },
+   "paths_of_the_build_machine_in_the_other_members_of_the_wheel": {
+    "paths_under_a_user_folder": 3,
+    "of_which_under_the_cargo_folder": 0,
+    "distinct_user_folder_names": 1,
+    "the_name_is_that_of_the_user_running_this_check": true,
+    "other_occurrences_of_the_name_of_the_user_running_this_check": 0
+   },
+   "folder_the_crate_was_built_in_by_the_bundled_dependency_list": "<a folder under a user folder>"
+  },
+  "second_rebuild": {
+   "wheel_sha256": "f8e4289bd882693a64496dbd3006985688e3c8fa0ac4491f4b12768c85cc1736",
+   "binary_sha256": "3e412d21d8038b7b1f296ce7c5a925c3354d30d930cd2c92009ac43dc32ce7c3",
+   "binary_sha256_with_the_timestamp_zeroed": "feba19219d2e2bb6a7f08c58a275dd0cc45d5d395655ecf649985a58b84a6db9",
+   "linked_at_utc": "2026-12-25T02:42:16Z"
+  }
+ },
+ "wheel_members": [
+  {
+   "member": "vesuvius_fast-0.1.0.dist-info/METADATA",
+   "bytes_shipped": 249,
+   "bytes_rebuilt": 249,
+   "same_bytes": true
+  },
+  {
+   "member": "vesuvius_fast-0.1.0.dist-info/RECORD",
+   "bytes_shipped": 517,
+   "bytes_rebuilt": 517,
+   "same_bytes": false
+  },
+  {
+   "member": "vesuvius_fast-0.1.0.dist-info/WHEEL",
+   "bytes_shipped": 96,
+   "bytes_rebuilt": 96,
+   "same_bytes": true
+  },
+  {
+   "member": "vesuvius_fast-0.1.0.dist-info/sboms/vesuvius_fast.cyclonedx.json",
+   "bytes_shipped": 36050,
+   "bytes_rebuilt": 36257,
+   "same_bytes": false
+  },
+  {
+   "member": "vesuvius_fast/__init__.py",
+   "bytes_shipped": 135,
+   "bytes_rebuilt": 135,
+   "same_bytes": true
+  },
+  {
+   "member": "vesuvius_fast/vesuvius_fast.pyd",
+   "bytes_shipped": 1270272,
+   "bytes_rebuilt": 1247744,
+   "same_bytes": false
+  }
+ ],
+ "sections": [
+  {
+   "name": ".text",
+   "bytes_shipped": 767190,
+   "bytes_rebuilt": 748422,
+   "same_bytes": false
+  },
+  {
+   "name": ".rdata",
+   "bytes_shipped": 140932,
+   "bytes_rebuilt": 138292,
+   "same_bytes": false
+  },
+  {
+   "name": ".data",
+   "bytes_shipped": 6549,
+   "bytes_rebuilt": 4101,
+   "same_bytes": false
+  },
+  {
+   "name": ".pdata",
+   "bytes_shipped": 12744,
+   "bytes_rebuilt": 12480,
+   "same_bytes": false
+  },
+  {
+   "name": ".tls",
+   "bytes_shipped": 184,
+   "bytes_rebuilt": 184,
+   "same_bytes": true
+  },
+  {
+   "name": ".reloc",
+   "bytes_shipped": 2552,
+   "bytes_rebuilt": 2552,
+   "same_bytes": false
+  }
+ ],
+ "imports": {
+  "libraries": {
+   "api-ms-win-core-synch-l1-2-0.dll": {
+    "only_shipped": [],
+    "only_rebuilt": [],
+    "in_both": 3
+   },
+   "api-ms-win-crt-convert-l1-1-0.dll": {
+    "only_shipped": [
+     "mbrtowc",
+     "wcrtomb"
+    ],
+    "only_rebuilt": [],
+    "in_both": 0
+   },
+   "api-ms-win-crt-environment-l1-1-0.dll": {
+    "only_shipped": [],
+    "only_rebuilt": [],
+    "in_both": 1
+   },
+   "api-ms-win-crt-filesystem-l1-1-0.dll": {
+    "only_shipped": [
+     "_lock_file",
+     "_unlock_file"
+    ],
+    "only_rebuilt": [],
+    "in_both": 0
+   },
+   "api-ms-win-crt-heap-l1-1-0.dll": {
+    "only_shipped": [
+     "malloc"
+    ],
+    "only_rebuilt": [
+     "calloc"
+    ],
+    "in_both": 1
+   },
+   "api-ms-win-crt-locale-l1-1-0.dll": {
+    "only_shipped": [
+     "localeconv"
+    ],
+    "only_rebuilt": [],
+    "in_both": 0
+   },
+   "api-ms-win-crt-math-l1-1-0.dll": {
+    "only_shipped": [],
+    "only_rebuilt": [],
+    "in_both": 5
+   },
+   "api-ms-win-crt-private-l1-1-0.dll": {
+    "only_shipped": [],
+    "only_rebuilt": [],
+    "in_both": 3
+   },
+   "api-ms-win-crt-runtime-l1-1-0.dll": {
+    "only_shipped": [
+     "_errno",
+     "strerror"
+    ],
+    "only_rebuilt": [
+     "_exit"
+    ],
+    "in_both": 6
+   },
+   "api-ms-win-crt-stdio-l1-1-0.dll": {
+    "only_shipped": [
+     "fputc"
+    ],
+    "only_rebuilt": [],
+    "in_both": 3
+   },
+   "api-ms-win-crt-string-l1-1-0.dll": {
+    "only_shipped": [
+     "strnlen",
+     "wcslen",
+     "wcsnlen"
+    ],
+    "only_rebuilt": [
+     "strncmp"
+    ],
+    "in_both": 2
+   },
+   "bcryptprimitives.dll": {
+    "only_shipped": [],
+    "only_rebuilt": [],
+    "in_both": 1
+   },
+   "kernel32.dll": {
+    "only_shipped": [],
+    "only_rebuilt": [
+     "TlsGetValue"
+    ],
+    "in_both": 55
+   },
+   "ntdll.dll": {
+    "only_shipped": [],
+    "only_rebuilt": [],
+    "in_both": 2
+   },
+   "python3.dll": {
+    "only_shipped": [],
+    "only_rebuilt": [],
+    "in_both": 90
+   }
+  },
+  "math_functions": {
+   "library": "api-ms-win-crt-math-l1-1-0.dll",
+   "shipped": [
+    "ceil",
+    "exp",
+    "floor",
+    "hypot",
+    "rint"
+   ],
+   "rebuilt": [
+    "ceil",
+    "exp",
+    "floor",
+    "hypot",
+    "rint"
+   ]
+  }
+ },
+ "symbols": {
+  "rust_names_shipped": 1201,
+  "rust_names_rebuilt": 1201,
+  "rust_names_in_both": 1201,
+  "crate_hashes_shipped": 23,
+  "crate_hashes_in_both": 23,
+  "other_names_only_in_the_shipped_binary": [
+   ".refptr.__tens_D2A",
+   ".refptr.__xp_a",
+   ".refptr.__xp_z",
+   ".str.10",
+   ".str.26",
+   ".str.27",
+   "__Balloc_D2A",
+   "__Bfree_D2A",
+   "__b2d_D2A",
+   "__bigtens_D2A",
+   "__cmp_D2A",
+   "__d2b_D2A",
+   "__diff_D2A",
+   "__freedtoa",
+   "__gdtoa",
+   "__i2b_D2A",
+   "__imp__errno",
+   "__imp__lock_file",
+   "__imp__unlock_file",
+   "__imp_fputc",
+   "__imp_localeconv",
+   "__imp_malloc",
+   "__imp_mbrtowc",
+   "__imp_strerror",
+   "__imp_strnlen",
+   "__imp_wcrtomb",
+   "__imp_wcslen",
+   "__imp_wcsnlen",
+   "__lshift_D2A",
+   "__mingw_cxa_tls_callback_caller_provider",
+   "__mingw_cxa_tls_callback_ptr",
+   "__mingw_dll_atexit_table_func",
+   "__mingw_dll_atexit_table_func_ptr",
+   "__mingw_dll_do_global_ctors",
+   "__mingw_dll_do_global_ctors.initialized",
+   "__mingw_dll_do_global_dtors",
+   "__mingw_dll_do_global_dtors.p",
+   "__mingw_fprintf",
+   "__mingw_pformat",
+   "__mingw_register_thread_local_exe_atexit_callback_provider",
+   "__mingw_register_thread_local_exe_atexit_callback_ptr",
+   "__mult_D2A",
+   "__multadd_D2A",
+   "__nrv_alloc_D2A",
+   "__pformat_cvt",
+   "__pformat_cvt.fpi",
+   "__pformat_efloat",
+   "__pformat_emit_efloat",
+   "__pformat_emit_float",
+   "__pformat_emit_radix_point",
+   "__pformat_emit_xfloat",
+   "__pformat_float",
+   "__pformat_gfloat",
+   "__pformat_int",
+   "__pformat_putchars",
+   "__pformat_wputchars",
+   "__pformat_xint",
+   "__pow5mult_D2A",
+   "__pow5mult_D2A.p05",
+   "__quorem_D2A",
+   "__rshift_D2A",
+   "__rv_alloc_D2A",
+   "__strcp_D2A",
+   "__tens_D2A",
+   "__tinytens_D2A",
+   "__trailz_D2A",
+   "__w64_mingwthr_callback_caller_provider",
+   "__w64_mingwthr_callback_ptr",
+   "__xp_a",
+   "__xp_z",
+   "_errno",
+   "_lock_file",
+   "_unlock_file",
+   "dtoa_CS_init",
+   "dtoa_CritSec",
+   "dtoa_lock_cleanup",
+   "fputc",
+   "freelist",
+   "localeconv",
+   "malloc",
+   "mbrtowc",
+   "p5s",
+   "pmem_next",
+   "private_mem",
+   "strerror",
+   "strnlen",
+   "wcrtomb",
+   "wcslen",
+   "wcsnlen"
+  ],
+  "other_names_only_in_the_rebuilt_binary": [
+   ".refptr._CRT_MT",
+   ".refptr.__dyn_tls_init_callback",
+   ".refptr.__mingw_app_type",
+   ".refptr.__native_dllmain_reason",
+   ".refptr.__native_startup_lock",
+   ".refptr.__native_startup_state",
+   ".str.12",
+   ".str.14",
+   ".str.8",
+   "_CRT_MT",
+   "_FindPESection",
+   "_FindPESectionByName",
+   "_FindPESectionExec",
+   "_GetPEImageBase",
+   "_IsNonwritableInCurrentImage",
+   "_ValidateImageBase",
+   "___w64_mingwthr_add_key_dtor",
+   "___w64_mingwthr_remove_key_dtor",
+   "__do_global_ctors",
+   "__do_global_dtors",
+   "__do_global_dtors.p",
+   "__dyn_tls_dtor",
+   "__dyn_tls_init",
+   "__imp_TlsGetValue",
+   "__imp__amsg_exit",
+   "__imp__exit",
+   "__imp_calloc",
+   "__imp_strncmp",
+   "__main",
+   "__mingw_GetSectionCount",
+   "__mingw_GetSectionForAddress",
+   "__mingw_TLScallback",
+   "__mingw_app_type",
+   "__mingw_enum_import_library_names",
+   "__mingw_initltsdrot_force",
+   "__mingw_initltsdyn_force",
+   "__mingw_initltssuo_force",
+   "__mingwthr_cs",
+   "__mingwthr_cs_init",
+   "__native_dllmain_reason",
+   "__native_startup_lock",
+   "__native_vcclrit_reason",
+   "__tlregdtor",
+   "__xd_a",
+   "__xd_z",
+   "__xl_c",
+   "__xl_d",
+   "_amsg_exit",
+   "_exit",
+   "_fpreset",
+   "calloc",
+   "fpreset",
+   "initialized",
+   "key_dtor_list",
+   "strncmp"
+  ]
+ },
+ "functions": {
+  "functions_in_the_shipped_binary": 1364,
+  "functions_in_the_rebuilt_binary": 1338,
+  "rust": {
+   "identical": 223,
+   "address fields only": 890,
+   "different": 0,
+   "in one build only": 0,
+   "identical, bytes": 35596,
+   "address fields only, bytes": 697812,
+   "different, bytes": 0
+  },
+  "not_rust": {
+   "identical": 11,
+   "address fields only": 155,
+   "different": 36,
+   "in one build only": 72,
+   "identical, bytes": 545,
+   "address fields only, bytes": 3375,
+   "different, bytes": 8958
+  },
+  "rust_functions_of_another_size": 0,
+  "by_group": {
+   "rust: vesuvius_fast": {
+    "address fields only": 32,
+    "address fields only, bytes": 180944,
+    "identical": 1,
+    "identical, bytes": 592
+   },
+   "rust: core": {
+    "address fields only": 307,
+    "address fields only, bytes": 140835,
+    "identical": 87,
+    "identical, bytes": 18081
+   },
+   "rust: pyo3": {
+    "address fields only": 141,
+    "address fields only, bytes": 98864,
+    "identical": 16,
+    "identical, bytes": 1696
+   },
+   "rust: rayon_core": {
+    "address fields only": 80,
+    "address fields only, bytes": 59264,
+    "identical": 3,
+    "identical, bytes": 512
+   },
+   "rust: std": {
+    "address fields only": 106,
+    "address fields only, bytes": 53886,
+    "identical": 27,
+    "identical, bytes": 3136
+   },
+   "rust: gimli": {
+    "address fields only": 20,
+    "address fields only, bytes": 33171,
+    "identical": 4,
+    "identical, bytes": 1488
+   },
+   "rust: rayon": {
+    "address fields only": 15,
+    "address fields only, bytes": 28864,
+    "identical": 1,
+    "identical, bytes": 96
+   },
+   "rust: numpy": {
+    "address fields only": 36,
+    "address fields only, bytes": 27280
+   },
+   "rust: alloc": {
+    "address fields only": 61,
+    "address fields only, bytes": 20418,
+    "identical": 55,
+    "identical, bytes": 6145
+   },
+   "rust: rustc_demangle": {
+    "address fields only": 31,
+    "address fields only, bytes": 19293,
+    "identical": 7,
+    "identical, bytes": 989
+   },
+   "rust: addr2line": {
+    "address fields only": 8,
+    "address fields only, bytes": 10637,
+    "identical": 2,
+    "identical, bytes": 801
+   },
+   "rust: once_cell": {
+    "address fields only": 21,
+    "address fields only, bytes": 8976,
+    "identical": 8,
+    "identical, bytes": 128
+   },
+   "rust: hashbrown": {
+    "address fields only": 4,
+    "address fields only, bytes": 5024,
+    "identical": 1,
+    "identical, bytes": 384
+   },
+   "rust: crossbeam_epoch": {
+    "address fields only": 13,
+    "address fields only, bytes": 4960,
+    "identical": 3,
+    "identical, bytes": 252
+   },
+   "not rust (C runtime and unwinder)": {
+    "address fields only": 155,
+    "address fields only, bytes": 3375,
+    "different": 36,
+    "different, bytes": 8958,
+    "identical": 11,
+    "identical, bytes": 545,
+    "in one build only": 72
+   },
+   "rust: crossbeam_deque": {
+    "address fields only": 5,
+    "address fields only, bytes": 3104
+   },
+   "rust: memchr": {
+    "address fields only": 1,
+    "address fields only, bytes": 528,
+    "identical": 1,
+    "identical, bytes": 512
+   },
+   "rust: __rustc": {
+    "address fields only": 7,
+    "address fields only, bytes": 756,
+    "identical": 3,
+    "identical, bytes": 160
+   },
+   "rust: object": {
+    "address fields only": 1,
+    "address fields only, bytes": 832
+   },
+   "rust: ndarray": {
+    "identical": 4,
+    "identical, bytes": 624
+   },
+   "rust: panic_unwind": {
+    "address fields only": 1,
+    "address fields only, bytes": 176
+   }
+  },
+  "address_fields_accepted": {
+   "fields_pointing_at_the_same_symbol": 9434,
+   "fields_pointing_at_the_same_constant_bytes": 3
+  },
+  "not_the_same_code_or_in_one_build_only": [
+   {
+    "name": "DllMainCRTStartup",
+    "verdict": "different: size 304 against 368",
+    "bytes_shipped": 304,
+    "bytes_rebuilt": 368
+   },
+   {
+    "name": "_CRT_INIT",
+    "verdict": "different: size 544 against 480",
+    "bytes_shipped": 544,
+    "bytes_rebuilt": 480
+   },
+   {
+    "name": "_FindPESection",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 64
+   },
+   {
+    "name": "_FindPESectionByName",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 160
+   },
+   {
+    "name": "_FindPESectionExec",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 96
+   },
+   {
+    "name": "_GCC_specific_handler",
+    "verdict": "different: at offset 75 of 1328",
+    "bytes_shipped": 1328,
+    "bytes_rebuilt": 1328
+   },
+   {
+    "name": "_GetPEImageBase",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 48
+   },
+   {
+    "name": "_IsNonwritableInCurrentImage",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 144
+   },
+   {
+    "name": "_Unwind_DeleteException",
+    "verdict": "different: at offset 46 of 112",
+    "bytes_shipped": 112,
+    "bytes_rebuilt": 112
+   },
+   {
+    "name": "_Unwind_GetDataRelBase",
+    "verdict": "different: at offset 46 of 144",
+    "bytes_shipped": 144,
+    "bytes_rebuilt": 144
+   },
+   {
+    "name": "_Unwind_GetIP",
+    "verdict": "different: at offset 66 of 112",
+    "bytes_shipped": 112,
+    "bytes_rebuilt": 112
+   },
+   {
+    "name": "_Unwind_GetIPInfo",
+    "verdict": "different: at offset 50 of 112",
+    "bytes_shipped": 112,
+    "bytes_rebuilt": 112
+   },
+   {
+    "name": "_Unwind_GetLanguageSpecificData",
+    "verdict": "different: at offset 57 of 96",
+    "bytes_shipped": 96,
+    "bytes_rebuilt": 96
+   },
+   {
+    "name": "_Unwind_GetRegionStart",
+    "verdict": "different: at offset 60 of 96",
+    "bytes_shipped": 96,
+    "bytes_rebuilt": 96
+   },
+   {
+    "name": "_Unwind_GetTextRelBase",
+    "verdict": "different: at offset 46 of 144",
+    "bytes_shipped": 144,
+    "bytes_rebuilt": 144
+   },
+   {
+    "name": "_Unwind_RaiseException",
+    "verdict": "different: at offset 51 of 128",
+    "bytes_shipped": 128,
+    "bytes_rebuilt": 128
+   },
+   {
+    "name": "_Unwind_Resume",
+    "verdict": "different: at offset 49 of 464",
+    "bytes_shipped": 464,
+    "bytes_rebuilt": 464
+   },
+   {
+    "name": "_Unwind_SetGR",
+    "verdict": "different: at offset 63 of 112",
+    "bytes_shipped": 112,
+    "bytes_rebuilt": 112
+   },
+   {
+    "name": "_Unwind_SetIP",
+    "verdict": "different: at offset 53 of 96",
+    "bytes_shipped": 96,
+    "bytes_rebuilt": 96
+   },
+   {
+    "name": "_ValidateImageBase",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 48
+   },
+   {
+    "name": "_ZL20unwind_phase2_forcedP13unw_context_tP17_Unwind_ExceptionPF19_Unwind_Reason_Codei14_Unwind_ActionyS2_P15_Unwind_ContextPvES7_",
+    "verdict": "different: at offset 255 of 928",
+    "bytes_shipped": 928,
+    "bytes_rebuilt": 928
+   },
+   {
+    "name": "_ZN9libunwind12UnwindCursorINS_17LocalAddressSpaceENS_16Registers_x86_64EE11getFloatRegEi",
+    "verdict": "different: at offset 44 of 80",
+    "bytes_shipped": 80,
+    "bytes_rebuilt": 80
+   },
+   {
+    "name": "_ZN9libunwind12UnwindCursorINS_17LocalAddressSpaceENS_16Registers_x86_64EE11setFloatRegEid",
+    "verdict": "different: at offset 44 of 80",
+    "bytes_shipped": 80,
+    "bytes_rebuilt": 80
+   },
+   {
+    "name": "_ZN9libunwind12UnwindCursorINS_17LocalAddressSpaceENS_16Registers_x86_64EE14getInfoFromSEHEy",
+    "verdict": "different: at offset 222 of 288",
+    "bytes_shipped": 288,
+    "bytes_rebuilt": 288
+   },
+   {
+    "name": "_ZN9libunwind12UnwindCursorINS_17LocalAddressSpaceENS_16Registers_x86_64EE6getRegEi",
+    "verdict": "different: at offset 22 of 112",
+    "bytes_shipped": 112,
+    "bytes_rebuilt": 112
+   },
+   {
+    "name": "_ZN9libunwind12UnwindCursorINS_17LocalAddressSpaceENS_16Registers_x86_64EE6setRegEiy",
+    "verdict": "different: at offset 293 of 320",
+    "bytes_shipped": 320,
+    "bytes_rebuilt": 320
+   },
+   {
+    "name": "_ZN9libunwind12UnwindCursorINS_17LocalAddressSpaceENS_16Registers_x86_64EE7getInfoEP15unw_proc_info_t",
+    "verdict": "different: at offset 45 of 80",
+    "bytes_shipped": 80,
+    "bytes_rebuilt": 80
+   },
+   {
+    "name": "__Balloc_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 352,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__Bfree_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 256,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "___w64_mingwthr_add_key_dtor",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 112
+   },
+   {
+    "name": "___w64_mingwthr_remove_key_dtor",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 144
+   },
+   {
+    "name": "__b2d_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 208,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__cmp_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 80,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__d2b_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 240,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__diff_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 336,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__do_global_ctors",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 112
+   },
+   {
+    "name": "__do_global_dtors",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 80
+   },
+   {
+    "name": "__dyn_tls_dtor",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 32
+   },
+   {
+    "name": "__dyn_tls_init",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 112
+   },
+   {
+    "name": "__freedtoa",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 48,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__gdtoa",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 4720,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__i2b_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 48,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__libunwind_seh_personality",
+    "verdict": "different: at offset 133 of 320",
+    "bytes_shipped": 320,
+    "bytes_rebuilt": 320
+   },
+   {
+    "name": "__lshift_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 432,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__main",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 144
+   },
+   {
+    "name": "__mingw_GetSectionCount",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 48
+   },
+   {
+    "name": "__mingw_GetSectionForAddress",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 112
+   },
+   {
+    "name": "__mingw_TLScallback",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 416
+   },
+   {
+    "name": "__mingw_dll_atexit_table_func",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 32,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__mingw_dll_do_global_ctors",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 112,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__mingw_dll_do_global_dtors",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 64,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__mingw_enum_import_library_names",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 192
+   },
+   {
+    "name": "__mingw_fprintf",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 88,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__mingw_pformat",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 3808,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__mult_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 384,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__multadd_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 304,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__nrv_alloc_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 128,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_cvt",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 320,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_efloat",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 256,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_emit_efloat",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 288,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_emit_float",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 1168,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_emit_radix_point",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 384,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_emit_xfloat",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 1312,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_float",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 336,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_gfloat",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 448,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_int",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 912,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_putchars",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 320,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_wputchars",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 416,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pformat_xint",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 1088,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__pow5mult_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 848,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__quorem_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 368,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__rshift_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 352,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__rv_alloc_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 80,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__strcp_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 48,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__tlregdtor",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 16
+   },
+   {
+    "name": "__trailz_D2A",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 64,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "__unw_get_proc_info",
+    "verdict": "different: at offset 95 of 160",
+    "bytes_shipped": 160,
+    "bytes_rebuilt": 160
+   },
+   {
+    "name": "__unw_get_proc_name",
+    "verdict": "different: at offset 110 of 192",
+    "bytes_shipped": 192,
+    "bytes_rebuilt": 192
+   },
+   {
+    "name": "__unw_get_reg",
+    "verdict": "different: at offset 105 of 192",
+    "bytes_shipped": 192,
+    "bytes_rebuilt": 192
+   },
+   {
+    "name": "__unw_getcontext",
+    "verdict": "different: size 232 against 224",
+    "bytes_shipped": 232,
+    "bytes_rebuilt": 224
+   },
+   {
+    "name": "__unw_init_local",
+    "verdict": "different: at offset 95 of 160",
+    "bytes_shipped": 160,
+    "bytes_rebuilt": 160
+   },
+   {
+    "name": "__unw_is_signal_frame",
+    "verdict": "different: at offset 88 of 144",
+    "bytes_shipped": 144,
+    "bytes_rebuilt": 144
+   },
+   {
+    "name": "__unw_resume",
+    "verdict": "different: at offset 88 of 144",
+    "bytes_shipped": 144,
+    "bytes_rebuilt": 144
+   },
+   {
+    "name": "__unw_set_reg",
+    "verdict": "different: size 320 against 304",
+    "bytes_shipped": 320,
+    "bytes_rebuilt": 304
+   },
+   {
+    "name": "__unw_step",
+    "verdict": "different: at offset 88 of 144",
+    "bytes_shipped": 144,
+    "bytes_rebuilt": 144
+   },
+   {
+    "name": "__write_memory",
+    "verdict": "different: size 448 against 416",
+    "bytes_shipped": 448,
+    "bytes_rebuilt": 416
+   },
+   {
+    "name": "_amsg_exit",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 48
+   },
+   {
+    "name": "_errno",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "_exit",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 16
+   },
+   {
+    "name": "_fpreset",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 16
+   },
+   {
+    "name": "_lock_file",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "_pei386_runtime_relocator",
+    "verdict": "different: at offset 30 of 784",
+    "bytes_shipped": 784,
+    "bytes_rebuilt": 784
+   },
+   {
+    "name": "_unlock_file",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "atexit",
+    "verdict": "different: at offset 15 of 16",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 16
+   },
+   {
+    "name": "calloc",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 16
+   },
+   {
+    "name": "dtoa_lock_cleanup",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 64,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "fputc",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "free",
+    "verdict": "different: size 6 against 16",
+    "bytes_shipped": 6,
+    "bytes_rebuilt": 16
+   },
+   {
+    "name": "getenv",
+    "verdict": "different: size 16 against 6",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 6
+   },
+   {
+    "name": "localeconv",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "malloc",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "mbrtowc",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "strerror",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "strncmp",
+    "verdict": "only in the rebuilt binary",
+    "bytes_shipped": 0,
+    "bytes_rebuilt": 16
+   },
+   {
+    "name": "strnlen",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "wcrtomb",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "wcslen",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   },
+   {
+    "name": "wcsnlen",
+    "verdict": "only in the shipped binary",
+    "bytes_shipped": 16,
+    "bytes_rebuilt": 0
+   }
+  ]
+ },
+ "replays_of_the_90_ribbed_rows": {
+  "rows": 90,
+  "rows_with_a_leaf_that_differs": 0,
+  "scene_or_volume_digests_that_differ": 0,
+  "telemetry_records_that_differ": 0,
+  "leaves": 18530,
+  "leaves_that_are_floats": 7050,
+  "leaves_that_differ": 0,
+  "call_counts_that_differ": 0,
+  "envelope_calls": 660,
+  "matrices": 1320,
+  "matrices_that_differ": 0,
+  "raise_outcomes_that_differ": 0,
+  "calls_that_raise_shipped": 23,
+  "calls_that_raise_rebuilt": 23,
+  "rows_on_which_the_committed_assertion_fires": {
+   "shipped": 11,
+   "rebuilt": 11
+  },
+  "binary_used": {
+   "shipped": [
+    [
+     "688025b46780a65bc5592d65169137875e3373030c2b06d5257dc71c1cd8efd9",
+     true
+    ]
+   ],
+   "rebuilt": [
+    [
+     "0b1ba2657f643e4606f9c1bef07d2ffc518bb3f65c9bc6c9ddca70630c0cc020",
+     false
+    ]
+   ]
+  },
+  "rayon_threads": {
+   "shipped": [
+    1
+   ],
+   "rebuilt": [
+    1
+   ]
+  },
+  "the_shipped_replay_against_the_recording_committed_in_note_011": {
+   "envelope_calls": 660,
+   "matrices": 1320,
+   "matrices_that_differ": 0,
+   "raise_outcomes_that_differ": 0,
+   "call_counts_that_differ": 0
+  }
+ },
+ "weavers_checks_under_the_rebuilt_binary": {
+  "binary_the_child_processes_loaded": {
+   "binary_sha256": "0b1ba2657f643e4606f9c1bef07d2ffc518bb3f65c9bc6c9ddca70630c0cc020",
+   "binary_in_site_packages": false
+  },
+  "parity_script": {
+   "status": "ALL_PARITY_AND_GOVERNANCE_CHECKS_PASSED",
+   "resolved_backend": "rust",
+   "exact_verdict_and_reason_parity_3_of_3": true,
+   "max_point_or_ci_abs_diff_um": 0.0,
+   "rust_max_abs_diff_of_the_texture_generator": 0.0,
+   "rayon_threads_in_the_child_workers": [
+    1,
+    1
+   ],
+   "exit_code": 0
+  },
+  "the_two_test_files": {
+   "passed": 17,
+   "failed": 2,
+   "failed_tests": [
+    "tests/test_round10_10_context_and_physical_anchor.py::test_deduplicated_air_lag_decomposition_exact_identity_and_counts",
+    "tests/test_round10_10_context_and_physical_anchor.py::test_historical_10_9_manifests_and_review_untouched"
+   ]
+  },
+  "the_two_test_files_under_the_committed_wheel_in_note_011": {
+   "passed": 17,
+   "failed": 2,
+   "failed_tests": [
+    "tests/test_round10_10_context_and_physical_anchor.py::test_deduplicated_air_lag_decomposition_exact_identity_and_counts",
+    "tests/test_round10_10_context_and_physical_anchor.py::test_historical_10_9_manifests_and_review_untouched"
+   ]
+  },
+  "left_in_the_repository": []
+ },
+ "rebuild_with_path_remapping": {
+  "what_this_is": "A third build of the same source with --remap-path-prefix, to see whether the paths of the build machine can be kept out of the binary and whether the numbers stay the same.",
+  "command": "the same command, with RUSTFLAGS holding four --remap-path-prefix entries: <home>/.cargo=/cargo, <home>/.rustup=/rustup, <crate folder>=/vesuvius_fast and <target folder>=/target (each left side written as a Windows path)",
+  "wheel": {
+   "wheel_sha256": "db88cc4a3feda4260031e918c758f0ffb05f727bc7b74410ecd21492cf1e9134",
+   "wheel_bytes": 484810,
+   "generator": "maturin (1.16.0)",
+   "binary_sha256": "4fdabc83ffedc28b7d97beae94a031115c70a509348c676fcf51de6a3d4e912b",
+   "binary_bytes": 1246720,
+   "binary_sha256_with_the_timestamp_zeroed": "50dbe89191e7cd9a594facb383eab7cd65dca622fa759ae466076494366b41cf",
+   "linked_at_utc": "2026-12-25T02:54:37Z",
+   "linker_version_field": "14.0",
+   "compiler_commits_named_in_the_binary": [
+    "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf"
+   ],
+   "sections": [
+    {
+     "name": ".text",
+     "bytes": 748422
+    },
+    {
+     "name": ".rdata",
+     "bytes": 137660
+    },
+    {
+     "name": ".data",
+     "bytes": 4101
+    },
+    {
+     "name": ".pdata",
+     "bytes": 12480
+    },
+    {
+     "name": ".tls",
+     "bytes": 184
+    },
+    {
+     "name": ".reloc",
+     "bytes": 2552
+    }
+   ],
+   "coff_symbols": 3560,
+   "paths_of_the_build_machine_in_the_binary": {
+    "paths_under_a_user_folder": 0,
+    "of_which_under_the_cargo_folder": 0,
+    "distinct_user_folder_names": 0,
+    "the_name_is_that_of_the_user_running_this_check": null,
+    "other_occurrences_of_the_name_of_the_user_running_this_check": 0
+   },
+   "paths_of_the_build_machine_in_the_other_members_of_the_wheel": {
+    "paths_under_a_user_folder": 3,
+    "of_which_under_the_cargo_folder": 0,
+    "distinct_user_folder_names": 1,
+    "the_name_is_that_of_the_user_running_this_check": true,
+    "other_occurrences_of_the_name_of_the_user_running_this_check": 0
+   },
+   "folder_the_crate_was_built_in_by_the_bundled_dependency_list": "<a folder under a user folder>"
+  },
+  "rust_names_in_this_build": 1201,
+  "rust_names_in_both_this_build_and_the_plain_rebuild": 1130,
+  "rust_names_that_differ_only_in_the_suffix_llvm_gives_a_promoted_local_symbol": 71,
+  "crate_hashes_in_both_this_build_and_the_plain_rebuild": 23,
+  "crate_hashes_in_this_build": 23,
+  "functions_against_the_plain_rebuild": {
+   "functions_in_the_rebuilt_binary": 1338,
+   "functions_in_the_remapped_binary": 1338,
+   "rust": {
+    "identical": 573,
+    "address fields only": 540,
+    "different": 0,
+    "in one build only": 0,
+    "identical, bytes": 148827,
+    "address fields only, bytes": 584581,
+    "different, bytes": 0
+   },
+   "not_rust": {
+    "identical": 24,
+    "address fields only": 201,
+    "different": 0,
+    "in one build only": 0,
+    "identical, bytes": 1265,
+    "address fields only, bytes": 13749,
+    "different, bytes": 0
+   },
+   "rust_functions_of_another_size": 0,
+   "address_fields_accepted": {
+    "fields_pointing_at_the_same_symbol": 4081,
+    "fields_pointing_at_the_same_constant_bytes": 3
+   }
+  },
+  "how_to_read_the_function_comparison": "Functions are paired by name without the suffix LLVM gives a promoted local symbol, which moves with the source paths. The path strings are shorter in this build, so constants behind them sit at other addresses; the code that points at them differs in those address fields only.",
+  "replay_of_the_90_ribbed_rows_against_the_shipped_binary": {
+   "rows": 90,
+   "rows_with_a_leaf_that_differs": 0,
+   "scene_or_volume_digests_that_differ": 0,
+   "telemetry_records_that_differ": 0,
+   "leaves": 18530,
+   "leaves_that_are_floats": 7050,
+   "leaves_that_differ": 0,
+   "call_counts_that_differ": 0,
+   "envelope_calls": 660,
+   "matrices": 1320,
+   "matrices_that_differ": 0,
+   "raise_outcomes_that_differ": 0,
+   "calls_that_raise_shipped": 23,
+   "calls_that_raise_remapped": 23,
+   "rows_on_which_the_committed_assertion_fires": {
+    "shipped": 11,
+    "remapped": 11
+   },
+   "binary_used": {
+    "shipped": [
+     [
+      "688025b46780a65bc5592d65169137875e3373030c2b06d5257dc71c1cd8efd9",
+      true
+     ]
+    ],
+    "remapped": [
+     [
+      "4fdabc83ffedc28b7d97beae94a031115c70a509348c676fcf51de6a3d4e912b",
+      false
+     ]
+    ]
+   },
+   "rayon_threads": {
+    "shipped": [
+     1
+    ],
+    "remapped": [
+     1
+    ]
+   }
+  },
+  "the_other_members_of_the_wheel": "Path remapping acts on the binary only. The dependency list that maturin bundles in the wheel names the folder the crate was built in. In the committed wheel that folder is not under a user folder. In my builds it is, because they were made in a temporary folder, and remapping does not change that."
+ },
+ "claims": {
+  "the two wheels are not byte-identical": true,
+  "the compiler commit named in the shipped binary is the installed compiler": true,
+  "the dependency list bundled in the shipped wheel equals the committed lock file": true,
+  "every Rust symbol name is in both binaries, crate hashes included": true,
+  "every Rust function is the same code in both binaries": true,
+  "every function that differs or is in one build only is outside the Rust code": true,
+  "both binaries import the same math functions from the same system library": true,
+  "both binaries import the same functions from python3.dll": true,
+  "on the 90 rows no leaf of the record and no matrix handed to the envelope differs between the binaries": true,
+  "the shipped replay ran under the shipped binary, as installed in the project environment": true,
+  "the rebuilt replay ran under the rebuilt binary, loaded from outside the project environment": true,
+  "both replays ran with one accelerator thread": true,
+  "the shipped replay reproduces the recording committed in Note 011": true,
+  "the crate is unchanged between the commit that added the wheel and HEAD": true,
+  "a second rebuild on this machine is the same binary apart from its timestamp": true,
+  "Weaver's parity script passes under the rebuilt binary, loaded from outside the project environment": true,
+  "Weaver's two test files pass and fail the same tests under the rebuilt binary as under the committed wheel": true,
+  "the shipped binary holds paths under a user folder of the machine it was built on, all of them under the cargo folder": true,
+  "a rebuild with path remapping holds no path under a user folder and no user name in its binary": true,
+  "outside its binary the committed wheel holds no path under a user folder and no user name": true,
+  "the rebuild with path remapping has the same Rust symbol names apart from the suffix LLVM gives a promoted local symbol, the same crate hashes, and no Rust function of another size": true,
+  "every function of the rebuild with path remapping, Rust or not, is the same code as in the plain rebuild": true,
+  "on the 90 rows no leaf of the record and no matrix handed to the envelope differs between the shipped binary and the rebuild with path remapping": true,
+  "the remapped replay ran under the remapped binary, loaded from outside the project environment, with one accelerator thread": true
+ },
+ "what_this_does_not_show": [
+  "Which linker and C runtime the shipped wheel was linked with. Its start-up code and its unwinder carry names the runtime bundled with Rust 1.100.1 does not have, and it carries MinGW's own printf, so it was linked against another MinGW runtime, most likely that of an LLVM-MinGW toolchain. That is an inference from symbol names, not a finding.",
+  "Equality of the C start-up, exit, printf and unwinder code: that code differs between the two binaries. None of it is on the numerical path, and the math functions are imported from the system library by both.",
+  "Anything about rows other than the 90 replayed here: three units of one safety-only family on flat equal-grid worlds, every row an abstention.",
+  "Another machine, processor or Windows version. The math functions come from the system C runtime, so two machines can differ there with either binary.",
+  "The comparison of machine code accepts a 4-byte field as an address field when it points at the same named place, or at the same constant bytes, in both builds. No disassembler was used.",
+  "Whether path remapping removes every trace of the build machine on another machine or with another layout of folders. The count is of paths under a Windows user folder and of the name of the user who ran this check, in the binary and in the other members of the wheel. Nothing else was searched for. A wheel with no such path in any member was not built here: that needs the remapping and a build folder outside the user folder together."
+ ],
+ "files": {
+  "maturin_build.log": "e9b6b0eee07f9310eb128ce49d07cdeed42b4c2de895f398e99235512b865c68",
+  "maturin_build_remapped.log": "cd8791394aafc7fe129a2c4609882780154f3737928718413db8a6419c1cde5f",
+  "rebuild_check.py": "023e2de3a9376d3b8ca5d373e0fdc22b4539b136df7870f4ca21fe6dc5c9bc1f",
+  "rebuilt_rows.py": "d39a8c54d1a87d1c395835344f504d22c084599346a73d4bc849af9d3a98930d",
+  "rows_rebuilt.json": "5d3e94889b9b96757c8a0738c98fdae0b404ff73d2efeb33fa0883076d8f404e",
+  "rows_remapped.json": "ffd0e5d3fda1809693ee2f5d242c600786de3bdcd1f2e88ff976c3a11931440e",
+  "rows_shipped.json": "abbaee7fe0e41332c8a0264369e0f1bf945d495f140a1a04c2d0a6d6a8c0cc15",
+  "weaver_checks_under_rebuild.json": "840d10cdc7093842e925fab095f4574261724b2abf0f5a3880f3a6e1aa9b2d1d",
+  "weaver_checks_under_rebuild.py": "024f223174f3741610ab31d08d31b75c623599e84fe5e3255888730d3c8a1b63"
+ }
+}
