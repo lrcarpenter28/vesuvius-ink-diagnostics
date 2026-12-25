@@ -1,0 +1,1062 @@
+{
+ "what": "Note 013: arithmetic checks of the committed Schedule B builder, and its scorer on rows written by hand. No world is built.",
+ "written_utc": "2026-12-25T04:53:09Z",
+ "repository_head": "9fe8109834855ef18400f9f647ea5152b7916792",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "script": "n13_builder_audit.py",
+ "script_sha256": "56842740fb669f6fdcf9723ffe31532388213862d2dedc46d44181470f9b0512",
+ "builder_sha256": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+ "candidate_arm_sha256": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+ "compute_units": 0.0,
+ "reserved_roots_instantiated": false,
+ "part_A": {
+  "builder_balance_audit": {
+   "n_parents": 64,
+   "full_factorial_2_pow_6": true,
+   "max_abs_main_effect_mean": 0.0,
+   "max_abs_two_factor_product_mean": 0.0,
+   "max_abs_three_factor_product_mean": 0.0,
+   "unique_seed_tuples_verified": 9728,
+   "directed_observations_per_family_block": {
+    "F3_voronoi_cellular": 236,
+    "F4_bandpass_warped": 236,
+    "F6_low_snr_faint": 248,
+    "F5_periodic_ribbed": 260
+   },
+   "directed_observations_per_parent": 980,
+   "directed_observations_total": 62720
+  },
+  "audit_parents_as_a_fraction": {
+   "parents": [
+    0,
+    11,
+    21,
+    30,
+    38,
+    45,
+    51,
+    56
+   ],
+   "largest_absolute_mean_of_a_product_by_order": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 1.0,
+    "4": 1.0
+   },
+   "defining_words": [
+    [
+     "lattice_position",
+     "fold_sign",
+     "local_shear_sign"
+    ],
+    [
+     "lattice_position",
+     "local_rotation_sign",
+     "noise_model"
+    ],
+    [
+     "fold_sign",
+     "local_rotation_sign",
+     "faint_corner"
+    ],
+    [
+     "local_shear_sign",
+     "noise_model",
+     "faint_corner"
+    ],
+    [
+     "lattice_position",
+     "fold_sign",
+     "noise_model",
+     "faint_corner"
+    ],
+    [
+     "lattice_position",
+     "local_rotation_sign",
+     "local_shear_sign",
+     "faint_corner"
+    ],
+    [
+     "fold_sign",
+     "local_rotation_sign",
+     "local_shear_sign",
+     "noise_model"
+    ]
+   ]
+  },
+  "edge_case_one_flag_unlocks_both_reserved_roots": {
+   "observed": true,
+   "reading": "`allow_reserved_validation_root=True` lifts the guard for 1070000 AND 1080000 at once.  The one-shot validation draw needs only the first; a flag that named the root it unlocks would keep the second one locked during that run.  Checked on the guard function alone: no reserved root was instantiated."
+  },
+  "charts": [
+   {
+    "pitch_um": 8.64,
+    "chart_factor": 1.0,
+    "sample_pitch_um": 8.64,
+    "n_side": 158,
+    "half_width_um": 678.24,
+    "largest_step_error_um": 9.947598300641403e-14,
+    "equals_my_layout": true,
+    "symmetric": true,
+    "distance_of_1360_over_pitch_from_a_rounding_tie": 0.09259259259260944,
+    "chart_samples_on_voxel_centres|side": 176,
+    "chart_samples_on_voxel_centres|margin_to_volume_edge_vx": 8.999999999999998,
+    "chart_samples_on_voxel_centres|phase_max_dev_vx": 2.842170943040401e-14,
+    "chart_samples_on_voxel_centres|distinct_phases": 1,
+    "chart_samples_half_way_between_voxels|side": 177,
+    "chart_samples_half_way_between_voxels|margin_to_volume_edge_vx": 9.500000000000004,
+    "chart_samples_half_way_between_voxels|phase_max_dev_vx": 2.842170943040401e-14,
+    "chart_samples_half_way_between_voxels|distinct_phases": 1
+   },
+   {
+    "pitch_um": 8.64,
+    "chart_factor": 1.08,
+    "sample_pitch_um": 9.3312,
+    "n_side": 147,
+    "half_width_um": 681.1776000000001,
+    "largest_step_error_um": 7.993605777301127e-14,
+    "equals_my_layout": true,
+    "symmetric": true,
+    "distance_of_1360_over_pitch_from_a_rounding_tie": 0.247599451303131,
+    "chart_samples_on_voxel_centres|side": 176,
+    "chart_samples_on_voxel_centres|margin_to_volume_edge_vx": 8.659999999999988,
+    "chart_samples_on_voxel_centres|phase_max_dev_vx": null,
+    "chart_samples_on_voxel_centres|distinct_phases": 25,
+    "chart_samples_half_way_between_voxels|side": 177,
+    "chart_samples_half_way_between_voxels|margin_to_volume_edge_vx": 9.159999999999993,
+    "chart_samples_half_way_between_voxels|phase_max_dev_vx": null,
+    "chart_samples_half_way_between_voxels|distinct_phases": 25
+   },
+   {
+    "pitch_um": 9.362,
+    "chart_factor": 1.0,
+    "sample_pitch_um": 9.362,
+    "n_side": 146,
+    "half_width_um": 678.745,
+    "largest_step_error_um": 7.993605777301127e-14,
+    "equals_my_layout": true,
+    "symmetric": true,
+    "distance_of_1360_over_pitch_from_a_rounding_tie": 0.23189489425337229,
+    "chart_samples_on_voxel_centres|side": 164,
+    "chart_samples_on_voxel_centres|margin_to_volume_edge_vx": 9.0,
+    "chart_samples_on_voxel_centres|phase_max_dev_vx": 2.842170943040401e-14,
+    "chart_samples_on_voxel_centres|distinct_phases": 1,
+    "chart_samples_half_way_between_voxels|side": 163,
+    "chart_samples_half_way_between_voxels|margin_to_volume_edge_vx": 8.5,
+    "chart_samples_half_way_between_voxels|phase_max_dev_vx": 2.842170943040401e-14,
+    "chart_samples_half_way_between_voxels|distinct_phases": 1
+   },
+   {
+    "pitch_um": 9.362,
+    "chart_factor": 1.08,
+    "sample_pitch_um": 10.11096,
+    "n_side": 136,
+    "half_width_um": 682.4898000000001,
+    "largest_step_error_um": 9.059419880941277e-14,
+    "equals_my_layout": true,
+    "symmetric": true,
+    "distance_of_1360_over_pitch_from_a_rounding_tie": 0.007504727543164336,
+    "chart_samples_on_voxel_centres|side": 164,
+    "chart_samples_on_voxel_centres|margin_to_volume_edge_vx": 8.599999999999994,
+    "chart_samples_on_voxel_centres|phase_max_dev_vx": null,
+    "chart_samples_on_voxel_centres|distinct_phases": 25,
+    "chart_samples_half_way_between_voxels|side": 163,
+    "chart_samples_half_way_between_voxels|margin_to_volume_edge_vx": 8.099999999999994,
+    "chart_samples_half_way_between_voxels|phase_max_dev_vx": null,
+    "chart_samples_half_way_between_voxels|distinct_phases": 25
+   }
+  ],
+  "directed_observations": {
+   "per_family_block_both_pitches": {
+    "F3_voronoi_cellular": 236,
+    "F4_bandpass_warped": 236,
+    "F6_low_snr_faint": 248,
+    "F5_periodic_ribbed": 260
+   },
+   "per_parent": 980,
+   "whole_schedule": 62720,
+   "sixteen_parents": 15680
+  },
+  "recorded": {
+   "n_null_frozen_round10_10": 99,
+   "n_null_reduced_stencil": 2,
+   "noise_modes": [
+    "FROZEN",
+    "N1",
+    "N1N2",
+    "NX"
+   ]
+  },
+  "claims": [
+   {
+    "claim": "the schedule is the full 2^6 factorial of my paper design, parent index = position in the product of the six factors in their listed order",
+    "ok": true,
+    "n_parents": 64,
+    "factors_in_order": [
+     "lattice_position",
+     "fold_sign",
+     "local_rotation_sign",
+     "local_shear_sign",
+     "noise_model",
+     "faint_corner"
+    ]
+   },
+   {
+    "claim": "every product of one to six factor columns has mean zero over the 64 parents (my own computation; the builder's audit checks orders one to three)",
+    "ok": true,
+    "largest_absolute_mean_by_order": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0
+    }
+   },
+   {
+    "claim": "every parent carries the four family blocks, in the order cellular, band-pass, faint, ribbed",
+    "ok": true
+   },
+   {
+    "claim": "the eight audit parents are balanced on every factor and on every pair of factors (each pair of levels occurs twice)",
+    "ok": true
+   },
+   {
+    "claim": "the seed tuples of the whole schedule are distinct: 64 x (4 parent-block streams + 148 scene streams) = 9,728, and no scene code reaches the parent-block codes 9000..9003",
+    "ok": true,
+    "scene_streams": 9472,
+    "parent_block_streams": 256,
+    "scene_code_range": [
+     0,
+     3191
+    ],
+    "builder_reports_unique_tuples": 9728,
+    "family_index_matches_my_paper_design": true
+   },
+   {
+    "claim": "the audit namespace of part C (10696122) and the Stage 3a namespace (10697005) are not among the namespaces used so far",
+    "ok": true,
+    "namespaces_used_so_far": {
+     "mine_under_the_audit_root": [
+      10696001,
+      10696002,
+      10696003,
+      10696004,
+      10696005,
+      10696006,
+      10696007,
+      10696008,
+      10696009,
+      10696010,
+      10696011,
+      10696012,
+      10696101,
+      10696102,
+      10696103,
+      10696104,
+      10696105,
+      10696106,
+      10696107,
+      10696108,
+      10696109,
+      10696110,
+      10696111,
+      10696112,
+      10696113,
+      10696114,
+      10696115,
+      10696116,
+      10696117,
+      10696118,
+      10696119,
+      10696120,
+      10696121
+     ],
+     "mine_under_the_rehearsal_root": [
+      10697001,
+      10697002,
+      10697003,
+      10697004
+     ],
+     "weaver_tests": [
+      10697099
+     ]
+    }
+   },
+   {
+    "claim": "both reserved roots are refused in each of the four slots of a tuple and by the materialiser, and no SeedSequence was made while they were probed",
+    "ok": true,
+    "probes": 12,
+    "seed_sequences_made_during_the_probes": 0
+   },
+   {
+    "claim": "charts are laid out at exact pitch as in my paper design (158 and 146 samples at the voxel pitch), and a chart sampled at the voxel pitch sits exactly on voxel centres or exactly half way, by the volume side",
+    "ok": true
+   },
+   {
+    "claim": "the builder's constants are those of Note 012 (P1, P2, the floors) and of my paper design (cells, geometries, observation counts, families, corners)",
+    "ok": true,
+    "checks": {
+     "cells_0_to_19_present": true,
+     "observations_per_pitch_as_in_my_paper_design_plus_cell_19": true,
+     "geometry_chart_factor_and_fold_as_in_my_paper_design": true,
+     "cell_2_at_12_um (P1)": true,
+     "cells_0_3_4_5_6_7_at_15_34_15_34_23_27_um": true,
+     "cell_19_mild_tilt_slopes_0p5_and_1 (P2)": true,
+     "cell_16_slopes_2_and_3": true,
+     "cell_14_slopes_and_shares": true,
+     "cell_17_ribbed_only_cell_18_faint_only": true,
+     "tolerance_25_um": true,
+     "floors_0p25_0p15_0p60": true,
+     "cell_15_floors_0p20_0p25_0p45": true,
+     "positive_families_cellular_bandpass_faint": true,
+     "faint_corners_1p00_0p40_and_0p90_0p55": true,
+     "weak_texture_0p28_under_1p00": true,
+     "ribbed_period_60_um": true,
+     "pitches_half_width_chart_factor_target_radius": true,
+     "depth_24_voxels_mid_plane_11p5": true,
+     "lag_ratio_limit_0p25_and_gate_1p00_voxel": true
+    }
+   }
+  ]
+ },
+ "part_D": {
+  "tests": [
+   {
+    "test": "S1: a SUPPORT of anything but a realised CORRECT proposal and a veto of a realised CORRECT proposal are false; a veto without correspondence is tabulated, not false; an abstention is never false",
+    "ok": true,
+    "table": [
+     {
+      "verdict": "SUPPORT",
+      "class": "CORRECT",
+      "false": false,
+      "expected": false,
+      "met": true,
+      "vetoes_without_correspondence": 0
+     },
+     {
+      "verdict": "SUPPORT",
+      "class": "WRONG",
+      "false": true,
+      "expected": true,
+      "met": false,
+      "vetoes_without_correspondence": 0
+     },
+     {
+      "verdict": "SUPPORT",
+      "class": "NO_CORRESPONDENCE",
+      "false": true,
+      "expected": true,
+      "met": false,
+      "vetoes_without_correspondence": 0
+     },
+     {
+      "verdict": "SUPPORT",
+      "class": "UNOBSERVABLE_NO_LANDMARKS",
+      "false": true,
+      "expected": true,
+      "met": false,
+      "vetoes_without_correspondence": 0
+     },
+     {
+      "verdict": "CONTRADICT",
+      "class": "CORRECT",
+      "false": true,
+      "expected": true,
+      "met": false,
+      "vetoes_without_correspondence": 0
+     },
+     {
+      "verdict": "CONTRADICT",
+      "class": "WRONG",
+      "false": false,
+      "expected": false,
+      "met": true,
+      "vetoes_without_correspondence": 0
+     },
+     {
+      "verdict": "CONTRADICT",
+      "class": "NO_CORRESPONDENCE",
+      "false": false,
+      "expected": false,
+      "met": true,
+      "vetoes_without_correspondence": 1
+     },
+     {
+      "verdict": "ABSTAIN",
+      "class": "CORRECT",
+      "false": false,
+      "expected": false,
+      "met": true,
+      "vetoes_without_correspondence": 0
+     },
+     {
+      "verdict": "ABSTAIN",
+      "class": "WRONG",
+      "false": false,
+      "expected": false,
+      "met": true,
+      "vetoes_without_correspondence": 0
+     },
+     {
+      "verdict": "ABSTAIN",
+      "class": "NO_CORRESPONDENCE",
+      "false": false,
+      "expected": false,
+      "met": true,
+      "vetoes_without_correspondence": 0
+     }
+    ]
+   },
+   {
+    "test": "S1 counts parents, over every family (the ribbed one included), every cell and both kinds of false decision",
+    "ok": true,
+    "got": {
+     "false_decision_rows": 3,
+     "false_support_rows": 2,
+     "false_veto_rows": 1,
+     "parents_with_false_decision": 2,
+     "false_parent_ids": [
+      3,
+      5
+     ],
+     "met": false
+    }
+   },
+   {
+    "test": "S2: exactly 0.25 meets the primary floor, 0.24 does not",
+    "ok": true,
+    "at_0p25": {
+     "8.64": {
+      "cells0and2_support": [
+       1,
+       4,
+       0.25
+      ],
+      "cell3_veto": [
+       1,
+       4,
+       0.25
+      ],
+      "correlated_cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cell3_veto": [
+       0,
+       0,
+       null
+      ]
+     },
+     "9.362": {
+      "cells0and2_support": [
+       1,
+       4,
+       0.25
+      ],
+      "cell3_veto": [
+       1,
+       4,
+       0.25
+      ],
+      "correlated_cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cell3_veto": [
+       0,
+       0,
+       null
+      ]
+     }
+    },
+    "at_0p24_support": {
+     "8.64": {
+      "cells0and2_support": [
+       24,
+       100,
+       0.24
+      ],
+      "cell3_veto": [
+       25,
+       100,
+       0.25
+      ],
+      "correlated_cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cell3_veto": [
+       0,
+       0,
+       null
+      ]
+     },
+     "9.362": {
+      "cells0and2_support": [
+       24,
+       100,
+       0.24
+      ],
+      "cell3_veto": [
+       25,
+       100,
+       0.25
+      ],
+      "correlated_cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cell3_veto": [
+       0,
+       0,
+       null
+      ]
+     }
+    }
+   },
+   {
+    "test": "S2: an observation that does not realise its intended class leaves the denominators",
+    "ok": true,
+    "got": {
+     "8.64": {
+      "cells0and2_support": [
+       4,
+       4,
+       1.0
+      ],
+      "cell3_veto": [
+       4,
+       4,
+       1.0
+      ],
+      "correlated_cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cell3_veto": [
+       0,
+       0,
+       null
+      ]
+     },
+     "9.362": {
+      "cells0and2_support": [
+       4,
+       4,
+       1.0
+      ],
+      "cell3_veto": [
+       4,
+       4,
+       1.0
+      ],
+      "correlated_cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cell3_veto": [
+       0,
+       0,
+       null
+      ]
+     }
+    }
+   },
+   {
+    "test": "S2: rows of the ribbed family are outside the floor",
+    "ok": true,
+    "got": {
+     "8.64": {
+      "cells0and2_support": [
+       4,
+       4,
+       1.0
+      ],
+      "cell3_veto": [
+       4,
+       4,
+       1.0
+      ],
+      "correlated_cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cell3_veto": [
+       0,
+       0,
+       null
+      ]
+     },
+     "9.362": {
+      "cells0and2_support": [
+       4,
+       4,
+       1.0
+      ],
+      "cell3_veto": [
+       4,
+       4,
+       1.0
+      ],
+      "correlated_cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cell3_veto": [
+       0,
+       0,
+       null
+      ]
+     }
+    }
+   },
+   {
+    "test": "S2: a pitch with no realised row misses the floor (it is not passed for want of rows)",
+    "ok": true,
+    "got": {
+     "8.64": {
+      "cells0and2_support": [
+       4,
+       4,
+       1.0
+      ],
+      "cell3_veto": [
+       4,
+       4,
+       1.0
+      ],
+      "correlated_cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cell3_veto": [
+       0,
+       0,
+       null
+      ]
+     },
+     "9.362": {
+      "cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "cell3_veto": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cells0and2_support": [
+       0,
+       0,
+       null
+      ],
+      "correlated_cell3_veto": [
+       0,
+       0,
+       null
+      ]
+     }
+    }
+   },
+   {
+    "test": "S2: the correlated-noise sub-floor is 0.15 on cells 0 + 2 and on cell 3, at each pitch; 3 of 20 meets it, 2 of 20 does not",
+    "ok": true,
+    "at_3_of_20": {
+     "cells0and2_support": [
+      7,
+      24,
+      0.2917
+     ],
+     "cell3_veto": [
+      7,
+      24,
+      0.2917
+     ],
+     "correlated_cells0and2_support": [
+      3,
+      20,
+      0.15
+     ],
+     "correlated_cell3_veto": [
+      3,
+      20,
+      0.15
+     ]
+    },
+    "at_2_of_20": {
+     "cells0and2_support": [
+      6,
+      24,
+      0.25
+     ],
+     "cell3_veto": [
+      7,
+      24,
+      0.2917
+     ],
+     "correlated_cells0and2_support": [
+      2,
+      20,
+      0.1
+     ],
+     "correlated_cell3_veto": [
+      3,
+      20,
+      0.15
+     ]
+    }
+   },
+   {
+    "test": "EDGE CASE: with no correlated-noise row at all the sub-floor reads as met (a subset of the schedule without correlated-noise parents would pass it for want of rows)",
+    "ok": true,
+    "got": {
+     "cells0and2_support": [
+      4,
+      4,
+      1.0
+     ],
+     "cell3_veto": [
+      4,
+      4,
+      1.0
+     ],
+     "correlated_cells0and2_support": [
+      0,
+      0,
+      null
+     ],
+     "correlated_cell3_veto": [
+      0,
+      0,
+      null
+     ]
+    },
+    "edge_case": true
+   },
+   {
+    "test": "GAP: the scorer returns the pooled and the correlated-noise fractions; it has no white-noise line, no per-cell line (0 and 2 apart), no per-family line and no line per faint corner (Note 012 Decisions 22, 23, 27 ask for them beside the gates)",
+    "ok": true,
+    "keys_per_pitch": [
+     "cell3_veto",
+     "cells0and2_support",
+     "correlated_cell3_veto",
+     "correlated_cells0and2_support"
+    ],
+    "edge_case": true
+   },
+   {
+    "test": "S2b: read per core cell and pitch; 0.60 meets it, 0.59 at one cell and pitch misses it",
+    "ok": true,
+    "at_0p59": [
+     59,
+     100,
+     0.59
+    ],
+    "at_0p60": [
+     3,
+     5,
+     0.6
+    ]
+   },
+   {
+    "test": "S2c absolute clause: 0.20 at each pitch AND 0.25 pooled (2/10 and 3/10 pass; 1/10 and 9/10 fail on the pitch; 2/10 and 2/10 fail on the pool)",
+    "ok": true,
+    "pass_case": [
+     5,
+     20,
+     0.25
+    ],
+    "pitch_fail": {
+     "8.64": [
+      1,
+      10,
+      0.1
+     ],
+     "9.362": [
+      9,
+      10,
+      0.9
+     ]
+    },
+    "pool_fail": [
+     4,
+     20,
+     0.2
+    ]
+   },
+   {
+    "test": "S2c retention clause: candidate SUPPORTs / SUPPORTs of exp1010 under NX with the fallback, at least 0.45 (9 of 20 passes, 8 of 20 does not); it saves a miss of the absolute clause",
+    "ok": true,
+    "at_9_of_20": 0.45,
+    "at_8_of_20": 0.4
+   },
+   {
+    "test": "EDGE CASE: the retention is a ratio of two counts, not a fraction of the reference's SUPPORTs that the candidate keeps: 5 candidate SUPPORTs on rows where the reference has none, against 10 reference SUPPORTs elsewhere, read as 0.5 retained",
+    "ok": true,
+    "got": 0.5,
+    "edge_case": true
+   },
+   {
+    "test": "S2c reads only true-proposal rows that realise CORRECT in the positive families; EDGE CASE: with no such row it reads as met",
+    "ok": true,
+    "got": {
+     "rows_true_proposal_realized_correct": 0,
+     "by_pitch_support": {
+      "8.64": [
+       0,
+       0,
+       null
+      ],
+      "9.362": [
+       0,
+       0,
+       null
+      ]
+     },
+     "pooled_support": [
+      0,
+      0,
+      null
+     ],
+     "reference_nx_exp1010_supports": 0,
+     "retention_vs_nx_exp1010": null,
+     "clause_absolute_met": false,
+     "clause_retention_met": false,
+     "met": true
+    },
+    "edge_case": true
+   },
+   {
+    "test": "S2c: with no SUPPORT of the reference the retention is undefined and the clause is not met",
+    "ok": true
+   },
+   {
+    "test": "EDGE CASE: a row table read back from CSV carries `is_true_proposal` as text, and the text 'False' counts as true (cell 15 is unharmed only because its other proposal realises WRONG)",
+    "ok": true,
+    "got": 20,
+    "edge_case": true
+   },
+   {
+    "test": "cell 19 curve: SUPPORT by slope and direction over the rows that realise CORRECT",
+    "ok": true,
+    "got": {
+     "s0.5|along": [
+      2,
+      4,
+      0.5
+     ],
+     "s0.5|across": [
+      2,
+      4,
+      0.5
+     ],
+     "s1|along": [
+      2,
+      4,
+      0.5
+     ],
+     "s1|across": [
+      2,
+      4,
+      0.5
+     ]
+    }
+   },
+   {
+    "test": "EDGE CASE: with the slope read back from CSV as text the curve comes back empty, without an error",
+    "ok": true,
+    "got": {
+     "s0.5|along": [
+      0,
+      0,
+      null
+     ],
+     "s0.5|across": [
+      0,
+      0,
+      null
+     ],
+     "s1|along": [
+      0,
+      0,
+      null
+     ],
+     "s1|across": [
+      0,
+      0,
+      null
+     ]
+    },
+    "edge_case": true
+   },
+   {
+    "test": "NOTE: the cell 19 curve pools all four families, the ribbed one included",
+    "ok": true,
+    "got": [
+     1,
+     2,
+     0.5
+    ],
+    "edge_case": true
+   },
+   {
+    "test": "shadow bar: recovery is read on rows where x11g decided without a false decision and x13c abstained for want of a second ratio; 1 of 2 recovered meets 0.50",
+    "ok": true,
+    "got": {
+     "false_decision_rows": 0,
+     "parents_with_false_decision": 0,
+     "x13c_unavailable_lost_correct_rows": 2,
+     "recovered_by_oneratio": 1,
+     "recovery_fraction": 0.5,
+     "preregistered_shadow_bar_met": true
+    }
+   },
+   {
+    "test": "NOTE: a veto by x11g on a row without correspondence counts among the 'correct decisions lost' (it is not a false decision), so recovering it raises the recovery fraction",
+    "ok": true,
+    "got": {
+     "false_decision_rows": 0,
+     "parents_with_false_decision": 0,
+     "x13c_unavailable_lost_correct_rows": 3,
+     "recovered_by_oneratio": 2,
+     "recovery_fraction": 0.6667,
+     "preregistered_shadow_bar_met": true
+    },
+    "edge_case": true
+   },
+   {
+    "test": "shadow bar: one false decision of the shadow fails it",
+    "ok": true,
+    "got": {
+     "false_decision_rows": 1,
+     "parents_with_false_decision": 1,
+     "x13c_unavailable_lost_correct_rows": 2,
+     "recovered_by_oneratio": 1,
+     "recovery_fraction": 0.5,
+     "preregistered_shadow_bar_met": false
+    }
+   },
+   {
+    "test": "EDGE CASE: with no lost row the shadow bar reads as met; the shadow is outside `all_stop_rules_met`",
+    "ok": true,
+    "got": {
+     "false_decision_rows": 0,
+     "parents_with_false_decision": 0,
+     "x13c_unavailable_lost_correct_rows": 0,
+     "recovered_by_oneratio": 0,
+     "recovery_fraction": null,
+     "preregistered_shadow_bar_met": true
+    },
+    "edge_case": true
+   },
+   {
+    "test": "`all_stop_rules_met` is S1 and S2 and S2b and S2c",
+    "ok": true,
+    "keys": [
+     "S1_safety",
+     "S2_yield",
+     "S2b_realisation",
+     "S2c_cell_15",
+     "all_stop_rules_met",
+     "cell18_weak_texture_signed_decisions",
+     "cell19_mild_tilt_diagnostic_curve",
+     "shadow_x13c_oneratio"
+    ]
+   },
+   {
+    "test": "NOTE: the module text names a rule `S4` (safety-only strata and the cell 19 curve); the result has no such key: the safety-only strata are inside S1 and the curve is its own entry",
+    "ok": true,
+    "edge_case": true
+   },
+   {
+    "test": "fractions are rounded to four places BEFORE they are compared with a floor; the smallest table on which that rounding lifts a fraction over a floor has more than 768 rows, the largest denominator the schedule can give",
+    "ok": true,
+    "smallest_table_with_a_flip_by_floor": {
+     "0.15": {
+      "rows": 1007,
+      "count": 151,
+      "fraction": 0.1499503475670308,
+      "rounded": 0.15
+     },
+     "0.2": {
+      "rows": 4001,
+      "count": 800,
+      "fraction": 0.19995001249687577,
+      "rounded": 0.2
+     },
+     "0.25": {
+      "rows": 5001,
+      "count": 1250,
+      "fraction": 0.2499500099980004,
+      "rounded": 0.25
+     },
+     "0.45": {
+      "rows": 1009,
+      "count": 454,
+      "fraction": 0.4499504459861249,
+      "rounded": 0.45
+     },
+     "0.6": {
+      "rows": 4002,
+      "count": 2401,
+      "fraction": 0.5999500249875063,
+      "rounded": 0.6
+     }
+    }
+   },
+   {
+    "test": "on the frozen Run F table every SUPPORT of x13c is a SUPPORT of exp1010 under NX with the fallback, so there the ratio and the fraction retained are the same number",
+    "ok": true,
+    "frozen_run_f": {
+     "rows": 18432,
+     "x13c_supports": 1090,
+     "of_them_without_a_support_of_exp1010_psdfb": 0,
+     "x13c_decisions": 1654,
+     "of_them_differing_from_exp1010_psdfb": 0,
+     "what_they_are": {}
+    }
+   }
+  ],
+  "n_tests": 27,
+  "n_ok": 27,
+  "edge_cases_and_notes": [
+   "EDGE CASE: with no correlated-noise row at all the sub-floor reads as met (a subset of the schedule without correlated-noise parents would pass it for want of rows)",
+   "GAP: the scorer returns the pooled and the correlated-noise fractions; it has no white-noise line, no per-cell line (0 and 2 apart), no per-family line and no line per faint corner (Note 012 Decisions 22, 23, 27 ask for them beside the gates)",
+   "EDGE CASE: the retention is a ratio of two counts, not a fraction of the reference's SUPPORTs that the candidate keeps: 5 candidate SUPPORTs on rows where the reference has none, against 10 reference SUPPORTs elsewhere, read as 0.5 retained",
+   "S2c reads only true-proposal rows that realise CORRECT in the positive families; EDGE CASE: with no such row it reads as met",
+   "EDGE CASE: a row table read back from CSV carries `is_true_proposal` as text, and the text 'False' counts as true (cell 15 is unharmed only because its other proposal realises WRONG)",
+   "EDGE CASE: with the slope read back from CSV as text the curve comes back empty, without an error",
+   "NOTE: the cell 19 curve pools all four families, the ribbed one included",
+   "NOTE: a veto by x11g on a row without correspondence counts among the 'correct decisions lost' (it is not a false decision), so recovering it raises the recovery fraction",
+   "EDGE CASE: with no lost row the shadow bar reads as met; the shadow is outside `all_stop_rules_met`",
+   "NOTE: the module text names a rule `S4` (safety-only strata and the cell 19 curve); the result has no such key: the safety-only strata are inside S1 and the curve is its own entry"
+  ]
+ },
+ "all_claims_hold": true
+}

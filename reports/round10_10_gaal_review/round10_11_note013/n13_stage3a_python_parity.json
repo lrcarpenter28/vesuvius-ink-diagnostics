@@ -1,0 +1,144 @@
+{
+ "what": "Note 013, after Stage 3a: three whole units of the stage once more in pure Python, compared with the stage's rows. Written after the stage was read; no new entropy; no bar of the stage.",
+ "written_utc": "2026-12-25T08:11:44Z",
+ "repository_head": "9fe8109834855ef18400f9f647ea5152b7916792",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "script": "n13_stage3a_python_parity.py",
+ "script_sha256": "b021633c441684fe4fce605212ad2e51f24a71cc8ae4b769b60a237223d0332a",
+ "module_sha256": {
+  "round10_11_v2_builder.py": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+  "round10_11_candidate_arm.py": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+  "round10_registration_accel.py": "6822231069ed1c7fbb92259e1381c3ac1f79e5578ffe9d2a5f6691a9f8dea430",
+  "round10_10_registration.py": "a739c82d60aa4574730e130f68b18402a4d68cd2b3cad438ef1441f6e910c965",
+  "round10_8_registration.py": "cf7b38f8d8212b7ca317a56e8e8f2f638457e97c7415750cba562c3882ccc4f8",
+  "round10_6_registration.py": "204dc279887a5cd267c059269634d0916bf4aacf3c25ec9a3acd9a7070874ac3",
+  "round10_5_registration.py": "b126ae999680eccc48f1b496cb4650ac1c77a00bc85e2c849b9da5853740b71a",
+  "accelerator_binary:vesuvius_fast.pyd": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022"
+ },
+ "compute_units": 0.0,
+ "gpu_used": false,
+ "why_no_gpu": "the committed Round 10 code has no GPU path",
+ "reserved_roots_instantiated": false,
+ "stage_rows_sha256": "c57190fc46c86adf6910e1d1386eb343512beb4c92eb615d7267e011886b6523",
+ "arm": {
+  "n_null": 99,
+  "noise_mode": "NX",
+  "stencil_policy": "x11g_decided",
+  "x13c_limit": 0.25,
+  "gate_voxels": 1.0,
+  "include_baseline_exp1010": true,
+  "include_pair_line_shadow": true
+ },
+ "seeds": {
+  "root": 1069700,
+  "namespace": 10697005,
+  "new_entropy": false
+ },
+ "ledger": {
+  "started_utc": "2026-12-25T08:00:44Z",
+  "ended_utc": "2026-12-25T08:11:44Z",
+  "elapsed_s_this_invocation": 660.4,
+  "units_total": 3,
+  "units_run_in_this_invocation": 3,
+  "units_reused_from_an_interrupted_invocation": 0,
+  "workers": 3
+ },
+ "claims": [
+  {
+   "claim": "the three units ran in pure Python: every row names the backend python, no slot failed to build, no evaluation raised that did not raise in the stage, and each unit has the rows it has in the stage",
+   "ok": true
+  },
+  {
+   "claim": "pure Python and the accelerator give the same value in every column of the row table but the seconds and the name of the backend",
+   "ok": true,
+   "rows": 384,
+   "columns_compared": 177,
+   "cells_compared": 67968,
+   "cells_that_differ": 0
+  },
+  {
+   "claim": "the rows compared hold routed envelope calls, and the four routing counters are among the columns that are equal",
+   "ok": true,
+   "rows_with_a_routed_call": 7,
+   "routed_calls": 12
+  }
+ ],
+ "all_expectations_met": true,
+ "units": [
+  {
+   "parent_idx": 53,
+   "family": "F5_periodic_ribbed",
+   "pitch_um": 8.64,
+   "rows": 130,
+   "rows_in_the_stage": 130,
+   "build_failures": 0,
+   "resolved_backend": [
+    "python"
+   ],
+   "cells_that_differ": 0,
+   "seconds_evaluation_python": 640.85,
+   "seconds_evaluation_rust_in_the_stage": 536.13,
+   "python_over_rust": 1.2
+  },
+  {
+   "parent_idx": 25,
+   "family": "F5_periodic_ribbed",
+   "pitch_um": 9.362,
+   "rows": 130,
+   "rows_in_the_stage": 130,
+   "build_failures": 0,
+   "resolved_backend": [
+    "python"
+   ],
+   "cells_that_differ": 0,
+   "seconds_evaluation_python": 584.4,
+   "seconds_evaluation_rust_in_the_stage": 438.44,
+   "python_over_rust": 1.33
+  },
+  {
+   "parent_idx": 25,
+   "family": "F6_low_snr_faint",
+   "pitch_um": 9.362,
+   "rows": 124,
+   "rows_in_the_stage": 124,
+   "build_failures": 0,
+   "resolved_backend": [
+    "python"
+   ],
+   "cells_that_differ": 0,
+   "seconds_evaluation_python": 591.99,
+   "seconds_evaluation_rust_in_the_stage": 439.06,
+   "python_over_rust": 1.35
+  }
+ ],
+ "totals": {
+  "rows": 384,
+  "cells_compared": 67968,
+  "cells_that_differ": 0,
+  "columns_that_differ": {},
+  "first_differences": [],
+  "rows_with_a_routed_call": 7,
+  "routed_calls": 12,
+  "rows_where_a_layer_signs": 24
+ },
+ "columns_not_compared": [
+  "seconds_build_slot",
+  "seconds_evaluation",
+  "resolved_backend"
+ ]
+}

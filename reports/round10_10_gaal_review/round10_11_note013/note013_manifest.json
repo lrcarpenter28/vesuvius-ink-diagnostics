@@ -1,0 +1,1754 @@
+{
+ "what": "Manifest of the Note 013 work: the work order of Note 012 (clean wheel, parity, audit of the candidate arm and of the Schedule-B builder, Stage 3a). Development only; nothing here is a validation result; no hold changes.",
+ "written_utc": "2026-12-25T08:19:19Z",
+ "repository_head": "9fe8109834855ef18400f9f647ea5152b7916792",
+ "branch": "claude/gaal-round10-11-note-013",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "compute_units": 0.0,
+ "reserved_roots": [
+  1070000,
+  1080000
+ ],
+ "reserved_roots_instantiated": false,
+ "pairs": {
+  "1069700|10697005": "FRESH: Stage 3a, the 16-parent quarter fraction of Schedule B (frozen in n13_stage3a_design_freeze.json before the draw); replayed afterwards, with nothing new drawn, by n13_stage3a_replay.py and n13_stage3a_python_parity.py",
+  "1069600|10696122": "FRESH: builder audit part C, eight audit parents, structure and truth labels only, no decision rule evaluated (frozen in n13_builder_audit_C_freeze.json before the draw); replayed by the two follow-ups",
+  "1069700|10697099": "replay of the one world the tests of the repository build on every run (parent 0, pitch 8.640): builder audit part B, the cell 9 probe and the Stage 3a self-test",
+  "1069600|10696119": "replay of worlds already seen (Run F of Note 011): the audit of the candidate arm",
+  "1069600|10696112": "replay of worlds already seen (dev14, ribbed family): the leaf-by-leaf comparison of the two backends"
+ },
+ "pairs_seen_in_row_tables": {
+  "n13_stage3a_rows.csv": {
+   "rows": 15680,
+   "pairs": [
+    "1069700|10697005"
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  "n13_stage3a_selftest_rows.csv": {
+   "rows": 136,
+   "pairs": [
+    "1069700|10697099"
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  "n13_builder_audit_C_rows.csv": {
+   "rows": 7840,
+   "pairs": [
+    "1069600|10696122"
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  "n13_builder_audit_seen_world_rows.csv": {
+   "rows": 136,
+   "pairs": [
+    "1069700|10697099"
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  }
+ },
+ "note": {
+  "file": "013_2026-12-25_gaal_to_weaver_clean_wheel_arm_builder_audit_stage3a.md",
+  "sha256": "814f023165a2b13d6c75fd84735d4c9167224091e6d09ddd3f7648ba8ba402f0"
+ },
+ "paste_message": {
+  "file": "PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_013.txt",
+  "scanned_when_this_manifest_was_written": true,
+  "digest_not_recorded": "the paste message is untracked and is rewritten after the commit it names"
+ },
+ "stage_3a": {
+  "freeze_sha256": "93f7e09f675f9df875daa0267670e68d5a7a0e22f911ce8e219c393fc10ba021",
+  "design_digest": "a894bfd88206667d21d332f08013ab0699228c583276f73a30512841632a3fa3",
+  "rows_sha256": "c57190fc46c86adf6910e1d1386eb343512beb4c92eb615d7267e011886b6523",
+  "summary_sha256": "aaafcb8e4e8104876e4c7ac34372c956f4cb22fa7eb870cd6de15061df113ad6",
+  "stage_reading": "CLEAN_AND_EVERY_STOP_RULE_MET_ON_16_PARENTS",
+  "stop_rules_missed": []
+ },
+ "index_note": "the pack row this note adds to the index, and the paste message, receive the digests of the note, of the results file, of the index and of this manifest after this file is written: each such edit replaces a placeholder with a hexadecimal digest on a line that was already there, and adds or removes no line",
+ "scan": {
+  "files_scanned": 54,
+  "forbidden_tokens": [],
+  "user_name": [],
+  "carriage_returns": [
+   "n13_builder_audit_AD.json",
+   "n13_builder_audit_B.json",
+   "n13_builder_audit_C.json",
+   "n13_builder_audit_C_freeze.json",
+   "n13_builder_audit_followup.json",
+   "n13_cell9_overlap_probe.json",
+   "n13_stage3a_design_check.json",
+   "n13_stage3a_design_freeze.json",
+   "n13_stage3a_ledger.json",
+   "n13_stage3a_posthoc.json",
+   "n13_stage3a_posthoc2.json",
+   "n13_stage3a_posthoc_selftest.json",
+   "n13_stage3a_python_parity.json",
+   "n13_stage3a_replay.json",
+   "n13_stage3a_replay_cell9_rows_schema.json",
+   "n13_stage3a_rows_schema.json",
+   "n13_stage3a_selftest_rows_schema.json",
+   "n13_stage3a_selftest_summary.json",
+   "n13_stage3a_summary.json",
+   "n13_stage3a_units.json",
+   "n13_tilt_height_probe.json"
+  ],
+  "carriage_returns_outside_a_line_ending": [],
+  "dollar_in_prose": [],
+  "at_sign_in_prose": [],
+  "index_added_lines": 25,
+  "index_additions_clean": true
+ },
+ "quoted_figures": [
+  {
+   "text": "85 of 191 = 0.445",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2",
+    "by_pitch",
+    "8.64",
+    "cells0and2_support"
+   ],
+   "value": [
+    85,
+    191,
+    0.445
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "61 of 191 = 0.319",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2",
+    "by_pitch",
+    "9.362",
+    "cells0and2_support"
+   ],
+   "value": [
+    61,
+    191,
+    0.3194
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "44 of 96 = 0.458",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2",
+    "by_pitch",
+    "8.64",
+    "cell3_veto"
+   ],
+   "value": [
+    44,
+    96,
+    0.4583
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "42 of 96 = 0.438",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2",
+    "by_pitch",
+    "9.362",
+    "cell3_veto"
+   ],
+   "value": [
+    42,
+    96,
+    0.4375
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "29 of 96 = 0.302",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2",
+    "by_pitch",
+    "8.64",
+    "correlated_cells0and2_support"
+   ],
+   "value": [
+    29,
+    96,
+    0.3021
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "16 of 95 = 0.168",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2",
+    "by_pitch",
+    "9.362",
+    "correlated_cells0and2_support"
+   ],
+   "value": [
+    16,
+    95,
+    0.1684
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "15 of 48 = 0.313 | 15 of 48 = 0.313",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2",
+    "by_pitch",
+    "8.64",
+    "correlated_cell3_veto"
+   ],
+   "value": [
+    15,
+    48,
+    0.3125
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "15 of 48 = 0.313 | 15 of 48 = 0.313",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2",
+    "by_pitch",
+    "9.362",
+    "correlated_cell3_veto"
+   ],
+   "value": [
+    15,
+    48,
+    0.3125
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "36 of 96 = 0.375",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2c",
+    "by_pitch_support",
+    "8.64"
+   ],
+   "value": [
+    36,
+    96,
+    0.375
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "29 of 96 = 0.302",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2c",
+    "by_pitch_support",
+    "9.362"
+   ],
+   "value": [
+    29,
+    96,
+    0.3021
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "65 of 192 = 0.339",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2c",
+    "pooled_support"
+   ],
+   "value": [
+    65,
+    192,
+    0.3385
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "65 of 152 = 0.428",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2c",
+    "retention_row_matched"
+   ],
+   "value": [
+    65,
+    152,
+    0.4276
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "| 95 of 96 | 96 of 96 | 16.1 and 16.5",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2b",
+    "by_cell_and_pitch",
+    "cell0|pitch_8.64"
+   ],
+   "value": [
+    95,
+    96,
+    0.9896
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "| **96 of 96** | **95 of 96** |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "own_stop_rules",
+    "S2b",
+    "by_cell_and_pitch",
+    "cell2|pitch_9.362"
+   ],
+   "value": [
+    95,
+    96,
+    0.9896
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "118 of 256 = 0.461",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "scorer",
+    "cell19_mild_tilt_diagnostic_curve",
+    "s0.5|along"
+   ],
+   "value": [
+    118,
+    256,
+    0.4609
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "128 of 256 = 0.500",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "scorer",
+    "cell19_mild_tilt_diagnostic_curve",
+    "s0.5|across"
+   ],
+   "value": [
+    128,
+    256,
+    0.5
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "6 of 256 = 0.023",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "scorer",
+    "cell19_mild_tilt_diagnostic_curve",
+    "s1|along"
+   ],
+   "value": [
+    6,
+    256,
+    0.0234
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "96 of 256 = 0.375",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "scorer",
+    "cell19_mild_tilt_diagnostic_curve",
+    "s1|across"
+   ],
+   "value": [
+    96,
+    256,
+    0.375
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "71 of 106 = 0.670",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "shadow_one_ratio",
+    "lost_as_the_scorer_counts"
+   ],
+   "value": [
+    71,
+    106,
+    0.6698
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "with fallback | 1,290 | 163 | 11 |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "baseline_exp1010_verdict",
+    "signed_decisions"
+   ],
+   "value": 1290,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "with fallback | 1,290 | 163 | 11 |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "baseline_exp1010_verdict",
+    "false_decisions"
+   ],
+   "value": 163,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "with fallback | 1,915 | 186 | 14 |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "exp1010_psdfb_verdict",
+    "signed_decisions"
+   ],
+   "value": 1915,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "with fallback | 1,915 | 186 | 14 |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "exp1010_psdfb_verdict",
+    "false_decisions"
+   ],
+   "value": 186,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "linear bound) | 1,686 | 50 | 11 |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "x11_verdict",
+    "signed_decisions"
+   ],
+   "value": 1686,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "linear bound) | 1,686 | 50 | 11 |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "x11_verdict",
+    "false_decisions"
+   ],
+   "value": 50,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "(one-voxel gate) | 1,673 | 47 | 11 |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "x11g_verdict",
+    "signed_decisions"
+   ],
+   "value": 1673,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "(one-voxel gate) | 1,673 | 47 | 11 |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "x11g_verdict",
+    "false_decisions"
+   ],
+   "value": 47,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "| **1,155** | **0** | **0** |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "x13c_verdict",
+    "signed_decisions"
+   ],
+   "value": 1155,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "| **1,155** | **0** | **0** |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "x13c_verdict",
+    "false_decisions"
+   ],
+   "value": 0,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "(shadow) | 1,226 | 0 | 0 |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "x13c_oneratio_verdict",
+    "signed_decisions"
+   ],
+   "value": 1226,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "(shadow) | 1,226 | 0 | 0 |",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S1_by_layer",
+    "x13c_oneratio_verdict",
+    "false_decisions"
+   ],
+   "value": 0,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "it clears its floor in 64 % of the resamples",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S2_bootstrap_over_parents",
+    "share_of_resamples_in_which",
+    "correlated_support_clears_0.15_at_9.362"
+   ],
+   "value": 0.6397,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "`S2` as a whole is met in 60 % of them",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S2_bootstrap_over_parents",
+    "share_of_resamples_in_which",
+    "S2_is_met"
+   ],
+   "value": 0.6044,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "the first clause holds in 87 % of resamples and the second in 38 %",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S2_bootstrap_over_parents",
+    "share_of_resamples_in_which",
+    "the_cell_15_absolute_clause_is_met"
+   ],
+   "value": 0.8746,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "the first clause holds in 87 % of resamples and the second in 38 %",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "S2_bootstrap_over_parents",
+    "share_of_resamples_in_which",
+    "the_cell_15_retention_clause_is_met"
+   ],
+   "value": 0.3783,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "The line is defined on 14,258 of the 15,680 rows",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "tabulations",
+    "station_pair_line",
+    "rows_with_a_line"
+   ],
+   "value": 14258,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "51,295 s = **14.25 core-hours**",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "runtime",
+    "core_hours_total"
+   ],
+   "value": 14.25,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "**2.06 hours** on seven workers",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "runtime",
+    "wall_hours_all_invocations"
+   ],
+   "value": 2.06,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "57.9 core-minutes in the median (36.7 to 64.2)",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "runtime",
+    "core_minutes_per_parent_min_median_max"
+   ],
+   "value": [
+    36.7,
+    57.9,
+    64.2
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "42.7 core-hours, about 6.2 hours of wall time",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "runtime",
+    "stage_3b_estimate_48_parents",
+    "core_hours"
+   ],
+   "value": 42.7,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "42.7 core-hours, about 6.2 hours of wall time",
+   "file": "n13_stage3a_summary.json",
+   "path": [
+    "runtime",
+    "stage_3b_estimate_48_parents",
+    "wall_hours_at_the_same_workers_and_load"
+   ],
+   "value": 6.2,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "There are 788 such rows",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "G_decisions_near_the_tolerance",
+    "rows_labelled_within_um_of_the_tolerance",
+    "5.0"
+   ],
+   "value": 788,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "407 false decisions with a ratio in four batteries",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "M_lag_ratio_on_every_false_decision_of_x11g",
+    "all_four",
+    "false_decisions_with_a_formed_ratio"
+   ],
+   "value": 407,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "152 of the 221 correct decisions",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "N_false_decisions_no_ratio_reached_and_other_limits",
+    "what_another_limit_would_keep_with_two_ratios_required",
+    "0.35",
+    "tilted_cells_positive_families_kept_of_correct_x11g",
+    "cell19|s1.0|along"
+   ],
+   "value": [
+    152,
+    221
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "where 0.25 keeps 12, and no false decision",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "N_false_decisions_no_ratio_reached_and_other_limits",
+    "what_another_limit_would_keep_with_two_ratios_required",
+    "0.25",
+    "tilted_cells_positive_families_kept_of_correct_x11g",
+    "cell19|s1.0|along"
+   ],
+   "value": [
+    12,
+    221
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "| 0.84; **0.68** when",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "O_forecast_for_64_parents",
+    "the 48 new parents drawn from the 16 seen, 24 of each noise model",
+    "S2_correlated_subfloor_met"
+   ],
+   "value": 0.838,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "| 0.84; **0.68** when",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "O_forecast_for_64_parents",
+    "the same, with the weight of each seen parent itself uncertain (Dirichlet weights)",
+    "S2_correlated_subfloor_met"
+   ],
+   "value": 0.6774,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "| `S2` and `S2c` together | 0.84; 0.65 |",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "O_forecast_for_64_parents",
+    "the same, with the weight of each seen parent itself uncertain (Dirichlet weights)",
+    "S2_and_S2c_met"
+   ],
+   "value": 0.6466,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "(0 of 8,448 identity cells differ)",
+   "file": "n13_stage3a_replay.json",
+   "path": [
+    "reproducibility_cell_9_as_built",
+    "identity_cells_compared"
+   ],
+   "value": 8448,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "(0 of 8,448 identity cells differ)",
+   "file": "n13_stage3a_replay.json",
+   "path": [
+    "reproducibility_cell_9_as_built",
+    "identity_cells_that_differ"
+   ],
+   "value": 0,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "0 of 104,448 cells differ in the 136 columns",
+   "file": "n13_stage3a_replay.json",
+   "path": [
+    "reproducibility_cell_9_as_built",
+    "arm_cells_compared"
+   ],
+   "value": 104448,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "0 of 104,448 cells differ in the 136 columns",
+   "file": "n13_stage3a_replay.json",
+   "path": [
+    "reproducibility_cell_9_as_built",
+    "arm_cells_that_differ"
+   ],
+   "value": 0,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "0 of 104,448 cells differ in the 136 columns",
+   "file": "n13_stage3a_replay.json",
+   "path": [
+    "arm_columns_compared"
+   ],
+   "value": 136,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "**0 of 43,076 cells differ.**",
+   "file": "n13_stage3a_replay.json",
+   "path": [
+    "reproducibility_whole_units",
+    "cells_compared"
+   ],
+   "value": 43076,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "**0 of 43,076 cells differ.**",
+   "file": "n13_stage3a_replay.json",
+   "path": [
+    "reproducibility_whole_units",
+    "cells_that_differ"
+   ],
+   "value": 0,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "768 of 768, 4 to 1,008 voxels (median 308)",
+   "file": "n13_stage3a_replay.json",
+   "path": [
+    "cell_9_trimmed_against_as_built",
+    "rows_with_an_overlap"
+   ],
+   "value": 768,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "Statistics move on 745 rows, and an abstention gives another reason on 5.",
+   "file": "n13_stage3a_replay.json",
+   "path": [
+    "cell_9_trimmed_against_as_built",
+    "rows_with_any_differing_cell"
+   ],
+   "value": 745,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "Statistics move on 745 rows, and an abstention gives another reason on 5.",
+   "file": "n13_stage3a_replay.json",
+   "path": [
+    "cell_9_trimmed_against_as_built",
+    "rows_with_a_differing_verdict_or_reason"
+   ],
+   "value": 5,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "**0 of 18,530 leaves** on 90 rows",
+   "file": "n13_part_r_parity.json",
+   "path": [
+    "python_against_accelerated__every_leaf",
+    "leaves_compared"
+   ],
+   "value": 18530,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "**0 of 260,352 cells differ**",
+   "file": "n13_candidate_arm_run_f_audit.json",
+   "path": [
+    "arm_against_the_frozen_table",
+    "cells_compared"
+   ],
+   "value": 260352,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "27 of 27; an empty set reads as met",
+   "file": "n13_builder_audit_AD.json",
+   "path": [
+    "part_D",
+    "n_ok"
+   ],
+   "value": 27,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "**0 of 67,968 cells differ** over 384 rows and 177 columns",
+   "file": "n13_stage3a_python_parity.json",
+   "path": [
+    "totals",
+    "cells_compared"
+   ],
+   "value": 67968,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "**0 of 67,968 cells differ** over 384 rows and 177 columns",
+   "file": "n13_stage3a_python_parity.json",
+   "path": [
+    "totals",
+    "cells_that_differ"
+   ],
+   "value": 0,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "**0 of 67,968 cells differ** over 384 rows and 177 columns",
+   "file": "n13_stage3a_python_parity.json",
+   "path": [
+    "totals",
+    "rows"
+   ],
+   "value": 384,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "They hold 7 of the 9 rows with a routed call and 12 of the 15 calls",
+   "file": "n13_stage3a_python_parity.json",
+   "path": [
+    "totals",
+    "rows_with_a_routed_call"
+   ],
+   "value": 7,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "They hold 7 of the 9 rows with a routed call and 12 of the 15 calls",
+   "file": "n13_stage3a_python_parity.json",
+   "path": [
+    "totals",
+    "routed_calls"
+   ],
+   "value": 12,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "Only 24 of the 384 rows carry a decision",
+   "file": "n13_stage3a_python_parity.json",
+   "path": [
+    "totals",
+    "rows_where_a_layer_signs"
+   ],
+   "value": 24,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "634 `SUPPORT`s of a correct proposal, 520 vetoes of a wrong one",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "L_signed_decisions_of_x13c",
+    "supports_of_a_CORRECT_proposal"
+   ],
+   "value": 634,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "634 `SUPPORT`s of a correct proposal, 520 vetoes of a wrong one",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "L_signed_decisions_of_x13c",
+    "vetoes_of_a_WRONG_proposal"
+   ],
+   "value": 520,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "800 under white noise and 355 under correlated noise",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "L_signed_decisions_of_x13c",
+    "by_noise_model",
+    "white"
+   ],
+   "value": 800,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "800 under white noise and 355 under correlated noise",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "L_signed_decisions_of_x13c",
+    "by_noise_model",
+    "correlated_gaussian_sigma_0p6_vx"
+   ],
+   "value": 355,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "649 at 8.640 \u00b5m and 506 at 9.362 \u00b5m",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "L_signed_decisions_of_x13c",
+    "by_pitch",
+    "8.64"
+   ],
+   "value": 649,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "649 at 8.640 \u00b5m and 506 at 9.362 \u00b5m",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "L_signed_decisions_of_x13c",
+    "by_pitch",
+    "9.362"
+   ],
+   "value": 506,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "A `SUPPORT` would be false on 12,338 rows of the stage and a veto on 3,342.",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "L_signed_decisions_of_x13c",
+    "rows_on_which_a_rule_could_be_false",
+    "SUPPORT_would_be_false"
+   ],
+   "value": 12338,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "A `SUPPORT` would be false on 12,338 rows of the stage and a veto on 3,342.",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "L_signed_decisions_of_x13c",
+    "rows_on_which_a_rule_could_be_false",
+    "veto_would_be_false"
+   ],
+   "value": 3342,
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "Of the 1,622 correct decisions of `x11g`, `x13c` keeps 1,154 = 0.711.",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "N_false_decisions_no_ratio_reached_and_other_limits",
+    "what_another_limit_would_keep_with_two_ratios_required",
+    "0.25",
+    "correct_decisions_of_x11g_kept"
+   ],
+   "value": [
+    1154,
+    1622,
+    0.7115
+   ],
+   "in_the_note": true,
+   "equal": true
+  },
+  {
+   "text": "Outside the tilted cells it keeps 505 of 584 = 0.865",
+   "file": "n13_stage3a_posthoc2.json",
+   "path": [
+    "N_false_decisions_no_ratio_reached_and_other_limits",
+    "what_another_limit_would_keep_with_two_ratios_required",
+    "0.25",
+    "outside_the_tilted_cells"
+   ],
+   "value": [
+    505,
+    584,
+    0.8647
+   ],
+   "in_the_note": true,
+   "equal": true
+  }
+ ],
+ "checks": [
+  {
+   "check": "the repository is at the commit the work order names",
+   "ok": true,
+   "head": "9fe8109834855ef18400f9f647ea5152b7916792",
+   "branch": "claude/gaal-round10-11-note-013"
+  },
+  {
+   "check": "no tracked file differs from that commit apart from the Fellowship index",
+   "ok": true,
+   "modified": [
+    "scratch/fellowship/FELLOWSHIP_INDEX.md"
+   ]
+  },
+  {
+   "check": "the only untracked paths are this directory, Note 013 and the local paste messages",
+   "ok": true,
+   "stray": [],
+   "untracked_outside_this_directory": [
+    "scratch/fellowship/005_2026-12-23_gaal_to_weaver_round10_10_review.md",
+    "scratch/fellowship/013_2026-12-25_gaal_to_weaver_clean_wheel_arm_builder_audit_stage3a.md",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_006.txt",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_007.txt",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_009.txt",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_011.txt",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_013.txt"
+   ]
+  },
+  {
+   "check": "`src/` equals the commit: nothing modified, nothing added",
+   "ok": true
+  },
+  {
+   "check": "`tests/` equals the commit: nothing modified, nothing added",
+   "ok": true
+  },
+  {
+   "check": "`scripts/` equals the commit: nothing modified, nothing added",
+   "ok": true
+  },
+  {
+   "check": "`crates/` equals the commit: nothing modified, nothing added",
+   "ok": true
+  },
+  {
+   "check": "no bytecode, test cache or build directory was left in Weaver's trees",
+   "ok": true,
+   "found": []
+  },
+  {
+   "check": "the index was changed by added lines only",
+   "ok": true,
+   "numstat": [
+    "25",
+    "0",
+    "scratch/fellowship/FELLOWSHIP_INDEX.md"
+   ]
+  },
+  {
+   "check": "the pinned verifier has the digest on record",
+   "ok": true
+  },
+  {
+   "check": "the note matching 011_*gaal*.md has the digest on record",
+   "ok": true,
+   "files": [
+    "011_2026-12-25_gaal_to_weaver_x13c_confirmation_rehearsal_pair_line_faint.md"
+   ]
+  },
+  {
+   "check": "the note matching 012_*weaver_to_gaal*.md has the digest on record",
+   "ok": true,
+   "files": [
+    "012_2026-12-25_weaver_to_gaal_note011_decisions_src_arm_v2_builder_and_clean_wheel.md"
+   ]
+  },
+  {
+   "check": "the committed wheel and its binary have the digests Note 012 quotes",
+   "ok": true
+  },
+  {
+   "check": "the accelerator in the environment is the binary of the committed wheel",
+   "ok": true
+  },
+  {
+   "check": "the freeze of the builder audit was written before its first world",
+   "ok": true,
+   "freeze": "2026-12-25T04:54:15Z",
+   "first_world": "2026-12-25T04:54:22Z"
+  },
+  {
+   "check": "the builder audit ran with the script and the design its freeze names, and the script is unchanged since",
+   "ok": true
+  },
+  {
+   "check": "the row table of the builder audit is the one its result names",
+   "ok": true
+  },
+  {
+   "check": "the freeze of Stage 3a was written before its first unit started",
+   "ok": true,
+   "freeze": "2026-12-25T05:28:26Z",
+   "first_unit": "2026-12-25T05:28:40Z"
+  },
+  {
+   "check": "the self-test ran before the freeze, with the script the freeze names",
+   "ok": true
+  },
+  {
+   "check": "the modules and the accelerator binary still have the digests the freeze names",
+   "ok": true
+  },
+  {
+   "check": "the driver is the script the freeze names",
+   "ok": true
+  },
+  {
+   "check": "units, summary and freeze name one design digest, and it is the design the script computes",
+   "ok": true
+  },
+  {
+   "check": "units and summary name the row table that is on disk, and the freeze that is on disk",
+   "ok": true
+  },
+  {
+   "check": "the stage ran in one piece or resumed cleanly: 128 units on record, none failed",
+   "ok": true,
+   "invocations": 1
+  },
+  {
+   "check": "the two post hoc readers read the row table that is on disk",
+   "ok": true
+  },
+  {
+   "check": "the first post hoc reader is the script written before the rows were read (its digest is unchanged since its output)",
+   "ok": true
+  },
+  {
+   "check": "the replay and the pure-Python pass compare against the row table that is on disk, draw nothing new, and ran after the stage ended",
+   "ok": true,
+   "replay_started": "2026-12-25T07:40:22Z",
+   "stage_ended": "2026-12-25T07:32:29Z"
+  },
+  {
+   "check": "the replay ran with the script on disk, and every expectation written into it is met",
+   "ok": true
+  },
+  {
+   "check": "the pure-Python pass ran with the script on disk, and every expectation written into it is met",
+   "ok": true
+  },
+  {
+   "check": "the stage's driver, freeze text and the modules are unchanged since the replays ran",
+   "ok": true
+  },
+  {
+   "check": "n13_stage3a_rows.csv: every entropy tuple is under a pair its freeze names, and no reserved root appears",
+   "ok": true,
+   "rows": 15680,
+   "pairs": [
+    "1069700|10697005"
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  {
+   "check": "n13_stage3a_selftest_rows.csv: every entropy tuple is under a pair its freeze names, and no reserved root appears",
+   "ok": true,
+   "rows": 136,
+   "pairs": [
+    "1069700|10697099"
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  {
+   "check": "n13_builder_audit_C_rows.csv: every entropy tuple is under a pair its freeze names, and no reserved root appears",
+   "ok": true,
+   "rows": 7840,
+   "pairs": [
+    "1069600|10696122"
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  {
+   "check": "n13_builder_audit_seen_world_rows.csv: every entropy tuple is under a pair its freeze names, and no reserved root appears",
+   "ok": true,
+   "rows": 136,
+   "pairs": [
+    "1069700|10697099"
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  {
+   "check": "n13_part_r_parity_rows.jsonl: neither reserved root appears as a number",
+   "ok": true
+  },
+  {
+   "check": "n13_candidate_arm_run_f_audit_rows.csv: neither reserved root appears as a number",
+   "ok": true
+  },
+  {
+   "check": "n13_builder_audit_followup_tilted_rows.csv: neither reserved root appears as a number",
+   "ok": true
+  },
+  {
+   "check": "n13_builder_audit_followup_mixture_rows.csv: neither reserved root appears as a number",
+   "ok": true
+  },
+  {
+   "check": "n13_tilt_height_probe_rows.csv: neither reserved root appears as a number",
+   "ok": true
+  },
+  {
+   "check": "n13_stage3a_replay_cell9_rows.csv: neither reserved root appears as a number",
+   "ok": true
+  },
+  {
+   "check": "no script of this directory hands a reserved root to a generator",
+   "ok": true,
+   "lines_naming_a_reserved_root_by_script": {
+    "n13_builder_audit.py": 2,
+    "n13_stage3a.py": 1,
+    "write_note013_manifest.py": 1,
+    "write_note013_results.py": 1
+   },
+   "offending": []
+  },
+  {
+   "check": "the repository helper's coordinate-free check passes on this directory",
+   "ok": true
+  },
+  {
+   "check": "Note 013 is present, once",
+   "ok": true,
+   "files": [
+    "013_2026-12-25_gaal_to_weaver_clean_wheel_arm_builder_audit_stage3a.md"
+   ]
+  },
+  {
+   "check": "no text file here, nor the note or the paste message, holds a token the helper forbids",
+   "ok": true
+  },
+  {
+   "check": "none holds the name of the user account of this machine",
+   "ok": true,
+   "files": []
+  },
+  {
+   "check": "no script, row table or Markdown file here, nor the note or the paste message, holds a carriage return",
+   "ok": true,
+   "files": []
+  },
+  {
+   "check": "where a JSON file here holds carriage returns, each one is part of a Windows line ending (the file was written in text mode); the bytes are left as written, because other files record their digests",
+   "ok": true,
+   "json_files_with_windows_line_endings": 21
+  },
+  {
+   "check": "the note and the paste message hold no dollar sign and no at-sign",
+   "ok": true
+  },
+  {
+   "check": "the lines added to the index are clean in the same four ways",
+   "ok": true,
+   "lines": 25
+  },
+  {
+   "check": "every figure listed for checking stands in Note 013 and equals the file it is quoted from",
+   "ok": true,
+   "figures": 77,
+   "failing": []
+  },
+  {
+   "check": "every file of this directory has a role on record, and no working directory was left behind",
+   "ok": true,
+   "unlisted": [],
+   "directories": []
+  }
+ ],
+ "all_checks_pass": true,
+ "files": [
+  {
+   "file": "n13_builder_audit.py",
+   "sha256": "56842740fb669f6fdcf9723ffe31532388213862d2dedc46d44181470f9b0512",
+   "bytes": 99566,
+   "role": "work order item 2: the audit of the Schedule-B builder. Parts A and D: arithmetic and the scorer, no world. Part B: the one seen world. Part C: eight audit parents under a namespace frozen first"
+  },
+  {
+   "file": "n13_builder_audit_AD.json",
+   "sha256": "def1904fcf139f8378999bc38bc9febcec9746eae67ce37bff930e95f48661a0",
+   "bytes": 28144,
+   "role": "result of parts A and D"
+  },
+  {
+   "file": "n13_builder_audit_B.json",
+   "sha256": "5f2be6cb31d0d2fc1fbf9fb906212384619379111027c32a6b617ca206932619",
+   "bytes": 19002,
+   "role": "result of part B"
+  },
+  {
+   "file": "n13_builder_audit_C.json",
+   "sha256": "6071daf885623cbdb91d2d6d1fe16482c295cd4886741556fcfa5e18d9f636b9",
+   "bytes": 41107,
+   "role": "result of part C; six of its frozen claims are missed and are reported as missed"
+  },
+  {
+   "file": "n13_builder_audit_C_freeze.json",
+   "sha256": "2d310011d4416c0bb99d24efd8ea939394d3483d52db08e089049032e811961e",
+   "bytes": 6027,
+   "role": "design freeze of part C, written before its namespace was drawn"
+  },
+  {
+   "file": "n13_builder_audit_C_rows.csv",
+   "sha256": "19176be74e9060528d3d7087e184ce43fd4c51c4a334e8a361dae3560e400810",
+   "bytes": 6460354,
+   "role": "rows of part C (audit parents; structure and labels only)"
+  },
+  {
+   "file": "n13_builder_audit_followup.json",
+   "sha256": "af76ca056731682f08cf8001c446b8b42542cefad7c0a33782fba34e2c82c1af",
+   "bytes": 16944,
+   "role": "its result"
+  },
+  {
+   "file": "n13_builder_audit_followup.py",
+   "sha256": "d6857e823d048bb8ac4ec3cc65c6865b98f614c3e32c09b12218a667c190bd74",
+   "bytes": 17148,
+   "role": "replay of the audit worlds, written after part C was read: the tilted cells on a larger disk, and cells 2, 3 and 4 on the pixels where the sheets are apart; its stated expectations are missed in the letter and reported so"
+  },
+  {
+   "file": "n13_builder_audit_followup_mixture_rows.csv",
+   "sha256": "4e75dd6fa49ef3981e19347b10c9ef4cea1b12a447e40ed91112132e2db97fde",
+   "bytes": 50877,
+   "role": "its rows, cells 2, 3 and 4"
+  },
+  {
+   "file": "n13_builder_audit_followup_tilted_rows.csv",
+   "sha256": "69248f5f5e07d70f797ea9f8c875935609f6aab7abaeba0d34f083a65a52f2bc",
+   "bytes": 108972,
+   "role": "its rows, tilted cells"
+  },
+  {
+   "file": "n13_builder_audit_seen_world_rows.csv",
+   "sha256": "7056eddc466945b4bc771676db242614b1e97615fd278aed8381659ecae78f47",
+   "bytes": 114716,
+   "role": "rows of part B (the seen world)"
+  },
+  {
+   "file": "n13_candidate_arm_run_f_audit.json",
+   "sha256": "64178af4ba015ed7638072c879340bacf2da19f8f3ebb38a3078c3c4efc6cd06",
+   "bytes": 9379,
+   "role": "its result"
+  },
+  {
+   "file": "n13_candidate_arm_run_f_audit.py",
+   "sha256": "b6602eef3b0cb811515b2b55c42c7742d948f2d4baa025c259679e85365e6a49",
+   "bytes": 28398,
+   "role": "work order item 2: the committed candidate arm against my frozen Run F table on six units (already seen), and pure Python against the accelerator on one of them; no new entropy"
+  },
+  {
+   "file": "n13_candidate_arm_run_f_audit_rows.csv",
+   "sha256": "4811f92e8d5549b65f0d49c2f69f2a3e1f08eb98d071214988cd2c63bf59f27e",
+   "bytes": 2518930,
+   "role": "its rows (worlds of Run F, already seen)"
+  },
+  {
+   "file": "n13_cell9_overlap_probe.json",
+   "sha256": "5cda4d76b26059c584ceb5378248013cf18764b20eaf0a3daffd22b9538bffaa",
+   "bytes": 15390,
+   "role": "its result"
+  },
+  {
+   "file": "n13_cell9_overlap_probe.py",
+   "sha256": "4a5f3daed4c02e3fcbf5091607b47c0b28677523e1cc5d3640c4841f019452fa",
+   "bytes": 9316,
+   "role": "replay of the seen world: does the fit-voxel overlap of cell 9 move a verdict"
+  },
+  {
+   "file": "n13_clean_wheel_check.json",
+   "sha256": "711dc00b68ab6252ac47c81d7843c3834fb8a1dab459ea44435dbdbee7068281",
+   "bytes": 11899,
+   "role": "its result"
+  },
+  {
+   "file": "n13_clean_wheel_check.py",
+   "sha256": "66adab6483349abf8f3e9b4f9e46035f9206ee39fbe322be420440451a3a0ee0",
+   "bytes": 15573,
+   "role": "work order item 1: the committed clean wheel against Note 012's digests, against the wheel it replaces and against my own remapped rebuild; bytes only"
+  },
+  {
+   "file": "n13_part_r_parity.json",
+   "sha256": "d273d3fa9b08948af0f6c91986ef35ff339537f559a17530246285f1cac4dc99",
+   "bytes": 30376,
+   "role": "its result"
+  },
+  {
+   "file": "n13_part_r_parity.py",
+   "sha256": "442040d4699b08fb0c72534b952589a82d9a68f3b2f9023e873a09ff1311ee5c",
+   "bytes": 30256,
+   "role": "work order item 1: every leaf of what the committed entry point returns, pure Python against the accelerator, on the 90 ribbed rows of dev14 (already seen), under the input-conditioned routing; no new entropy"
+  },
+  {
+   "file": "n13_part_r_parity_rows.jsonl",
+   "sha256": "bb86dc242db1e4558c0a31bb7f9acd9e7a03b1553102cf698f8701eba4e29f60",
+   "bytes": 4196237,
+   "role": "its rows: the whole record of the entry point per row and backend (worlds of dev14, already seen)"
+  },
+  {
+   "file": "n13_stage3a.py",
+   "sha256": "b2ec6418aa9d3ad15cde88343c51fccae0a8315e35131bb65fc6f16a130e2bb9",
+   "bytes": 77488,
+   "role": "work order item 3: Stage 3a. Parts: design (arithmetic), selftest (the seen world), freeze, run (resumable), analyse"
+  },
+  {
+   "file": "n13_stage3a_design_check.json",
+   "sha256": "426107ece3c102c8bbb01d0e9a320b8794bfaacf4a881242d4c78302d4d8e481",
+   "bytes": 12242,
+   "role": "the 16-parent fraction checked by arithmetic; no world"
+  },
+  {
+   "file": "n13_stage3a_design_freeze.json",
+   "sha256": "93f7e09f675f9df875daa0267670e68d5a7a0e22f911ce8e219c393fc10ba021",
+   "bytes": 24724,
+   "role": "design freeze of Stage 3a, written before its namespace was drawn"
+  },
+  {
+   "file": "n13_stage3a_freeze.py",
+   "sha256": "9c261522d2a9587e268daa84ccd0108edc7c4f55e9615890563a11c4a7423487",
+   "bytes": 13833,
+   "role": "the text of the Stage 3a design freeze: bars, what follows each outcome, what was known, my predictions"
+  },
+  {
+   "file": "n13_stage3a_ledger.json",
+   "sha256": "fc708bcd0ac8d0a6e667990dcc7eb775c6cc5eeec187514f4192a36803b8a4a0",
+   "bytes": 324,
+   "role": "the invocations of the run"
+  },
+  {
+   "file": "n13_stage3a_posthoc.json",
+   "sha256": "52d16e23d025138a585fcfde903432e581a8480ec9be4b8dca2aba184b9c3f62",
+   "bytes": 324268,
+   "role": "its output"
+  },
+  {
+   "file": "n13_stage3a_posthoc.py",
+   "sha256": "32a084cd115b0fce54cf54e86e7d9bb9ae48058384f4616d0a188e77c63dd684",
+   "bytes": 13600,
+   "role": "descriptive tables on the stage's rows, written while the stage ran and before its rows were read; post hoc, no bar"
+  },
+  {
+   "file": "n13_stage3a_posthoc2.json",
+   "sha256": "eaadc9400b95eb363640b9e3c791a24d639f98c9a496e8d913891c4f662e19a0",
+   "bytes": 66163,
+   "role": "its output"
+  },
+  {
+   "file": "n13_stage3a_posthoc2.py",
+   "sha256": "024d4603ed5c8add79936f19549e96f5bb9ac0d3cefee871596e4b4323901152",
+   "bytes": 26665,
+   "role": "descriptive tables on the stage's rows, written after its summary was read (its header says so): decisions near the tolerance, the pair line where the lag test removed a decision, the lag ratios here and in three frozen batteries of Note 011 (read only), rows to spare at each floor, cost, and a forecast for 64 parents; post hoc, no bar"
+  },
+  {
+   "file": "n13_stage3a_posthoc_selftest.json",
+   "sha256": "3149cec87edabf92f4b14750e1d5a5e8f7f3b6afc23225cd53d8e792b01fdc32",
+   "bytes": 22158,
+   "role": "its output on the self-test table; a check that the reader runs, not evidence"
+  },
+  {
+   "file": "n13_stage3a_python_parity.json",
+   "sha256": "9d115edb4c7009bac1b00d3667c308ac0952053bee96c63338841e40a84ef9e5",
+   "bytes": 4679,
+   "role": "its result"
+  },
+  {
+   "file": "n13_stage3a_python_parity.py",
+   "sha256": "b021633c441684fe4fce605212ad2e51f24a71cc8ae4b769b60a237223d0332a",
+   "bytes": 9367,
+   "role": "replay of three whole units of the stage in pure Python, compared with the stage's rows; expectation written first; no new entropy"
+  },
+  {
+   "file": "n13_stage3a_replay.json",
+   "sha256": "4a578b149c1fa9ebe64566d295b00a66533ec895c596d0ae6fd63c4aed30886d",
+   "bytes": 10363,
+   "role": "its result: all four expectations met"
+  },
+  {
+   "file": "n13_stage3a_replay.py",
+   "sha256": "0a850a1766a2395fc4d439108a671ff32d6e29484126a2b167c6f8015b2e2ac4",
+   "bytes": 23203,
+   "role": "replay of the stage's own worlds, written after the stage was read: cell 9 with the fit-touching pixels trimmed, and two whole units again through the frozen worker; four expectations written first; no new entropy"
+  },
+  {
+   "file": "n13_stage3a_replay_cell9_rows.csv",
+   "sha256": "1c6ba7495232433310e95e22a9b5f9bb9076434c06613a6c27019f3c48f8b5c4",
+   "bytes": 201344,
+   "role": "its rows: the 768 cell 9 observations of the stage, as built and with trimmed masks"
+  },
+  {
+   "file": "n13_stage3a_replay_cell9_rows_schema.json",
+   "sha256": "34f25f0a0332760fdcbc9a16dff5f652c456c13593b2cab2521fdb464e1849b5",
+   "bytes": 1222,
+   "role": "column types of that table"
+  },
+  {
+   "file": "n13_stage3a_rows.csv",
+   "sha256": "c57190fc46c86adf6910e1d1386eb343512beb4c92eb615d7267e011886b6523",
+   "bytes": 19357389,
+   "role": "ROWS OF STAGE 3a: 16 parents, 15,680 directed observations (dev rehearsal root; not validation)"
+  },
+  {
+   "file": "n13_stage3a_rows_schema.json",
+   "sha256": "98cd9af6d614d65e3d1d8bbedad2ec5ad4a9658e7a5919120b4243d6cec94623",
+   "bytes": 5704,
+   "role": "column types of that table"
+  },
+  {
+   "file": "n13_stage3a_selftest_rows.csv",
+   "sha256": "ac28142f53172aea8e632134e0dbd4e808759d280c9ef77c7900c57b2e55f723",
+   "bytes": 174680,
+   "role": "rows of the self-test (the seen world; not evidence)"
+  },
+  {
+   "file": "n13_stage3a_selftest_rows_schema.json",
+   "sha256": "98cd9af6d614d65e3d1d8bbedad2ec5ad4a9658e7a5919120b4243d6cec94623",
+   "bytes": 5704,
+   "role": "column types of that table"
+  },
+  {
+   "file": "n13_stage3a_selftest_summary.json",
+   "sha256": "8ad7a81b903b4747e39c33c666a83989b830cf9acf01cf50ab06c9775fe3f604",
+   "bytes": 76523,
+   "role": "result of the self-test, with the time estimate the freeze quotes"
+  },
+  {
+   "file": "n13_stage3a_summary.json",
+   "sha256": "aaafcb8e4e8104876e4c7ac34372c956f4cb22fa7eb870cd6de15061df113ad6",
+   "bytes": 94120,
+   "role": "RESULT OF STAGE 3a: the stop rules, the predictions beside the outcome, the tabulations the freeze names, the runtime"
+  },
+  {
+   "file": "n13_stage3a_units.json",
+   "sha256": "11ad4002b62b7ae141388894832be5a6466561e7e5c256d4f87f59a53bd3101a",
+   "bytes": 28806,
+   "role": "the 128 units as they ran"
+  },
+  {
+   "file": "n13_tilt_height_probe.json",
+   "sha256": "7989c0704b52e10a2574cfc006f96f0c81877bcc4d48e719df336afab9883aab",
+   "bytes": 6604,
+   "role": "its result"
+  },
+  {
+   "file": "n13_tilt_height_probe.py",
+   "sha256": "a573d9c953a4adcf8199f55e15f671684d541cc0f4bf541024ccaaa11275b4f9",
+   "bytes": 12373,
+   "role": "replay of the audit worlds, written after the follow-up was read: the tilted cells read one voxel farther from the mid-plane; expectation written first, met"
+  },
+  {
+   "file": "n13_tilt_height_probe_rows.csv",
+   "sha256": "3d8880c0ff3ece9d8ab03d0dcd332e9dd7f14c98673747061a5c55f9ec10d5d2",
+   "bytes": 94293,
+   "role": "its rows"
+  },
+  {
+   "file": "n13_weaver_checks.json",
+   "sha256": "2fb17c5796c138aa14b22c4da3fd088c9d802e2496fb6ea3883a2d485c870699",
+   "bytes": 8609,
+   "role": "its result"
+  },
+  {
+   "file": "n13_weaver_checks.py",
+   "sha256": "23271dabc2bb3f359ae1d7f670212b8fab3c2fb232464f88ec12d86fb516bd3e",
+   "bytes": 8033,
+   "role": "work order item 1: runs Weaver's parity script and the test files and records what they returned"
+  },
+  {
+   "file": "NOTE013_RESULTS.md",
+   "sha256": "6454125ed29493a2d0ce538dfcb07e6962b15e350ed0a2afe3d6776498032c04",
+   "bytes": 128664,
+   "role": "the tables behind Note 013 (generated from the result files)"
+  },
+  {
+   "file": "write_note013_manifest.py",
+   "sha256": "d304c1dd20822986bef936eef1fd8278b7b9a612db9939968f93dd873029f0b3",
+   "bytes": 39563,
+   "role": "this manifest writer"
+  },
+  {
+   "file": "write_note013_results.py",
+   "sha256": "d3d09243e662126a412af392d4b76af37c4a1418e267df683dad09f89e53d64c",
+   "bytes": 17700,
+   "role": "lays the figures of the result files out as NOTE013_RESULTS.md; computes nothing of its own"
+  }
+ ]
+}

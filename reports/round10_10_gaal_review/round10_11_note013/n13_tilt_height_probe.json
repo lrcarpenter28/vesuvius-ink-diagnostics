@@ -1,0 +1,305 @@
+{
+ "what": "Note 013, builder audit: the tilted cells read one voxel farther from the mid-plane. Replays of the audit worlds; written after the follow-up was read; the expectation was written into the script before it ran.",
+ "written_utc": "2026-12-25T05:25:48Z",
+ "repository_head": "9fe8109834855ef18400f9f647ea5152b7916792",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "script_sha256": "a573d9c953a4adcf8199f55e15f671684d541cc0f4bf541024ccaaa11275b4f9",
+ "audit_script_sha256": "56842740fb669f6fdcf9723ffe31532388213862d2dedc46d44181470f9b0512",
+ "followup_sha256": "af76ca056731682f08cf8001c446b8b42542cefad7c0a33782fba34e2c82c1af",
+ "worlds": {
+  "root": 1069600,
+  "namespace": 10696122,
+  "parents": [
+   0,
+   11,
+   21,
+   30,
+   38,
+   45,
+   51,
+   56
+  ],
+  "families": [
+   "F3_voronoi_cellular",
+   "F4_bandpass_warped"
+  ],
+  "cells": [
+   16,
+   19
+  ],
+  "rows": "true proposals"
+ },
+ "settings": {
+  "large_disk_radius_um": 380.0,
+  "extra_distance_from_the_mid_plane_vx": 1.0,
+  "reading": "linear interpolation through the sampler's volume at the surfaces' own positions",
+  "registration": {
+   "max_shift_um": 45.0,
+   "coarse_step_um": 3.0,
+   "fine_half_um": 3.0,
+   "fine_step_um": 0.5,
+   "theta_max_deg": 30.0,
+   "theta_coarse_deg": 3.0,
+   "theta_fine_half_deg": 3.0,
+   "theta_fine_deg": 0.5,
+   "rotation_searched_for_cells": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ },
+ "expected_before_the_run": {
+  "mean_difference_along_the_shift_at_2p25_voxels_within_um": 0.1,
+  "charts_read_here_equal_the_builders_within": 1e-09
+ },
+ "ledger": {
+  "started_utc": "2026-12-25T05:24:31Z",
+  "ended_utc": "2026-12-25T05:25:48Z",
+  "elapsed_s_this_invocation": 76.8,
+  "units_total": 32,
+  "units_run_in_this_invocation": 32,
+  "units_reused_from_an_interrupted_invocation": 0,
+  "workers": 7
+ },
+ "seconds": 76.8,
+ "claims": [
+  {
+   "claim": "the charts this script reads through the volume at the builder's heights equal the builder's own within 1e-09",
+   "ok": true,
+   "largest_difference": 0.0
+  },
+  {
+   "claim": "read 2.25 voxels from the mid-plane, the mean difference along the shift between the registered displacement and the builder's rule is within 0.1 um of zero",
+   "ok": true,
+   "mean_at_2p25_voxels_um": -0.024,
+   "mean_at_1p25_voxels_um": -0.36
+  }
+ ],
+ "all_claims_hold": true,
+ "tabulations": {
+  "rows": 512,
+  "heights_vx": {
+   "source": [
+    -1.25
+   ],
+   "destination": [
+    1.25
+   ]
+  },
+  "largest_difference_of_the_charts_read_here_to_the_builders": 0.0,
+  "at_1p25": {
+   "gap_vx": [
+    2.5
+   ],
+   "difference_um": {
+    "rows": 512,
+    "mean": 0.448,
+    "sd": 0.23,
+    "min": 0.034,
+    "max": 1.569,
+    "share_negative": 0.0
+   },
+   "along_the_shift_um": {
+    "rows": 512,
+    "mean": -0.36,
+    "sd": 0.262,
+    "min": -1.55,
+    "max": 0.34,
+    "share_negative": 0.928
+   },
+   "along_the_shift_by_family_um": {
+    "F3": {
+     "rows": 256,
+     "mean": -0.382,
+     "sd": 0.321,
+     "min": -1.55,
+     "max": 0.33,
+     "share_negative": 0.887
+    },
+    "F4": {
+     "rows": 256,
+     "mean": -0.339,
+     "sd": 0.184,
+     "min": -0.862,
+     "max": 0.34,
+     "share_negative": 0.969
+    }
+   },
+   "along_the_shift_by_pitch_um": {
+    "8.64": {
+     "rows": 256,
+     "mean": -0.396,
+     "sd": 0.241,
+     "min": -1.55,
+     "max": 0.34,
+     "share_negative": 0.969
+    },
+    "9.362": {
+     "rows": 256,
+     "mean": -0.325,
+     "sd": 0.278,
+     "min": -1.292,
+     "max": 0.33,
+     "share_negative": 0.887
+    }
+   },
+   "along_the_tilt_by_slope_um": {
+    "s0.5": {
+     "rows": 128,
+     "mean": -0.225,
+     "sd": 0.259,
+     "min": -0.999,
+     "max": 0.473,
+     "share_negative": 0.812
+    },
+    "s1": {
+     "rows": 128,
+     "mean": -0.276,
+     "sd": 0.262,
+     "min": -1.183,
+     "max": 0.212,
+     "share_negative": 0.859
+    },
+    "s2": {
+     "rows": 128,
+     "mean": -0.248,
+     "sd": 0.319,
+     "min": -1.55,
+     "max": 0.412,
+     "share_negative": 0.766
+    },
+    "s3": {
+     "rows": 128,
+     "mean": -0.138,
+     "sd": 0.303,
+     "min": -1.287,
+     "max": 0.493,
+     "share_negative": 0.672
+    }
+   },
+   "peak_corr_median": 0.9003,
+   "rows_over_0p5_um": 179,
+   "rows_over_1p5_um": 1
+  },
+  "at_2p25": {
+   "gap_vx": [
+    4.5
+   ],
+   "difference_um": {
+    "rows": 512,
+    "mean": 0.294,
+    "sd": 0.171,
+    "min": 0.02,
+    "max": 1.123,
+    "share_negative": 0.0
+   },
+   "along_the_shift_um": {
+    "rows": 512,
+    "mean": -0.024,
+    "sd": 0.228,
+    "min": -0.889,
+    "max": 0.665,
+    "share_negative": 0.559
+   },
+   "along_the_shift_by_family_um": {
+    "F3": {
+     "rows": 256,
+     "mean": -0.031,
+     "sd": 0.269,
+     "min": -0.889,
+     "max": 0.665,
+     "share_negative": 0.559
+    },
+    "F4": {
+     "rows": 256,
+     "mean": -0.017,
+     "sd": 0.178,
+     "min": -0.457,
+     "max": 0.383,
+     "share_negative": 0.559
+    }
+   },
+   "along_the_shift_by_pitch_um": {
+    "8.64": {
+     "rows": 256,
+     "mean": -0.052,
+     "sd": 0.204,
+     "min": -0.739,
+     "max": 0.648,
+     "share_negative": 0.633
+    },
+    "9.362": {
+     "rows": 256,
+     "mean": 0.004,
+     "sd": 0.247,
+     "min": -0.889,
+     "max": 0.665,
+     "share_negative": 0.484
+    }
+   },
+   "along_the_tilt_by_slope_um": {
+    "s0.5": {
+     "rows": 128,
+     "mean": -0.117,
+     "sd": 0.213,
+     "min": -1.115,
+     "max": 0.26,
+     "share_negative": 0.711
+    },
+    "s1": {
+     "rows": 128,
+     "mean": -0.152,
+     "sd": 0.22,
+     "min": -0.824,
+     "max": 0.381,
+     "share_negative": 0.766
+    },
+    "s2": {
+     "rows": 128,
+     "mean": -0.052,
+     "sd": 0.231,
+     "min": -0.811,
+     "max": 0.532,
+     "share_negative": 0.578
+    },
+    "s3": {
+     "rows": 128,
+     "mean": 0.083,
+     "sd": 0.223,
+     "min": -0.536,
+     "max": 0.648,
+     "share_negative": 0.344
+    }
+   },
+   "peak_corr_median": 0.9023,
+   "rows_over_0p5_um": 51,
+   "rows_over_1p5_um": 0
+  }
+ }
+}

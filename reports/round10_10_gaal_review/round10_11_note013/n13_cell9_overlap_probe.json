@@ -1,0 +1,453 @@
+{
+ "what": "Note 013: the fit/target overlap of cell 9 on the seen smoke world, and its effect on the committed candidate arm. Replays only.",
+ "written_utc": "2026-12-25T04:50:14Z",
+ "repository_head": "9fe8109834855ef18400f9f647ea5152b7916792",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "world": {
+  "root": 1069700,
+  "namespace": 10697099,
+  "parent": 0,
+  "pitch_um": 8.64,
+  "family": "F4_bandpass_warped",
+  "cells": [
+   8,
+   9
+  ]
+ },
+ "builder_sha256": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+ "script_sha256": "4a5f3daed4c02e3fcbf5091607b47c0b28677523e1cc5d3640c4841f019452fa",
+ "seconds_total": 26.2,
+ "claims": [
+  {
+   "claim": "control, cell 8 (the ring fit itself): no fit voxel lies under the masks, trimming removes nothing, and the two evaluations are identical in every cell",
+   "ok": true,
+   "rows": 2
+  },
+  {
+   "claim": "cell 9: fit voxels lie under the masks of every displaced proposal (the builder finding), and trimming the touching pixels removes all of them",
+   "ok": true,
+   "rows": 6,
+   "voxels_in_both": [
+    190,
+    330,
+    834,
+    16,
+    152,
+    308
+   ]
+  },
+  {
+   "claim": "cell 9: no verdict and no reason of any layer (exp1010 under NX, x11, x11g, x13c, the one-ratio shadow) differs between the masks as built and the trimmed masks",
+   "ok": true,
+   "rows_with_any_differing_cell": 6
+  }
+ ],
+ "all_claims_hold": true,
+ "rows": [
+  {
+   "cell": 8,
+   "direction": "A_to_B",
+   "subcase_label": "ring_fitted",
+   "truth_class": "NO_CORRESPONDENCE",
+   "resolved_backend": "rust",
+   "fit_voxels": 59004,
+   "voxels_under_the_masks": 28018,
+   "voxels_in_both": 0,
+   "voxels_in_both_after_trimming": 0,
+   "src_mask_px": 5376,
+   "src_px_touching_a_fit_voxel": 0,
+   "dst_mask_px": 8633,
+   "dst_px_touching_a_fit_voxel": 0,
+   "src_mask_radius_um_max": 410.06,
+   "dst_mask_radius_um_max_from_the_proposed_centre": 507.79,
+   "nearest_touching_px_to_the_target_centre_um_src": null,
+   "nearest_touching_px_to_the_proposed_centre_um_dst": null,
+   "nearest_fit_px_to_the_chart_centre_um_src": 340.65,
+   "nearest_fit_px_to_the_chart_centre_um_dst": 410.42,
+   "proposal_translation_norm_um": 0.7914,
+   "verdicts_as_built": {
+    "drop1_reason": null,
+    "drop2_reason": null,
+    "exp1010_psdfb_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "exp1010_psdfb_verdict": "ABSTAIN",
+    "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11_verdict": "ABSTAIN",
+    "x11g_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11g_verdict": "ABSTAIN",
+    "x13c_oneratio_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_oneratio_verdict": "ABSTAIN",
+    "x13c_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_verdict": "ABSTAIN"
+   },
+   "verdict_or_reason_cells_that_differ": [],
+   "cells_compared": 120,
+   "cells_that_differ": 0,
+   "cells_that_differ_what": {},
+   "seconds": [
+    1.503,
+    1.502
+   ]
+  },
+  {
+   "cell": 8,
+   "direction": "B_to_A",
+   "subcase_label": "ring_fitted",
+   "truth_class": "NO_CORRESPONDENCE",
+   "resolved_backend": "rust",
+   "fit_voxels": 58828,
+   "voxels_under_the_masks": 28018,
+   "voxels_in_both": 0,
+   "voxels_in_both_after_trimming": 0,
+   "src_mask_px": 5376,
+   "src_px_touching_a_fit_voxel": 0,
+   "dst_mask_px": 8633,
+   "dst_px_touching_a_fit_voxel": 0,
+   "src_mask_radius_um_max": 410.06,
+   "dst_mask_radius_um_max_from_the_proposed_centre": 507.77,
+   "nearest_touching_px_to_the_target_centre_um_src": null,
+   "nearest_touching_px_to_the_proposed_centre_um_dst": null,
+   "nearest_fit_px_to_the_chart_centre_um_src": 340.65,
+   "nearest_fit_px_to_the_chart_centre_um_dst": 410.42,
+   "proposal_translation_norm_um": 0.8496,
+   "verdicts_as_built": {
+    "drop1_reason": null,
+    "drop2_reason": null,
+    "exp1010_psdfb_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "exp1010_psdfb_verdict": "ABSTAIN",
+    "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11_verdict": "ABSTAIN",
+    "x11g_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11g_verdict": "ABSTAIN",
+    "x13c_oneratio_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_oneratio_verdict": "ABSTAIN",
+    "x13c_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_verdict": "ABSTAIN"
+   },
+   "verdict_or_reason_cells_that_differ": [],
+   "cells_compared": 120,
+   "cells_that_differ": 0,
+   "cells_that_differ_what": {},
+   "seconds": [
+    1.542,
+    1.56
+   ]
+  },
+  {
+   "cell": 9,
+   "direction": "A_to_B",
+   "subcase_label": "static_shift_12.5um",
+   "truth_class": "NO_CORRESPONDENCE",
+   "resolved_backend": "rust",
+   "fit_voxels": 58828,
+   "voxels_under_the_masks": 28018,
+   "voxels_in_both": 190,
+   "voxels_in_both_after_trimming": 0,
+   "src_mask_px": 5376,
+   "src_px_touching_a_fit_voxel": 0,
+   "dst_mask_px": 8633,
+   "dst_px_touching_a_fit_voxel": 95,
+   "src_mask_radius_um_max": 410.06,
+   "dst_mask_radius_um_max_from_the_proposed_centre": 506.14,
+   "nearest_touching_px_to_the_target_centre_um_src": null,
+   "nearest_touching_px_to_the_proposed_centre_um_dst": 408.31,
+   "nearest_fit_px_to_the_chart_centre_um_src": 340.65,
+   "nearest_fit_px_to_the_chart_centre_um_dst": 410.42,
+   "proposal_translation_norm_um": 13.0862,
+   "verdicts_as_built": {
+    "drop1_reason": null,
+    "drop2_reason": null,
+    "exp1010_psdfb_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "exp1010_psdfb_verdict": "ABSTAIN",
+    "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11_verdict": "ABSTAIN",
+    "x11g_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11g_verdict": "ABSTAIN",
+    "x13c_oneratio_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_oneratio_verdict": "ABSTAIN",
+    "x13c_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_verdict": "ABSTAIN"
+   },
+   "verdict_or_reason_cells_that_differ": [],
+   "cells_compared": 120,
+   "cells_that_differ": 2,
+   "cells_that_differ_what": {
+    "anchor_unexpl_frac": [
+     0.874,
+     0.8741
+    ],
+    "anchor_z_obs_odd": [
+     2.7889,
+     2.7895
+    ]
+   },
+   "seconds": [
+    1.495,
+    1.508
+   ]
+  },
+  {
+   "cell": 9,
+   "direction": "A_to_B",
+   "subcase_label": "static_shift_18um",
+   "truth_class": "NO_CORRESPONDENCE",
+   "resolved_backend": "rust",
+   "fit_voxels": 58828,
+   "voxels_under_the_masks": 28018,
+   "voxels_in_both": 330,
+   "voxels_in_both_after_trimming": 0,
+   "src_mask_px": 5376,
+   "src_px_touching_a_fit_voxel": 0,
+   "dst_mask_px": 8633,
+   "dst_px_touching_a_fit_voxel": 165,
+   "src_mask_radius_um_max": 410.06,
+   "dst_mask_radius_um_max_from_the_proposed_centre": 505.77,
+   "nearest_touching_px_to_the_target_centre_um_src": null,
+   "nearest_touching_px_to_the_proposed_centre_um_dst": 403.69,
+   "nearest_fit_px_to_the_chart_centre_um_src": 340.65,
+   "nearest_fit_px_to_the_chart_centre_um_dst": 410.42,
+   "proposal_translation_norm_um": 18.5842,
+   "verdicts_as_built": {
+    "drop1_reason": null,
+    "drop2_reason": null,
+    "exp1010_psdfb_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "exp1010_psdfb_verdict": "ABSTAIN",
+    "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11_verdict": "ABSTAIN",
+    "x11g_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11g_verdict": "ABSTAIN",
+    "x13c_oneratio_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_oneratio_verdict": "ABSTAIN",
+    "x13c_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_verdict": "ABSTAIN"
+   },
+   "verdict_or_reason_cells_that_differ": [],
+   "cells_compared": 120,
+   "cells_that_differ": 1,
+   "cells_that_differ_what": {
+    "anchor_z_obs_odd": [
+     2.7932,
+     2.7924
+    ]
+   },
+   "seconds": [
+    1.511,
+    1.587
+   ]
+  },
+  {
+   "cell": 9,
+   "direction": "A_to_B",
+   "subcase_label": "static_shift_34um",
+   "truth_class": "NO_CORRESPONDENCE",
+   "resolved_backend": "rust",
+   "fit_voxels": 58828,
+   "voxels_under_the_masks": 28018,
+   "voxels_in_both": 834,
+   "voxels_in_both_after_trimming": 0,
+   "src_mask_px": 5376,
+   "src_px_touching_a_fit_voxel": 0,
+   "dst_mask_px": 8633,
+   "dst_px_touching_a_fit_voxel": 417,
+   "src_mask_radius_um_max": 410.06,
+   "dst_mask_radius_um_max_from_the_proposed_centre": 505.1,
+   "nearest_touching_px_to_the_target_centre_um_src": null,
+   "nearest_touching_px_to_the_proposed_centre_um_dst": 390.27,
+   "nearest_fit_px_to_the_chart_centre_um_src": 340.65,
+   "nearest_fit_px_to_the_chart_centre_um_dst": 410.42,
+   "proposal_translation_norm_um": 34.5821,
+   "verdicts_as_built": {
+    "drop1_reason": null,
+    "drop2_reason": null,
+    "exp1010_psdfb_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "exp1010_psdfb_verdict": "ABSTAIN",
+    "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11_verdict": "ABSTAIN",
+    "x11g_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11g_verdict": "ABSTAIN",
+    "x13c_oneratio_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_oneratio_verdict": "ABSTAIN",
+    "x13c_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_verdict": "ABSTAIN"
+   },
+   "verdict_or_reason_cells_that_differ": [],
+   "cells_compared": 120,
+   "cells_that_differ": 2,
+   "cells_that_differ_what": {
+    "anchor_unexpl_frac": [
+     0.877,
+     0.8769
+    ],
+    "anchor_z_obs_odd": [
+     2.7894,
+     2.7867
+    ]
+   },
+   "seconds": [
+    1.566,
+    1.525
+   ]
+  },
+  {
+   "cell": 9,
+   "direction": "B_to_A",
+   "subcase_label": "static_shift_12.5um",
+   "truth_class": "NO_CORRESPONDENCE",
+   "resolved_backend": "rust",
+   "fit_voxels": 58974,
+   "voxels_under_the_masks": 28018,
+   "voxels_in_both": 16,
+   "voxels_in_both_after_trimming": 0,
+   "src_mask_px": 5376,
+   "src_px_touching_a_fit_voxel": 0,
+   "dst_mask_px": 8633,
+   "dst_px_touching_a_fit_voxel": 8,
+   "src_mask_radius_um_max": 410.06,
+   "dst_mask_radius_um_max_from_the_proposed_centre": 506.14,
+   "nearest_touching_px_to_the_target_centre_um_src": null,
+   "nearest_touching_px_to_the_proposed_centre_um_dst": 471.3,
+   "nearest_fit_px_to_the_chart_centre_um_src": 340.65,
+   "nearest_fit_px_to_the_chart_centre_um_dst": 410.42,
+   "proposal_translation_norm_um": 12.8989,
+   "verdicts_as_built": {
+    "drop1_reason": null,
+    "drop2_reason": null,
+    "exp1010_psdfb_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "exp1010_psdfb_verdict": "ABSTAIN",
+    "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11_verdict": "ABSTAIN",
+    "x11g_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11g_verdict": "ABSTAIN",
+    "x13c_oneratio_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_oneratio_verdict": "ABSTAIN",
+    "x13c_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_verdict": "ABSTAIN"
+   },
+   "verdict_or_reason_cells_that_differ": [],
+   "cells_compared": 120,
+   "cells_that_differ": 1,
+   "cells_that_differ_what": {
+    "anchor_z_obs_odd": [
+     2.8303,
+     2.83
+    ]
+   },
+   "seconds": [
+    1.504,
+    1.519
+   ]
+  },
+  {
+   "cell": 9,
+   "direction": "B_to_A",
+   "subcase_label": "static_shift_18um",
+   "truth_class": "NO_CORRESPONDENCE",
+   "resolved_backend": "rust",
+   "fit_voxels": 58974,
+   "voxels_under_the_masks": 28018,
+   "voxels_in_both": 152,
+   "voxels_in_both_after_trimming": 0,
+   "src_mask_px": 5376,
+   "src_px_touching_a_fit_voxel": 0,
+   "dst_mask_px": 8633,
+   "dst_px_touching_a_fit_voxel": 76,
+   "src_mask_radius_um_max": 410.06,
+   "dst_mask_radius_um_max_from_the_proposed_centre": 505.77,
+   "nearest_touching_px_to_the_target_centre_um_src": null,
+   "nearest_touching_px_to_the_proposed_centre_um_dst": 408.71,
+   "nearest_fit_px_to_the_chart_centre_um_src": 340.65,
+   "nearest_fit_px_to_the_chart_centre_um_dst": 410.42,
+   "proposal_translation_norm_um": 18.3972,
+   "verdicts_as_built": {
+    "drop1_reason": null,
+    "drop2_reason": null,
+    "exp1010_psdfb_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "exp1010_psdfb_verdict": "ABSTAIN",
+    "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11_verdict": "ABSTAIN",
+    "x11g_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11g_verdict": "ABSTAIN",
+    "x13c_oneratio_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_oneratio_verdict": "ABSTAIN",
+    "x13c_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_verdict": "ABSTAIN"
+   },
+   "verdict_or_reason_cells_that_differ": [],
+   "cells_compared": 120,
+   "cells_that_differ": 1,
+   "cells_that_differ_what": {
+    "anchor_z_obs_odd": [
+     2.8254,
+     2.8263
+    ]
+   },
+   "seconds": [
+    1.505,
+    1.513
+   ]
+  },
+  {
+   "cell": 9,
+   "direction": "B_to_A",
+   "subcase_label": "static_shift_34um",
+   "truth_class": "NO_CORRESPONDENCE",
+   "resolved_backend": "rust",
+   "fit_voxels": 58974,
+   "voxels_under_the_masks": 28018,
+   "voxels_in_both": 308,
+   "voxels_in_both_after_trimming": 0,
+   "src_mask_px": 5376,
+   "src_px_touching_a_fit_voxel": 0,
+   "dst_mask_px": 8633,
+   "dst_px_touching_a_fit_voxel": 154,
+   "src_mask_radius_um_max": 410.06,
+   "dst_mask_radius_um_max_from_the_proposed_centre": 505.29,
+   "nearest_touching_px_to_the_target_centre_um_src": null,
+   "nearest_touching_px_to_the_proposed_centre_um_dst": 399.99,
+   "nearest_fit_px_to_the_chart_centre_um_src": 340.65,
+   "nearest_fit_px_to_the_chart_centre_um_dst": 410.42,
+   "proposal_translation_norm_um": 34.3953,
+   "verdicts_as_built": {
+    "drop1_reason": null,
+    "drop2_reason": null,
+    "exp1010_psdfb_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "exp1010_psdfb_verdict": "ABSTAIN",
+    "x11_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11_verdict": "ABSTAIN",
+    "x11g_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x11g_verdict": "ABSTAIN",
+    "x13c_oneratio_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_oneratio_verdict": "ABSTAIN",
+    "x13c_reason": "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+    "x13c_verdict": "ABSTAIN"
+   },
+   "verdict_or_reason_cells_that_differ": [],
+   "cells_compared": 120,
+   "cells_that_differ": 1,
+   "cells_that_differ_what": {
+    "anchor_z_obs_odd": [
+     2.8232,
+     2.8256
+    ]
+   },
+   "seconds": [
+    1.518,
+    1.527
+   ]
+  }
+ ]
+}

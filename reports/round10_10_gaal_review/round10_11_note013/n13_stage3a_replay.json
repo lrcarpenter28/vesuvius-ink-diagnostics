@@ -1,0 +1,342 @@
+{
+ "what": "Note 013, after Stage 3a: a replay of worlds the stage built. Written after the stage was read; no new entropy; no bar of the stage.",
+ "written_utc": "2026-12-25T07:58:59Z",
+ "repository_head": "9fe8109834855ef18400f9f647ea5152b7916792",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "script": "n13_stage3a_replay.py",
+ "script_sha256": "0a850a1766a2395fc4d439108a671ff32d6e29484126a2b167c6f8015b2e2ac4",
+ "module_sha256": {
+  "round10_11_v2_builder.py": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+  "round10_11_candidate_arm.py": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+  "round10_registration_accel.py": "6822231069ed1c7fbb92259e1381c3ac1f79e5578ffe9d2a5f6691a9f8dea430",
+  "round10_10_registration.py": "a739c82d60aa4574730e130f68b18402a4d68cd2b3cad438ef1441f6e910c965",
+  "round10_8_registration.py": "cf7b38f8d8212b7ca317a56e8e8f2f638457e97c7415750cba562c3882ccc4f8",
+  "round10_6_registration.py": "204dc279887a5cd267c059269634d0916bf4aacf3c25ec9a3acd9a7070874ac3",
+  "round10_5_registration.py": "b126ae999680eccc48f1b496cb4650ac1c77a00bc85e2c849b9da5853740b71a",
+  "accelerator_binary:vesuvius_fast.pyd": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022"
+ },
+ "compute_units": 0.0,
+ "gpu_used": false,
+ "why_no_gpu": "the committed Round 10 code has no GPU path",
+ "reserved_roots_instantiated": false,
+ "stage_rows_sha256": "c57190fc46c86adf6910e1d1386eb343512beb4c92eb615d7267e011886b6523",
+ "arm": {
+  "n_null": 99,
+  "noise_mode": "NX",
+  "stencil_policy": "x11g_decided",
+  "x13c_limit": 0.25,
+  "gate_voxels": 1.0,
+  "include_baseline_exp1010": true,
+  "include_pair_line_shadow": true
+ },
+ "backend": "auto",
+ "seeds": {
+  "root": 1069700,
+  "namespace": 10697005,
+  "new_entropy": false
+ },
+ "ledger": {
+  "started_utc": "2026-12-25T07:40:22Z",
+  "ended_utc": "2026-12-25T07:58:59Z",
+  "elapsed_s_this_invocation": 1116.4,
+  "units_total": 130,
+  "units_run_in_this_invocation": 130,
+  "units_reused_from_an_interrupted_invocation": 0,
+  "workers": 7
+ },
+ "claims": [
+  {
+   "claim": "a. the as-built pass reproduces the stage's rows of cell 9: the same worlds (digests, seeds, masks) and the same value in every column the arm returns",
+   "ok": true,
+   "rows": 768,
+   "cells_compared": 112896,
+   "cells_that_differ": 0
+  },
+  {
+   "claim": "a. two whole units run again through the frozen worker reproduce the stage table in every column but the seconds",
+   "ok": true,
+   "rows": 242,
+   "cells_compared": 43076,
+   "cells_that_differ": 0
+  },
+  {
+   "claim": "b. fit voxels lie under the masks of every observation of cell 9, in the destination mask only, and taking the touching pixels out removes them all",
+   "ok": true,
+   "rows_with_an_overlap": 768,
+   "in_the_source_mask": 0,
+   "in_the_destination_mask": 768,
+   "left_after_trimming": 0
+  },
+  {
+   "claim": "c. no verdict of x11, x11g, x13c or the one-ratio shadow changes with the trimmed masks",
+   "ok": true,
+   "rows_where_one_changes": 0
+  },
+  {
+   "claim": "d. the false SUPPORTs of the reference arm on cell 9 stay with the trimmed masks, and no new one appears",
+   "ok": true,
+   "as_built": 2,
+   "with_trimmed_masks": 2
+  }
+ ],
+ "all_expectations_met": true,
+ "reproducibility_whole_units": {
+  "units": [
+   {
+    "parent_idx": 0,
+    "family": "F3_voronoi_cellular",
+    "pitch_um": 9.362,
+    "rows": 118,
+    "build_failures": 0,
+    "cells_that_differ": 0,
+    "resolved_backend": [
+     "rust"
+    ],
+    "seconds_unit": 325.6
+   },
+   {
+    "parent_idx": 63,
+    "family": "F6_low_snr_faint",
+    "pitch_um": 8.64,
+    "rows": 124,
+    "build_failures": 0,
+    "cells_that_differ": 0,
+    "resolved_backend": [
+     "rust"
+    ],
+    "seconds_unit": 273.31
+   }
+  ],
+  "rows": 242,
+  "cells_compared": 43076,
+  "cells_that_differ": 0,
+  "columns_that_differ": {},
+  "first_differences": []
+ },
+ "reproducibility_cell_9_as_built": {
+  "rows": 768,
+  "identity_cells_compared": 8448,
+  "identity_cells_that_differ": 0,
+  "arm_cells_compared": 104448,
+  "arm_cells_that_differ": 0,
+  "columns_that_differ": {},
+  "first_differences": [],
+  "raised": 0
+ },
+ "cell_9_trimmed_against_as_built": {
+  "rows": 768,
+  "rows_with_an_overlap": 768,
+  "rows_with_an_overlap_left_after_trimming": 0,
+  "rows_with_a_touching_px_in_the_source_mask": 0,
+  "rows_with_a_touching_px_in_the_destination_mask": 768,
+  "rows_with_a_touching_px_in_the_target": 0,
+  "raised_with_trimmed_masks": 0,
+  "rows_with_any_differing_cell": 745,
+  "rows_with_a_differing_verdict_or_reason": 5,
+  "cells_compared": 104448,
+  "cells_that_differ": 3966,
+  "columns_that_differ": {
+   "anchor_z_obs_odd": 644,
+   "bg_var_committed_over_calibrated": 570,
+   "rho_hat": 560,
+   "cvq_unexpl_frac": 279,
+   "anchor_unexpl_frac": 232,
+   "p_out_op_null": 113,
+   "corr_at_proposal": 90,
+   "lin_frob": 87,
+   "d_inv_med_norm_um": 83,
+   "d_fwd_med_norm_um": 83,
+   "d_rel_med_norm_um": 83,
+   "d_fwd_fit_landmarks_um": 83,
+   "n_eff": 83,
+   "corr_peak": 83,
+   "baseline_exp1010_nonrigid_ci_high_um": 82,
+   "d_inv_med_u_um": 81,
+   "d_inv_med_v_um": 80,
+   "baseline_exp1010_error_estimate_um": 80,
+   "error_estimate_um": 79,
+   "nonrigid_orig_ci_high_um": 77,
+   "baseline_exp1010_nonrigid_ci_low_um": 74,
+   "nonrigid_orig_ci_low_um": 54,
+   "error_ci_high_um": 51,
+   "cvq_median_total_shift_um": 39,
+   "d_gate_um": 38,
+   "error_ci_low_um": 25,
+   "d_gate_vx": 19,
+   "cvq_odd_corr": 18,
+   "n_ray_continuity_kept": 18,
+   "n_final_fitted": 15,
+   "lost_from_original_frac": 15,
+   "w_hi": 12,
+   "anchor_odd_corr": 10,
+   "anchor_direct_corr": 4,
+   "baseline_exp1010_reason": 3,
+   "exp1010_psdfb_reason": 2,
+   "x11_reason": 2,
+   "x11g_reason": 2,
+   "x13c_reason": 2,
+   "x13c_oneratio_reason": 2
+  },
+  "verdict_changes": {},
+  "rows_with_a_changed_verdict": [
+   {
+    "parent_idx": 10,
+    "family": "F4_bandpass_warped",
+    "pitch_um": 8.64,
+    "obs": 4,
+    "direction": "B_to_A",
+    "subcase_label": "static_shift_18um",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "voxels_in_both": 346,
+    "what": {
+     "exp1010_psdfb_reason": [
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED",
+      "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+     ],
+     "x11_reason": [
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED",
+      "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+     ],
+     "x11g_reason": [
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED",
+      "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+     ],
+     "x13c_reason": [
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED",
+      "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+     ],
+     "x13c_oneratio_reason": [
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED",
+      "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED"
+     ]
+    }
+   },
+   {
+    "parent_idx": 15,
+    "family": "F3_voronoi_cellular",
+    "pitch_um": 8.64,
+    "obs": 2,
+    "direction": "A_to_B",
+    "subcase_label": "static_shift_34um",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "voxels_in_both": 496,
+    "what": {
+     "baseline_exp1010_reason": [
+      "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+      "ABSTAIN_COMMON_TEXTURE_ONLY_SHIFT_UNIDENTIFIABLE"
+     ]
+    }
+   },
+   {
+    "parent_idx": 15,
+    "family": "F3_voronoi_cellular",
+    "pitch_um": 8.64,
+    "obs": 5,
+    "direction": "B_to_A",
+    "subcase_label": "static_shift_34um",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "voxels_in_both": 666,
+    "what": {
+     "baseline_exp1010_reason": [
+      "ABSTAIN_PHYSICAL_ANCHOR_STATIC_COMMON_UNEXPLAINED",
+      "ABSTAIN_COMMON_TEXTURE_ONLY_SHIFT_UNIDENTIFIABLE"
+     ]
+    }
+   },
+   {
+    "parent_idx": 19,
+    "family": "F6_low_snr_faint",
+    "pitch_um": 8.64,
+    "obs": 5,
+    "direction": "B_to_A",
+    "subcase_label": "static_shift_34um",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "voxels_in_both": 646,
+    "what": {
+     "baseline_exp1010_reason": [
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED",
+      "ABSTAIN_COMMON_TEXTURE_ONLY_SHIFT_UNIDENTIFIABLE"
+     ]
+    }
+   },
+   {
+    "parent_idx": 38,
+    "family": "F3_voronoi_cellular",
+    "pitch_um": 9.362,
+    "obs": 5,
+    "direction": "B_to_A",
+    "subcase_label": "static_shift_34um",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "voxels_in_both": 784,
+    "what": {
+     "exp1010_psdfb_reason": [
+      "ABSTAIN_PROFILE_ASYMMETRIC_OR_BORROWED_LAYER",
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED"
+     ],
+     "x11_reason": [
+      "ABSTAIN_PROFILE_ASYMMETRIC_OR_BORROWED_LAYER",
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED"
+     ],
+     "x11g_reason": [
+      "ABSTAIN_PROFILE_ASYMMETRIC_OR_BORROWED_LAYER",
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED"
+     ],
+     "x13c_reason": [
+      "ABSTAIN_PROFILE_ASYMMETRIC_OR_BORROWED_LAYER",
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED"
+     ],
+     "x13c_oneratio_reason": [
+      "ABSTAIN_PROFILE_ASYMMETRIC_OR_BORROWED_LAYER",
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED"
+     ]
+    }
+   }
+  ],
+  "voxels_in_both_min_q1_median_q3_max": [
+   4.0,
+   154.0,
+   308.0,
+   484.0,
+   1008.0
+  ],
+  "share_of_the_voxels_under_the_masks_min_q1_median_q3_max": [
+   0.0002,
+   0.0058,
+   0.0117,
+   0.0183,
+   0.0396
+  ],
+  "destination_px_touching_min_q1_median_q3_max": [
+   2.0,
+   77.0,
+   153.0,
+   240.0,
+   500.0
+  ],
+  "share_of_the_destination_mask_px_min_q1_median_q3_max": [
+   0.0003,
+   0.0096,
+   0.0191,
+   0.03,
+   0.0642
+  ]
+ },
+ "arm_columns_compared": 136,
+ "core_seconds_total": 6245.7,
+ "cell9_rows_sha256": "1c6ba7495232433310e95e22a9b5f9bb9076434c06613a6c27019f3c48f8b5c4"
+}

@@ -1,0 +1,178 @@
+{
+ "what_this_is": "Weaver's verification steps of Note 012 section 4 item 1, run under the committed wheel as installed. 0.00 CU. Replays of worlds drawn before; this script draws nothing.",
+ "head": "9fe8109834855ef18400f9f647ea5152b7916792",
+ "committed_wheel_sha256": "740a1ccd00167463f7829242418426c447ddd267f5094c73dbc8295cd08eea4f",
+ "binary_of_the_committed_wheel_sha256": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022",
+ "binary_the_child_processes_load": {
+  "started_utc": "2026-12-25T04:15:41Z",
+  "seconds": 0.1,
+  "exit_code": 0,
+  "binary_sha256": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022",
+  "binary_bytes": 1246720,
+  "binary_in_site_packages": true,
+  "is_the_binary_of_the_committed_wheel": true
+ },
+ "parity_script": {
+  "command": "python -B -W error::RuntimeWarning scripts/verify_gaal_accel_parity.py --backend auto",
+  "started_utc": "2026-12-25T04:15:41Z",
+  "seconds": 22.5,
+  "exit_code": 0,
+  "stderr_empty": true,
+  "printed": {
+   "status": "ALL_PARITY_AND_GOVERNANCE_CHECKS_PASSED",
+   "resolved_backend": "rust",
+   "pinned_verifier_sha256_verified": true,
+   "round10_10_manifest_8_sources_untouched": true,
+   "f3_voronoi": {
+    "grid_shape": [
+     256,
+     256
+    ],
+    "python_sec": 0.9769,
+    "scipy_fast_sec": 0.0363,
+    "scipy_fast_speedup_x": 26.92,
+    "scipy_fast_max_abs_diff": 0.0,
+    "rust_sec": 0.0025,
+    "rust_speedup_x": 384.7,
+    "rust_max_abs_diff": 0.0
+   },
+   "exp1010_plus_cvq_3rows_nnull99": {
+    "python_sec": 9.3773,
+    "accelerated_sec": 3.1894,
+    "speedup_x": 2.94,
+    "exact_verdict_and_reason_parity_3_of_3": true,
+    "max_point_or_ci_abs_diff_um": 0.0
+   },
+   "child_worker_rayon_guard": [
+    {
+     "available": true,
+     "env_rayon": "1",
+     "rayon_threads": 1
+    },
+    {
+     "available": true,
+     "env_rayon": "1",
+     "rayon_threads": 1
+    }
+   ]
+  },
+  "stdout_tail_if_not_json": null,
+  "stderr_tail": []
+ },
+ "test_files": {
+  "tests/test_round10_registration_rust_parity.py": {
+   "command": "python -B -W error::RuntimeWarning -m pytest -p no:cacheprovider --tb=line -q -rA tests/test_round10_registration_rust_parity.py",
+   "started_utc": "2026-12-25T04:16:03Z",
+   "seconds": 16.1,
+   "exit_code": 0,
+   "named_in_the_work_order": true,
+   "passed": 11,
+   "failed": 0,
+   "errors": 0,
+   "summary_line": "11 passed in 14.98s",
+   "passed_tests": [
+    "tests/test_round10_registration_rust_parity.py::test_rust_registration_backend_available",
+    "tests/test_round10_registration_rust_parity.py::test_voronoi_cellular_field_exact_bit_and_rng_parity[48-64-8.64-0.37-1.0]",
+    "tests/test_round10_registration_rust_parity.py::test_voronoi_cellular_field_exact_bit_and_rng_parity[96-128-9.362-1.21-0.9]",
+    "tests/test_round10_registration_rust_parity.py::test_voronoi_cellular_field_exact_bit_and_rng_parity[64-256-8.64-2.55-0.65]",
+    "tests/test_round10_registration_rust_parity.py::test_round10_11_whitening_free_psd_fallback_and_frozen_manifest_integrity",
+    "tests/test_round10_registration_rust_parity.py::test_part_r_1320_recorded_envelope_calls_identical_routing",
+    "tests/test_round10_registration_rust_parity.py::test_buffered_zncc_precompute_and_3d_operator_null_rust_parity",
+    "tests/test_round10_registration_rust_parity.py::test_d2_exact_stencil_var_factor_parity",
+    "tests/test_round10_registration_rust_parity.py::test_lag_zncc_and_gauss_newton_affine_kernels_parity",
+    "tests/test_round10_registration_rust_parity.py::test_context_v9_decoy_and_search_null_kernels_parity",
+    "tests/test_round10_registration_rust_parity.py::test_end_to_end_exp1010_and_cvq_decision_parity"
+   ],
+   "failed_tests": [],
+   "one_line_causes_as_printed": []
+  },
+  "tests/test_round10_11_candidate_and_v2_builder.py": {
+   "command": "python -B -W error::RuntimeWarning -m pytest -p no:cacheprovider --tb=line -q -rA tests/test_round10_11_candidate_and_v2_builder.py",
+   "started_utc": "2026-12-25T04:16:19Z",
+   "seconds": 67.8,
+   "exit_code": 0,
+   "named_in_the_work_order": true,
+   "passed": 3,
+   "failed": 0,
+   "errors": 0,
+   "summary_line": "3 passed in 67.25s (0:01:07)",
+   "passed_tests": [
+    "tests/test_round10_11_candidate_and_v2_builder.py::test_candidate_arm_reproduces_frozen_run_f_rows_cell_for_cell",
+    "tests/test_round10_11_candidate_and_v2_builder.py::test_v2_builder_reserved_root_lock_schedule_b_balance_and_exact_pitch",
+    "tests/test_round10_11_candidate_and_v2_builder.py::test_v2_builder_all_20_cells_smoke_and_stop_rule_scorer"
+   ],
+   "failed_tests": [],
+   "one_line_causes_as_printed": []
+  },
+  "tests/test_rust_vesuvius_fast_parity.py": {
+   "command": "python -B -W error::RuntimeWarning -m pytest -p no:cacheprovider --tb=line -q -rA tests/test_rust_vesuvius_fast_parity.py",
+   "started_utc": "2026-12-25T04:17:27Z",
+   "seconds": 6.1,
+   "exit_code": 0,
+   "named_in_the_work_order": true,
+   "passed": 11,
+   "failed": 0,
+   "errors": 0,
+   "summary_line": "11 passed in 5.51s",
+   "passed_tests": [
+    "tests/test_rust_vesuvius_fast_parity.py::test_vesuvius_fast_installed_and_abi3_metadata",
+    "tests/test_rust_vesuvius_fast_parity.py::test_profiler_actually_forwards_backend_keyword",
+    "tests/test_rust_vesuvius_fast_parity.py::test_pack_trilinear_corners_exact_bit_parity_including_boundaries_and_nans",
+    "tests/test_rust_vesuvius_fast_parity.py::test_trilinear_overlap_parity_on_random_tilted_and_empty_surfaces",
+    "tests/test_rust_vesuvius_fast_parity.py::test_ct_registration_parity_identified_periodic_cycle_mismatch_and_missing",
+    "tests/test_rust_vesuvius_fast_parity.py::test_triangulated_sheet_area_parity_on_tilted_masked_surface",
+    "tests/test_rust_vesuvius_fast_parity.py::test_b3_max_contributor_rust_vs_python_parity_both_pitches_and_edge_cases[8.64]",
+    "tests/test_rust_vesuvius_fast_parity.py::test_b3_max_contributor_rust_vs_python_parity_both_pitches_and_edge_cases[9.362]",
+    "tests/test_rust_vesuvius_fast_parity.py::test_b1_culled_matches_full_b1_exactly",
+    "tests/test_rust_vesuvius_fast_parity.py::test_a2_m2_causal_blocks_oracle_and_clamps_jumps",
+    "tests/test_rust_vesuvius_fast_parity.py::test_c1_physical_tile_step_invariance_and_10b_to_10a_bridge"
+   ],
+   "failed_tests": [],
+   "one_line_causes_as_printed": []
+  },
+  "tests/test_round10_10_context_and_physical_anchor.py": {
+   "command": "python -B -W error::RuntimeWarning -m pytest -p no:cacheprovider --tb=line -q -rA tests/test_round10_10_context_and_physical_anchor.py",
+   "started_utc": "2026-12-25T04:17:33Z",
+   "seconds": 62.1,
+   "exit_code": 1,
+   "named_in_the_work_order": false,
+   "passed": 7,
+   "failed": 2,
+   "errors": 0,
+   "summary_line": "2 failed, 7 passed in 61.53s (0:01:01)",
+   "passed_tests": [
+    "tests/test_round10_10_context_and_physical_anchor.py::test_reserved_validation_root_1070000_hard_blocked",
+    "tests/test_round10_10_context_and_physical_anchor.py::test_exp1010_blocks_common80_var_nonzero_proposals_and_preserves_valid18",
+    "tests/test_round10_10_context_and_physical_anchor.py::test_physical_anchor_exact_affine_inverse_and_degenerate_weak_unchecked_exits",
+    "tests/test_round10_10_context_and_physical_anchor.py::test_ray_filt_with_telemetry_exact_loss_accounting",
+    "tests/test_round10_10_context_and_physical_anchor.py::test_synthetic_switched_center_controls_zero_overlap_and_trap_blocked",
+    "tests/test_round10_10_context_and_physical_anchor.py::test_paper_only_validation_design_v1010_exact_balance_and_unspent_root",
+    "tests/test_round10_10_context_and_physical_anchor.py::test_coordinate_free_assertion_blocks_forbidden_tokens"
+   ],
+   "failed_tests": [
+    "tests/test_round10_10_context_and_physical_anchor.py::test_deduplicated_air_lag_decomposition_exact_identity_and_counts",
+    "tests/test_round10_10_context_and_physical_anchor.py::test_historical_10_9_manifests_and_review_untouched"
+   ],
+   "one_line_causes_as_printed": [
+    "E   ModuleNotFoundError: No module named 'torch'",
+    "scripts\\local_replay_wave10_targets.py:61: ModuleNotFoundError: No module named 'torch'",
+    "E   FileNotFoundError: [Errno 2] No such file or directory: 'audit_manifest.json'",
+    "pathlib.py:1013: FileNotFoundError: [Errno 2] No such file or directory: 'audit_manifest.json'"
+   ]
+  }
+ },
+ "totals": {
+  "the_three_files_of_the_work_order_passed|failed": [
+   25,
+   0
+  ],
+  "all_four_files_passed|failed": [
+   32,
+   2
+  ],
+  "seconds_all_four": 152.1
+ },
+ "cache_or_bytecode_directories_left_in_the_repository": [],
+ "git_status_lines_that_appeared_or_went": [],
+ "written_utc": "2026-12-25T04:18:35Z"
+}

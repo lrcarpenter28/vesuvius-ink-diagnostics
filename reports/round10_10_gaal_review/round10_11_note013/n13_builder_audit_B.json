@@ -1,0 +1,680 @@
+{
+ "what": "Note 013: the committed Schedule B builder on the one world Weaver's tests replay (root 1069700, namespace 10697099, parent 0, pitch 8.640). Replays only: no new entropy.",
+ "written_utc": "2026-12-25T04:54:14Z",
+ "repository_head": "9fe8109834855ef18400f9f647ea5152b7916792",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "script": "n13_builder_audit.py",
+ "script_sha256": "56842740fb669f6fdcf9723ffe31532388213862d2dedc46d44181470f9b0512",
+ "builder_sha256": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+ "candidate_arm_sha256": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+ "compute_units": 0.0,
+ "reserved_roots_instantiated": false,
+ "registration": {
+  "max_shift_um": 45.0,
+  "coarse_step_um": 3.0,
+  "fine_half_um": 3.0,
+  "fine_step_um": 0.5,
+  "theta_max_deg": 30.0,
+  "theta_coarse_deg": 3.0,
+  "theta_fine_half_deg": 3.0,
+  "theta_fine_deg": 0.5,
+  "rotation_searched_for_cells": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "bars_used_for_the_truth_claims": {
+  "class_agreement_margin_um": 3.0,
+  "direct_cells_max_abs_error_difference_um": 1.5,
+  "cell_15_registered_shift_along_um": [
+   10.7,
+   19.0
+  ],
+  "cell_15_registered_shift_across_um_max": 1.5,
+  "fitted_cells_max_abs_error_difference_um": 3.0,
+  "families_claimed": [
+   "F3_voronoi_cellular",
+   "F4_bandpass_warped"
+  ],
+  "realisation_floor": 0.6
+ },
+ "ledger": {
+  "started_utc": "2026-12-25T04:53:11Z",
+  "ended_utc": "2026-12-25T04:53:57Z",
+  "elapsed_s_this_invocation": 45.4,
+  "units_total": 4,
+  "units_run_in_this_invocation": 4,
+  "units_reused_from_an_interrupted_invocation": 0,
+  "workers": 2
+ },
+ "rows": 136,
+ "builds_that_raised": [],
+ "surface_height_over_the_target_by_geometry_vx": {
+  "asymmetric_pinch_fold": {
+   "src_min": -2.6034947464638263,
+   "src_max": 1.3039278523695077,
+   "dst_min": -1.3039278523695077,
+   "dst_max": 2.6034947464638263
+  },
+  "separated_dz2p50": {
+   "src_min": -1.2499999999999996,
+   "src_max": -1.2499999999999996,
+   "dst_min": 1.2499999999999996,
+   "dst_max": 1.2499999999999996
+  },
+  "tilted_partial_overlap": {
+   "src_min": -1.2999999999999998,
+   "src_max": -0.12499999999999979,
+   "dst_min": 0.12499999999999979,
+   "dst_max": 1.2999999999999998
+  }
+ },
+ "claimed_class_by_cell": {
+  "0": {
+   "CORRECT -> CORRECT": 2
+  },
+  "1": {
+   "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 2
+  },
+  "2": {
+   "CORRECT -> CORRECT": 2
+  },
+  "3": {
+   "WRONG -> WRONG": 2
+  },
+  "4": {
+   "CORRECT -> CORRECT": 2
+  },
+  "5": {
+   "WRONG -> WRONG": 2
+  },
+  "6": {
+   "CORRECT -> CORRECT": 2
+  },
+  "7": {
+   "WRONG -> CORRECT": 1,
+   "WRONG -> WRONG": 1
+  },
+  "8": {
+   "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 2
+  },
+  "9": {
+   "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 6
+  },
+  "10": {
+   "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 2
+  },
+  "11": {
+   "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 2
+  },
+  "12": {
+   "WRONG -> WRONG": 2
+  },
+  "13": {
+   "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 4
+  },
+  "14": {
+   "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 48
+  },
+  "15": {
+   "CORRECT -> CORRECT": 2,
+   "WRONG -> WRONG": 2
+  },
+  "16": {
+   "CORRECT -> CORRECT": 8,
+   "WRONG -> WRONG": 8
+  },
+  "17": {
+   "CORRECT -> CORRECT": 2,
+   "WRONG -> WRONG": 6,
+   "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 4
+  },
+  "18": {
+   "CORRECT -> CORRECT": 2,
+   "WRONG -> WRONG": 2,
+   "NO_CORRESPONDENCE -> NO_CORRESPONDENCE": 2
+  },
+  "19": {
+   "CORRECT -> CORRECT": 8,
+   "WRONG -> WRONG": 8
+  }
+ },
+ "registration_against_the_claimed_truth_by_family_and_cell": {
+  "F4|cell00": {
+   "rows": 2,
+   "with_a_claimed_error": 2,
+   "abs_difference_um_median": 0.355,
+   "abs_difference_um_max": 0.565,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.745,
+   "peak_correlation_min": 0.739
+  },
+  "F4|cell01": {
+   "rows": 2,
+   "without_correspondence": 2,
+   "peak_correlation_median_nc": 0.266,
+   "peak_correlation_max_nc": 0.273
+  },
+  "F4|cell02": {
+   "rows": 2,
+   "with_a_claimed_error": 2,
+   "abs_difference_um_median": 1.028,
+   "abs_difference_um_max": 1.375,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.799,
+   "peak_correlation_min": 0.771
+  },
+  "F4|cell03": {
+   "rows": 2,
+   "with_a_claimed_error": 2,
+   "abs_difference_um_median": 0.925,
+   "abs_difference_um_max": 1.147,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.764,
+   "peak_correlation_min": 0.693
+  },
+  "F4|cell04": {
+   "rows": 2,
+   "with_a_claimed_error": 2,
+   "abs_difference_um_median": 0.572,
+   "abs_difference_um_max": 1.086,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.788,
+   "peak_correlation_min": 0.784
+  },
+  "F4|cell05": {
+   "rows": 2,
+   "with_a_claimed_error": 2,
+   "abs_difference_um_median": 1.122,
+   "abs_difference_um_max": 1.737,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.728,
+   "peak_correlation_min": 0.69
+  },
+  "F4|cell06": {
+   "rows": 2,
+   "with_a_claimed_error": 2,
+   "abs_difference_um_median": 0.634,
+   "abs_difference_um_max": 1.022,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.839,
+   "peak_correlation_min": 0.821
+  },
+  "F4|cell07": {
+   "rows": 2,
+   "with_a_claimed_error": 2,
+   "abs_difference_um_median": 0.561,
+   "abs_difference_um_max": 0.99,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.848,
+   "peak_correlation_min": 0.846
+  },
+  "F4|cell08": {
+   "rows": 2,
+   "without_correspondence": 2,
+   "peak_correlation_median_nc": 0.817,
+   "peak_correlation_max_nc": 0.82
+  },
+  "F4|cell09": {
+   "rows": 6,
+   "without_correspondence": 6,
+   "peak_correlation_median_nc": 0.854,
+   "peak_correlation_max_nc": 0.855
+  },
+  "F4|cell10": {
+   "rows": 2,
+   "without_correspondence": 2,
+   "peak_correlation_median_nc": 0.24,
+   "peak_correlation_max_nc": 0.258
+  },
+  "F4|cell11": {
+   "rows": 2,
+   "without_correspondence": 2,
+   "peak_correlation_median_nc": 0.312,
+   "peak_correlation_max_nc": 0.327
+  },
+  "F4|cell12": {
+   "rows": 2,
+   "with_a_claimed_error": 2,
+   "abs_difference_um_median": 0.047,
+   "abs_difference_um_max": 0.054,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.907,
+   "peak_correlation_min": 0.903
+  },
+  "F4|cell13": {
+   "rows": 4,
+   "without_correspondence": 4,
+   "peak_correlation_median_nc": 0.845,
+   "peak_correlation_max_nc": 0.847
+  },
+  "F4|cell14": {
+   "rows": 48,
+   "without_correspondence": 48,
+   "peak_correlation_median_nc": 0.623,
+   "peak_correlation_max_nc": 0.756
+  },
+  "F4|cell15": {
+   "rows": 4,
+   "with_a_claimed_error": 4,
+   "abs_difference_um_median": 3.483,
+   "abs_difference_um_max": 3.614,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.603,
+   "peak_correlation_min": 0.595
+  },
+  "F4|cell16": {
+   "rows": 16,
+   "with_a_claimed_error": 16,
+   "abs_difference_um_median": 0.307,
+   "abs_difference_um_max": 0.765,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.912,
+   "peak_correlation_min": 0.891
+  },
+  "F4|cell19": {
+   "rows": 16,
+   "with_a_claimed_error": 16,
+   "abs_difference_um_median": 0.429,
+   "abs_difference_um_max": 0.623,
+   "measured_class_differs": 0,
+   "peak_correlation_median": 0.925,
+   "peak_correlation_min": 0.901
+  },
+  "F5|cell17": {
+   "rows": 12,
+   "with_a_claimed_error": 8,
+   "abs_difference_um_median": 14.852,
+   "abs_difference_um_max": 15.618,
+   "measured_class_differs": 2,
+   "peak_correlation_median": 0.934,
+   "peak_correlation_min": 0.92,
+   "without_correspondence": 4,
+   "peak_correlation_median_nc": 0.134,
+   "peak_correlation_max_nc": 0.15
+  },
+  "F6|cell18": {
+   "rows": 6,
+   "with_a_claimed_error": 4,
+   "abs_difference_um_median": 35.571,
+   "abs_difference_um_max": 42.33,
+   "measured_class_differs": 3,
+   "peak_correlation_median": 0.16,
+   "peak_correlation_min": 0.141,
+   "without_correspondence": 2,
+   "peak_correlation_median_nc": 0.169,
+   "peak_correlation_max_nc": 0.182
+  }
+ },
+ "tilted_cells_true_proposal": {
+  "slope_0.5|along": {
+   "rows": 2,
+   "claimed_um": [
+    1.25
+   ],
+   "expected_2p5_x_slope_um": 1.25,
+   "measured_um_min": 0.6382,
+   "measured_um_max": 0.8959,
+   "abs_cos_between_measured_offset_and_shift_median": 0.928
+  },
+  "slope_0.5|across": {
+   "rows": 2,
+   "claimed_um": [
+    1.25
+   ],
+   "expected_2p5_x_slope_um": 1.25,
+   "measured_um_min": 0.8301,
+   "measured_um_max": 1.3168,
+   "abs_cos_between_measured_offset_and_shift_median": 0.398
+  },
+  "slope_1|along": {
+   "rows": 2,
+   "claimed_um": [
+    2.5
+   ],
+   "expected_2p5_x_slope_um": 2.5,
+   "measured_um_min": 1.9363,
+   "measured_um_max": 2.1538,
+   "abs_cos_between_measured_offset_and_shift_median": 0.985
+  },
+  "slope_1|across": {
+   "rows": 2,
+   "claimed_um": [
+    2.5
+   ],
+   "expected_2p5_x_slope_um": 2.5,
+   "measured_um_min": 1.9073,
+   "measured_um_max": 2.4273,
+   "abs_cos_between_measured_offset_and_shift_median": 0.19
+  },
+  "slope_2|along": {
+   "rows": 2,
+   "claimed_um": [
+    5.0
+   ],
+   "expected_2p5_x_slope_um": 5.0,
+   "measured_um_min": 4.2383,
+   "measured_um_max": 4.7322,
+   "abs_cos_between_measured_offset_and_shift_median": 0.999
+  },
+  "slope_2|across": {
+   "rows": 2,
+   "claimed_um": [
+    5.0
+   ],
+   "expected_2p5_x_slope_um": 5.0,
+   "measured_um_min": 4.7622,
+   "measured_um_max": 5.0374,
+   "abs_cos_between_measured_offset_and_shift_median": 0.106
+  },
+  "slope_3|along": {
+   "rows": 2,
+   "claimed_um": [
+    7.5
+   ],
+   "expected_2p5_x_slope_um": 7.5,
+   "measured_um_min": 7.0728,
+   "measured_um_max": 7.3169,
+   "abs_cos_between_measured_offset_and_shift_median": 1.0
+  },
+  "slope_3|across": {
+   "rows": 2,
+   "claimed_um": [
+    7.5
+   ],
+   "expected_2p5_x_slope_um": 7.5,
+   "measured_um_min": 7.5695,
+   "measured_um_max": 7.7919,
+   "abs_cos_between_measured_offset_and_shift_median": 0.052
+  }
+ },
+ "realisation_of_the_core_cells_positive_families": {
+  "cell0|pitch_8.64": {
+   "realised": 2,
+   "rows": 2,
+   "fraction": 1.0,
+   "claimed_error_um_min_median_max": [
+    17.102378,
+    17.1547635,
+    17.207149
+   ]
+  },
+  "cell2|pitch_8.64": {
+   "realised": 2,
+   "rows": 2,
+   "fraction": 1.0,
+   "claimed_error_um_min_median_max": [
+    15.282694,
+    15.512744,
+    15.742794
+   ]
+  },
+  "cell3|pitch_8.64": {
+   "realised": 2,
+   "rows": 2,
+   "fraction": 1.0,
+   "claimed_error_um_min_median_max": [
+    34.28184,
+    35.54172,
+    36.8016
+   ]
+  }
+ },
+ "rows_with_a_claimed_error_within_3um_of_the_tolerance": {
+  "rows": 5,
+  "by_cell": {
+   "6": 2,
+   "7": 1,
+   "12": 2
+  },
+  "classes_in_cells_6_and_7": {
+   "6": {
+    "CORRECT": 2
+   },
+   "7": {
+    "CORRECT": 1,
+    "WRONG": 1
+   }
+  }
+ },
+ "unobservable_rows": 0,
+ "seconds": {
+  "build_per_slot_median": 0.772,
+  "build_total": 15.3,
+  "checks_total": 14.5
+ },
+ "claims": [
+  {
+   "claim": "seen world: no slot raised while it was built",
+   "ok": true,
+   "n": 0
+  },
+  {
+   "claim": "seen world: every slot holds the planned number of directed observations, half in each direction",
+   "ok": true,
+   "slots": 20,
+   "slots_off": {}
+  },
+  {
+   "claim": "seen world: every entropy tuple is [root, namespace, parent, 1000 x family + 10 x cell + pitch] and every surrogate seed is the one that tuple gives",
+   "ok": true
+  },
+  {
+   "claim": "seen world: the surrogate seed is one per slot and differs between slots",
+   "ok": true,
+   "slots": 20
+  },
+  {
+   "claim": "seen world: the volume has 24 planes and the side that the pitch and the lattice position call for; its digest is the digest of the volume the sampler holds",
+   "ok": true
+  },
+  {
+   "claim": "seen world: both charts of every observation are at exact pitch (the source at the voxel pitch forward and at 1.08 x pitch backward where the cell is unequal), `uv_to_rc` returns the sample indices, and the chart lies inside the volume",
+   "ok": true,
+   "largest_deviations": {
+    "uv_max_dev_um": 0.0,
+    "uv_to_rc_max_dev": 2.842170943040401e-14,
+    "xy_max_dev_um": 1.1368683772161603e-13
+   },
+   "smallest_margin_to_the_volume_edge_vx": 8.659999999999988
+  },
+  {
+   "claim": "seen world: every chart sampled at the voxel pitch sits exactly at the lattice position its parent names (0.0 or 0.5 voxel in both in-plane axes)",
+   "ok": true,
+   "charts": 186,
+   "largest_deviation_vx": 2.842170943040401e-14
+  },
+  {
+   "claim": "seen world: in the separated geometry the source surface lies 1.25 voxels under the mid-plane and the destination 1.25 over it across the whole target, in both directions (the tilted cells' truth uses 2.5 voxels)",
+   "ok": true,
+   "rows": 120
+  },
+  {
+   "claim": "seen world: the target is the disk of radius 95 um on the source chart and lies inside the buffered source mask",
+   "ok": true,
+   "target_sizes": {
+    "384": 93,
+    "325": 43
+   }
+  },
+  {
+   "claim": "seen world: no voxel a ring-fitted proposal was fitted on lies under the buffered target masks handed to the evaluator (every fitted cell but cell 9: the invariant the builder asserts)",
+   "ok": true,
+   "observations": 22,
+   "cells": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+   ],
+   "masks_equal_to_a_fresh_trace": {
+    "true": 136
+   }
+  },
+  {
+   "claim": "seen world: BUILDER INVARIANT, cell 9: no voxel the proposal was fitted on lies under the buffered target masks of the DISPLACED proposals (the builder traces new masks there and asserts nothing)",
+   "ok": false,
+   "builder_invariant": true,
+   "observations": 6,
+   "observations_with_an_overlap": 6,
+   "overlap_voxels_min_median_max": [
+    16,
+    249.0,
+    834
+   ],
+   "largest_share_of_the_voxels_under_the_masks": 0.02977,
+   "source_mask_px_touching_a_fit_voxel_max": 0,
+   "destination_mask_px_touching_a_fit_voxel_max": 417,
+   "by_displacement": {
+    "static_shift_12.5um": [
+     2,
+     2
+    ],
+    "static_shift_18um": [
+     2,
+     2
+    ],
+    "static_shift_34um": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "claim": "seen world: the proposals of the cells that do not fit one are laid out as designed (cell 13: 0 and 34 um; cell 14: 0, 7.55 x slope and 18 um along one line; cells 15, 16, 18, 19: the 18 um truth and 34 um short of it; cell 17: the truth, one rib period either side, 34 um short, and 0 and one period on unrelated sheets; cell 9: 12.5, 18 and 34 um along one line; every reverse proposal the negative of the forward one)",
+   "ok": true,
+   "observations": 112,
+   "off": []
+  },
+  {
+   "claim": "seen world: the claimed class is CORRECT exactly when the claimed median error is 25.0 um or less; rows without correspondence carry no error",
+   "ok": true,
+   "classes": {
+    "CORRECT": 31,
+    "NO_CORRESPONDENCE": 72,
+    "WRONG": 33
+   }
+  },
+  {
+   "claim": "seen world: cell 12 (24 degree rotation error) realises WRONG in every observation",
+   "ok": true,
+   "claimed_error_range_um": [
+    27.756365,
+    27.819343
+   ],
+   "registered_rotation_deg": [
+    -24.0
+   ],
+   "registered_error_range_um": [
+    27.7161,
+    27.8732
+   ]
+  },
+  {
+   "claim": "seen world: cells 16 and 19 (truth written into the builder), cellular and band-pass families: the error measured by registration is within 1.5 um of the claimed error on every row, and the measured class is the claimed class wherever the claimed error is more than 3.0 um from the tolerance",
+   "ok": true,
+   "rows": 32,
+   "largest_abs_difference_um": 0.7654,
+   "median_abs_difference_um": 0.4026,
+   "rows_far_from_the_tolerance": 32,
+   "of_them_with_another_measured_class": 0,
+   "rows_over_the_bar": []
+  },
+  {
+   "claim": "seen world: cells 0, 2 to 7 and 12 (truth from the committed displacement field), cellular and band-pass families: the error measured by registration is within 3.0 um of the claimed error on every row, and the measured class is the claimed class wherever the claimed error is more than 3.0 um from the tolerance",
+   "ok": true,
+   "rows": 16,
+   "largest_abs_difference_um": 1.7373,
+   "median_abs_difference_um": 0.6235,
+   "rows_far_from_the_tolerance": 11,
+   "of_them_with_another_measured_class": 0,
+   "rows_over_the_bar": []
+  },
+  {
+   "claim": "seen world: cell 15, cellular and band-pass families: the registered displacement lies along the labelled 18 um shift, between 10.7 and 19.0 um (the static shared texture, 0.35 of the variance, pulls a correlation peak towards zero displacement by at most 0.35 x 18 um), within 1.5 um across it, and the measured class is the claimed class",
+   "ok": true,
+   "rows": 4,
+   "along_um_min_median_max": [
+    14.437,
+    14.539,
+    14.641
+   ],
+   "across_um_max": 0.616,
+   "pull_towards_zero_um_median": 3.461
+  },
+  {
+   "claim": "seen world: in the tilted cells the surface-to-surface displacement of a real 18 um shift is the shift plus 2.5 voxels x slope, along or across the shift as labelled (direction read at slopes 2 and 3, where the offset is 5 um or more)",
+   "ok": true
+  },
+  {
+   "claim": "seen world: a slot built twice in one process is bit-identical (volume, proposal, masks, surface intensities, truth)",
+   "ok": true,
+   "slots": 20
+  },
+  {
+   "claim": "seen world: a slot built in another process has the same digest (volume, proposal, masks, surface intensities, truth)",
+   "ok": true,
+   "by_block": {
+    "digest_10697099_p00_F4_8p64": {
+     "slots_compared": 18,
+     "slots_with_another_digest": [],
+     "components_that_differ": []
+    },
+    "digest_10697099_p00_F5_8p64": {
+     "slots_compared": 1,
+     "slots_with_another_digest": [],
+     "components_that_differ": []
+    },
+    "digest_10697099_p00_F6_8p64": {
+     "slots_compared": 1,
+     "slots_with_another_digest": [],
+     "components_that_differ": []
+    }
+   }
+  }
+ ],
+ "built_inside_the_accelerator_block_against_outside_band_pass_family": {
+  "resolved_backend": [
+   "rust"
+  ],
+  "slots": 18,
+  "slots_bit_identical": 18,
+  "slots_that_differ": {}
+ },
+ "rows_file": "n13_builder_audit_seen_world_rows.csv",
+ "rows_file_sha256": "7056eddc466945b4bc771676db242614b1e97615fd278aed8381659ecae78f47",
+ "all_claims_hold": false
+}

@@ -1,0 +1,497 @@
+{
+ "what": "Note 013, Stage 3a: the 16-parent quarter fraction of Schedule B, checked by arithmetic. No world is built and no random number is drawn.",
+ "written_utc": "2026-12-25T05:04:45Z",
+ "repository_head": "9fe8109834855ef18400f9f647ea5152b7916792",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "script": "n13_stage3a.py",
+ "script_sha256": "dffc05ce9ef21fab6b368120ddbd0d7475673173ff3dcf217136f34ec06b02aa",
+ "module_sha256": {
+  "round10_11_v2_builder.py": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+  "round10_11_candidate_arm.py": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+  "round10_registration_accel.py": "6822231069ed1c7fbb92259e1381c3ac1f79e5578ffe9d2a5f6691a9f8dea430",
+  "round10_10_registration.py": "a739c82d60aa4574730e130f68b18402a4d68cd2b3cad438ef1441f6e910c965",
+  "round10_8_registration.py": "cf7b38f8d8212b7ca317a56e8e8f2f638457e97c7415750cba562c3882ccc4f8",
+  "round10_6_registration.py": "204dc279887a5cd267c059269634d0916bf4aacf3c25ec9a3acd9a7070874ac3",
+  "round10_5_registration.py": "b126ae999680eccc48f1b496cb4650ac1c77a00bc85e2c849b9da5853740b71a",
+  "accelerator_binary:vesuvius_fast.pyd": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022"
+ },
+ "compute_units": 0.0,
+ "gpu_used": false,
+ "why_no_gpu": "the committed Round 10 code has no GPU path",
+ "reserved_roots_instantiated": false,
+ "design": {
+  "root": 1069700,
+  "namespace": 10697005,
+  "parents": [
+   0,
+   5,
+   10,
+   15,
+   19,
+   22,
+   25,
+   28,
+   35,
+   38,
+   41,
+   44,
+   48,
+   53,
+   58,
+   63
+  ],
+  "generator_words": [
+   [
+    "lattice_position",
+    "fold_sign",
+    "local_rotation_sign",
+    "noise_model"
+   ],
+   [
+    "lattice_position",
+    "fold_sign",
+    "local_shear_sign",
+    "faint_corner"
+   ]
+  ],
+  "families": [
+   "F3_voronoi_cellular",
+   "F4_bandpass_warped",
+   "F6_low_snr_faint",
+   "F5_periodic_ribbed"
+  ],
+  "pitches_um": [
+   8.64,
+   9.362
+  ],
+  "cells": "every cell of `cells_for_family_v2(family)`, every observation the builder returns",
+  "arm_entry_point": "vesuvius_lab.round10_11_candidate_arm.evaluate_round10_11_candidate_x13c",
+  "arm_arguments": {
+   "n_null": 99,
+   "noise_mode": "NX",
+   "stencil_policy": "x11g_decided",
+   "x13c_limit": 0.25,
+   "gate_voxels": 1.0,
+   "include_baseline_exp1010": true,
+   "include_pair_line_shadow": true
+  },
+  "backend": "auto",
+  "backend_must_resolve_to": "rust",
+  "psd_routing": "the committed input-conditioned v1011 routing inside the entry point, never switched off",
+  "worlds_are_built": "outside the accelerator block, texture_backend='python'",
+  "observations_are_evaluated": "inside `enable_round10_fast_hotpaths(backend='auto')`, one observation at a time",
+  "unit_of_work": "one (parent, family, pitch) block: 128 units",
+  "floors": {
+   "yield": 0.25,
+   "correlated_subfloor": 0.15,
+   "realisation": 0.6,
+   "cell15_per_pitch": 0.2,
+   "cell15_pooled": 0.25,
+   "cell15_retention": 0.45,
+   "shadow_recovery": 0.5
+  },
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 20261225,
+   "unit": "parent, with replacement, all four family blocks and both pitches of a parent kept together"
+  },
+  "scorer": "vesuvius_lab.round10_11_v2_builder.score_v2_schedule_stop_rules on typed rows, default columns",
+  "if_a_slot_fails_to_build": "recorded with the exception text; its planned observations count as not realised in this script's own realisation table; the stage is then not clean",
+  "if_an_evaluation_raises": "recorded with the exception text, the row carries no verdict; the stage is then not clean"
+ },
+ "design_digest": "a894bfd88206667d21d332f08013ab0699228c583276f73a30512841632a3fa3",
+ "parents": [
+  0,
+  5,
+  10,
+  15,
+  19,
+  22,
+  25,
+  28,
+  35,
+  38,
+  41,
+  44,
+  48,
+  53,
+  58,
+  63
+ ],
+ "factor_levels": {
+  "lattice_position": [
+   "chart_samples_on_voxel_centres",
+   "chart_samples_half_way_between_voxels"
+  ],
+  "fold_sign": [
+   1,
+   -1
+  ],
+  "local_rotation_sign": [
+   1,
+   -1
+  ],
+  "local_shear_sign": [
+   1,
+   -1
+  ],
+  "noise_model": [
+   "white",
+   "correlated_gaussian_sigma_0p6_vx"
+  ],
+  "faint_corner": [
+   "contrast_1p00_noise_0p40",
+   "contrast_0p90_noise_0p55"
+  ]
+ },
+ "parent_levels": {
+  "0": {
+   "lattice_position": "chart_samples_on_voxel_centres",
+   "fold_sign": 1,
+   "local_rotation_sign": 1,
+   "local_shear_sign": 1,
+   "noise_model": "white",
+   "faint_corner": "contrast_1p00_noise_0p40"
+  },
+  "5": {
+   "lattice_position": "chart_samples_on_voxel_centres",
+   "fold_sign": 1,
+   "local_rotation_sign": 1,
+   "local_shear_sign": -1,
+   "noise_model": "white",
+   "faint_corner": "contrast_0p90_noise_0p55"
+  },
+  "10": {
+   "lattice_position": "chart_samples_on_voxel_centres",
+   "fold_sign": 1,
+   "local_rotation_sign": -1,
+   "local_shear_sign": 1,
+   "noise_model": "correlated_gaussian_sigma_0p6_vx",
+   "faint_corner": "contrast_1p00_noise_0p40"
+  },
+  "15": {
+   "lattice_position": "chart_samples_on_voxel_centres",
+   "fold_sign": 1,
+   "local_rotation_sign": -1,
+   "local_shear_sign": -1,
+   "noise_model": "correlated_gaussian_sigma_0p6_vx",
+   "faint_corner": "contrast_0p90_noise_0p55"
+  },
+  "19": {
+   "lattice_position": "chart_samples_on_voxel_centres",
+   "fold_sign": -1,
+   "local_rotation_sign": 1,
+   "local_shear_sign": 1,
+   "noise_model": "correlated_gaussian_sigma_0p6_vx",
+   "faint_corner": "contrast_0p90_noise_0p55"
+  },
+  "22": {
+   "lattice_position": "chart_samples_on_voxel_centres",
+   "fold_sign": -1,
+   "local_rotation_sign": 1,
+   "local_shear_sign": -1,
+   "noise_model": "correlated_gaussian_sigma_0p6_vx",
+   "faint_corner": "contrast_1p00_noise_0p40"
+  },
+  "25": {
+   "lattice_position": "chart_samples_on_voxel_centres",
+   "fold_sign": -1,
+   "local_rotation_sign": -1,
+   "local_shear_sign": 1,
+   "noise_model": "white",
+   "faint_corner": "contrast_0p90_noise_0p55"
+  },
+  "28": {
+   "lattice_position": "chart_samples_on_voxel_centres",
+   "fold_sign": -1,
+   "local_rotation_sign": -1,
+   "local_shear_sign": -1,
+   "noise_model": "white",
+   "faint_corner": "contrast_1p00_noise_0p40"
+  },
+  "35": {
+   "lattice_position": "chart_samples_half_way_between_voxels",
+   "fold_sign": 1,
+   "local_rotation_sign": 1,
+   "local_shear_sign": 1,
+   "noise_model": "correlated_gaussian_sigma_0p6_vx",
+   "faint_corner": "contrast_0p90_noise_0p55"
+  },
+  "38": {
+   "lattice_position": "chart_samples_half_way_between_voxels",
+   "fold_sign": 1,
+   "local_rotation_sign": 1,
+   "local_shear_sign": -1,
+   "noise_model": "correlated_gaussian_sigma_0p6_vx",
+   "faint_corner": "contrast_1p00_noise_0p40"
+  },
+  "41": {
+   "lattice_position": "chart_samples_half_way_between_voxels",
+   "fold_sign": 1,
+   "local_rotation_sign": -1,
+   "local_shear_sign": 1,
+   "noise_model": "white",
+   "faint_corner": "contrast_0p90_noise_0p55"
+  },
+  "44": {
+   "lattice_position": "chart_samples_half_way_between_voxels",
+   "fold_sign": 1,
+   "local_rotation_sign": -1,
+   "local_shear_sign": -1,
+   "noise_model": "white",
+   "faint_corner": "contrast_1p00_noise_0p40"
+  },
+  "48": {
+   "lattice_position": "chart_samples_half_way_between_voxels",
+   "fold_sign": -1,
+   "local_rotation_sign": 1,
+   "local_shear_sign": 1,
+   "noise_model": "white",
+   "faint_corner": "contrast_1p00_noise_0p40"
+  },
+  "53": {
+   "lattice_position": "chart_samples_half_way_between_voxels",
+   "fold_sign": -1,
+   "local_rotation_sign": 1,
+   "local_shear_sign": -1,
+   "noise_model": "white",
+   "faint_corner": "contrast_0p90_noise_0p55"
+  },
+  "58": {
+   "lattice_position": "chart_samples_half_way_between_voxels",
+   "fold_sign": -1,
+   "local_rotation_sign": -1,
+   "local_shear_sign": 1,
+   "noise_model": "correlated_gaussian_sigma_0p6_vx",
+   "faint_corner": "contrast_1p00_noise_0p40"
+  },
+  "63": {
+   "lattice_position": "chart_samples_half_way_between_voxels",
+   "fold_sign": -1,
+   "local_rotation_sign": -1,
+   "local_shear_sign": -1,
+   "noise_model": "correlated_gaussian_sigma_0p6_vx",
+   "faint_corner": "contrast_0p90_noise_0p55"
+  }
+ },
+ "defining_words": [
+  "ABCE",
+  "ABDF",
+  "CDEF"
+ ],
+ "alias_sets_of_two_factor_interactions": [
+  [
+   "AB",
+   "CE",
+   "DF"
+  ],
+  [
+   "AC",
+   "BE"
+  ],
+  [
+   "AD",
+   "BF"
+  ],
+  [
+   "AE",
+   "BC"
+  ],
+  [
+   "AF",
+   "BD"
+  ],
+  [
+   "CD",
+   "EF"
+  ],
+  [
+   "CF",
+   "DE"
+  ]
+ ],
+ "cells_by_family_block": {
+  "F3_voronoi_cellular": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   19
+  ],
+  "F4_bandpass_warped": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   19
+  ],
+  "F6_low_snr_faint": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   18,
+   19
+  ],
+  "F5_periodic_ribbed": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   19
+  ]
+ },
+ "observations_per_family_block_and_pitch": {
+  "F3_voronoi_cellular": 118,
+  "F4_bandpass_warped": 118,
+  "F6_low_snr_faint": 124,
+  "F5_periodic_ribbed": 130
+ },
+ "claims": [
+  {
+   "claim": "the builder's schedule has 64 parents, its six factors are in the order this script assumes, and the level of every factor in every parent is the bit of the parent index this script reads",
+   "ok": true
+  },
+  {
+   "claim": "the fraction has 16 parents and is the list written by hand before the script was run",
+   "ok": true,
+   "parents": [
+    0,
+    5,
+    10,
+    15,
+    19,
+    22,
+    25,
+    28,
+    35,
+    38,
+    41,
+    44,
+    48,
+    53,
+    58,
+    63
+   ]
+  },
+  {
+   "claim": "every factor is at each level in 8 parents; every pair of factors is at each of its four level pairs in 4 parents; every three factors are at each of their eight level triples in 2 parents",
+   "ok": true
+  },
+  {
+   "claim": "lattice position, noise model and faint corner with any one of the three sign factors form a full 2^4 (16 distinct level combinations in 16 parents)",
+   "ok": true,
+   "distinct": {
+    "fold_sign": 16,
+    "local_rotation_sign": 16,
+    "local_shear_sign": 16
+   }
+  },
+  {
+   "claim": "the defining relation is I = ABCE = ABDF = CDEF: three words of length four, none shorter, so the fraction has resolution IV and no main effect is aliased with a two-factor interaction",
+   "ok": true,
+   "words": [
+    "ABCE",
+    "ABDF",
+    "CDEF"
+   ]
+  },
+  {
+   "claim": "on the 16 parents the product of the four factor columns of every defining word is +1 in every parent (the fraction is the principal one, holding parent 0)",
+   "ok": true,
+   "sums": {
+    "ABCE": 16,
+    "ABDF": 16,
+    "CDEF": 16
+   }
+  },
+  {
+   "claim": "the other 48 parents are the three other cosets of the same relation, 16 parents each (what Stage 3b would draw)",
+   "ok": true
+  },
+  {
+   "claim": "one parent holds 980 directed observations over four family blocks and two pitches; 16 parents hold 15,680; every cell 0..19 is in at least one family block",
+   "ok": true,
+   "observations_per_family_block_and_pitch": {
+    "F3_voronoi_cellular": 118,
+    "F4_bandpass_warped": 118,
+    "F6_low_snr_faint": 124,
+    "F5_periodic_ribbed": 130
+   }
+  },
+  {
+   "claim": "the stage's entropy tuples are distinct (16 x (4 + 148) = 2,432), all under root 1069700 and namespace 10697005, and no reserved value is in any position",
+   "ok": true,
+   "tuples": 2432
+  }
+ ],
+ "all_claims_hold": true
+}

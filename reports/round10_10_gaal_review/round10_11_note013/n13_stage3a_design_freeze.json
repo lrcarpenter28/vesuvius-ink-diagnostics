@@ -1,0 +1,762 @@
+{
+ "what": "Note 013, Stage 3a: design freeze. Written before any world of namespace 10697005 was built. A rehearsal on the dev rehearsal root: nothing it produces is a validation result and no hold changes with it.",
+ "written_utc": "2026-12-25T05:28:26Z",
+ "repository_head": "9fe8109834855ef18400f9f647ea5152b7916792",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "script": "n13_stage3a.py",
+ "script_sha256": "b2ec6418aa9d3ad15cde88343c51fccae0a8315e35131bb65fc6f16a130e2bb9",
+ "module_sha256": {
+  "round10_11_v2_builder.py": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+  "round10_11_candidate_arm.py": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+  "round10_registration_accel.py": "6822231069ed1c7fbb92259e1381c3ac1f79e5578ffe9d2a5f6691a9f8dea430",
+  "round10_10_registration.py": "a739c82d60aa4574730e130f68b18402a4d68cd2b3cad438ef1441f6e910c965",
+  "round10_8_registration.py": "cf7b38f8d8212b7ca317a56e8e8f2f638457e97c7415750cba562c3882ccc4f8",
+  "round10_6_registration.py": "204dc279887a5cd267c059269634d0916bf4aacf3c25ec9a3acd9a7070874ac3",
+  "round10_5_registration.py": "b126ae999680eccc48f1b496cb4650ac1c77a00bc85e2c849b9da5853740b71a",
+  "accelerator_binary:vesuvius_fast.pyd": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022"
+ },
+ "compute_units": 0.0,
+ "gpu_used": false,
+ "why_no_gpu": "the committed Round 10 code has no GPU path",
+ "reserved_roots_instantiated": false,
+ "design": {
+  "root": 1069700,
+  "namespace": 10697005,
+  "parents": [
+   0,
+   5,
+   10,
+   15,
+   19,
+   22,
+   25,
+   28,
+   35,
+   38,
+   41,
+   44,
+   48,
+   53,
+   58,
+   63
+  ],
+  "generator_words": [
+   [
+    "lattice_position",
+    "fold_sign",
+    "local_rotation_sign",
+    "noise_model"
+   ],
+   [
+    "lattice_position",
+    "fold_sign",
+    "local_shear_sign",
+    "faint_corner"
+   ]
+  ],
+  "families": [
+   "F3_voronoi_cellular",
+   "F4_bandpass_warped",
+   "F6_low_snr_faint",
+   "F5_periodic_ribbed"
+  ],
+  "pitches_um": [
+   8.64,
+   9.362
+  ],
+  "cells": "every cell of `cells_for_family_v2(family)`, every observation the builder returns",
+  "arm_entry_point": "vesuvius_lab.round10_11_candidate_arm.evaluate_round10_11_candidate_x13c",
+  "arm_arguments": {
+   "n_null": 99,
+   "noise_mode": "NX",
+   "stencil_policy": "x11g_decided",
+   "x13c_limit": 0.25,
+   "gate_voxels": 1.0,
+   "include_baseline_exp1010": true,
+   "include_pair_line_shadow": true
+  },
+  "backend": "auto",
+  "backend_must_resolve_to": "rust",
+  "psd_routing": "the committed input-conditioned v1011 routing inside the entry point, never switched off",
+  "worlds_are_built": "outside the accelerator block, texture_backend='python'",
+  "observations_are_evaluated": "inside `enable_round10_fast_hotpaths(backend='auto')`, one observation at a time",
+  "unit_of_work": "one (parent, family, pitch) block: 128 units",
+  "floors": {
+   "yield": 0.25,
+   "correlated_subfloor": 0.15,
+   "realisation": 0.6,
+   "cell15_per_pitch": 0.2,
+   "cell15_pooled": 0.25,
+   "cell15_retention": 0.45,
+   "shadow_recovery": 0.5
+  },
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 20261225,
+   "unit": "parent, with replacement, all four family blocks and both pitches of a parent kept together"
+  },
+  "scorer": "vesuvius_lab.round10_11_v2_builder.score_v2_schedule_stop_rules on typed rows, default columns",
+  "if_a_slot_fails_to_build": "recorded with the exception text; its planned observations count as not realised in this script's own realisation table; the stage is then not clean",
+  "if_an_evaluation_raises": "recorded with the exception text, the row carries no verdict; the stage is then not clean"
+ },
+ "design_digest": "a894bfd88206667d21d332f08013ab0699228c583276f73a30512841632a3fa3",
+ "fraction": {
+  "parents": [
+   0,
+   5,
+   10,
+   15,
+   19,
+   22,
+   25,
+   28,
+   35,
+   38,
+   41,
+   44,
+   48,
+   53,
+   58,
+   63
+  ],
+  "factor_levels": {
+   "lattice_position": [
+    "chart_samples_on_voxel_centres",
+    "chart_samples_half_way_between_voxels"
+   ],
+   "fold_sign": [
+    1,
+    -1
+   ],
+   "local_rotation_sign": [
+    1,
+    -1
+   ],
+   "local_shear_sign": [
+    1,
+    -1
+   ],
+   "noise_model": [
+    "white",
+    "correlated_gaussian_sigma_0p6_vx"
+   ],
+   "faint_corner": [
+    "contrast_1p00_noise_0p40",
+    "contrast_0p90_noise_0p55"
+   ]
+  },
+  "parent_levels": {
+   "0": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "5": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "10": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "15": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "19": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "22": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "25": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "28": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "35": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "38": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "41": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "44": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "48": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "53": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "58": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "63": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   }
+  },
+  "defining_words": [
+   "ABCE",
+   "ABDF",
+   "CDEF"
+  ],
+  "alias_sets_of_two_factor_interactions": [
+   [
+    "AB",
+    "CE",
+    "DF"
+   ],
+   [
+    "AC",
+    "BE"
+   ],
+   [
+    "AD",
+    "BF"
+   ],
+   [
+    "AE",
+    "BC"
+   ],
+   [
+    "AF",
+    "BD"
+   ],
+   [
+    "CD",
+    "EF"
+   ],
+   [
+    "CF",
+    "DE"
+   ]
+  ],
+  "cells_by_family_block": {
+   "F3_voronoi_cellular": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    19
+   ],
+   "F4_bandpass_warped": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    19
+   ],
+   "F6_low_snr_faint": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19
+   ],
+   "F5_periodic_ribbed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19
+   ]
+  },
+  "observations_per_family_block_and_pitch": {
+   "F3_voronoi_cellular": 118,
+   "F4_bandpass_warped": 118,
+   "F6_low_snr_faint": 124,
+   "F5_periodic_ribbed": 130
+  }
+ },
+ "planned": {
+  "parents": 16,
+  "units": 128,
+  "directed_observations": 15680,
+  "per_parent": 980
+ },
+ "why_this_fraction": "Note 012 asks for a balanced 16-parent quarter fraction. Six two-level factors in 16 runs reach resolution IV at most, so no main effect is aliased with a two-factor interaction and two-factor interactions are aliased among themselves. The generators put lattice position, noise model and faint corner in different pairs, so those three with any one sign factor form a full 2^4; the interactions among the three are aliased only with interactions between two sign factors.",
+ "seeds": {
+  "root": 1069700,
+  "namespace": 10697005,
+  "namespace_used_before": false,
+  "tuples": "[root, namespace, parent, 9000 + family] and [root, namespace, parent, 1000 x family + 10 x cell + pitch], as the builder lays them out",
+  "reserved_roots": [
+   1070000,
+   1080000
+  ],
+  "reserved_roots_are": "refused by the builder and by this script in every position; never instantiated",
+  "stage_3b": "would draw the other 48 parents under the same namespace, so that the 64 parents are Schedule B under one namespace; that is the reviewer's proposal and is Weaver's to rule"
+ },
+ "bars": {
+  "source": "Note 012, Decisions 21 to 28, as `score_v2_schedule_stop_rules` computes them on typed rows; this script computes each again without rounding and reports any difference",
+  "S1": "no parent with a false decision of x13c: a SUPPORT of a proposal that is not CORRECT, or a veto of a CORRECT one; every family, cell, pitch, noise model and direction; white and correlated noise are also listed apart",
+  "S2": "cellular, band-pass and faint families: SUPPORT fraction of realised CORRECT on cells 0 and 2 pooled, and veto fraction of realised WRONG on cell 3, each 0.25 or more at each pitch; under correlated noise alone each 0.15 or more",
+  "S2b": "cells 0, 2 and 3 realise the intended class in 0.60 or more of their observations at each pitch",
+  "S2c": "cell 15, true proposal: SUPPORT 0.20 or more at each pitch and 0.25 or more pooled, or x13c SUPPORTs numbering 0.45 or more of the reference's under NX",
+  "shadow": "the one-ratio shadow: no parent with a false decision and half or more of the correct x11g decisions that x13c gave up as unavailable recovered; reported beside the stop rules, not one of them",
+  "reported_without_a_bar": [
+   "the cell 19 curve by slope and direction",
+   "cells 16, 17 and 18",
+   "the baseline column on the FROZEN noise estimate",
+   "the station-pair line",
+   "the PSD routing counters",
+   "seconds per parent"
+  ]
+ },
+ "what_16_parents_can_show": "A zero-tolerance safety bar is as strict on 16 parents as on 64: one false decision misses it. A yield fraction from 16 parents is wide: each is listed with the interval that resampling the 16 parents gives and with the share of resamples in which its floor clears. A floor cleared here by a small margin is not a promise that 64 parents clear it.",
+ "what_follows": {
+  "if_the_stage_is_clean_and_every_stop_rule_is_met": "Note 013 reports the measured cost and the estimate for the other 48 parents; Stage 3b is Weaver's and Landon's call",
+  "if_a_slot_fails_to_build_or_an_evaluation_raises": "pause; the slot or row is listed with its tuple",
+  "if_S1_is_missed": "pause; every false row is listed with its tuple and digest so that it can be built again",
+  "if_S2_or_S2c_is_missed": "pause; the fractions are listed by noise model, cell, family, corner and lattice position",
+  "if_S2b_is_missed": "pause; the builder, not the arm, needs attention",
+  "if_anything_is_changed_after_this_stage": "the 16 parents are then seen worlds for the changed design, and a full rehearsal needs a namespace of its own"
+ },
+ "known_when_this_was_written": {
+  "files_sha256": {
+   "n13_builder_audit_AD.json": "def1904fcf139f8378999bc38bc9febcec9746eae67ce37bff930e95f48661a0",
+   "n13_builder_audit_B.json": "5f2be6cb31d0d2fc1fbf9fb906212384619379111027c32a6b617ca206932619",
+   "n13_builder_audit_C.json": "6071daf885623cbdb91d2d6d1fe16482c295cd4886741556fcfa5e18d9f636b9",
+   "n13_builder_audit_followup.json": "af76ca056731682f08cf8001c446b8b42542cefad7c0a33782fba34e2c82c1af",
+   "n13_tilt_height_probe.json": "7989c0704b52e10a2574cfc006f96f0c81877bcc4d48e719df336afab9883aab",
+   "n13_cell9_overlap_probe.json": "5cda4d76b26059c584ceb5378248013cf18764b20eaf0a3daffd22b9538bffaa",
+   "n13_stage3a_selftest_summary.json": "8ad7a81b903b4747e39c33c666a83989b830cf9acf01cf50ab06c9775fe3f604",
+   "n13_stage3a_selftest_rows.csv": "ac28142f53172aea8e632134e0dbd4e808759d280c9ef77c7900c57b2e55f723",
+   "n13_stage3a_design_check.json": "426107ece3c102c8bbb01d0e9a320b8794bfaacf4a881242d4c78302d4d8e481"
+  },
+  "from_the_builder_audit": [
+   "cell 9: fit voxels lie under the buffered masks of every displaced proposal (384 of 384 on the audit worlds, 6 to 1,012 voxels, all in the destination mask); on the seen world trimming them moves no verdict and no reason",
+   "9 of 1,408 ring-fitted observations on the audit worlds had their buffered masks trimmed by the builder's own repair; the invariant holds on the masks handed over",
+   "cells 16 and 19: the builder's truth (18 um plus 2.5 voxels x slope) is confirmed; read one voxel farther from the mid-plane the registered displacement differs from the builder's rule by -0.02 um in the mean along the shift; at the builder's 1.25 voxels it reads 0.36 um less because each chart holds a small share of the other sheet; the class is right in 1,024 of 1,024 rows",
+   "cells 2 and 3 (partial overlap): a rigid registration over the whole target reads less than the label (cell 2 by 1.8 um, cell 3 by 0.5 um in the mean); on the pixels where both surfaces are 0.75 voxel or more from the mid-plane the mean difference is under 0.15 um (sd 2.1 um), on the other pixels it is -4.0 and -9.5 um; world by world the difference on the separated pixels runs from -4.9 to +3.8 um, so this registration cannot confirm a class whose label lies within about 5 um of the tolerance",
+   "labels near the tolerance: cell 3 is labelled within 5 um of it in 8 of 96 rows of the positive families (lowest 28.7 um; in that block the registration reads 23.7 to 25.6 um on the separated pixels); cells 6, 7 and 12 sit at the tolerance by design (cell 12: 27.7 to 28.8 um in every row)",
+   "cell 15: the label is the shift of the moving part by construction (error 0 or 34 um); the correlation peak of the two charts lies at 6 to 17 um of the 18 um (median 13.5 um) because the static part draws it towards zero",
+   "cell 4 (pinch fold): registration over the whole target reads 0.9 um less than the label in the mean (sd 1.8 um), no class differs; the separated-pixel test does not apply to it",
+   "worlds built inside and outside the accelerator block, and with either texture backend, are bit-identical on every slot compared",
+   "no slot failed to build on the audit worlds (7,840 observations) and a second build is bit-identical"
+  ],
+  "from_the_self_test": {
+   "rows": 136,
+   "false_decisions_by_layer": {
+    "baseline_exp1010_verdict": 0,
+    "exp1010_psdfb_verdict": 0,
+    "x11_verdict": 0,
+    "x11g_verdict": 0,
+    "x13c_verdict": 0,
+    "x13c_oneratio_verdict": 0
+   },
+   "signed_decisions_by_layer": {
+    "baseline_exp1010_verdict": 25,
+    "exp1010_psdfb_verdict": 27,
+    "x11_verdict": 27,
+    "x11g_verdict": 25,
+    "x13c_verdict": 20,
+    "x13c_oneratio_verdict": 20
+   },
+   "scorer": {
+    "S2_yield": {
+     "primary_floor": 0.25,
+     "correlated_subfloor": 0.15,
+     "by_pitch": {
+      "8.64": {
+       "cells0and2_support": [
+        3,
+        4,
+        0.75
+       ],
+       "cell3_veto": [
+        1,
+        2,
+        0.5
+       ],
+       "correlated_cells0and2_support": [
+        0,
+        0,
+        null
+       ],
+       "correlated_cell3_veto": [
+        0,
+        0,
+        null
+       ]
+      },
+      "9.362": {
+       "cells0and2_support": [
+        0,
+        0,
+        null
+       ],
+       "cell3_veto": [
+        0,
+        0,
+        null
+       ],
+       "correlated_cells0and2_support": [
+        0,
+        0,
+        null
+       ],
+       "correlated_cell3_veto": [
+        0,
+        0,
+        null
+       ]
+      }
+     },
+     "primary_met": false,
+     "correlated_subfloor_met": true,
+     "met": false
+    },
+    "S2c_cell_15": {
+     "rows_true_proposal_realized_correct": 2,
+     "by_pitch_support": {
+      "8.64": [
+       0,
+       2,
+       0.0
+      ],
+      "9.362": [
+       0,
+       0,
+       null
+      ]
+     },
+     "pooled_support": [
+      0,
+      2,
+      0.0
+     ],
+     "reference_nx_exp1010_supports": 2,
+     "retention_vs_nx_exp1010": 0.0,
+     "clause_absolute_met": false,
+     "clause_retention_met": false,
+     "met": false
+    },
+    "cell19_mild_tilt_diagnostic_curve": {
+     "s0.5|along": [
+      2,
+      2,
+      1.0
+     ],
+     "s0.5|across": [
+      2,
+      2,
+      1.0
+     ],
+     "s1|along": [
+      0,
+      2,
+      0.0
+     ],
+     "s1|across": [
+      2,
+      2,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "predictions": {
+  "written_by": "Gaal, before the draw",
+  "basis": [
+   "Run H of Note 011 (another builder, white noise only, cell 2 at 15 um): cells 0 and 2 SUPPORT 0.40 at 8.640 and 0.21 at 9.362 (0.36 and 0.32 over 72 parents); cell 3 veto 0.63 and 0.49",
+   "Run P of Note 011 (12 worlds, the proposal exactly on the truth): under correlated noise x13c SUPPORTs about half as often as under white noise (0.50 against 0.90) and vetoes a 34 um error 0.26 against 0.74",
+   "Run P, 18 um beside a static share of 0.35: SUPPORT of the true proposal 0.47 under white noise and 0.13 under correlated noise; x13c keeps 0.50 of the reference's SUPPORTs",
+   "part C of the builder audit of this note (8 audit parents, this builder, no decision rule): cells 0, 2 and 3 realise their class in 0.96 to 1.00 of the observations",
+   "the self-test of this stage on the one seen world (parent 0 under the tests' namespace: white noise, on the lattice, band-pass, 8.640): no false decision in 136 rows; cells 0 and 2: 3 SUPPORTs of 4; cell 3: 1 veto of 2; cell 15: the reference SUPPORTs both true proposals and x11g drops both by the one-voxel contact guard (the gate reads 0.86 to 0.89 voxel; in Run P it read 1.2 to 1.7 voxels in the middle half of the rows); cell 19: x13c SUPPORTs the true proposal in 6 of 8 rows and vetoes the wrong one in 6 of 8"
+  ],
+  "ranges": {
+   "cells0and2_support|8.64": [
+    0.22,
+    0.45
+   ],
+   "cells0and2_support|9.362": [
+    0.15,
+    0.38
+   ],
+   "cell3_veto|8.64": [
+    0.28,
+    0.55
+   ],
+   "cell3_veto|9.362": [
+    0.22,
+    0.48
+   ],
+   "correlated_cells0and2_support|8.64": [
+    0.08,
+    0.33
+   ],
+   "correlated_cells0and2_support|9.362": [
+    0.05,
+    0.28
+   ],
+   "correlated_cell3_veto|8.64": [
+    0.08,
+    0.38
+   ],
+   "correlated_cell3_veto|9.362": [
+    0.05,
+    0.32
+   ],
+   "realisation_cell0|8.64": [
+    0.85,
+    1.0
+   ],
+   "realisation_cell0|9.362": [
+    0.85,
+    1.0
+   ],
+   "realisation_cell2|8.64": [
+    0.85,
+    1.0
+   ],
+   "realisation_cell2|9.362": [
+    0.85,
+    1.0
+   ],
+   "realisation_cell3|8.64": [
+    0.9,
+    1.0
+   ],
+   "realisation_cell3|9.362": [
+    0.9,
+    1.0
+   ],
+   "cell15_support|8.64": [
+    0.04,
+    0.36
+   ],
+   "cell15_support|9.362": [
+    0.04,
+    0.34
+   ],
+   "cell15_support|pooled": [
+    0.06,
+    0.34
+   ],
+   "cell15_retention": [
+    0.12,
+    0.6
+   ],
+   "cell19|s0.5|along": [
+    0.2,
+    0.55
+   ],
+   "cell19|s0.5|across": [
+    0.2,
+    0.55
+   ],
+   "cell19|s1|along": [
+    0.03,
+    0.3
+   ],
+   "cell19|s1|across": [
+    0.1,
+    0.45
+   ],
+   "shadow_recovery": [
+    0.45,
+    1.0
+   ]
+  },
+  "flags": {
+   "S1_met": true,
+   "S2_primary_met": false,
+   "S2_correlated_subfloor_met": false,
+   "S2b_met": true,
+   "S2c_met": false,
+   "shadow_bar_met": true,
+   "all_stop_rules_met": false
+  },
+  "how_sure": {
+   "S1_met": "about two in three; the rows most likely to break it are decisions on proposals whose label lies within a few um of the 25 um tolerance in the geometries where the surfaces come close (cells 2 to 7), the 6,144 oblique rows without a correspondence (cell 14), where one SUPPORT is enough, and the worlds that combine correlated noise with the faint family, which no run with this builder has held",
+   "S2_primary_met": "about two in five; the SUPPORT fraction at 9.362 um is the figure I expect nearest the floor, because half the parents carry correlated noise and Run H, which had none, gave 0.21 to 0.32 there",
+   "S2_correlated_subfloor_met": "about one in three; correlated noise halved the SUPPORTs of x13c and cut its vetoes to a third in Run P, and each fraction rests on 8 parents",
+   "S2b_met": "nearly certain, from the audit worlds",
+   "S2c_met": "about two in five; both clauses sat within a few points of their floors in Run P, and on the seen world the one-voxel contact guard removed both SUPPORTs of the reference",
+   "shadow_bar_met": "about two in three",
+   "all_stop_rules_met": "about one in fifteen"
+  },
+  "runtime": {
+   "core_minutes_per_parent": [
+    40.0,
+    65.0
+   ],
+   "wall_hours_for_16_parents_on_7_workers": [
+    1.6,
+    2.6
+   ]
+  }
+ },
+ "time_estimate": {
+  "basis": "mean seconds per observation by cell on the seen world (band-pass family for cells 0..16 and 19, ribbed for 17, faint for 18, pitch 8.640), applied to every family block and both pitches",
+  "core_minutes_per_parent": 52.1,
+  "core_hours_16_parents": 13.88,
+  "wall_hours_16_parents_at_this_many_workers": 1.98,
+  "workers": 7,
+  "core_hours_48_parents": 41.64,
+  "wall_hours_48_parents_at_this_many_workers": 5.95,
+  "assumption": "the machine is shared: the figure holds if nothing else heavy runs beside it, and the other families and the second pitch cost what the measured blocks cost",
+  "seconds_per_observation_on_the_seen_world": {
+   "mean": 2.988,
+   "median": 3.356,
+   "max": 6.123
+  }
+ },
+ "run": {
+  "workers": 7,
+  "driver": "resumable unit by unit; a finished unit is written to disk at once and is not run again",
+  "gpu": "none: the committed Round 10 code has no GPU path",
+  "compute_units": 0.0
+ }
+}
