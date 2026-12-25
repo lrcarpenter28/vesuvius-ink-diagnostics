@@ -152,6 +152,54 @@ def test_round10_11_whitening_free_psd_fallback_and_frozen_manifest_integrity() 
         r10_11.loewner_psd_upper_envelope_v1011(np.full((6, 6), np.nan), B_ok, eps=1e-12)
 
 
+def test_part_r_1320_recorded_envelope_calls_identical_routing() -> None:
+    """Open Decision 28 regression test: all 1,320 recorded Part R envelope calls (`660` Python + `660` Rust)
+    must route identically via input conditioning (`23/660` Python == `23/660` Rust, `0` backstop exceptions).
+    """
+    import json
+    from vesuvius_lab import round10_11_registration as r10_11
+
+    calls_path = Path("reports/round10_10_gaal_review/round10_11_note011/n11_posthoc_backend_difference_calls.json")
+    assert calls_path.exists(), f"Missing recorded Part R calls file: {calls_path}"
+    doc = json.loads(calls_path.read_text(encoding="utf-8"))
+
+    routed_sets: dict[str, set[tuple[int, int, int]]] = {}
+    for backend_key in ("python", "accelerated"):
+        rows = doc["rows"][backend_key]
+        assert len(rows) == 90
+        st: dict[str, object] = {}
+        routed_ids: set[tuple[int, int, int]] = set()
+        n_calls = 0
+        for r in rows:
+            for ci, c in enumerate(r["calls"]):
+                n_calls += 1
+                A = np.asarray(c["A"], dtype=np.float64)
+                B = np.asarray(c["B"], dtype=np.float64)
+                eps = float(c["eps"])
+                before_sing = int(st.get("input_singular_routed", 0))
+                M_env, aud = r10_11.loewner_psd_upper_envelope_v1011(A, B, eps=eps, n_random_probes=32, stats_out=st)
+                assert np.all(np.isfinite(M_env))
+                after_sing = int(st.get("input_singular_routed", 0))
+                if after_sing > before_sing:
+                    routed_ids.add((int(r["world"]), int(r["row"]), int(ci)))
+                    assert aud.get("whitening_free_fallback") == 1.0
+        assert n_calls == 660
+        assert int(st.get("input_singular_routed", 0)) == 23
+        assert int(st.get("fallback_used", 0)) == 23
+        assert int(st.get("backstop_exception_routed", 0)) == 0
+        assert int(st.get("committed_raised", 0)) == 0
+        assert int(st.get("fallback_failed", 0)) == 0
+        routed_sets[backend_key] = routed_ids
+
+    assert routed_sets["python"] == routed_sets["accelerated"], "Python and Rust routed different Part R calls!"
+
+    # Also verify 12-decimal nuisance_audit rounding helper
+    dummy = {"nuisance_audit": {"bg_var": 0.16012345678901234, "bg_std": 0.4001542912290362, "valid": True}}
+    r10_11.sanitize_nuisance_audit_rounding(dummy)
+    assert dummy["nuisance_audit"]["bg_var"] == round(0.16012345678901234, 12)
+    assert dummy["nuisance_audit"]["bg_std"] == round(0.4001542912290362, 12)
+
+
 def test_buffered_zncc_precompute_and_3d_operator_null_rust_parity() -> None:
     """Verify the three v2 Rust kernels (`buffered_zncc_surface_scan_f64`, `precompute_vectorized_shifts_f64`,
     and `project_3d_chart_to_surfaces_f64`) match Python to IEEE-754 precision.

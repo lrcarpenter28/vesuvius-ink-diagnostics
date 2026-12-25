@@ -1,9 +1,39 @@
 {
   "wheel_file": "vesuvius_fast-0.1.0-cp312-abi3-win_amd64.whl",
-  "sha256": "dee29439f08a6da33faaac26fd4fb73a52c46870be4c1eeca24388e44346d116",
-  "size_bytes": 496294,
+  "sha256": "740a1ccd00167463f7829242418426c447ddd267f5094c73dbc8295cd08eea4f",
+  "size_bytes": 484753,
   "abi": "cp312-abi3-win_amd64",
   "python_compatibility": "CPython >= 3.12 on 64-bit Windows (tested on 3.12.x; zero Rust toolchain required)",
+  "binary_audit": {
+    "pyd_bytes": 1246720,
+    "pyd_sha256": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022",
+    "pyd_timestamp_zeroed_sha256": "50dbe89191e7cd9a594facb383eab7cd65dca622fa759ae466076494366b41cf",
+    "pyd_linked_utc": "2026-12-25T03:48:15Z",
+    "matches_gaal_remapped_pyd_ts0_sha256": true,
+    "user_folder_paths_in_binary": 0,
+    "user_folder_paths_in_all_wheel_members": 0
+  },
+  "canonical_build_recipe": {
+    "script": "scripts/build_vesuvius_fast_wheel_windows.py",
+    "rustc_release": "1.100.1",
+    "rustc_commit_hash": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+    "rustc_host": "x86_64-pc-windows-gnullvm",
+    "llvm_version": "23.1.5",
+    "maturin": "maturin 1.16.0",
+    "linker": "rustup bundled rust-lld + rust-mingw C runtime (CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER)",
+    "rustflags_pattern": "--remap-path-prefix=<CARGO_HOME>=/cargo --remap-path-prefix=<RUSTUP_HOME>=/rustup --remap-path-prefix=<CRATE_DIR>=/vesuvius_fast --remap-path-prefix=<TARGET_DIR>=/target",
+    "command": "python -B -W error::RuntimeWarning scripts/build_vesuvius_fast_wheel_windows.py",
+    "lib_rs_sha256": "db625936ab4e70e7a3761e00bb2a846cc76b7192b51345e0b64a1ca264d3c3ee",
+    "cargo_lock_sha256": "d796685db7bccc4008d7492c77352af5c894384ea9c6f4733f6ab09bf3b58820"
+  },
+  "historical_c414d0f_build_provenance": {
+    "commit": "c414d0f6d5c3308081f4d130bbf6aba2ef46471e",
+    "wheel_sha256": "dee29439f08a6da33faaac26fd4fb73a52c46870be4c1eeca24388e44346d116",
+    "wheel_size_bytes": 496294,
+    "pyd_size_bytes": 1270272,
+    "pyd_timestamp_zeroed_sha256": "43747587ede0accd100f6f9a7a6e6dc54b1a09377855336f5da262f8b563c597",
+    "c_runtime_and_linker_explanation": "Built with the same rustc 1.100.1 (20ddd0171) + maturin 1.16.0, which automatically resolved external WinGet MartinStorsjo.LLVM-MinGW.UCRT (llvm-mingw-20261215-ucrt-x86_64, clang 23.1.8 commit 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3) from PATH, linking its ~20 KB UCRT MinGW startup/unwinder/printf runtime instead of rustup's bundled rust-mingw. All 1,113 Rust functions (733,408 bytes) were identical (verified in reports/round10_10_gaal_review/round10_11_rebuild_check/). Superseded by the canonical rust-lld + --remap-path-prefix build above to eliminate the 42 cargo-home panic-location paths and standardize on rustup's bundled linker."
+  },
   "offline_install_cmd": "python -m pip install --no-index --no-deps --force-reinstall crates/vesuvius_fast/wheels/vesuvius_fast-0.1.0-cp312-abi3-win_amd64.whl",
   "self_verify_cmd": "python -B -W error::RuntimeWarning scripts/verify_gaal_accel_parity.py --backend auto"
 }
