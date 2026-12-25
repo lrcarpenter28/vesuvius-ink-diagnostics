@@ -1,0 +1,215 @@
+{
+ "what": "Note 015, Stage 3b self-test: the guard, and three units Stage 3a built (seen worlds) built again through the Stage 3b path and compared with the stage's rows. No new entropy; nothing here is part of Stage 3b.",
+ "written_utc": "2026-12-25T09:22:01Z",
+ "repository_head": "104af50739b67bc6e5a13061bc05923bc781d951",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "script": "n15_stage3b.py",
+ "script_sha256": "dc3004dd3c228df6a7f5d5b64631a517d759fe9c6a92952be42954d4bc041044",
+ "module_sha256": {
+  "round10_11_v2_builder.py": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+  "round10_11_candidate_arm.py": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+  "round10_registration_accel.py": "6822231069ed1c7fbb92259e1381c3ac1f79e5578ffe9d2a5f6691a9f8dea430",
+  "round10_10_registration.py": "a739c82d60aa4574730e130f68b18402a4d68cd2b3cad438ef1441f6e910c965",
+  "round10_8_registration.py": "cf7b38f8d8212b7ca317a56e8e8f2f638457e97c7415750cba562c3882ccc4f8",
+  "round10_6_registration.py": "204dc279887a5cd267c059269634d0916bf4aacf3c25ec9a3acd9a7070874ac3",
+  "round10_5_registration.py": "b126ae999680eccc48f1b496cb4650ac1c77a00bc85e2c849b9da5853740b71a",
+  "accelerator_binary:vesuvius_fast.pyd": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022"
+ },
+ "compute_units": 0.0,
+ "gpu_used": false,
+ "why_no_gpu": "the committed Round 10 code has no GPU path",
+ "reserved_roots_instantiated": false,
+ "frozen_stage_3a_driver": "n13_stage3a.py",
+ "frozen_stage_3a_driver_sha256": "b2ec6418aa9d3ad15cde88343c51fccae0a8315e35131bb65fc6f16a130e2bb9",
+ "seeds": {
+  "root": 1069700,
+  "namespace": 10697005,
+  "new_entropy": false,
+  "units": [
+   [
+    0,
+    "F3_voronoi_cellular",
+    8.64
+   ],
+   [
+    53,
+    "F5_periodic_ribbed",
+    8.64
+   ],
+   [
+    63,
+    "F5_periodic_ribbed",
+    9.362
+   ]
+  ]
+ },
+ "stage_3a_rows_sha256": "c57190fc46c86adf6910e1d1386eb343512beb4c92eb615d7267e011886b6523",
+ "ledger": {
+  "started_utc": "2026-12-25T09:16:34Z",
+  "ended_utc": "2026-12-25T09:22:01Z",
+  "elapsed_s_this_invocation": 327.6,
+  "units_total": 3,
+  "units_run_in_this_invocation": 3,
+  "units_reused_from_an_interrupted_invocation": 0,
+  "workers": 3
+ },
+ "claims": [
+  {
+   "claim": "the guard refuses, without building anything: a parent of Stage 3b before the freeze, either reserved root, another root or namespace, a unit of Stage 3a outside the three, a cut unit, and a unit with the wrong design digest",
+   "ok": true,
+   "cases": [
+    {
+     "case": "a parent of Stage 3b before the Stage 3b freeze exists",
+     "refused_with": "no world of Stage 3b is built before its design freeze is written"
+    },
+    {
+     "case": "the reserved root 1070000 as root",
+     "refused_with": "a reserved validation root is never instantiated on dev"
+    },
+    {
+     "case": "the reserved root 1080000 as namespace",
+     "refused_with": "a reserved validation root is never instantiated on dev"
+    },
+    {
+     "case": "the tests' namespace 10697099",
+     "refused_with": "root 1069700 and namespace 10697099 are not ones this file may build"
+    },
+    {
+     "case": "another root",
+     "refused_with": "root 1069600 and namespace 10697005 are not ones this file may build"
+    },
+    {
+     "case": "a unit of Stage 3a that is not one of the three",
+     "refused_with": "of Stage 3a only the three units of the self-test are built again here"
+    },
+    {
+     "case": "a self-test unit cut to some of its observations",
+     "refused_with": "not a unit of the frozen stage"
+    },
+    {
+     "case": "a self-test unit with one cell only",
+     "refused_with": "not a unit of the frozen stage"
+    },
+    {
+     "case": "a self-test unit that carries the Stage 3b digest",
+     "refused_with": "the design differs from the frozen design"
+    }
+   ]
+  },
+  {
+   "claim": "the frozen worker, with this guard in place, refuses a unit of Stage 3b before the freeze exists (called here in this process; it stops before the builder is called)",
+   "ok": true,
+   "refused_with": "no world of Stage 3b is built before its design freeze is written"
+  },
+  {
+   "claim": "the modules and the accelerator binary are the ones the Stage 3a freeze pins, and the frozen driver is the file Stage 3a ran",
+   "ok": true
+  },
+  {
+   "claim": "the three units ran whole on rust with no build failure and hold the rows they hold in the stage",
+   "ok": true
+  },
+  {
+   "claim": "through this path the three units give the stage's rows in every column but the two columns of seconds, and no key the stage table lacks",
+   "ok": true,
+   "rows": 378,
+   "columns_compared": 178,
+   "cells_compared": 67284,
+   "cells_that_differ": 0
+  },
+  {
+   "claim": "the rows compared hold routed envelope calls and signed decisions of x13c",
+   "ok": true,
+   "routed_calls": 8,
+   "signed_decisions_of_x13c": 23
+  },
+  {
+   "claim": "the table writer of this file writes the same bytes as the frozen writer on the same rows, with the same schema",
+   "ok": true,
+   "rows": 378,
+   "columns": 180
+  },
+  {
+   "claim": "the step that ends the run (row table by block, unit record) works on these three units: the file of the block reads back cell for cell and holds the frozen writer's bytes, and the record names every unit with its rows, seconds and finishing time",
+   "ok": true,
+   "rows": 378,
+   "planned_rows": 378
+  }
+ ],
+ "all_claims_hold": true,
+ "units": [
+  {
+   "parent_idx": 0,
+   "family": "F3_voronoi_cellular",
+   "pitch_um": 8.64,
+   "rows": 118,
+   "rows_in_the_stage": 118,
+   "build_failures": 0,
+   "resolved_backend": [
+    "rust"
+   ],
+   "cells_that_differ": 0,
+   "seconds_unit_now": 288.88,
+   "seconds_unit_in_the_stage": 446.1
+  },
+  {
+   "parent_idx": 53,
+   "family": "F5_periodic_ribbed",
+   "pitch_um": 8.64,
+   "rows": 130,
+   "rows_in_the_stage": 130,
+   "build_failures": 0,
+   "resolved_backend": [
+    "rust"
+   ],
+   "cells_that_differ": 0,
+   "seconds_unit_now": 325.4,
+   "seconds_unit_in_the_stage": 561.7
+  },
+  {
+   "parent_idx": 63,
+   "family": "F5_periodic_ribbed",
+   "pitch_um": 9.362,
+   "rows": 130,
+   "rows_in_the_stage": 130,
+   "build_failures": 0,
+   "resolved_backend": [
+    "rust"
+   ],
+   "cells_that_differ": 0,
+   "seconds_unit_now": 183.89,
+   "seconds_unit_in_the_stage": 223.43
+  }
+ ],
+ "totals": {
+  "rows": 378,
+  "cells_compared": 67284,
+  "cells_that_differ": 0,
+  "columns_that_differ": {},
+  "first_differences": [],
+  "rows_with_a_routed_call": 5,
+  "routed_calls": 8,
+  "signed_decisions_of_x13c": 23,
+  "keys_not_in_the_stage_table": {}
+ },
+ "columns_not_compared": [
+  "seconds_build_slot",
+  "seconds_evaluation"
+ ],
+ "design_digest_of_stage_3b_as_this_script_computes_it": "75d963ebc7ff7d29995cce8951a1351575b9988af53b8b611c716d65a42550eb"
+}

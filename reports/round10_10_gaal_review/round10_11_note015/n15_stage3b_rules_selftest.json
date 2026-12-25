@@ -1,0 +1,417 @@
+{
+ "what": "Note 015, Stage 3b: self-test of the readings fixed before the draw, on the committed rows of Stage 3a (seen) and on made-up rows. No world built; nothing here is a result of Stage 3b.",
+ "written_utc": "2026-12-25T09:21:54Z",
+ "script_sha256": "bfc23ab08c1bde4c69fefe7283f062dbc77f84b3991df5816a0997d14b35a87e",
+ "stage_3a_rows_sha256": "c57190fc46c86adf6910e1d1386eb343512beb4c92eb615d7267e011886b6523",
+ "claims": [
+  {
+   "claim": "the reason string this file reads for an unavailable lag check is the arm's constant",
+   "ok": true
+  },
+  {
+   "claim": "Decision 34 on the 16 parents of Stage 3a: support stratum 16 of 95 for x13c and 17 of 95 for the reference, x13c keeps 16 of 17; veto stratum 15 of 48 and 20 of 48, x13c keeps 15 of 20; no miss, the rule is not invoked",
+   "ok": true,
+   "outcome": "NO_MISS_AT_9.362_DECISION_34_NOT_INVOKED",
+   "strata": {
+    "cells0and2_support": {
+     "x13c": [
+      16,
+      95,
+      0.1684
+     ],
+     "reference_exp1010_psdfb": [
+      17,
+      95,
+      0.1789
+     ],
+     "x13c_among_the_reference_correct_decisions": [
+      16,
+      17,
+      0.9412
+     ],
+     "status": "SUBFLOOR_MET"
+    },
+    "cell3_veto": {
+     "x13c": [
+      15,
+      48,
+      0.3125
+     ],
+     "reference_exp1010_psdfb": [
+      20,
+      48,
+      0.4167
+     ],
+     "x13c_among_the_reference_correct_decisions": [
+      15,
+      20,
+      0.75
+     ],
+     "status": "SUBFLOOR_MET"
+    }
+   }
+  },
+  {
+   "claim": "those counts equal the scorer's correlated-noise counts at 9.362 um in the committed summary of Stage 3a",
+   "ok": true
+  },
+  {
+   "claim": "Decision 34 on made-up rows: each branch, each boundary (0.15, 0.20 and 0.75 are met when reached exactly), an empty stratum and a reference without a correct decision give the outcome written beside them",
+   "ok": true,
+   "cases": [
+    {
+     "case": "both strata at or over 0.15 (15 of 100, 8 of 48)",
+     "outcome": "NO_MISS_AT_9.362_DECISION_34_NOT_INVOKED",
+     "expected": "NO_MISS_AT_9.362_DECISION_34_NOT_INVOKED"
+    },
+    {
+     "case": "support 14 of 100, reference 18 of 100 (under 0.20), x13c keeps 14 of 18 (0.78)",
+     "outcome": "BRANCH_34B_DOCUMENTED_BASE_EVALUATOR_SCOPE_CEILING",
+     "expected": "BRANCH_34B_DOCUMENTED_BASE_EVALUATOR_SCOPE_CEILING"
+    },
+    {
+     "case": "the same with another stop rule missed",
+     "outcome": "MISSED_AND_NEITHER_BRANCH_APPLIES_ANOTHER_RULE_IS_MISSED",
+     "expected": "MISSED_AND_NEITHER_BRANCH_APPLIES_ANOTHER_RULE_IS_MISSED"
+    },
+    {
+     "case": "support 14 of 100, reference 20 of 100 (0.20)",
+     "outcome": "BRANCH_34A_HARD_STOP",
+     "expected": "BRANCH_34A_HARD_STOP"
+    },
+    {
+     "case": "support 13 of 100, reference 18 of 100, x13c keeps 13 of 18 (0.72)",
+     "outcome": "BRANCH_34A_HARD_STOP",
+     "expected": "BRANCH_34A_HARD_STOP"
+    },
+    {
+     "case": "support 12 of 100, reference 16 of 100, x13c keeps exactly 12 of 16 (0.75)",
+     "outcome": "BRANCH_34B_DOCUMENTED_BASE_EVALUATOR_SCOPE_CEILING",
+     "expected": "BRANCH_34B_DOCUMENTED_BASE_EVALUATOR_SCOPE_CEILING"
+    },
+    {
+     "case": "veto 7 of 48 (0.146), reference 9 of 48 (0.19), x13c keeps 7 of 9",
+     "outcome": "BRANCH_34B_DOCUMENTED_BASE_EVALUATOR_SCOPE_CEILING",
+     "expected": "BRANCH_34B_DOCUMENTED_BASE_EVALUATOR_SCOPE_CEILING"
+    },
+    {
+     "case": "veto 7 of 48, reference 10 of 48 (0.21)",
+     "outcome": "BRANCH_34A_HARD_STOP",
+     "expected": "BRANCH_34A_HARD_STOP"
+    },
+    {
+     "case": "support 0 of 100 and the reference 0 of 100",
+     "outcome": "MISSED_AND_NEITHER_BRANCH_APPLIES_RETENTION_NOT_EVALUABLE",
+     "expected": "MISSED_AND_NEITHER_BRANCH_APPLIES_RETENTION_NOT_EVALUABLE"
+    },
+    {
+     "case": "no row in the veto stratum",
+     "outcome": "NOT_EVALUABLE",
+     "expected": "NOT_EVALUABLE"
+    },
+    {
+     "case": "exactly 0.15 (15 of 100) is met, one row fewer is not",
+     "outcome": "NO_MISS_AT_9.362_DECISION_34_NOT_INVOKED",
+     "expected": "NO_MISS_AT_9.362_DECISION_34_NOT_INVOKED"
+    }
+   ]
+  },
+  {
+   "claim": "the direction table on Stage 3a gives the counts of Note 013 (8.640 um: SUPPORT 37 of 95 against 48 of 96, veto 16 of 48 against 28 of 48) and of the committed summary at both pitches; cells 0 and 2 apart add up to the pooled counts",
+   "ok": true,
+   "at_8.64": {
+    "x13c|cells0and2_support": {
+     "A_to_B": [
+      37,
+      95,
+      0.3895
+     ],
+     "B_to_A": [
+      48,
+      96,
+      0.5
+     ],
+     "split": 0.1105,
+     "share_of_exchanges_with_a_split_at_least_as_large_in_size": 0.0507,
+     "share_of_exchanges_with_a_split_at_least_as_far_towards_B_to_A": 0.0251
+    },
+    "reference_exp1010_psdfb|cells0and2_support": {
+     "A_to_B": [
+      45,
+      95,
+      0.4737
+     ],
+     "B_to_A": [
+      57,
+      96,
+      0.5938
+     ],
+     "split": 0.1201,
+     "share_of_exchanges_with_a_split_at_least_as_large_in_size": 0.0219,
+     "share_of_exchanges_with_a_split_at_least_as_far_towards_B_to_A": 0.0114
+    },
+    "x13c|cell3_veto": {
+     "A_to_B": [
+      16,
+      48,
+      0.3333
+     ],
+     "B_to_A": [
+      28,
+      48,
+      0.5833
+     ],
+     "split": 0.25,
+     "share_of_exchanges_with_a_split_at_least_as_large_in_size": 0.0077,
+     "share_of_exchanges_with_a_split_at_least_as_far_towards_B_to_A": 0.0034
+    },
+    "reference_exp1010_psdfb|cell3_veto": {
+     "A_to_B": [
+      24,
+      48,
+      0.5
+     ],
+     "B_to_A": [
+      32,
+      48,
+      0.6667
+     ],
+     "split": 0.1667,
+     "share_of_exchanges_with_a_split_at_least_as_large_in_size": 0.0568,
+     "share_of_exchanges_with_a_split_at_least_as_far_towards_B_to_A": 0.0296
+    },
+    "x13c|cell0_support": {
+     "A_to_B": [
+      25,
+      47,
+      0.5319
+     ],
+     "B_to_A": [
+      28,
+      48,
+      0.5833
+     ],
+     "split": 0.0514,
+     "share_of_exchanges_with_a_split_at_least_as_large_in_size": 0.5044,
+     "share_of_exchanges_with_a_split_at_least_as_far_towards_B_to_A": 0.2524
+    },
+    "reference_exp1010_psdfb|cell0_support": {
+     "A_to_B": [
+      28,
+      47,
+      0.5957
+     ],
+     "B_to_A": [
+      31,
+      48,
+      0.6458
+     ],
+     "split": 0.0501,
+     "share_of_exchanges_with_a_split_at_least_as_large_in_size": 0.5406,
+     "share_of_exchanges_with_a_split_at_least_as_far_towards_B_to_A": 0.2677
+    },
+    "x13c|cell2_support": {
+     "A_to_B": [
+      12,
+      48,
+      0.25
+     ],
+     "B_to_A": [
+      20,
+      48,
+      0.4167
+     ],
+     "split": 0.1667,
+     "share_of_exchanges_with_a_split_at_least_as_large_in_size": 0.1003,
+     "share_of_exchanges_with_a_split_at_least_as_far_towards_B_to_A": 0.052
+    },
+    "reference_exp1010_psdfb|cell2_support": {
+     "A_to_B": [
+      17,
+      48,
+      0.3542
+     ],
+     "B_to_A": [
+      26,
+      48,
+      0.5417
+     ],
+     "split": 0.1875,
+     "share_of_exchanges_with_a_split_at_least_as_large_in_size": 0.0218,
+     "share_of_exchanges_with_a_split_at_least_as_far_towards_B_to_A": 0.0118
+    }
+   },
+   "call_on_the_16_parents_that_suggested_the_hypothesis": "CONFIRMED_ON_THESE_PARENTS"
+  },
+  {
+   "claim": "with the two direction names exchanged on every row the splits change sign and nothing else",
+   "ok": true
+  },
+  {
+   "claim": "the shadow's recovery with the scorer's denominator equals the scorer's (71 of 106 on Stage 3a), and the denominator Note 014 rules is the same there because no lost row is without a correspondence",
+   "ok": true,
+   "shadow": {
+    "false_decision_rows": 0,
+    "parents_with_a_false_decision": [],
+    "recovery_as_the_scorer_counts": [
+     71,
+     106,
+     0.6698
+    ],
+    "recovery_over_realised_CORRECT_or_WRONG_rows_as_note_014_rules": [
+     71,
+     106,
+     0.6698
+    ],
+    "rows_without_a_correspondence_in_the_scorer_denominator": 0,
+    "bar_met_with_the_scorer_denominator": true,
+    "bar_met_with_the_denominator_of_note_014": true
+   }
+  },
+  {
+   "claim": "a veto without a correspondence that the shadow gives back counts in the scorer's denominator and not in the one Note 014 rules (made-up rows: 1 of 2 against 0 of 1)",
+   "ok": true
+  },
+  {
+   "claim": "the parent bound is 0.171 for 0 of 16 (the figure of Note 013), 0.0605 for 0 of 48 and 0.0457 for 0 of 64, and it grows with one false parent",
+   "ok": true,
+   "bounds": [
+    {
+     "parents": 16,
+     "parents_with_a_false_decision": 0,
+     "one_sided_95_upper_bound_on_the_share": 0.1707
+    },
+    {
+     "parents": 48,
+     "parents_with_a_false_decision": 0,
+     "one_sided_95_upper_bound_on_the_share": 0.0605
+    },
+    {
+     "parents": 64,
+     "parents_with_a_false_decision": 0,
+     "one_sided_95_upper_bound_on_the_share": 0.0457
+    },
+    {
+     "parents": 64,
+     "parents_with_a_false_decision": 1,
+     "one_sided_95_upper_bound_on_the_share": 0.072
+    }
+   ]
+  },
+  {
+   "claim": "the rule for the pure-Python units picks three different units of Stage 3a; the first is the unit with the most routed calls there (parent 53, ribbed family, 8.640 um: 7 calls), which Note 013 ran in pure Python",
+   "ok": true,
+   "units": [
+    {
+     "parent_idx": 53,
+     "family": "F5_periodic_ribbed",
+     "pitch_um": 8.64,
+     "chosen_for": "the most routed envelope calls",
+     "routed_calls": 7,
+     "rows_with_a_routed_call": 4,
+     "signed_by_x13c": 0,
+     "x11g_decisions_x13c_removes": 0,
+     "rows": 130
+    },
+    {
+     "parent_idx": 0,
+     "family": "F3_voronoi_cellular",
+     "pitch_um": 8.64,
+     "chosen_for": "the most signed decisions of x13c among the units not yet chosen",
+     "routed_calls": 0,
+     "rows_with_a_routed_call": 0,
+     "signed_by_x13c": 23,
+     "x11g_decisions_x13c_removes": 4,
+     "rows": 118
+    },
+    {
+     "parent_idx": 25,
+     "family": "F3_voronoi_cellular",
+     "pitch_um": 9.362,
+     "chosen_for": "the most decisions of x11g that x13c removes among the units not yet chosen",
+     "routed_calls": 0,
+     "rows_with_a_routed_call": 0,
+     "signed_by_x13c": 15,
+     "x11g_decisions_x13c_removes": 16,
+     "rows": 118
+    }
+   ]
+  },
+  {
+   "claim": "the reading of a set of rows and the label of the stage, on made-up outcomes: a false decision and branch 34-A are hard stops, branch 34-B alone is a scope ceiling, any other miss is a pause, and the label names the 48 unseen parents when they read otherwise",
+   "ok": true,
+   "cases": [
+    {
+     "case": "every rule met",
+     "reading": "EVERY_STOP_RULE_MET",
+     "expected": "EVERY_STOP_RULE_MET"
+    },
+    {
+     "case": "a false decision, whatever else",
+     "reading": "HARD_STOP_S1_FALSE_DECISION",
+     "expected": "HARD_STOP_S1_FALSE_DECISION"
+    },
+    {
+     "case": "sub-floor missed at 9.362 um, branch 34-A",
+     "reading": "HARD_STOP_DECISION_34A_GUARD_INDUCED_COLLAPSE",
+     "expected": "HARD_STOP_DECISION_34A_GUARD_INDUCED_COLLAPSE"
+    },
+    {
+     "case": "sub-floor missed at 9.362 um only, branch 34-B",
+     "reading": "SCOPE_CEILING_DECISION_34B",
+     "expected": "SCOPE_CEILING_DECISION_34B"
+    },
+    {
+     "case": "sub-floor missed at 9.362 um with branch 34-B and at 8.640 um too",
+     "reading": "PAUSE_A_STOP_RULE_IS_MISSED",
+     "expected": "PAUSE_A_STOP_RULE_IS_MISSED"
+    },
+    {
+     "case": "sub-floor missed at 8.640 um only",
+     "reading": "PAUSE_A_STOP_RULE_IS_MISSED",
+     "expected": "PAUSE_A_STOP_RULE_IS_MISSED"
+    },
+    {
+     "case": "S2c missed",
+     "reading": "PAUSE_A_STOP_RULE_IS_MISSED",
+     "expected": "PAUSE_A_STOP_RULE_IS_MISSED"
+    },
+    {
+     "case": "sub-floor and S2c missed",
+     "reading": "PAUSE_A_STOP_RULE_IS_MISSED",
+     "expected": "PAUSE_A_STOP_RULE_IS_MISSED"
+    },
+    {
+     "case": "the primary floor missed",
+     "reading": "PAUSE_A_STOP_RULE_IS_MISSED",
+     "expected": "PAUSE_A_STOP_RULE_IS_MISSED"
+    },
+    {
+     "case": "clean, both read alike",
+     "reading": "EVERY_STOP_RULE_MET_ON_64_PARENTS_AND_ON_THE_48_UNSEEN_ALONE",
+     "expected": "EVERY_STOP_RULE_MET_ON_64_PARENTS_AND_ON_THE_48_UNSEEN_ALONE"
+    },
+    {
+     "case": "clean, the 64 meet every rule and the 48 alone read a scope ceiling",
+     "reading": "EVERY_STOP_RULE_MET_ON_64_PARENTS_BUT_THE_48_UNSEEN_ALONE_READ_SCOPE_CEILING_DECISION_34B",
+     "expected": "EVERY_STOP_RULE_MET_ON_64_PARENTS_BUT_THE_48_UNSEEN_ALONE_READ_SCOPE_CEILING_DECISION_34B"
+    },
+    {
+     "case": "not clean",
+     "reading": "PAUSE_THE_STAGE_DID_NOT_RUN_CLEAN",
+     "expected": "PAUSE_THE_STAGE_DID_NOT_RUN_CLEAN"
+    }
+   ]
+  },
+  {
+   "claim": "on the 16 parents of Stage 3a the reading is that every stop rule is met, as Note 013 reports",
+   "ok": true,
+   "reading": {
+    "stop_rules_missed": [],
+    "decision_34": "NO_MISS_AT_9.362_DECISION_34_NOT_INVOKED",
+    "reading": "EVERY_STOP_RULE_MET"
+   }
+  }
+ ],
+ "all_claims_hold": true
+}

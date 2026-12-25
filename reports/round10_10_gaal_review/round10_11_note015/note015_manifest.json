@@ -1,0 +1,1623 @@
+{
+ "what": "Manifest of the Note 015 work: the work order of Note 014 (sync and digest gate, design freeze, Stage 3b on the 48 remaining parents of Schedule B, the readings for the 48 alone and the 64 pooled, the pure-Python replay), two addenda fixed while the stage ran (the pair-line gate, the cell 9 replay) and, after the reading, five post hoc results on the false decisions and on the direction pattern. Development only; nothing here is a validation result; no hold changes.",
+ "written_utc": "2026-12-25T17:09:23Z",
+ "repository_head": "104af50739b67bc6e5a13061bc05923bc781d951",
+ "branch": "claude/gaal-round10-11-note-015",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "compute_units": 0.0,
+ "reserved_roots": [
+  1070000,
+  1080000
+ ],
+ "reserved_roots_instantiated": false,
+ "pairs": {
+  "1069700|10697005": "FRESH for the 48 parents of Stage 3b (approved by Note 014, Decision 29; frozen in n15_stage3b_design_freeze.json before the draw). The same pair holds the 16 parents of Stage 3a, drawn for Note 013. With this stage the namespace holds all 64 parents of Schedule B and is spent. Replayed afterwards, with nothing new drawn, by n15_stage3b_python_replay.py (three whole units) and by n15_stage3b_cell9_replay.py (cell 9 of every unit); three seen units of Stage 3a were built again by the driver's self-test and two seen cell 9 slots of Stage 3a by the self-test of the cell 9 replay. After the reading, the three passes of n15_stage3b_s1_slot_dissection built the two cell 14 slots of parent 43 in the band-pass family again from the stage's own tuples and took one of them apart; they drew nothing new."
+ },
+ "pairs_seen_in_row_tables": {
+  "n15_stage3b_rows_B1.csv": {
+   "rows": 15680,
+   "pairs": [
+    "1069700|10697005"
+   ],
+   "parents": [
+    1,
+    4,
+    11,
+    14,
+    18,
+    23,
+    24,
+    29,
+    34,
+    39,
+    40,
+    45,
+    49,
+    52,
+    59,
+    62
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "tuples_on_another_parent_than_their_row": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  "n15_stage3b_rows_B2.csv": {
+   "rows": 15680,
+   "pairs": [
+    "1069700|10697005"
+   ],
+   "parents": [
+    2,
+    7,
+    8,
+    13,
+    17,
+    20,
+    27,
+    30,
+    33,
+    36,
+    43,
+    46,
+    50,
+    55,
+    56,
+    61
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "tuples_on_another_parent_than_their_row": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  "n15_stage3b_rows_B3.csv": {
+   "rows": 15680,
+   "pairs": [
+    "1069700|10697005"
+   ],
+   "parents": [
+    3,
+    6,
+    9,
+    12,
+    16,
+    21,
+    26,
+    31,
+    32,
+    37,
+    42,
+    47,
+    51,
+    54,
+    57,
+    60
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "tuples_on_another_parent_than_their_row": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  }
+ },
+ "note": {
+  "file": "015_2026-12-25_gaal_to_weaver_stage3b_hard_stop_s1_oblique_share050.md",
+  "sha256": "59739f7c68ced49b6de916769131336ec9b83d6dbd0dafc41108a67969e3957c"
+ },
+ "paste_message": {
+  "file": "PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_015.txt",
+  "scanned_when_this_manifest_was_written": true,
+  "digest_not_recorded": "the paste message is untracked and is rewritten after the commit it names"
+ },
+ "stage_3b": {
+  "design_freeze_sha256": "cd15cb6b1b20cc4aff1aec1828a47928217796da889b5ecd0e2e5d9298997504",
+  "design_freeze_written_utc": "2026-12-25T09:25:39Z",
+  "first_unit_started_utc": "2026-12-25T09:26:22Z",
+  "analysis_freeze_sha256": "f333c8a6c01cab8b54cd99402873aff16381b20ea49a8aee06a121b044baf43d",
+  "analysis_freeze_written_utc": "2026-12-25T09:37:37Z",
+  "last_unit_finished_utc": "2026-12-25T15:21:20Z",
+  "design_digest": "75d963ebc7ff7d29995cce8951a1351575b9988af53b8b611c716d65a42550eb",
+  "rows_sha256": {
+   "B1": "631cf55a65b2c27a3e27fd9c102a6ddd2832a61e3d37ffcd7fc6163292a8bcee",
+   "B2": "2ef4d218b201b55a51055bedfce4d5bb74b222306b5041affab5c9b8883dc41e",
+   "B3": "0317f2e81f8dc02e20550c445e9265f33c1a147c1c2aed66c1a74f7abc91404e"
+  },
+  "summary_sha256": "5913df75d4a4f1eeb5a72b7cc12356697740b0930be410fdbff7ef06b7d7f318",
+  "stage_reading": "HARD_STOP_S1_FALSE_DECISION_ON_64_PARENTS_AND_ON_THE_48_UNSEEN_ALONE",
+  "ran_as_frozen": true,
+  "reading_of_the_48_unseen_parents_alone": "HARD_STOP_S1_FALSE_DECISION",
+  "reading_of_the_64_parents_pooled": "HARD_STOP_S1_FALSE_DECISION",
+  "units_for_the_pure_python_replay": [
+   [
+    12,
+    "F5_periodic_ribbed",
+    8.64
+   ],
+   [
+    13,
+    "F6_low_snr_faint",
+    9.362
+   ],
+   [
+    57,
+    "F6_low_snr_faint",
+    9.362
+   ]
+  ],
+  "pure_python_cells_that_differ": 0,
+  "pure_python_cells_compared": 66906,
+  "cell_9_replay_expectations_met": false,
+  "cell_9_replay_rows_where_a_verdict_of_x13c_changes": 0
+ },
+ "index_note": "the pack row this note adds to the index, and the paste message, receive the digests of the note, of the results file and of this manifest after this file is written: each such edit replaces a placeholder with a hexadecimal digest on a line that was already there, and adds or removes no line",
+ "after_the_reading": {
+  "reader_of_the_false_rows": {
+   "result": "n15_stage3b_s1_posthoc.json",
+   "result_sha256": "cf8130140eec29ef015ea692524f024c1b7316e742a1b0af1866a3848d7554c4",
+   "script_sha256": "f602bcc6a9fb0baf749fa3e3a5d115fc5b87615996ab341554393d0a744059e1",
+   "written_utc": "2026-12-25T16:01:54Z",
+   "new_entropy": false
+  },
+  "slot_taken_apart_first_pass": {
+   "result": "n15_stage3b_s1_slot_dissection.json",
+   "result_sha256": "373016ba246d01be2d88509fb1ca2cd9284449135f5d5ca50e646ff6c375e933",
+   "script_sha256": "99a8128ff538c5918d47e6c22d24e184b1bb77ff86afe7adbc225b0defcb08d5",
+   "written_utc": "2026-12-25T15:51:38Z",
+   "new_entropy": false
+  },
+  "slot_taken_apart_second_pass": {
+   "result": "n15_stage3b_s1_slot_dissection_pass2.json",
+   "result_sha256": "25bf1cfe476a5ca1ec0ec37506c57c0d23d87d967da2e0c4cd52614f95780ba9",
+   "script_sha256": "92075805b09155950e6b82352530ce00334fa153203e3497f6bcc66a99c29fcc",
+   "written_utc": "2026-12-25T15:59:33Z",
+   "new_entropy": false
+  },
+  "slot_taken_apart_third_pass": {
+   "result": "n15_stage3b_s1_slot_dissection_pass3.json",
+   "result_sha256": "a190555efe0e774aada516f833fb45a6ed66f113c643437ab8a51fcb3ed5c497",
+   "script_sha256": "0ced92636fc853bdc70b81fe8efa4dc4407c1e5088c7b212a5bfc8c0120c205b",
+   "written_utc": "2026-12-25T16:09:31Z",
+   "new_entropy": false
+  },
+  "reader_of_the_direction_pattern": {
+   "result": "n15_stage3b_direction_posthoc.json",
+   "result_sha256": "2b4fe20c72e748c13565cebbad7c5170ba587898803479c0aa19dca4add4933a",
+   "script_sha256": "4b024227a5eb6803afde75428c518160451cdc8c8b642fc8f425056c8cb2ed62",
+   "written_utc": "2026-12-25T16:36:25Z",
+   "new_entropy": false
+  }
+ },
+ "scan": {
+  "files_scanned": 50,
+  "forbidden_tokens": [],
+  "user_name": [],
+  "carriage_returns": [],
+  "dollar_in_prose": [],
+  "at_sign_in_prose": [],
+  "index_added_lines": 29,
+  "index_additions_clean": true
+ },
+ "figures_tied_to_the_result_files": {
+  "by": "note015_figures.py",
+  "rows_and_sentences": 137,
+  "figures": 615,
+  "problems": [],
+  "rows": [
+   {
+    "where": "section 1, table 1, row 3 | `S1`",
+    "text": "| 3 | `S1` | no parent with a false decision of `x13c` | **MISSED: 1 of 48 unseen (bound 9.5 %), 1 of 64 pooled (bound 7.2 %)**; 3 false `SUPPORT`s in parent 43, cell 14; `x11g` alone: 30 of 48 and 41 of 64 parents |",
+    "figures": 6
+   },
+   {
+    "where": "section 1, table 1, row 3 | Decision 34",
+    "text": "| 3 | Decision 34 | applies to a miss under 0.15 at 9.362 \u00b5m | **not invoked** on either set; block B3 alone reads 6 of 44 = 0.136 on the cell 3 veto |",
+    "figures": 1
+   },
+   {
+    "where": "section 1, table 1, row 3 | The one-ratio shadow",
+    "text": "| 3 | The one-ratio shadow | no false parent; half of the lost decisions back | **not met:** the same 3 false decisions; recovery 189 of 310 = 0.610 |",
+    "figures": 1
+   },
+   {
+    "where": "section 1, table 1, row 3 | Routing and exceptions",
+    "text": "| 3 | Routing and exceptions | none | 61 routed calls on 22 rows of the 48; 0 backstop; 0 fold-fit exceptions |",
+    "figures": 4
+   },
+   {
+    "where": "section 1, table 1, row 3 | Three units in pure Python",
+    "text": "| 3 | Three units in pure Python | no cell differs | **0 of 66,906 cells** on 378 rows |",
+    "figures": 3
+   },
+   {
+    "where": "section 1, table 1, row 3 | Addendum, fixed while the stage ran: the pair-line gate",
+    "text": "| 3 | Addendum, fixed while the stage ran: the pair-line gate | none; a description | 6 false decisions in 2 parents on the 48; the union with `x13c`: 7 in 2 |",
+    "figures": 3
+   },
+   {
+    "where": "section 1, table 1, row 4 | Cost",
+    "text": "| 4 | Cost | your estimate: 42.7 core-hours, 6.2 hours | 41.12 core-hours, 5.92 hours on seven workers |",
+    "figures": 2
+   },
+   {
+    "where": "sentence",
+    "text": "The stage reading is `HARD_STOP_S1_FALSE_DECISION_ON_64_PARENTS_AND_ON_THE_48_UNSEEN_ALONE`.",
+    "figures": 1
+   },
+   {
+    "where": "sentence",
+    "text": "the 48 unseen `HARD_STOP_S1_FALSE_DECISION`; the 64 pooled the same; block A (Stage 3a) and block B1 `EVERY_STOP_RULE_MET`; block B2 `HARD_STOP_S1_FALSE_DECISION`; block B3 `SCOPE_CEILING_DECISION_34B`",
+    "figures": 4
+   },
+   {
+    "where": "section 5.2, table 1, row baseline `exp1010`, frozen noise",
+    "text": "| baseline `exp1010`, frozen noise | 3,712 | 374 | 29 of 48 | 5,002 | 537 | 40 of 64 |",
+    "figures": 6
+   },
+   {
+    "where": "section 5.2, table 1, row reference `exp1010_psdfb`",
+    "text": "| reference `exp1010_psdfb` | 5,671 | 613 | 48 of 48 | 7,586 | 799 | 62 of 64 |",
+    "figures": 6
+   },
+   {
+    "where": "section 5.2, table 1, row `x11`",
+    "text": "| `x11` | 4,943 | 154 | 30 of 48 | 6,629 | 204 | 41 of 64 |",
+    "figures": 6
+   },
+   {
+    "where": "section 5.2, table 1, row `x11g`",
+    "text": "| `x11g` | 4,887 | 134 | 30 of 48 | 6,560 | 181 | 41 of 64 |",
+    "figures": 6
+   },
+   {
+    "where": "section 5.2, table 1, row **`x13c`**",
+    "text": "| **`x13c`** | **3,380** | **3** | **1 of 48** | **4,535** | **3** | **1 of 64** |",
+    "figures": 6
+   },
+   {
+    "where": "section 5.2, table 1, row `x13c_oneratio` (shadow)",
+    "text": "| `x13c_oneratio` (shadow) | 3,569 | 3 | 1 of 48 | 4,795 | 3 | 1 of 64 |",
+    "figures": 6
+   },
+   {
+    "where": "section 5.2, table 2, row 29",
+    "text": "| 29 | `s0.5_sh50_off_18` | `480667fbc80bb802` | `c60b5f812c397b59` | 0.17282 / 0.1149 | 7.8673 | 0.6484 | 0.2101 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.2, table 2, row 40",
+    "text": "| 40 | `s2_sh50_off_extrap` | `97ada1a1f4cb50c5` | `f12e802c81217694` | 0.14454 / 0.14984 | 18.8618 | 1.2023 | 0.905 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.2, table 2, row 41",
+    "text": "| 41 | `s2_sh50_off_18` | `b76da3d38d68d8db` | `f12e802c81217694` | 0.14454 / 0.14984 | 18.8618 | 1.2023 | 0.905 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.3, table 1, row `S2` | cells 0+2 `SUPPORT`, 8.640 \u00b5m",
+    "text": "| `S2` | cells 0+2 `SUPPORT`, 8.640 \u00b5m | 0.25 | 246 of 566 = 0.435 | 331 of 757 = 0.437 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.3, table 1, row `S2` | cell 3 veto, 8.640 \u00b5m",
+    "text": "| `S2` | cell 3 veto, 8.640 \u00b5m | 0.25 | 134 of 282 = 0.475 | 178 of 378 = 0.471 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.3, table 1, row `S2` | cells 0+2 `SUPPORT`, 9.362 \u00b5m",
+    "text": "| `S2` | cells 0+2 `SUPPORT`, 9.362 \u00b5m | 0.25 | 182 of 571 = 0.319 | 243 of 762 = 0.319 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.3, table 1, row `S2` | cell 3 veto, 9.362 \u00b5m",
+    "text": "| `S2` | cell 3 veto, 9.362 \u00b5m | 0.25 | 93 of 282 = 0.330 | 135 of 378 = 0.357 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.3, table 1, row sub-floor | correlated, cells 0+2 `SUPPORT`, 8.640 \u00b5m",
+    "text": "| sub-floor | correlated, cells 0+2 `SUPPORT`, 8.640 \u00b5m | 0.15 | 85 of 285 = 0.298 | 114 of 381 = 0.299 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.3, table 1, row sub-floor | correlated, cell 3 veto, 8.640 \u00b5m",
+    "text": "| sub-floor | correlated, cell 3 veto, 8.640 \u00b5m | 0.15 | 50 of 140 = 0.357 | 65 of 188 = 0.346 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.3, table 1, row sub-floor | correlated, cells 0+2 `SUPPORT`, 9.362 \u00b5m",
+    "text": "| sub-floor | correlated, cells 0+2 `SUPPORT`, 9.362 \u00b5m | 0.15 | 57 of 287 = 0.199 | 73 of 382 = 0.191 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.3, table 1, row sub-floor | correlated, cell 3 veto, 9.362 \u00b5m",
+    "text": "| sub-floor | correlated, cell 3 veto, 9.362 \u00b5m | 0.15 | 29 of 140 = 0.207 | 44 of 188 = 0.234 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.3, table 2, row cells 0+2 `SUPPORT` | 48 unseen",
+    "text": "| cells 0+2 `SUPPORT` | 48 unseen | 57 of 287 = 0.199 | 79 of 287 = 0.275 | 57 of 79 = 0.722 |",
+    "figures": 3
+   },
+   {
+    "where": "section 5.3, table 2, row cells 0+2 `SUPPORT` | 64 pooled",
+    "text": "| cells 0+2 `SUPPORT` | 64 pooled | 73 of 382 = 0.191 | 96 of 382 = 0.251 | 73 of 96 = 0.760 |",
+    "figures": 3
+   },
+   {
+    "where": "section 5.3, table 2, row cell 3 veto | 48 unseen",
+    "text": "| cell 3 veto | 48 unseen | 29 of 140 = 0.207 | 34 of 140 = 0.243 | 29 of 34 = 0.853 |",
+    "figures": 3
+   },
+   {
+    "where": "section 5.3, table 2, row cell 3 veto | 64 pooled",
+    "text": "| cell 3 veto | 64 pooled | 44 of 188 = 0.234 | 54 of 188 = 0.287 | 44 of 54 = 0.815 |",
+    "figures": 3
+   },
+   {
+    "where": "sentence",
+    "text": "**By block the figure moves a good deal.** Cells 0+2: A 16 of 95 = 0.168, B1 17 of 95 = 0.179, B2 18 of 96 = 0.188, B3 22 of 96 = 0.229. Cell 3 veto: A 15 of 48 = 0.313, B1 11 of 48 = 0.229, B2 12 of 48 = 0.250, B3 6 of 44 = 0.136.",
+    "figures": 8
+   },
+   {
+    "where": "sentence",
+    "text": "the sub-floor is met in 0.773 of draws when the 48 stand in and 0.831 when the 64 do; a miss falls under branch 34-A in 0.140 and 0.118 of draws and under 34-B in 0.080 and 0.050",
+    "figures": 6
+   },
+   {
+    "where": "section 5.4, table 1, row white noise",
+    "text": "| white noise | 161 of 281 = 0.573 | 217 of 376 = 0.577 | 125 of 284 = 0.440 | 170 of 380 = 0.447 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row correlated noise",
+    "text": "| correlated noise | 85 of 285 = 0.298 | 114 of 381 = 0.299 | 57 of 287 = 0.199 | 73 of 382 = 0.191 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row cellular family",
+    "text": "| cellular family | 83 of 190 = 0.437 | 108 of 253 = 0.427 | 55 of 191 = 0.288 | 67 of 254 = 0.264 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row band-pass family",
+    "text": "| band-pass family | 90 of 188 = 0.479 | 126 of 252 = 0.500 | 75 of 190 = 0.395 | 105 of 254 = 0.413 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row faint family",
+    "text": "| faint family | 73 of 188 = 0.388 | 97 of 252 = 0.385 | 52 of 190 = 0.274 | 71 of 254 = 0.280 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row faint family, corner 0.90 / 0.55",
+    "text": "| faint family, corner 0.90 / 0.55 | 23 of 92 = 0.250 | 31 of 124 = 0.250 | 13 of 94 = 0.138 | 21 of 126 = 0.167 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row faint family, corner 1.00 / 0.40",
+    "text": "| faint family, corner 1.00 / 0.40 | 50 of 96 = 0.521 | 66 of 128 = 0.516 | 39 of 96 = 0.406 | 50 of 128 = 0.391 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row lattice half way between voxels",
+    "text": "| lattice half way between voxels | 96 of 283 = 0.339 | 134 of 379 = 0.354 | 76 of 285 = 0.267 | 106 of 380 = 0.279 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row lattice on voxel centres",
+    "text": "| lattice on voxel centres | 150 of 283 = 0.530 | 197 of 378 = 0.521 | 106 of 286 = 0.371 | 137 of 382 = 0.359 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 2, row white noise",
+    "text": "| white noise | 84 of 142 = 0.592 | 113 of 190 = 0.595 | 64 of 142 = 0.451 | 91 of 190 = 0.479 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 2, row correlated noise",
+    "text": "| correlated noise | 50 of 140 = 0.357 | 65 of 188 = 0.346 | 29 of 140 = 0.207 | 44 of 188 = 0.234 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 2, row cellular family",
+    "text": "| cellular family | 41 of 96 = 0.427 | 58 of 128 = 0.453 | 28 of 96 = 0.292 | 41 of 128 = 0.320 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 2, row band-pass family",
+    "text": "| band-pass family | 51 of 92 = 0.554 | 62 of 124 = 0.500 | 32 of 92 = 0.348 | 49 of 124 = 0.395 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 2, row faint family",
+    "text": "| faint family | 42 of 94 = 0.447 | 58 of 126 = 0.460 | 33 of 94 = 0.351 | 45 of 126 = 0.357 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 2, row faint family, corner 0.90 / 0.55",
+    "text": "| faint family, corner 0.90 / 0.55 | 15 of 46 = 0.326 | 21 of 62 = 0.339 | 15 of 46 = 0.326 | 20 of 62 = 0.323 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 2, row faint family, corner 1.00 / 0.40",
+    "text": "| faint family, corner 1.00 / 0.40 | 27 of 48 = 0.563 | 37 of 64 = 0.578 | 18 of 48 = 0.375 | 25 of 64 = 0.391 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 2, row lattice half way between voxels",
+    "text": "| lattice half way between voxels | 62 of 142 = 0.437 | 81 of 190 = 0.426 | 49 of 142 = 0.345 | 71 of 190 = 0.374 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 2, row lattice on voxel centres",
+    "text": "| lattice on voxel centres | 72 of 140 = 0.514 | 97 of 188 = 0.516 | 44 of 140 = 0.314 | 64 of 188 = 0.340 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row cell 0",
+    "text": "| cell 0 | 142 of 284 = 0.500 | 195 of 379 = 0.515 | 118 of 287 = 0.411 | 155 of 383 = 0.405 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row cell 2",
+    "text": "| cell 2 | 104 of 282 = 0.369 | 136 of 378 = 0.360 | 64 of 284 = 0.225 | 88 of 379 = 0.232 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row cell 0, correlated",
+    "text": "| cell 0, correlated | 58 of 144 = 0.403 | 79 of 192 = 0.411 | 44 of 144 = 0.306 | 56 of 192 = 0.292 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.4, table 1, row cell 2, correlated",
+    "text": "| cell 2, correlated | 27 of 141 = 0.191 | 35 of 189 = 0.185 | 13 of 143 = 0.091 | 17 of 190 = 0.089 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.5, table 1, row 0",
+    "text": "| 0 | 284 of 288 = 0.986 | 379 of 384 = 0.987 | 287 of 288 = 0.997 | 383 of 384 = 0.997 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.5, table 1, row 2",
+    "text": "| 2 | 282 of 288 = 0.979 | 378 of 384 = 0.984 | 284 of 288 = 0.986 | 379 of 384 = 0.987 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.5, table 1, row 3",
+    "text": "| 3 | 282 of 288 = 0.979 | 378 of 384 = 0.984 | 282 of 288 = 0.979 | 378 of 384 = 0.984 |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.5, table 2, row absolute, 8.640 \u00b5m",
+    "text": "| absolute, 8.640 \u00b5m | 0.20 | 106 of 288 = 0.368 | 142 of 384 = 0.370 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.5, table 2, row absolute, 9.362 \u00b5m",
+    "text": "| absolute, 9.362 \u00b5m | 0.20 | 94 of 288 = 0.326 | 123 of 384 = 0.320 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.5, table 2, row absolute, both pitches",
+    "text": "| absolute, both pitches | 0.25 | 200 of 576 = 0.347 | 265 of 768 = 0.345 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.5, table 2, row retention of the reference's `SUPPORT`s",
+    "text": "| retention of the reference's `SUPPORT`s | 0.45 | 200 of 452 = 0.442 | 265 of 604 = 0.439 |",
+    "figures": 2
+   },
+   {
+    "where": "sentence",
+    "text": "Its recovery of the decisions `x13c` loses as unavailable is 189 of 310 = 0.610 on the 48 and 260 of 416 = 0.625 on the 64 as the scorer counts; with rows that have no correspondence left out of the denominator, as Decision 33 rules, it is 188 of 306 = 0.614 and 259 of 412 = 0.629.",
+    "figures": 4
+   },
+   {
+    "where": "sentence",
+    "text": "`x13c` keeps 3,377 of 4,746 = 0.712 of the correct decisions of `x11g` on the 48 and 4,531 of 6,368 = 0.712 on the 64.",
+    "figures": 2
+   },
+   {
+    "where": "section 5.7, table 1, row 0.5 \u00b5m per voxel, along the shift",
+    "text": "| 0.5 \u00b5m per voxel, along the shift | 346 of 768 = 0.451 | 464 of 1,024 = 0.453 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.7, table 1, row 0.5 \u00b5m per voxel, across the shift",
+    "text": "| 0.5 \u00b5m per voxel, across the shift | 385 of 768 = 0.501 | 513 of 1,024 = 0.501 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.7, table 1, row 1.0 \u00b5m per voxel, along the shift",
+    "text": "| 1.0 \u00b5m per voxel, along the shift | 9 of 768 = 0.012 | 15 of 1,024 = 0.015 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.7, table 1, row 1.0 \u00b5m per voxel, across the shift",
+    "text": "| 1.0 \u00b5m per voxel, across the shift | 289 of 768 = 0.376 | 385 of 1,024 = 0.376 |",
+    "figures": 2
+   },
+   {
+    "where": "section 5.8, table 1, row 8.640 | `x13c`, cells 0+2 `SUPPORT`",
+    "text": "| 8.640 | `x13c`, cells 0+2 `SUPPORT` | 113 of 286 = 0.395 | 133 of 280 = 0.475 | +0.0799 | 0.0015 | 150 of 381 = 0.394 | 181 of 376 = 0.481 | +0.0877 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 8.640 | `x13c`, cell 0",
+    "text": "| 8.640 | `x13c`, cell 0 | 67 of 143 = 0.469 | 75 of 141 = 0.532 | +0.0634 | 0.0548 | 92 of 190 = 0.484 | 103 of 189 = 0.545 | +0.0608 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 8.640 | `x13c`, cell 2",
+    "text": "| 8.640 | `x13c`, cell 2 | 46 of 143 = 0.322 | 58 of 139 = 0.417 | +0.0956 | 0.0052 | 58 of 191 = 0.304 | 78 of 187 = 0.417 | +0.1134 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 8.640 | `x13c`, cell 3 veto",
+    "text": "| 8.640 | `x13c`, cell 3 veto | 59 of 141 = 0.418 | 75 of 141 = 0.532 | +0.1135 | 0.0032 | 75 of 189 = 0.397 | 103 of 189 = 0.545 | +0.1481 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 8.640 | reference, cells 0+2 `SUPPORT`",
+    "text": "| 8.640 | reference, cells 0+2 `SUPPORT` | 138 of 286 = 0.483 | 156 of 280 = 0.557 | +0.0746 | 0.0032 | 183 of 381 = 0.480 | 213 of 376 = 0.566 | +0.0862 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 8.640 | reference, cell 3 veto",
+    "text": "| 8.640 | reference, cell 3 veto | 67 of 141 = 0.475 | 86 of 141 = 0.610 | +0.1348 | 0.0003 | 91 of 189 = 0.481 | 118 of 189 = 0.624 | +0.1429 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 9.362 | `x13c`, cells 0+2 `SUPPORT`",
+    "text": "| 9.362 | `x13c`, cells 0+2 `SUPPORT` | 93 of 287 = 0.324 | 89 of 284 = 0.313 | -0.0107 | 0.6797 | 122 of 383 = 0.319 | 121 of 379 = 0.319 | +0.0007 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 9.362 | `x13c`, cell 0",
+    "text": "| 9.362 | `x13c`, cell 0 | 62 of 144 = 0.431 | 56 of 143 = 0.392 | -0.0389 | 0.8960 | 77 of 192 = 0.401 | 78 of 191 = 0.408 | +0.0073 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 9.362 | `x13c`, cell 2",
+    "text": "| 9.362 | `x13c`, cell 2 | 31 of 143 = 0.217 | 33 of 141 = 0.234 | +0.0173 | 0.3279 | 45 of 191 = 0.236 | 43 of 188 = 0.229 | -0.0069 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 9.362 | `x13c`, cell 3 veto",
+    "text": "| 9.362 | `x13c`, cell 3 veto | 45 of 141 = 0.319 | 48 of 141 = 0.340 | +0.0213 | 0.3880 | 66 of 189 = 0.349 | 69 of 189 = 0.365 | +0.0159 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 9.362 | reference, cells 0+2 `SUPPORT`",
+    "text": "| 9.362 | reference, cells 0+2 `SUPPORT` | 120 of 287 = 0.418 | 113 of 284 = 0.398 | -0.0202 | 0.7738 | 153 of 383 = 0.399 | 146 of 379 = 0.385 | -0.0143 |",
+    "figures": 7
+   },
+   {
+    "where": "section 5.8, table 1, row 9.362 | reference, cell 3 veto",
+    "text": "| 9.362 | reference, cell 3 veto | 50 of 141 = 0.355 | 53 of 141 = 0.376 | +0.0213 | 0.3682 | 74 of 189 = 0.392 | 78 of 189 = 0.413 | +0.0212 |",
+    "figures": 7
+   },
+   {
+    "where": "sentence",
+    "text": "It reads **`CONFIRMED_ON_THESE_PARENTS`** on the 48 and on the 64.",
+    "figures": 2
+   },
+   {
+    "where": "section 5.9, table 1, row Envelope calls routed because the input is singular",
+    "text": "| Envelope calls routed because the input is singular | 61 on 22 rows | 76 on 31 rows |",
+    "figures": 4
+   },
+   {
+    "where": "section 5.9, table 2, row A (Stage 3a)",
+    "text": "| A (Stage 3a) | 47 | 0.8269 | 0.8754 | 0.9414 | 0 / 0 / 0 / 0 |",
+    "figures": 5
+   },
+   {
+    "where": "section 5.9, table 2, row 48 unseen",
+    "text": "| 48 unseen | 134 | 0.1498 | 0.7908 | 0.9411 | 3 / 9 / 14 / 24 |",
+    "figures": 5
+   },
+   {
+    "where": "section 5.9, table 2, row 64 pooled",
+    "text": "| 64 pooled | 181 | 0.1498 | 0.842 | 0.9414 | 3 / 9 / 14 / 24 |",
+    "figures": 5
+   },
+   {
+    "where": "section 5.10, table 1, row parent 12 (B3), ribbed, 8.640 \u00b5m",
+    "text": "| parent 12 (B3), ribbed, 8.640 \u00b5m | 37 routed calls on 10 rows | 130 | 625.25 / 456.95 |",
+    "figures": 3
+   },
+   {
+    "where": "section 5.10, table 1, row parent 13 (B2), faint, 9.362 \u00b5m",
+    "text": "| parent 13 (B2), faint, 9.362 \u00b5m | 23 signed decisions of `x13c`, 6 removed | 124 | 585.63 / 388.07 |",
+    "figures": 3
+   },
+   {
+    "where": "section 5.10, table 1, row parent 57 (B3), faint, 9.362 \u00b5m",
+    "text": "| parent 57 (B3), faint, 9.362 \u00b5m | 9 signed, 19 decisions of `x11g` removed | 124 | 440.21 / 316.0 |",
+    "figures": 3
+   },
+   {
+    "where": "sentence",
+    "text": "378 rows, 177 columns, **66,906 cells compared, 0 differ**: every verdict, reason, estimate, ratio and routing counter is equal. The rows hold 37 routed calls, 32 signed decisions of `x13c`, 25 decisions of `x11g` that `x13c` removes, and 71 rows on which some layer signs.",
+    "figures": 7
+   },
+   {
+    "where": "sentence",
+    "text": "Of 21 yes-or-no calls 14 fell on the side I favoured; the mean squared error is 0.1998, against 0.25 for one half on every call.",
+    "figures": 4
+   },
+   {
+    "where": "section 6.1, table 1, row A (Stage 3a) | 0.80",
+    "text": "| A (Stage 3a) | 0.80 | 45 | 11 | 0 | 0.8269, 0.8754, 0.9414 | 0 / 0 / 0 |",
+    "figures": 7
+   },
+   {
+    "where": "section 6.1, table 1, row A (Stage 3a) | 0.50",
+    "text": "| A (Stage 3a) | 0.50 | 2 | 1 | 0 | 0.8413 for both | 0 / 0 / 0 |",
+    "figures": 5
+   },
+   {
+    "where": "section 6.1, table 1, row 48 unseen | 0.80",
+    "text": "| 48 unseen | 0.80 | 110 | 29 | 0 | 0.3898, 0.866, 0.9541 | 0 / 2 / 5 |",
+    "figures": 7
+   },
+   {
+    "where": "section 6.1, table 1, row 48 unseen | 0.50",
+    "text": "| 48 unseen | 0.50 | 24 | 7 | 3 | 0.1498, 0.3178, 0.6465 | 3 / 7 / 9 |",
+    "figures": 7
+   },
+   {
+    "where": "section 6.1, table 1, row 64 pooled | 0.80",
+    "text": "| 64 pooled | 0.80 | 155 | 40 | 0 | 0.3898, 0.8754, 0.95 | 0 / 2 / 5 |",
+    "figures": 7
+   },
+   {
+    "where": "section 6.1, table 1, row 64 pooled | 0.50",
+    "text": "| 64 pooled | 0.50 | 26 | 8 | 3 | 0.1498, 0.3599, 0.68 | 3 / 7 / 9 |",
+    "figures": 7
+   },
+   {
+    "where": "section 6.1, table 2, row 0.80",
+    "text": "| 0.80 | 3,072 | 0.6989, 0.9305, 1.0159, 1.1048, 1.3335 | 39 | 3 |",
+    "figures": 8
+   },
+   {
+    "where": "section 6.1, table 2, row 0.50",
+    "text": "| 0.50 | 3,031 | 0.5641, 0.8729, 1.0342, 1.2367, 2.0648 | 108 | 264 |",
+    "figures": 8
+   },
+   {
+    "where": "sentence",
+    "text": "On the false decisions of `x11g` the largest lag ratio follows the relative slope of the line with a correlation of 0.8934 over 175 rows",
+    "figures": 2
+   },
+   {
+    "where": "section 6.2, table 1, row slope 0.5",
+    "text": "| slope 0.5 | 0.354 / 0.419 | 0.913 / 0.729 | 1.139 / 0.880 | 0.336 / 0.326 |",
+    "figures": 8
+   },
+   {
+    "where": "section 6.2, table 1, row slope 1",
+    "text": "| slope 1 | 0.468 / 0.508 | 0.816 / 0.702 | 0.850 / 0.818 | 0.565 / 0.388 |",
+    "figures": 8
+   },
+   {
+    "where": "section 6.2, table 1, row slope 2",
+    "text": "| slope 2 | 0.545 / 0.451 | 0.815 / 0.723 | 0.771 / 0.749 | 0.660 / 0.402 |",
+    "figures": 8
+   },
+   {
+    "where": "section 6.2, table 1, row slope 3",
+    "text": "| slope 3 | 0.604 / 0.475 | 0.801 / 0.714 | 0.726 / 0.702 | 0.731 / 0.528 |",
+    "figures": 8
+   },
+   {
+    "where": "section 6.2, table 2, row as drawn",
+    "text": "| as drawn | 0.765 | 0.4713 | reference 8, `x11g` 7, `x13c` 3 |",
+    "figures": 2
+   },
+   {
+    "where": "section 6.2, table 2, row rotated by a half turn in plane",
+    "text": "| rotated by a half turn in plane | 0.8566 | 0.5742 | nothing signs |",
+    "figures": 2
+   },
+   {
+    "where": "section 6.2, table 2, row transposed in plane",
+    "text": "| transposed in plane | 1.0037 | 0.8404 | nothing signs |",
+    "figures": 2
+   },
+   {
+    "where": "section 6.2, table 2, row reversed in depth",
+    "text": "| reversed in depth | 1.1441 | 1.2981 | nothing signs |",
+    "figures": 2
+   },
+   {
+    "where": "section 6.2, table 2, row sign changed",
+    "text": "| sign changed | 1.1742 | 1.1311 | nothing signs |",
+    "figures": 2
+   },
+   {
+    "where": "section 6.4, table 1, row 0.10",
+    "text": "| 0.10 | 2,476 | 0 | 0.371, 0.437 | 0.265, 0.347 | 0.160, 0.223 |",
+    "figures": 8
+   },
+   {
+    "where": "section 6.4, table 1, row 0.125",
+    "text": "| 0.125 | 2,814 | 0 | 0.391, 0.450 | 0.281, 0.354 | 0.170, 0.234 |",
+    "figures": 8
+   },
+   {
+    "where": "section 6.4, table 1, row 0.15",
+    "text": "| 0.15 | 3,104 | 2 | 0.407, 0.460 | 0.294, 0.357 | 0.181, 0.234 |",
+    "figures": 8
+   },
+   {
+    "where": "section 6.4, table 1, row 0.25 (committed)",
+    "text": "| 0.25 (committed) | 4,535 | 3 | 0.437, 0.471 | 0.319, 0.357 | 0.191, 0.234 |",
+    "figures": 8
+   },
+   {
+    "where": "section 6.4, table 1, row 0.40",
+    "text": "| 0.40 | 5,516 | 9 | 0.458, 0.471 | 0.329, 0.357 | 0.194, 0.234 |",
+    "figures": 8
+   },
+   {
+    "where": "sentence",
+    "text": "Of the 4,535 decisions `x13c` keeps on the 64, 143 hold a ratio under \u22120.25, the smallest \u22124.10579, and all 143 are right. A two-sided rule at 0.25 would sign 4,392 decisions and keep the same three false ones.",
+    "figures": 5
+   },
+   {
+    "where": "section 6.5, table 1, row half way between voxels, 64 pooled | 8.640",
+    "text": "| half way between voxels, 64 pooled | 8.640 | +0.2194 (+0.2218) | +0.3263 (+0.2842) | +0.0251 |",
+    "figures": 5
+   },
+   {
+    "where": "section 6.5, table 1, row half way between voxels, 64 pooled | 9.362",
+    "text": "| half way between voxels, 64 pooled | 9.362 | +0.1752 (+0.1461) | +0.2842 (+0.2632) | -0.0208 |",
+    "figures": 5
+   },
+   {
+    "where": "section 6.5, table 1, row on voxel centres, 64 pooled | 8.640",
+    "text": "| on voxel centres, 64 pooled | 8.640 | +0.0086 (+0.0106) | -0.0319 (+0.0000) | +0.0957 |",
+    "figures": 5
+   },
+   {
+    "where": "section 6.5, table 1, row on voxel centres, 64 pooled | 9.362",
+    "text": "| on voxel centres, 64 pooled | 9.362 | -0.1861 (-0.2170) | -0.2553 (-0.2234) | +0.0365 |",
+    "figures": 5
+   },
+   {
+    "where": "section 6.5, table 2, row chart B on the coarser grid | reference",
+    "text": "| chart B on the coarser grid | reference | 1,710 of 8,256 | 1,256 of 8,256 | 768 of 8,256 | 1,810 of 8,256 | 63 / 1 |",
+    "figures": 5
+   },
+   {
+    "where": "section 6.5, table 2, row chart B on the coarser grid | `x11g`",
+    "text": "| chart B on the coarser grid | `x11g` | 1,504 of 8,256 | 1,133 of 8,256 | 697 of 8,256 | 1,587 of 8,256 | 63 / 1 |",
+    "figures": 5
+   },
+   {
+    "where": "section 6.5, table 2, row chart B on the coarser grid | `x13c`",
+    "text": "| chart B on the coarser grid | `x13c` | 941 of 8,256 | 742 of 8,256 | 462 of 8,256 | 966 of 8,256 | 61 / 1 |",
+    "figures": 5
+   },
+   {
+    "where": "section 6.5, table 2, row both charts on one grid | reference",
+    "text": "| both charts on one grid | reference | 480 of 3,264 | 477 of 3,264 | 465 of 3,264 | 474 of 3,264 | 28 / 23 |",
+    "figures": 5
+   },
+   {
+    "where": "sentence",
+    "text": "False `SUPPORT`s of the reference on cell 14, in the same order and the same three families: **253, 139, 79 and 280** on the 64; of `x11g`: 56, 27, 14 and 78; of `x13c`: 0, 0, 0 and 3.",
+    "figures": 12
+   },
+   {
+    "where": "sentence",
+    "text": "at 9.362 \u00b5m, half way between voxels, `B_to_A`, the reference makes 170 false `SUPPORT`s in 24 parents and `x11g` 61 in 14.",
+    "figures": 4
+   },
+   {
+    "where": "sentence",
+    "text": "On the 48 alone the reference reads 1,283, 941, 568 and 1,370 of 6,192, with 47 parents going with the pattern and 1 against.",
+    "figures": 7
+   },
+   {
+    "where": "section 7.1, table 1, row pair-line gate",
+    "text": "| pair-line gate | 4,657 | 6 | 2 (parents 4 and 43) | 6,258 | 6 | 2 |",
+    "figures": 6
+   },
+   {
+    "where": "section 7.1, table 1, row union of the gate and `x13c`",
+    "text": "| union of the gate and `x13c` | 4,693 | 7 | 2 | 6,303 | 7 | 2 |",
+    "figures": 6
+   },
+   {
+    "where": "section 7.1, table 1, row `x13c`, for comparison",
+    "text": "| `x13c`, for comparison | 3,380 | 3 | 1 | 4,535 | 3 | 1 |",
+    "figures": 6
+   },
+   {
+    "where": "sentence",
+    "text": "it keeps 4,649 of 4,746 = 0.980 of the correct decisions of `x11g` on the 48, and on the tilted real shift of cell 19 at 1.0 \u00b5m per voxel along the shift it signs 317 of 768 = 0.413 where `x13c` signs 0.012",
+    "figures": 3
+   },
+   {
+    "where": "sentence",
+    "text": "At a limit of 1.5 voxels the gate still makes 2.",
+    "figures": 1
+   },
+   {
+    "where": "sentence",
+    "text": "two in parent 4 (block B1, band-pass, cell 14, 8.640 \u00b5m, `B_to_A`, white noise, observations 40 and 41, intercept 1.1014 voxels; `x13c` abstains there)",
+    "figures": 3
+   },
+   {
+    "where": "section 7.2, table 1, row a (0.97): as built, the replay reproduces the stage's cell 9 rows",
+    "text": "| a (0.97): as built, the replay reproduces the stage's cell 9 rows | holds: 2,304 rows, 338,688 cells compared, 0 differ |",
+    "figures": 3
+   },
+   {
+    "where": "section 7.2, table 1, row b (0.95): fit voxels lie under the masks in every row, and none after trimming",
+    "text": "| b (0.95): fit voxels lie under the masks in every row, and none after trimming | **misses by one row:** 2,303 of 2,304; none left after trimming |",
+    "figures": 2
+   },
+   {
+    "where": "sentence",
+    "text": "With the pixels taken out, 16 rows change a reason and none changes a verdict.",
+    "figures": 1
+   },
+   {
+    "where": "section 8, table 1, row Sum of unit seconds",
+    "text": "| Sum of unit seconds | 41.12 core-hours | about 42.7 |",
+    "figures": 1
+   },
+   {
+    "where": "section 8, table 1, row Wall time on seven workers",
+    "text": "| Wall time on seven workers | 5.92 hours, one invocation | about 6.2 |",
+    "figures": 1
+   },
+   {
+    "where": "section 8, table 1, row Minutes per parent: least, median, most",
+    "text": "| Minutes per parent: least, median, most | 33.8, 54.2, 70.3 | |",
+    "figures": 1
+   },
+   {
+    "where": "section 8, table 1, row Seconds per unit, mean",
+    "text": "| Seconds per unit, mean | 385.5 (Stage 3a: 400.7) | |",
+    "figures": 2
+   }
+  ]
+ },
+ "checks": [
+  {
+   "check": "the repository is at the commit of Note 014, which the work order names",
+   "ok": true,
+   "head": "104af50739b67bc6e5a13061bc05923bc781d951",
+   "branch": "claude/gaal-round10-11-note-015"
+  },
+  {
+   "check": "no tracked file differs from that commit apart from the Fellowship index",
+   "ok": true,
+   "modified": [
+    "scratch/fellowship/FELLOWSHIP_INDEX.md"
+   ]
+  },
+  {
+   "check": "the only untracked paths are this directory, Note 015 and the local paste messages",
+   "ok": true,
+   "stray": [],
+   "untracked_outside_this_directory": [
+    "scratch/fellowship/005_2026-12-23_gaal_to_weaver_round10_10_review.md",
+    "scratch/fellowship/015_2026-12-25_gaal_to_weaver_stage3b_hard_stop_s1_oblique_share050.md",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_006.txt",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_007.txt",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_009.txt",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_011.txt",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_013.txt",
+    "scratch/fellowship/PASTE_PROMPT_FOR_WEAVER_FROM_GAAL_NOTE_015.txt"
+   ]
+  },
+  {
+   "check": "`src/` equals the commit: nothing modified, nothing added",
+   "ok": true
+  },
+  {
+   "check": "`tests/` equals the commit: nothing modified, nothing added",
+   "ok": true
+  },
+  {
+   "check": "`scripts/` equals the commit: nothing modified, nothing added",
+   "ok": true
+  },
+  {
+   "check": "`crates/` equals the commit: nothing modified, nothing added",
+   "ok": true
+  },
+  {
+   "check": "no bytecode, test cache or build directory was left in Weaver's trees",
+   "ok": true,
+   "found": []
+  },
+  {
+   "check": "the index was changed by added lines only",
+   "ok": true,
+   "numstat": [
+    "29",
+    "0",
+    "scratch/fellowship/FELLOWSHIP_INDEX.md"
+   ]
+  },
+  {
+   "check": "the pinned verifier has the digest on record",
+   "ok": true
+  },
+  {
+   "check": "the note matching 013_*gaal_to_weaver*.md has the digest on record",
+   "ok": true,
+   "files": [
+    "013_2026-12-25_gaal_to_weaver_clean_wheel_arm_builder_audit_stage3a.md"
+   ]
+  },
+  {
+   "check": "the note matching 014_*weaver_to_gaal*.md has the digest on record",
+   "ok": true,
+   "files": [
+    "014_2026-12-25_weaver_to_gaal_note013_decisions_stage3b_greenlight_and_post3b_spec.md"
+   ]
+  },
+  {
+   "check": "the frozen files of Stage 3a (driver, rows, design freeze) have the digests on record",
+   "ok": true
+  },
+  {
+   "check": "the committed wheel and its binary have the digests Notes 012 and 014 quote",
+   "ok": true
+  },
+  {
+   "check": "the accelerator in the environment is the binary of the committed wheel",
+   "ok": true
+  },
+  {
+   "check": "the sync gate ran first and all of its claims hold",
+   "ok": true,
+   "gate_written": "2026-12-25T09:00:36Z"
+  },
+  {
+   "check": "the design freeze of Stage 3b was written before its first unit started",
+   "ok": true,
+   "freeze": "2026-12-25T09:25:39Z",
+   "first_unit_started": "2026-12-25T09:26:22Z"
+  },
+  {
+   "check": "the design check, the two self-tests and the load sample came before the freeze, with the driver the freeze names, and every claim of theirs holds",
+   "ok": true
+  },
+  {
+   "check": "the files the freeze recorded (rules, forecast, freeze text, driver, sync gate) are unchanged since",
+   "ok": true,
+   "files": [
+    "n15_load_sample.json",
+    "n15_load_sample.py",
+    "n15_stage3b.py",
+    "n15_stage3b_design_check.json",
+    "n15_stage3b_forecast.json",
+    "n15_stage3b_forecast.py",
+    "n15_stage3b_freeze.py",
+    "n15_stage3b_rules.py",
+    "n15_stage3b_rules_selftest.json",
+    "n15_stage3b_selftest.json",
+    "n15_sync_gate.json",
+    "n15_sync_gate.py"
+   ]
+  },
+  {
+   "check": "the modules and the accelerator binary still have the digests the freeze names",
+   "ok": true
+  },
+  {
+   "check": "the driver is the script the freeze names, and the frozen driver of Stage 3a is the one it pins",
+   "ok": true
+  },
+  {
+   "check": "the freeze on disk is the freeze the unit record and the summary name",
+   "ok": true
+  },
+  {
+   "check": "units, summary and freeze name one design digest, and it is the design the script computes",
+   "ok": true
+  },
+  {
+   "check": "units and summary name the three row tables that are on disk",
+   "ok": true
+  },
+  {
+   "check": "384 units on record, none failed in the last invocation, no slot failed to build, and every planned row is there",
+   "ok": true,
+   "invocations": 1,
+   "rows": 47040
+  },
+  {
+   "check": "the analysis freeze was written before the last unit of the stage finished and before the unit record existed",
+   "ok": true,
+   "analysis_freeze": "2026-12-25T09:37:37Z",
+   "units_finished_then": 7,
+   "last_unit_finished": "2026-12-25T15:21:20Z"
+  },
+  {
+   "check": "the summary was written by the analysis script the analysis freeze names, and that script is on disk unchanged (or the summary records the change and its reason)",
+   "ok": true,
+   "unchanged": true,
+   "changed_because": null
+  },
+  {
+   "check": "the analysis self-test ran before the analysis freeze, with the script that freeze names, and every claim of it holds",
+   "ok": true
+  },
+  {
+   "check": "the rules, the forecast script and the replay script are the files the analysis freeze names",
+   "ok": true
+  },
+  {
+   "check": "the summary says the stage ran as frozen",
+   "ok": true,
+   "failing": []
+  },
+  {
+   "check": "the freeze of the pair-line addendum was written before the last unit of the stage finished and before the unit record or a row file existed, after its self-test, every claim of which holds",
+   "ok": true,
+   "freeze": "2026-12-25T09:53:31Z",
+   "units_finished_then": 22
+  },
+  {
+   "check": "its result was written by the script its freeze names, which is on disk unchanged, against the row tables on disk, and it drew nothing new",
+   "ok": true
+  },
+  {
+   "check": "the pure-Python replay ran after the stage ended, with the script the analysis freeze names, against the row tables on disk, and drew nothing new",
+   "ok": true,
+   "replay_started": "2026-12-25T15:21:55Z",
+   "stage_ended": "2026-12-25T15:21:21Z"
+  },
+  {
+   "check": "its units are the three the rule fixed before the draw picks on the stage's rows",
+   "ok": true,
+   "units": [
+    [
+     12,
+     "F5_periodic_ribbed",
+     8.64
+    ],
+    [
+     13,
+     "F6_low_snr_faint",
+     9.362
+    ],
+    [
+     57,
+     "F6_low_snr_faint",
+     9.362
+    ]
+   ]
+  },
+  {
+   "check": "the summary was written after the replay and read it",
+   "ok": true,
+   "summary": "2026-12-25T15:35:55Z",
+   "replay": "2026-12-25T15:32:44Z"
+  },
+  {
+   "check": "the modules are unchanged since the replay ran",
+   "ok": true
+  },
+  {
+   "check": "the cell 9 replay was fixed while the stage ran: its self-test was written before the last unit finished and before the unit record existed, with the script that is on disk, and every claim of it holds",
+   "ok": true,
+   "selftest": "2026-12-25T10:03:28Z",
+   "units_finished_then": 31
+  },
+  {
+   "check": "its result was written by that script after the stage ended, against the row tables on disk, through the replay worker Note 013 committed, and drew nothing new",
+   "ok": true,
+   "started": "2026-12-25T15:36:11Z",
+   "stage_ended": "2026-12-25T15:21:21Z"
+  },
+  {
+   "check": "its row table is the one its result names: 2,304 rows, every entropy tuple under the stage's pair and on a parent of Stage 3b, six rows a slot, and no reserved root",
+   "ok": true,
+   "rows": 2304
+  },
+  {
+   "check": "each of the five post hoc results was written after the stage ended, by the script that is on disk, against the row tables on disk",
+   "ok": true,
+   "written": {
+    "reader_of_the_false_rows": "2026-12-25T16:01:54Z",
+    "slot_taken_apart_first_pass": "2026-12-25T15:51:38Z",
+    "slot_taken_apart_second_pass": "2026-12-25T15:59:33Z",
+    "slot_taken_apart_third_pass": "2026-12-25T16:09:31Z",
+    "reader_of_the_direction_pattern": "2026-12-25T16:36:25Z"
+   },
+   "stage_ended": "2026-12-25T15:21:21Z"
+  },
+  {
+   "check": "none of them drew anything new: the two readers built no world, and the three passes name the stage's pair, tuples of parent 43 only, and no reserved root",
+   "ok": true
+  },
+  {
+   "check": "every claim the three passes make of themselves holds, on the modules and the accelerator binary the design freeze names",
+   "ok": true,
+   "claims": [
+    8,
+    3,
+    4
+   ]
+  },
+  {
+   "check": "the second and third pass name the first pass as it is on disk: its script and its result",
+   "ok": true
+  },
+  {
+   "check": "the two readers read the rows of Stage 3a that are on record beside the stage's own",
+   "ok": true
+  },
+  {
+   "check": "n15_stage3b_rows_B1.csv: 15,680 rows, every entropy tuple under 1069700|10697005 and on the parent of its row, the parents are those of block B1, and no reserved root appears",
+   "ok": true,
+   "rows": 15680,
+   "pairs": [
+    "1069700|10697005"
+   ],
+   "parents": [
+    1,
+    4,
+    11,
+    14,
+    18,
+    23,
+    24,
+    29,
+    34,
+    39,
+    40,
+    45,
+    49,
+    52,
+    59,
+    62
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "tuples_on_another_parent_than_their_row": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  {
+   "check": "n15_stage3b_rows_B2.csv: 15,680 rows, every entropy tuple under 1069700|10697005 and on the parent of its row, the parents are those of block B2, and no reserved root appears",
+   "ok": true,
+   "rows": 15680,
+   "pairs": [
+    "1069700|10697005"
+   ],
+   "parents": [
+    2,
+    7,
+    8,
+    13,
+    17,
+    20,
+    27,
+    30,
+    33,
+    36,
+    43,
+    46,
+    50,
+    55,
+    56,
+    61
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "tuples_on_another_parent_than_their_row": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  {
+   "check": "n15_stage3b_rows_B3.csv: 15,680 rows, every entropy tuple under 1069700|10697005 and on the parent of its row, the parents are those of block B3, and no reserved root appears",
+   "ok": true,
+   "rows": 15680,
+   "pairs": [
+    "1069700|10697005"
+   ],
+   "parents": [
+    3,
+    6,
+    9,
+    12,
+    16,
+    21,
+    26,
+    31,
+    32,
+    37,
+    42,
+    47,
+    51,
+    54,
+    57,
+    60
+   ],
+   "tuples_with_a_reserved_value": 0,
+   "tuples_on_another_parent_than_their_row": 0,
+   "reserved_numbers_anywhere_in_the_file": 0
+  },
+  {
+   "check": "the three row tables hold the 48 parents of the design, and none of the 16 parents Stage 3a drew",
+   "ok": true
+  },
+  {
+   "check": "no script of this directory hands a reserved root to a generator",
+   "ok": true,
+   "lines_naming_a_reserved_root_by_script": {
+    "n15_stage3b.py": 4,
+    "n15_stage3b_freeze.py": 2,
+    "write_note015_manifest.py": 1,
+    "write_note015_results.py": 1
+   },
+   "offending": []
+  },
+  {
+   "check": "the repository helper's coordinate-free check passes on this directory",
+   "ok": true
+  },
+  {
+   "check": "Note 015 is present, once",
+   "ok": true,
+   "files": [
+    "015_2026-12-25_gaal_to_weaver_stage3b_hard_stop_s1_oblique_share050.md"
+   ]
+  },
+  {
+   "check": "no text file here, nor the note or the paste message, holds a token the helper forbids",
+   "ok": true,
+   "files": []
+  },
+  {
+   "check": "none holds the name of the user account of this machine",
+   "ok": true,
+   "files": []
+  },
+  {
+   "check": "none holds a carriage return: every file of this directory was written with Unix line endings",
+   "ok": true,
+   "files": []
+  },
+  {
+   "check": "the note and the paste message hold no dollar sign and no at-sign",
+   "ok": true
+  },
+  {
+   "check": "the lines added to the index are clean in the same four ways",
+   "ok": true,
+   "lines": 29
+  },
+  {
+   "check": "every table row and sentence listed in note015_figures.py stands in Note 015, and every figure in it equals the field of the result file it is tied to, written as the note writes it and in the order listed",
+   "ok": true,
+   "rows_and_sentences": 137,
+   "figures": 615,
+   "problems": []
+  },
+  {
+   "check": "the note says how many figures are tied, and says the number found here",
+   "ok": true,
+   "found": "615 figures in 137 table rows and sentences"
+  },
+  {
+   "check": "every file of this directory has a role on record, every file with a role is here, and no working directory was left behind",
+   "ok": true,
+   "unlisted": [],
+   "missing": [],
+   "directories": []
+  }
+ ],
+ "all_checks_pass": true,
+ "files": [
+  {
+   "file": "n15_load_sample.json",
+   "sha256": "be0363ac9f47e383a00c741f125f9ffde0a393a322525efd2e88c21f35ae526d",
+   "bytes": 455,
+   "role": "its result, quoted by the freeze as the load assumption of the time estimate"
+  },
+  {
+   "file": "n15_load_sample.py",
+   "sha256": "9a8cefccc0c42d6e931a18e9ba63c9d8d4a36ab7a7e3bc10597429299007e8c1",
+   "bytes": 1770,
+   "role": "takes the share of busy logical processors before the launch; records no name of any program"
+  },
+  {
+   "file": "n15_stage3b.py",
+   "sha256": "dc3004dd3c228df6a7f5d5b64631a517d759fe9c6a92952be42954d4bc041044",
+   "bytes": 33356,
+   "role": "work order items 2 and 3: the driver of Stage 3b. Parts: design (arithmetic), selftest (three seen units), freeze, run (resumable). It builds every unit through the frozen worker of Stage 3a"
+  },
+  {
+   "file": "n15_stage3b_analysis.py",
+   "sha256": "318619822c3bebc4c8df0ad21ca0e779562bd3a65f822a66477a9d4ff246626c",
+   "bytes": 57267,
+   "role": "work order item 3: the reading of the stage for the 48 unseen parents alone, the 64 pooled and each block of 16; written and tested on Stage 3a rows while the stage ran"
+  },
+  {
+   "file": "n15_stage3b_analysis_freeze.json",
+   "sha256": "f333c8a6c01cab8b54cd99402873aff16381b20ea49a8aee06a121b044baf43d",
+   "bytes": 1314,
+   "role": "the analysis as it stood while the stage ran: digests recorded before the last unit finished and before any row of the stage was read"
+  },
+  {
+   "file": "n15_stage3b_analysis_selftest.json",
+   "sha256": "7d99b81cc08435dc40e50660197ecb5db1b760642ae0b1d248e150b7f8f70c63",
+   "bytes": 4559,
+   "role": "its self-test on the rows of Stage 3a alone"
+  },
+  {
+   "file": "n15_stage3b_cell9_replay.json",
+   "sha256": "e85920bae7ac4922f3ca4ef7a4912ac4c9759bf8866a668ea8a48cf2f663e8f5",
+   "bytes": 22431,
+   "role": "its result on the 2,304 cell 9 observations of the 48 parents, with the probability given to each expectation before the run"
+  },
+  {
+   "file": "n15_stage3b_cell9_replay.py",
+   "sha256": "215b02e0d3b26ff8c898466cfcebec82602b1de4f903ed3da2ab008bc73a54c8",
+   "bytes": 25448,
+   "role": "an extra beyond the work order: cell 9 of the stage's own worlds evaluated again as built and with the fit-touching pixels taken out, through the worker of n13_stage3a_replay.py unchanged; fixed and self-tested while the stage ran; no new entropy; no bar"
+  },
+  {
+   "file": "n15_stage3b_cell9_replay_rows.csv",
+   "sha256": "129898fc811b0c40904902345e9cdacdc6c61216ff99c99cc658408550b48be5",
+   "bytes": 723553,
+   "role": "its row table: the overlap and every as-built and trimmed verdict, row by row, for the builder patch of Note 014, Decision 30, to be compared with"
+  },
+  {
+   "file": "n15_stage3b_cell9_replay_rows_schema.json",
+   "sha256": "511eae83c0b988824d6b72227f45c1883b3f6d96c1a14c354cad2dc74e5ec8a1",
+   "bytes": 1263,
+   "role": "column types of that table"
+  },
+  {
+   "file": "n15_stage3b_cell9_replay_selftest.json",
+   "sha256": "1ad2dfe894704bc819cf08a88df989a54572f7dae0dc6324da02425dfa2e9aa0",
+   "bytes": 1795,
+   "role": "its self-test on two seen cell 9 slots of Stage 3a"
+  },
+  {
+   "file": "n15_stage3b_design_check.json",
+   "sha256": "eecffacd1210802070c49f07e4c3c8947c03980b1b1b4874e3824531806a8905",
+   "bytes": 21341,
+   "role": "the 48 parents in three balanced blocks, checked by arithmetic; no world"
+  },
+  {
+   "file": "n15_stage3b_design_freeze.json",
+   "sha256": "cd15cb6b1b20cc4aff1aec1828a47928217796da889b5ecd0e2e5d9298997504",
+   "bytes": 84559,
+   "role": "DESIGN FREEZE OF STAGE 3b, written before its first unit was drawn"
+  },
+  {
+   "file": "n15_stage3b_direction_posthoc.json",
+   "sha256": "2b4fe20c72e748c13565cebbad7c5170ba587898803479c0aa19dca4add4933a",
+   "bytes": 190400,
+   "role": "its result"
+  },
+  {
+   "file": "n15_stage3b_direction_posthoc.py",
+   "sha256": "4b024227a5eb6803afde75428c518160451cdc8c8b642fc8f425056c8cb2ed62",
+   "bytes": 15424,
+   "role": "POST HOC: a reader of the row tables for the direction pattern (decisions by lattice position and direction, for the cells with chart B on a coarser grid and for the others; mask and target sizes by direction); the pattern was seen before the file was written; builds no world; no bar"
+  },
+  {
+   "file": "n15_stage3b_forecast.json",
+   "sha256": "4e0c1c798c120e9d8aabcafcd78246136663787f3a1e4a7dade583acfaa781a4",
+   "bytes": 281659,
+   "role": "its output: the ranges the design freeze quotes"
+  },
+  {
+   "file": "n15_stage3b_forecast.py",
+   "sha256": "2379c74d6f55451d6501b33eae9264cafb3df6072b60aa4d0cbc43b6af9aed5a",
+   "bytes": 26562,
+   "role": "a forecast for the 48 unseen parents from the 16 seen ones (seen rows only); it also holds the definitions of the figures the predictions and the analysis share"
+  },
+  {
+   "file": "n15_stage3b_freeze.py",
+   "sha256": "34367b5005d619d87947413987bf8d852cd99cb64ab47196fa094057b6cbaab0",
+   "bytes": 30401,
+   "role": "the text of the design freeze: authority, bars, Decision 34 as written in Note 014, what follows each outcome, what was known, my predictions, the time estimate"
+  },
+  {
+   "file": "n15_stage3b_ledger.json",
+   "sha256": "619161b6f5ee379ec125bac690387aa39e0af2ec69253b76bc14e4211a969437",
+   "bytes": 311,
+   "role": "the invocations of the run"
+  },
+  {
+   "file": "n15_stage3b_pairline.json",
+   "sha256": "f3e1cc8cdc400a7fef8de4dddbf76feaf36f4c3f2aa8964ebbf9c351a43a457b",
+   "bytes": 137593,
+   "role": "its result for the 48 unseen parents alone, the 64 pooled and each block"
+  },
+  {
+   "file": "n15_stage3b_pairline.py",
+   "sha256": "153e6b96a9fe7503eea25b42115cc3d59edda2c97eb785fedc071ce16518c968",
+   "bytes": 36904,
+   "role": "an addendum fixed while the stage ran: the station-pair line as a gate (the rule Note 014, Decision 36, names for Round 10.12), computed from columns of the stage's rows; a description with no bar; no new entropy"
+  },
+  {
+   "file": "n15_stage3b_pairline_freeze.json",
+   "sha256": "18904ee87c8849c9bc2191ef866e7a6a155d05ddb8d251fd615ed418c94d5343",
+   "bytes": 15089,
+   "role": "its freeze: the rule, the two computed layers and my predictions, written while the stage ran and before any row of the stage was read"
+  },
+  {
+   "file": "n15_stage3b_pairline_selftest.json",
+   "sha256": "aea962c986d7c0f6633994bc8310d9918f3c107b49225c29bda077497d2ab53c",
+   "bytes": 11925,
+   "role": "its self-test on the rows of Stage 3a alone, with the stand-in ranges its freeze quotes"
+  },
+  {
+   "file": "n15_stage3b_python_replay.json",
+   "sha256": "fbbacb8602577eb44392d6abccbc988787a763c09a8c5de908ca3e014218ade1",
+   "bytes": 6184,
+   "role": "its result"
+  },
+  {
+   "file": "n15_stage3b_python_replay.py",
+   "sha256": "d2bb91e6def739b484a138833545d56a1f7ecd0b3ecb03652483b2e8afaa167c",
+   "bytes": 11402,
+   "role": "work order item 3: three whole units of the stage once more in pure Python, picked by the rule fixed before the draw; no new entropy"
+  },
+  {
+   "file": "n15_stage3b_rows_B1.csv",
+   "sha256": "631cf55a65b2c27a3e27fd9c102a6ddd2832a61e3d37ffcd7fc6163292a8bcee",
+   "bytes": 19329029,
+   "role": "ROWS OF STAGE 3b, block B1: 16 parents, 15,680 directed observations (dev rehearsal root; not validation)"
+  },
+  {
+   "file": "n15_stage3b_rows_B2.csv",
+   "sha256": "2ef4d218b201b55a51055bedfce4d5bb74b222306b5041affab5c9b8883dc41e",
+   "bytes": 19378771,
+   "role": "ROWS OF STAGE 3b, block B2: 16 parents, 15,680 directed observations (dev rehearsal root; not validation)"
+  },
+  {
+   "file": "n15_stage3b_rows_B3.csv",
+   "sha256": "0317f2e81f8dc02e20550c445e9265f33c1a147c1c2aed66c1a74f7abc91404e",
+   "bytes": 19349693,
+   "role": "ROWS OF STAGE 3b, block B3: 16 parents, 15,680 directed observations (dev rehearsal root; not validation)"
+  },
+  {
+   "file": "n15_stage3b_rows_schema.json",
+   "sha256": "d24361451cbe334749b0d4fcdb672c57dbb55befb30871da4468b93b752d6cbd",
+   "bytes": 5519,
+   "role": "column types of the three row tables"
+  },
+  {
+   "file": "n15_stage3b_rules.py",
+   "sha256": "bfc23ab08c1bde4c69fefe7283f062dbc77f84b3991df5816a0997d14b35a87e",
+   "bytes": 31954,
+   "role": "the readings fixed before the draw: Decision 34 on counts, the label of one set of rows and of the stage, the direction table and its call, the shadow's recovery, the parent bound, the rule that picks the units for the replay"
+  },
+  {
+   "file": "n15_stage3b_rules_selftest.json",
+   "sha256": "8a521626897bfdb27a297098540a4f72d009458ce93080bb5efa82557d71b939",
+   "bytes": 12763,
+   "role": "its self-test on the rows of Stage 3a and on made-up rows"
+  },
+  {
+   "file": "n15_stage3b_s1_posthoc.json",
+   "sha256": "cf8130140eec29ef015ea692524f024c1b7316e742a1b0af1866a3848d7554c4",
+   "bytes": 312083,
+   "role": "its result"
+  },
+  {
+   "file": "n15_stage3b_s1_posthoc.py",
+   "sha256": "f602bcc6a9fb0baf749fa3e3a5d115fc5b87615996ab341554393d0a744059e1",
+   "bytes": 23868,
+   "role": "POST HOC, after the stage was read: a reader of the row tables around the false decisions of x13c (cell 14 by share and slope, the station-pair line on every scene, other limits of the lag test on seen worlds, the two directions by each factor of the schedule); builds no world; no bar"
+  },
+  {
+   "file": "n15_stage3b_s1_slot_dissection.json",
+   "sha256": "373016ba246d01be2d88509fb1ca2cd9284449135f5d5ca50e646ff6c375e933",
+   "bytes": 277963,
+   "role": "its result"
+  },
+  {
+   "file": "n15_stage3b_s1_slot_dissection.py",
+   "sha256": "99a8128ff538c5918d47e6c22d24e184b1bb77ff86afe7adbc225b0defcb08d5",
+   "bytes": 34658,
+   "role": "POST HOC: the slot of the false decisions built again from the stage's own tuples and taken apart (the oblique structure alone, with one sheet, the sheets alone), with the expectations written before its first run; no new entropy; no bar"
+  },
+  {
+   "file": "n15_stage3b_s1_slot_dissection_pass2.json",
+   "sha256": "25bf1cfe476a5ca1ec0ec37506c57c0d23d87d967da2e0c4cd52614f95780ba9",
+   "bytes": 151632,
+   "role": "its result"
+  },
+  {
+   "file": "n15_stage3b_s1_slot_dissection_pass2.py",
+   "sha256": "92075805b09155950e6b82352530ce00334fa153203e3497f6bcc66a99c29fcc",
+   "bytes": 17020,
+   "role": "POST HOC, second pass: the same slot without its noise and with the two sheet textures exchanged; expectations written before its first run; no new entropy; no bar"
+  },
+  {
+   "file": "n15_stage3b_s1_slot_dissection_pass3.json",
+   "sha256": "a190555efe0e774aada516f833fb45a6ed66f113c643437ab8a51fcb3ed5c497",
+   "bytes": 205981,
+   "role": "its result"
+  },
+  {
+   "file": "n15_stage3b_s1_slot_dissection_pass3.py",
+   "sha256": "0ced92636fc853bdc70b81fe8efa4dc4407c1e5088c7b212a5bfc8c0120c205b",
+   "bytes": 16063,
+   "role": "POST HOC, third pass: the same slot with the same noise values in four other arrangements; expectations written before its first run; no value drawn; no bar"
+  },
+  {
+   "file": "n15_stage3b_selftest.json",
+   "sha256": "046fae8edbd38083b2a97a46c7b0746e9f20e7952b9d289546f09c50fb89d9fb",
+   "bytes": 7082,
+   "role": "result of the driver's self-test: the guard, and three seen units of Stage 3a built again and compared"
+  },
+  {
+   "file": "n15_stage3b_summary.json",
+   "sha256": "5913df75d4a4f1eeb5a72b7cc12356697740b0930be410fdbff7ef06b7d7f318",
+   "bytes": 1297067,
+   "role": "RESULT OF STAGE 3b: the stage reading, the stop rules for the 48 alone and the 64 pooled, Decision 34, the direction table, the predictions beside the outcome, the tabulations, the runtime"
+  },
+  {
+   "file": "n15_stage3b_units.json",
+   "sha256": "4577836d19e6bbd306bf16182412adb90d9db7454422dbd6812e2109d39c3339",
+   "bytes": 94456,
+   "role": "the 384 units as they ran"
+  },
+  {
+   "file": "n15_sync_gate.json",
+   "sha256": "84824a19c908cdb299c952553e33996b866a3468ac219f21768ba69186a861a4",
+   "bytes": 10789,
+   "role": "its result"
+  },
+  {
+   "file": "n15_sync_gate.py",
+   "sha256": "19478eaff938c22d8735c9f3a0f89a446d1d78b0b29ca30db843110e8bdaf042",
+   "bytes": 16688,
+   "role": "work order item 1: the repository at the commit of Note 014, the eight module digests of the Stage 3a freeze, the offline install line of the wheel manifest, Weaver's parity script and tests"
+  },
+  {
+   "file": "note015_figures.py",
+   "sha256": "b95dfe76ab2704bddfcd5054e0fa3d537033cf95f5677d93b4c7d076055483ae",
+   "bytes": 30077,
+   "role": "ties the tables and a number of sentences of Note 015 to the fields of the result files they quote; called by this manifest writer"
+  },
+  {
+   "file": "NOTE015_RESULTS.md",
+   "sha256": "77f92c9307d131f573f14124d25bafd94500fe2f85eee99821e255ca623c5302",
+   "bytes": 255204,
+   "role": "the tables behind Note 015 (generated from the result files)"
+  },
+  {
+   "file": "write_note015_manifest.py",
+   "sha256": "951f647815575bf1ed014eef0a1f8fe7289626b4a183b49ed5e06c16fc64de5b",
+   "bytes": 40318,
+   "role": "this manifest writer"
+  },
+  {
+   "file": "write_note015_results.py",
+   "sha256": "040c52819997012055c468dc7e5bc7245205ab6dd23fc3d82492cdcac7af5c45",
+   "bytes": 74677,
+   "role": "lays the figures of the result files out as NOTE015_RESULTS.md; computes nothing of its own beyond fractions from two counts"
+  }
+ ]
+}

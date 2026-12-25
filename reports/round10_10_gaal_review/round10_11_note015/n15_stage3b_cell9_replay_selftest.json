@@ -1,0 +1,55 @@
+{
+ "what": "Note 015: self-test of the cell 9 replay on two seen slots of Stage 3a. No row of Stage 3b was read; no new entropy.",
+ "written_utc": "2026-12-25T10:03:28Z",
+ "script_sha256": "215b02e0d3b26ff8c898466cfcebec82602b1de4f903ed3da2ab008bc73a54c8",
+ "frozen_replay_of_note_013_sha256": "0a850a1766a2395fc4d439108a671ff32d6e29484126a2b167c6f8015b2e2ac4",
+ "slots": [
+  [
+   41,
+   "F3_voronoi_cellular",
+   9.362
+  ],
+  [
+   0,
+   "F6_low_snr_faint",
+   8.64
+  ]
+ ],
+ "seeds": {
+  "root": 1069700,
+  "namespace": 10697005,
+  "new_entropy": false
+ },
+ "the_stage_at_this_moment": {
+  "units_finished": 31,
+  "the_unit_record_exists": false
+ },
+ "claims": [
+  {
+   "claim": "two seen cell 9 slots of Stage 3a, built again by the frozen worker, reproduce the committed rows of Stage 3a in every identity cell and every column the arm returns",
+   "ok": true,
+   "rows": 12,
+   "cells_compared": 1764,
+   "cells_that_differ": 0
+  },
+  {
+   "claim": "the comparison gives those rows what the committed replay of Note 013 gives them: the overlap counts and every as-built and trimmed verdict, in every column the two tables share",
+   "ok": true,
+   "columns_shared": 32
+  },
+  {
+   "claim": "the two false SUPPORTs of the reference arm that Note 013 reports on parent 41 are there as built and stay with the trimmed masks; the four later layers abstain",
+   "ok": true
+  },
+  {
+   "claim": "the row table is written with Unix line endings and reads back as written",
+   "ok": true
+  },
+  {
+   "claim": "the guard of this replay knows a unit of Stage 3b from a parent of Stage 3a, a family outside the design and another pitch, and it refuses every unit while Stage 3b is not complete",
+   "ok": true,
+   "refused_now_because_the_stage_is_not_complete": true
+  }
+ ],
+ "all_claims_hold": true
+}

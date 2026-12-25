@@ -1,0 +1,107 @@
+{
+ "what": "Note 015: self-test of the Stage 3b analysis on the committed rows of Stage 3a alone. No row of Stage 3b was read and no world was built; nothing here is a result of Stage 3b.",
+ "written_utc": "2026-12-25T09:37:04Z",
+ "script_sha256": "318619822c3bebc4c8df0ad21ca0e779562bd3a65f822a66477a9d4ff246626c",
+ "stage_3a_rows_sha256": "c57190fc46c86adf6910e1d1386eb343512beb4c92eb615d7267e011886b6523",
+ "claims": [
+  {
+   "claim": "on the 16 parents of Stage 3a the block of one set of rows holds the scorer's output, the stop rules without rounding and the tabulations exactly as the committed summary of Stage 3a holds them",
+   "ok": true
+  },
+  {
+   "claim": "the reading of those rows is that every stop rule is met and Decision 34 is not invoked, as Note 013 reports",
+   "ok": true,
+   "reading": {
+    "stop_rules_missed": [],
+    "decision_34": "NO_MISS_AT_9.362_DECISION_34_NOT_INVOKED",
+    "reading": "EVERY_STOP_RULE_MET"
+   }
+  },
+  {
+   "claim": "two halves of the Stage 3a table, one of them without columns that are empty in it, pool to the Stage 3a table: the same rows in the same order with the same columns",
+   "ok": true,
+   "columns_left_out_of_one_half": [
+    "evaluator_exception",
+    "fold_fit_exception_first",
+    "evaluation_raised"
+   ]
+  },
+  {
+   "claim": "the figures computed here on Stage 3a are the figures the forecast recorded as seen on the 16 parents (every fraction and every count)",
+   "ok": true,
+   "fractions": 107,
+   "counts": 23
+  },
+  {
+   "claim": "the lag-ratio table on Stage 3a is the one Note 013 recorded: the false decisions of x11g, the ratios formed, the verdict of x13c on them and the quartiles of the largest formed ratio",
+   "ok": true,
+   "smallest_largest_ratio": 0.8269
+  },
+  {
+   "claim": "the exception and routing table on Stage 3a is the one Note 013 recorded: no fold-fit exception, no evaluator message, no evaluation that raised, and 15 routed calls on 9 rows",
+   "ok": true
+  },
+  {
+   "claim": "the stop-rule fractions by factor level and by parent on Stage 3a are the ones Note 013 recorded",
+   "ok": true
+  },
+  {
+   "claim": "the S1 table on Stage 3a gives, layer by layer, the signed and false decisions and the parents of the committed summary; x13c signs 634 SUPPORTs of CORRECT, 520 vetoes of WRONG and 1 veto without correspondence; the bound for 0 of 16 parents is 0.171",
+   "ok": true
+  },
+  {
+   "claim": "the check that a stage ran as frozen says yes for Stage 3a as it is, and no when a row is removed, a tuple sits under another root or recurs from another stage, an evaluation raised, a row names another backend, or the freeze is later than the first unit",
+   "ok": true,
+   "stage_3a": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "spoiled": {
+    "a row removed": false,
+    "a tuple under another root": false,
+    "an evaluation that raised": false,
+    "a row on another backend": false,
+    "a tuple of another stage": false,
+    "a freeze written after the first unit": false
+   }
+  },
+  {
+   "claim": "every range and every call of the Stage 3b freeze finds its figure here: 23 headline and 84 secondary ranges for each reading, the count ranges, the seven other calls, the stage reading, Decision 34 and the direction call (Stage 3a stands in; no evidence)",
+   "ok": true,
+   "figures_found": {
+    "the_48_unseen_parents_alone|headline": 23,
+    "the_48_unseen_parents_alone|secondary": 84,
+    "the_64_parents_pooled|headline": 23,
+    "the_64_parents_pooled|secondary": 84
+   }
+  },
+  {
+   "claim": "the side-by-side table holds every figure for every set of rows, the two halves add up to the whole, and the forecast for a fresh draw gives the same shares when run twice",
+   "ok": true,
+   "fresh_draw_like_stage_3a": {
+    "S2_primary_is_met": 0.9748,
+    "S2_correlated_subfloor_is_met": 0.6272,
+    "S2b_is_met": 1.0,
+    "S2c_absolute_clause_is_met": 0.9034,
+    "S2c_retention_clause_is_met": 0.3801,
+    "S2c_is_met": 0.9035,
+    "S2_S2b_and_S2c_are_all_met": 0.5571,
+    "decision_34_no_miss_at_9.362": 0.6274,
+    "decision_34_branch_A": 0.0093,
+    "decision_34_branch_B": 0.3131,
+    "decision_34_a_miss_with_another_yield_rule_missed": 0.0502,
+    "the_revised_subfloor_clause_of_branch_34B_is_met_at_9.362": 0.9345,
+    "a_correlated_subfloor_miss_at_8.64": 0.0017,
+    "every_yield_rule_is_met_with_the_revised_clause_at_9.362": 0.8282
+   }
+  },
+  {
+   "claim": "the label of a stage whose two readings both meet every rule is the label the rules file fixes",
+   "ok": true
+  }
+ ],
+ "all_claims_hold": true
+}

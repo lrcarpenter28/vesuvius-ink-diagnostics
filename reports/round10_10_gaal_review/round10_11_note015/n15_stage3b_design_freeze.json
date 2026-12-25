@@ -1,0 +1,2748 @@
+{
+ "what": "Note 015, Stage 3b: design freeze. Written before any world of the 48 remaining parents of Schedule B was built. A rehearsal on the dev rehearsal root: nothing it produces is a validation result and no hold changes with it.",
+ "written_utc": "2026-12-25T09:25:39Z",
+ "repository_head": "104af50739b67bc6e5a13061bc05923bc781d951",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "script": "n15_stage3b.py",
+ "script_sha256": "dc3004dd3c228df6a7f5d5b64631a517d759fe9c6a92952be42954d4bc041044",
+ "module_sha256": {
+  "round10_11_v2_builder.py": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+  "round10_11_candidate_arm.py": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+  "round10_registration_accel.py": "6822231069ed1c7fbb92259e1381c3ac1f79e5578ffe9d2a5f6691a9f8dea430",
+  "round10_10_registration.py": "a739c82d60aa4574730e130f68b18402a4d68cd2b3cad438ef1441f6e910c965",
+  "round10_8_registration.py": "cf7b38f8d8212b7ca317a56e8e8f2f638457e97c7415750cba562c3882ccc4f8",
+  "round10_6_registration.py": "204dc279887a5cd267c059269634d0916bf4aacf3c25ec9a3acd9a7070874ac3",
+  "round10_5_registration.py": "b126ae999680eccc48f1b496cb4650ac1c77a00bc85e2c849b9da5853740b71a",
+  "accelerator_binary:vesuvius_fast.pyd": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022"
+ },
+ "compute_units": 0.0,
+ "gpu_used": false,
+ "why_no_gpu": "the committed Round 10 code has no GPU path",
+ "reserved_roots_instantiated": false,
+ "frozen_stage_3a_driver": "n13_stage3a.py",
+ "frozen_stage_3a_driver_sha256": "b2ec6418aa9d3ad15cde88343c51fccae0a8315e35131bb65fc6f16a130e2bb9",
+ "authority": {
+  "note": "014_2026-12-25_weaver_to_gaal_note013_decisions_stage3b_greenlight_and_post3b_spec.md",
+  "note_sha256": "002cc4cd3d020dbeff31bf8d89c2130de822de389e86619984069f08c54a3a5e",
+  "commit": "104af50739b67bc6e5a13061bc05923bc781d951",
+  "decision_29_as_written": [
+   "### 1.1 Open Decision 29 \u2014 Stage 3b (`GO`, Unchanged Digests)",
+   "- **Ruling:** **`GO` for Stage 3b** on the remaining `48` parents of Schedule B (`parents` complement of `{0, 5, 10, 15, 19, 22, 25, 28, 35, 38, 41, 44, 48, 53, 58, 63}`) under dev rehearsal root `1069700`, namespace `10697005`, using the exact same `evaluate_round10_11_candidate_x13c`, `round10_11_v2_builder.py` (`617e257c...`), `vesuvius_fast.pyd` (`1273808d...`), and backend `auto` (required to resolve to `rust` with `v1011` input-conditioned routing active).",
+   "- **Conditions:**",
+   "  1. Write the Stage 3b design freeze \u2014 including pre-registered predictions, the shared-machine load assumption (`~42.7` core-hours / `~6.2 h` wall time on seven workers, resumable unit-by-unit), and the Decision `34` two-branch rule below \u2014 BEFORE any Stage 3b unit is drawn.",
+   "  2. Report **both the `48` unseen parents alone AND the pooled `64` parents** side-by-side on every stop rule and descriptive breakdown, honoring your caution about conditional-selection bias from Stage 3a passing.",
+   "  3. All validation-screen, freeze, method-promotion, Real-CT attribution, zero-shift, LOBO, and Wave 11 holds remain strictly in force throughout; `1070000` and `1080000` remain unspent."
+  ],
+  "holds": "all validation-screen, freeze, method-promotion, Real-CT attribution, zero-shift, LOBO and Wave 11 holds stay in force; the reserved roots 1070000 and 1080000 stay unspent"
+ },
+ "design": {
+  "root": 1069700,
+  "namespace": 10697005,
+  "parents": [
+   1,
+   4,
+   11,
+   14,
+   18,
+   23,
+   24,
+   29,
+   34,
+   39,
+   40,
+   45,
+   49,
+   52,
+   59,
+   62,
+   2,
+   7,
+   8,
+   13,
+   17,
+   20,
+   27,
+   30,
+   33,
+   36,
+   43,
+   46,
+   50,
+   55,
+   56,
+   61,
+   3,
+   6,
+   9,
+   12,
+   16,
+   21,
+   26,
+   31,
+   32,
+   37,
+   42,
+   47,
+   51,
+   54,
+   57,
+   60
+  ],
+  "generator_words": [
+   [
+    "lattice_position",
+    "fold_sign",
+    "local_rotation_sign",
+    "noise_model"
+   ],
+   [
+    "lattice_position",
+    "fold_sign",
+    "local_shear_sign",
+    "faint_corner"
+   ]
+  ],
+  "families": [
+   "F3_voronoi_cellular",
+   "F4_bandpass_warped",
+   "F6_low_snr_faint",
+   "F5_periodic_ribbed"
+  ],
+  "pitches_um": [
+   8.64,
+   9.362
+  ],
+  "cells": "every cell of `cells_for_family_v2(family)`, every observation the builder returns",
+  "arm_entry_point": "vesuvius_lab.round10_11_candidate_arm.evaluate_round10_11_candidate_x13c",
+  "arm_arguments": {
+   "n_null": 99,
+   "noise_mode": "NX",
+   "stencil_policy": "x11g_decided",
+   "x13c_limit": 0.25,
+   "gate_voxels": 1.0,
+   "include_baseline_exp1010": true,
+   "include_pair_line_shadow": true
+  },
+  "backend": "auto",
+  "backend_must_resolve_to": "rust",
+  "psd_routing": "the committed input-conditioned v1011 routing inside the entry point, never switched off",
+  "worlds_are_built": "outside the accelerator block, texture_backend='python'",
+  "observations_are_evaluated": "inside `enable_round10_fast_hotpaths(backend='auto')`, one observation at a time",
+  "unit_of_work": "one (parent, family, pitch) block: 384 units, run block B1, then B2, then B3",
+  "floors": {
+   "yield": 0.25,
+   "correlated_subfloor": 0.15,
+   "realisation": 0.6,
+   "cell15_per_pitch": 0.2,
+   "cell15_pooled": 0.25,
+   "cell15_retention": 0.45,
+   "shadow_recovery": 0.5
+  },
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 20261225,
+   "unit": "parent, with replacement, all four family blocks and both pitches of a parent kept together"
+  },
+  "scorer": "vesuvius_lab.round10_11_v2_builder.score_v2_schedule_stop_rules on typed rows, default columns",
+  "if_a_slot_fails_to_build": "recorded with the exception text; its planned observations count as not realised in this script's own realisation table; the stage is then not clean",
+  "if_an_evaluation_raises": "recorded with the exception text, the row carries no verdict; the stage is then not clean",
+  "stage": "3b",
+  "coset_blocks": {
+   "B1": {
+    "parity_over_the_generator_words": [
+     0,
+     1
+    ],
+    "parents": [
+     1,
+     4,
+     11,
+     14,
+     18,
+     23,
+     24,
+     29,
+     34,
+     39,
+     40,
+     45,
+     49,
+     52,
+     59,
+     62
+    ]
+   },
+   "B2": {
+    "parity_over_the_generator_words": [
+     1,
+     0
+    ],
+    "parents": [
+     2,
+     7,
+     8,
+     13,
+     17,
+     20,
+     27,
+     30,
+     33,
+     36,
+     43,
+     46,
+     50,
+     55,
+     56,
+     61
+    ]
+   },
+   "B3": {
+    "parity_over_the_generator_words": [
+     1,
+     1
+    ],
+    "parents": [
+     3,
+     6,
+     9,
+     12,
+     16,
+     21,
+     26,
+     31,
+     32,
+     37,
+     42,
+     47,
+     51,
+     54,
+     57,
+     60
+    ]
+   }
+  },
+  "worker": "n13_stage3a.unit, the worker of Stage 3a, unchanged",
+  "worker_file_sha256": "b2ec6418aa9d3ad15cde88343c51fccae0a8315e35131bb65fc6f16a130e2bb9",
+  "stage_3a_design_digest": "a894bfd88206667d21d332f08013ab0699228c583276f73a30512841632a3fa3",
+  "if_a_unit_does_not_resolve_to_rust": "the unit is refused and nothing of it is recorded; the stage is then not complete",
+  "differs_from_the_stage_3a_design_in": "the parents and the number of units, and the keys added here; every argument of the builder and of the arm is the one Stage 3a used"
+ },
+ "design_digest": "75d963ebc7ff7d29995cce8951a1351575b9988af53b8b611c716d65a42550eb",
+ "parents": {
+  "parents": [
+   1,
+   4,
+   11,
+   14,
+   18,
+   23,
+   24,
+   29,
+   34,
+   39,
+   40,
+   45,
+   49,
+   52,
+   59,
+   62,
+   2,
+   7,
+   8,
+   13,
+   17,
+   20,
+   27,
+   30,
+   33,
+   36,
+   43,
+   46,
+   50,
+   55,
+   56,
+   61,
+   3,
+   6,
+   9,
+   12,
+   16,
+   21,
+   26,
+   31,
+   32,
+   37,
+   42,
+   47,
+   51,
+   54,
+   57,
+   60
+  ],
+  "blocks": {
+   "B1": [
+    1,
+    4,
+    11,
+    14,
+    18,
+    23,
+    24,
+    29,
+    34,
+    39,
+    40,
+    45,
+    49,
+    52,
+    59,
+    62
+   ],
+   "B2": [
+    2,
+    7,
+    8,
+    13,
+    17,
+    20,
+    27,
+    30,
+    33,
+    36,
+    43,
+    46,
+    50,
+    55,
+    56,
+    61
+   ],
+   "B3": [
+    3,
+    6,
+    9,
+    12,
+    16,
+    21,
+    26,
+    31,
+    32,
+    37,
+    42,
+    47,
+    51,
+    54,
+    57,
+    60
+   ]
+  },
+  "parent_levels": {
+   "1": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "4": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "11": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "14": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "18": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "23": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "24": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "29": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "34": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "39": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "40": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "45": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "49": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "52": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "59": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "62": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "2": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "7": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "8": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "13": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "17": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "20": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "27": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "30": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "33": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "36": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "43": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "46": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "50": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "55": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "56": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "61": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "3": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "6": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "9": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "12": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "16": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "21": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "26": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "31": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "32": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "37": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "42": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "47": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "51": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "54": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1,
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   },
+   "57": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1,
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55"
+   },
+   "60": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1,
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40"
+   }
+  },
+  "factor_levels": {
+   "lattice_position": [
+    "chart_samples_on_voxel_centres",
+    "chart_samples_half_way_between_voxels"
+   ],
+   "fold_sign": [
+    1,
+    -1
+   ],
+   "local_rotation_sign": [
+    1,
+    -1
+   ],
+   "local_shear_sign": [
+    1,
+    -1
+   ],
+   "noise_model": [
+    "white",
+    "correlated_gaussian_sigma_0p6_vx"
+   ],
+   "faint_corner": [
+    "contrast_1p00_noise_0p40",
+    "contrast_0p90_noise_0p55"
+   ]
+  },
+  "parents_by_noise_model_and_lattice_position": {
+   "white|chart_samples_on_voxel_centres": [
+    1,
+    4,
+    8,
+    9,
+    12,
+    13,
+    16,
+    17,
+    20,
+    21,
+    24,
+    29
+   ],
+   "white|chart_samples_half_way_between_voxels": [
+    32,
+    33,
+    36,
+    37,
+    40,
+    45,
+    49,
+    52,
+    56,
+    57,
+    60,
+    61
+   ],
+   "correlated_gaussian_sigma_0p6_vx|chart_samples_on_voxel_centres": [
+    2,
+    3,
+    6,
+    7,
+    11,
+    14,
+    18,
+    23,
+    26,
+    27,
+    30,
+    31
+   ],
+   "correlated_gaussian_sigma_0p6_vx|chart_samples_half_way_between_voxels": [
+    34,
+    39,
+    42,
+    43,
+    46,
+    47,
+    50,
+    51,
+    54,
+    55,
+    59,
+    62
+   ]
+  }
+ },
+ "design_claims": [
+  {
+   "claim": "the frozen driver of Stage 3a is the file Stage 3a ran (its digest is the one in the stage's unit record)",
+   "ok": true
+  },
+  {
+   "claim": "the 48 parents are the 64 parents of the builder's schedule less the 16 of Stage 3a, in three blocks of 16 that share no parent",
+   "ok": true,
+   "blocks": {
+    "B1": [
+     1,
+     4,
+     11,
+     14,
+     18,
+     23,
+     24,
+     29,
+     34,
+     39,
+     40,
+     45,
+     49,
+     52,
+     59,
+     62
+    ],
+    "B2": [
+     2,
+     7,
+     8,
+     13,
+     17,
+     20,
+     27,
+     30,
+     33,
+     36,
+     43,
+     46,
+     50,
+     55,
+     56,
+     61
+    ],
+    "B3": [
+     3,
+     6,
+     9,
+     12,
+     16,
+     21,
+     26,
+     31,
+     32,
+     37,
+     42,
+     47,
+     51,
+     54,
+     57,
+     60
+    ]
+   }
+  },
+  {
+   "claim": "in each block every factor is at each level in 8 parents, every pair of factors at each of its four level pairs in 4, and every three factors at each of their eight level triples in 2: each block is as balanced as Stage 3a",
+   "ok": true
+  },
+  {
+   "claim": "over the 48 parents every factor is at each level in 24 parents, every pair at each level pair in 12, every three at each level triple in 6; so 24 parents carry each noise model and 12 each noise model with each lattice position",
+   "ok": true
+  },
+  {
+   "claim": "the 16 parents of Stage 3a and the 48 of Stage 3b together are the 64 parents of Schedule B, each once",
+   "ok": true
+  },
+  {
+   "claim": "the stage's entropy tuples are distinct (48 x (4 + 148) = 7,296), all under root 1069700 and namespace 10697005, none is a tuple of Stage 3a, and no reserved value is in any position",
+   "ok": true,
+   "tuples": 7296
+  },
+  {
+   "claim": "the stage holds 384 units and 47,040 directed observations (980 a parent)",
+   "ok": true
+  },
+  {
+   "claim": "every key of the Stage 3a design but the parents and the unit count is unchanged in the Stage 3b design (builder call, arm arguments, backend, floors, scorer)",
+   "ok": true,
+   "keys": [
+    "arm_arguments",
+    "arm_entry_point",
+    "backend",
+    "backend_must_resolve_to",
+    "bootstrap",
+    "cells",
+    "families",
+    "floors",
+    "generator_words",
+    "if_a_slot_fails_to_build",
+    "if_an_evaluation_raises",
+    "namespace",
+    "observations_are_evaluated",
+    "pitches_um",
+    "psd_routing",
+    "root",
+    "scorer",
+    "worlds_are_built"
+   ]
+  }
+ ],
+ "planned": {
+  "parents": 48,
+  "units": 384,
+  "directed_observations": 47040,
+  "per_parent": 980,
+  "blocks": {
+   "B1": {
+    "parents": 16,
+    "units": 128,
+    "directed_observations": 15680
+   },
+   "B2": {
+    "parents": 16,
+    "units": 128,
+    "directed_observations": 15680
+   },
+   "B3": {
+    "parents": 16,
+    "units": 128,
+    "directed_observations": 15680
+   }
+  },
+  "order": "block B1, then B2, then B3; within a block by parent, family and pitch. Each block is as balanced as Stage 3a, so the four blocks (Stage 3a and the three here) are four balanced quarter fractions of one factorial"
+ },
+ "seeds": {
+  "root": 1069700,
+  "namespace": 10697005,
+  "namespace_used_before": "by Stage 3a, for its 16 parents (15,680 observations). The 48 parents of this stage have never been drawn under it; no tuple of this stage is a tuple of Stage 3a",
+  "tuples": "[root, namespace, parent, 9000 + family] and [root, namespace, parent, 1000 x family + 10 x cell + pitch], as the builder lays them out; 7,296 distinct tuples",
+  "reserved_roots": [
+   1070000,
+   1080000
+  ],
+  "reserved_roots_are": "refused by the builder, by the frozen worker and by the guard of this stage in every position; never instantiated",
+  "seen_worlds_replayed_before_the_freeze": "three units of Stage 3a (parent 0 cellular 8.640 um, parent 53 ribbed 8.640 um, parent 63 ribbed 9.362 um): built by Stage 3a already, so no new entropy"
+ },
+ "backend": {
+  "name": "auto",
+  "must_resolve_to": "rust",
+  "if_it_does_not": "the unit is refused and nothing of it is recorded",
+  "psd_routing": "the committed input-conditioned v1011 routing is inside the entry point `evaluate_round10_11_candidate_x13c`; no argument switches it off and it is the same on either backend. Every row carries its four counters (input-singular routed, backstop exception routed, committed raised, fallback used). The baseline column on the FROZEN noise estimate is evaluated with the same fallback (Note 012, Decision 28).",
+  "threads": "one thread for BLAS, OpenMP, numexpr and Rayon in every worker; Python run with -B -W error::RuntimeWarning",
+  "module_sha256": {
+   "round10_11_v2_builder.py": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+   "round10_11_candidate_arm.py": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+   "round10_registration_accel.py": "6822231069ed1c7fbb92259e1381c3ac1f79e5578ffe9d2a5f6691a9f8dea430",
+   "round10_10_registration.py": "a739c82d60aa4574730e130f68b18402a4d68cd2b3cad438ef1441f6e910c965",
+   "round10_8_registration.py": "cf7b38f8d8212b7ca317a56e8e8f2f638457e97c7415750cba562c3882ccc4f8",
+   "round10_6_registration.py": "204dc279887a5cd267c059269634d0916bf4aacf3c25ec9a3acd9a7070874ac3",
+   "round10_5_registration.py": "b126ae999680eccc48f1b496cb4650ac1c77a00bc85e2c849b9da5853740b71a",
+   "accelerator_binary:vesuvius_fast.pyd": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022"
+  },
+  "same_as_the_stage_3a_freeze": true
+ },
+ "bars": {
+  "source": "Note 012, Decisions 21 to 28, as `score_v2_schedule_stop_rules` of the pinned builder computes them on typed rows; `own_stop_rules` of the frozen Stage 3a driver computes each again without rounding and any difference is reported",
+  "S1": "no parent with a false decision of x13c: a SUPPORT of a proposal that is not CORRECT, or a veto of a CORRECT one; every family, cell, pitch, noise model and direction",
+  "S2": "cellular, band-pass and faint families: SUPPORT fraction of realised CORRECT on cells 0 and 2 pooled, and veto fraction of realised WRONG on cell 3, each 0.25 or more at each pitch; under correlated noise alone each 0.15 or more",
+  "S2b": "cells 0, 2 and 3 realise the intended class in 0.60 or more of their observations at each pitch",
+  "S2c": "cell 15, true proposal, realised CORRECT: SUPPORT 0.20 or more at each pitch and 0.25 or more pooled, or x13c SUPPORTs numbering 0.45 or more of the reference's under NX",
+  "shadow": "the one-ratio shadow: no parent with a false decision, and half or more of the correct x11g decisions that x13c gave up as unavailable recovered. Reported beside the stop rules, not one of them. The scorer counts rows without a correspondence in the recovery denominator; Note 014 (Decision 33) rules that they are left out, so both counts are given and the bar is read with each",
+  "reported_without_a_bar": [
+   "the cell 19 curve by slope and direction",
+   "cells 16, 17 and 18",
+   "the baseline column on the FROZEN noise estimate",
+   "the station-pair line",
+   "the PSD routing counters and the fold-fit exception counter",
+   "the direction table",
+   "seconds per parent"
+  ]
+ },
+ "decision_34": {
+  "as_written_in_note_014": [
+   "### 1.6 Open Decision 34 \u2014 Pre-Draw Ruling on a Missed `9.362 \u00b5m` Correlated Sub-Floor (`< 0.15`) on 64 Parents",
+   "- **Ruling (locked BEFORE Stage 3b draws):** Stage 3a cleared the `9.362 \u00b5m` correlated `Cells 0+2` `SUPPORT` sub-floor by one row (`16 / 95 = 0.168`), while unguarded `NX` reference `exp1010_psdfb` sat at `17 / 95 = 0.179` (`x13c` retained `16 / 17 = 0.941`). On the `64`-parent reading (and checked separately on the `48` unseen parents), a sub-floor miss `< 0.15` at `9.362 \u00b5m` is adjudicated by two pre-registered branches:",
+   "  - **Branch 34-A \u2014 Guard-Induced Collapse (`HARD STOP`):** If the correlated-noise `Cells 0+2` `SUPPORT` or `Cell 3` veto fraction at `9.362 \u00b5m` falls `< 0.15` **AND** (`exp1010_psdfb >= 0.20` **OR** `x13c` retains `< 0.75` of `exp1010_psdfb`'s correct decisions in that stratum), then the guards (`CVQ` + gate + `x13c`) materially degraded the base evaluator \u2192 **HARD STOP**; validation hold stays locked for guard repair.",
+   "  - **Branch 34-B \u2014 Base-Evaluator Ceiling (`DOCUMENTED SCOPE CEILING`, Not a Guard Failure):** If `S1` (`0 / 64` false parents), primary `S2` (`>= 0.25` pooled at both pitches), `S2b` (`>= 0.60`), and `S2c` all pass, **AND** `x13c` retains **`>= 0.75`** of `exp1010_psdfb`'s correct decisions in the missed correlated stratum, **AND** unguarded `exp1010_psdfb < 0.20` in that stratum, then the miss reflects the base `exp1010` evaluator's `9.362 \u00b5m` correlated partial-overlap ceiling rather than guard loss. In that case we record it explicitly as a base-evaluator scope ceiling, and \u2014 BEFORE any `1070000` validation freeze is signed \u2014 we revise the validation design's correlated sub-floor clause to:",
+   "    `>= 0.15` absolute **OR** (`>= 0.10` absolute **AND** `>= 0.75` retention of `exp1010_psdfb`)."
+  ],
+  "implemented_in": "n15_stage3b_rules.py, function decision_34",
+  "rules_sha256": "bfc23ab08c1bde4c69fefe7283f062dbc77f84b3991df5816a0997d14b35a87e",
+  "how_it_is_applied_here": [
+   "Each comparison is made on counts, never on a rounded fraction: under 0.15 means 20 k < 3 n; 0.20 or more means 5 k >= n; a retention of 0.75 or more means 4 k_both >= 3 k_reference.",
+   "A stratum is the correlated-noise rows at 9.362 um of the cellular, band-pass and faint families: cells 0 and 2 with a realised CORRECT proposal (the fraction is SUPPORTs), or cell 3 with a realised WRONG proposal (the fraction is vetoes). The reference is the column `exp1010_psdfb_verdict`.",
+   "Retention is row-matched: of the rows of the stratum on which the reference decides correctly, the share on which x13c makes the same decision.",
+   "The two strata are adjudicated one by one. Branch 34-A applies if either missed stratum meets its condition. Branch 34-B applies if every missed stratum meets the retention and reference conditions and S1, the primary floor of S2, S2b and S2c are met on the same rows.",
+   "The rule is applied twice with the same code: to the 64 parents pooled and to the 48 unseen parents alone; where the text says `0 / 64` the 48-parent reading uses its own rows."
+  ],
+  "gaps_in_the_text_and_how_I_read_them": [
+   "A sub-floor miss at 8.640 um is not covered: it is a plain miss of S2 and the stage reads as a pause.",
+   "If a stratum is missed, the reference is under 0.20, x13c keeps 0.75 or more of the reference's correct decisions, but another stop rule is missed, neither branch applies as written; the stage reads by the other rule.",
+   "If the reference makes no correct decision in a missed stratum the retention has no denominator; I call that not evaluable and neither branch, and would ask for a ruling. It cannot arise unless the reference's fraction falls from 0.18 to zero.",
+   "Branch 34-B is recorded even when x13c is under 0.10, where the revised clause of the branch would itself not be met; the output says for each stratum whether the revised clause would be met.",
+   "These readings are mine and are Weaver's to overrule; the counts they rest on are all in the output, so another reading can be applied without a new run."
+  ]
+ },
+ "two_readings": {
+  "the_48_unseen_parents_alone": "the reading that is free of anything Stage 3a showed: these parents were not drawn when the stage was approved, when the rule of Decision 34 was written, or when this file was written",
+  "the_64_parents_pooled": "Schedule B whole; the reading Decision 34 names first. Its 16 parents of Stage 3a were read before Stage 3b was approved, and the approval followed their passing",
+  "how_they_are_used": "Every stop rule and every table is given for both, side by side, and for each of the four blocks of 16 parents. The stage has one label, fixed by `stage_reading` of the rules file: it is the reading of the 64 parents pooled, and it names the 48 unseen parents when they read otherwise. A rule that is met on 64 and missed on the 48 alone is reported in those words, not as met.",
+  "reading_labels": [
+   "EVERY_STOP_RULE_MET",
+   "SCOPE_CEILING_DECISION_34B",
+   "PAUSE_A_STOP_RULE_IS_MISSED",
+   "HARD_STOP_DECISION_34A_GUARD_INDUCED_COLLAPSE",
+   "HARD_STOP_S1_FALSE_DECISION",
+   "PAUSE_THE_STAGE_DID_NOT_RUN_CLEAN"
+  ],
+  "clean_means": "all 384 units on disk, every planned observation built and evaluated (47,040 rows), no evaluation raised, every unit on rust, every entropy tuple under root 1069700 and namespace 10697005 with no reserved value"
+ },
+ "tables_to_be_reported": {
+  "for": "the 48 unseen parents alone, the 64 parents pooled, and each block of 16 (Stage 3a, B1, B2, B3)",
+  "S1": "every layer (baseline, reference, x11, x11g, x13c, one-ratio shadow): signed decisions, false SUPPORTs and false vetoes, parents with a false decision, by cell, vetoes without correspondence; for x13c and the shadow the one-sided 95 % upper bound on the share of parents with a false decision (Clopper-Pearson: 0.0605 for 0 of 48, 0.0457 for 0 of 64); every false row of x13c or of the shadow with its tuple and digest",
+  "S2": "the two fractions at each pitch; under correlated noise; the Decision 34 counts (reference fraction, retention) at both pitches; under white noise; cells 0 and 2 apart; by family; by faint corner; by lattice position; by family and noise model; resampling over parents (share of resamples in which each floor clears)",
+  "S2b": "cells 0, 2 and 3 at each pitch",
+  "S2c": "SUPPORT of the true proposal at each pitch and pooled, the reference's SUPPORTs, the retention as the scorer has it and row-matched, each clause",
+  "shadow": "false decisions and parents; recovery with the scorer's denominator and with the one Note 014 rules; rows recovered and lost by cell",
+  "cell_19": "SUPPORT of the true proposal by slope (0.5, 1.0 um a voxel) and direction (along, across the shift)",
+  "direction": "A_to_B against B_to_A at each pitch for cells 0 and 2 pooled, cell 0, cell 2 and cell 3, for x13c and for the reference, with a slot-level exchange test (`direction_table` of the rules file). The call on the split Stage 3a showed at 8.640 um is made on the 48 unseen parents alone, because the 16 seen parents are where the split was found; the pooled table is given beside it",
+  "routing_and_exceptions": "rows and calls with each PSD routing counter, by family and cell; rows with a fold-fit exception; rows with an evaluator message; evaluations that raised; slots that failed to build",
+  "pure_python": "three units chosen by `spot_units` of the rules file from the rows of the stage (most routed calls; then most signed decisions of x13c; then most x11g decisions that x13c removes), run again in pure Python through the frozen worker and compared in every column but the seconds and the backend name",
+  "lag_ratios": "the largest formed lag ratio on every false decision of x11g, against the limit of 0.25",
+  "predictions": "every range and call of this file beside its outcome",
+  "cost": "sum of unit seconds, wall time, seconds per parent"
+ },
+ "no_interim_reading": "Nothing of the stage is tabulated before all 384 units are on disk. While it runs I read only how many units have finished and whether any failed. The analysis script is written while the stage runs and is tested on the rows of Stage 3a alone; its digest is recorded in `n15_stage3b_analysis_freeze.json` before the last unit is on disk. It may add tables; it may not change a rule or a call of this file.",
+ "what_follows": {
+  "if_every_stop_rule_is_met": "Note 015 reports it for both readings. The rehearsal on Schedule B is then complete; validation, freeze and promotion stay on hold for the joint review and the hardening patch of Note 014",
+  "if_S1_is_missed": "hard stop. Every false row is listed with its tuple and digest so that it can be built again; I change nothing",
+  "if_decision_34_branch_A_applies": "hard stop, as Note 014 rules: the guards cost the base evaluator too much in that stratum",
+  "if_decision_34_branch_B_applies": "recorded as a scope ceiling of the base evaluator, as Note 014 rules; the revised sub-floor clause is Weaver's to write before any validation freeze, and the note says whether these rows would meet it",
+  "if_another_yield_rule_is_missed": "pause; the fractions are listed by noise model, cell, family, corner, lattice position and direction",
+  "if_S2b_is_missed": "pause; the builder, not the arm, needs attention",
+  "if_the_stage_does_not_run_clean": "pause; the slot, row or unit is listed with its tuple and the exception text",
+  "whatever_the_outcome": "the 64 parents are then seen worlds for this design: any change to the builder, the arm or a limit after this stage needs a namespace of its own for a full rehearsal"
+ },
+ "known_when_this_was_written": {
+  "files_of_this_folder_sha256": {
+   "n15_sync_gate.py": "19478eaff938c22d8735c9f3a0f89a446d1d78b0b29ca30db843110e8bdaf042",
+   "n15_sync_gate.json": "84824a19c908cdb299c952553e33996b866a3468ac219f21768ba69186a861a4",
+   "n15_stage3b_forecast.py": "2379c74d6f55451d6501b33eae9264cafb3df6072b60aa4d0cbc43b6af9aed5a",
+   "n15_stage3b_forecast.json": "4e0c1c798c120e9d8aabcafcd78246136663787f3a1e4a7dade583acfaa781a4",
+   "n15_stage3b_rules.py": "bfc23ab08c1bde4c69fefe7283f062dbc77f84b3991df5816a0997d14b35a87e",
+   "n15_stage3b_rules_selftest.json": "8a521626897bfdb27a297098540a4f72d009458ce93080bb5efa82557d71b939",
+   "n15_stage3b.py": "dc3004dd3c228df6a7f5d5b64631a517d759fe9c6a92952be42954d4bc041044",
+   "n15_stage3b_freeze.py": "34367b5005d619d87947413987bf8d852cd99cb64ab47196fa094057b6cbaab0",
+   "n15_stage3b_design_check.json": "eecffacd1210802070c49f07e4c3c8947c03980b1b1b4874e3824531806a8905",
+   "n15_stage3b_selftest.json": "046fae8edbd38083b2a97a46c7b0746e9f20e7952b9d289546f09c50fb89d9fb",
+   "n15_load_sample.py": "9a8cefccc0c42d6e931a18e9ba63c9d8d4a36ab7a7e3bc10597429299007e8c1",
+   "n15_load_sample.json": "be0363ac9f47e383a00c741f125f9ffde0a393a322525efd2e88c21f35ae526d"
+  },
+  "files_of_stage_3a_sha256": {
+   "n13_stage3a.py": "b2ec6418aa9d3ad15cde88343c51fccae0a8315e35131bb65fc6f16a130e2bb9",
+   "n13_stage3a_design_freeze.json": "93f7e09f675f9df875daa0267670e68d5a7a0e22f911ce8e219c393fc10ba021",
+   "n13_stage3a_rows.csv": "c57190fc46c86adf6910e1d1386eb343512beb4c92eb615d7267e011886b6523",
+   "n13_stage3a_rows_schema.json": "98cd9af6d614d65e3d1d8bbedad2ec5ad4a9658e7a5919120b4243d6cec94623",
+   "n13_stage3a_units.json": "11ad4002b62b7ae141388894832be5a6466561e7e5c256d4f87f59a53bd3101a",
+   "n13_stage3a_summary.json": "aaafcb8e4e8104876e4c7ac34372c956f4cb22fa7eb870cd6de15061df113ad6",
+   "n13_stage3a_posthoc.json": "52d16e23d025138a585fcfde903432e581a8480ec9be4b8dca2aba184b9c3f62",
+   "n13_stage3a_posthoc2.json": "eaadc9400b95eb363640b9e3c791a24d639f98c9a496e8d913891c4f662e19a0",
+   "n13_stage3a_python_parity.json": "9d115edb4c7009bac1b00d3667c308ac0952053bee96c63338841e40a84ef9e5"
+  },
+  "stage_3a_on_16_parents": {
+   "scorer": {
+    "S1_safety": {
+     "n_rows_scored": 15680,
+     "n_parents_scored": 16,
+     "false_decision_rows": 0,
+     "false_support_rows": 0,
+     "false_veto_rows": 0,
+     "parents_with_false_decision": 0,
+     "false_parent_ids": [],
+     "vetoes_on_no_correspondence_tabulated": 1,
+     "met": true
+    },
+    "S2_yield": {
+     "primary_floor": 0.25,
+     "correlated_subfloor": 0.15,
+     "by_pitch": {
+      "8.64": {
+       "cells0and2_support": [
+        85,
+        191,
+        0.445
+       ],
+       "cell3_veto": [
+        44,
+        96,
+        0.4583
+       ],
+       "correlated_cells0and2_support": [
+        29,
+        96,
+        0.3021
+       ],
+       "correlated_cell3_veto": [
+        15,
+        48,
+        0.3125
+       ]
+      },
+      "9.362": {
+       "cells0and2_support": [
+        61,
+        191,
+        0.3194
+       ],
+       "cell3_veto": [
+        42,
+        96,
+        0.4375
+       ],
+       "correlated_cells0and2_support": [
+        16,
+        95,
+        0.1684
+       ],
+       "correlated_cell3_veto": [
+        15,
+        48,
+        0.3125
+       ]
+      }
+     },
+     "primary_met": true,
+     "correlated_subfloor_met": true,
+     "met": true
+    },
+    "S2b_realisation": {
+     "floor": 0.6,
+     "by_cell_and_pitch": {
+      "cell0|pitch_8.64": [
+       95,
+       96,
+       0.9896
+      ],
+      "cell0|pitch_9.362": [
+       96,
+       96,
+       1.0
+      ],
+      "cell2|pitch_8.64": [
+       96,
+       96,
+       1.0
+      ],
+      "cell2|pitch_9.362": [
+       95,
+       96,
+       0.9896
+      ],
+      "cell3|pitch_8.64": [
+       96,
+       96,
+       1.0
+      ],
+      "cell3|pitch_9.362": [
+       96,
+       96,
+       1.0
+      ]
+     },
+     "met": true,
+     "status_if_missed_on_validation": "INCONCLUSIVE_LOW_BUILDER_REALIZATION"
+    },
+    "S2c_cell_15": {
+     "rows_true_proposal_realized_correct": 192,
+     "by_pitch_support": {
+      "8.64": [
+       36,
+       96,
+       0.375
+      ],
+      "9.362": [
+       29,
+       96,
+       0.3021
+      ]
+     },
+     "pooled_support": [
+      65,
+      192,
+      0.3385
+     ],
+     "reference_nx_exp1010_supports": 152,
+     "retention_vs_nx_exp1010": 0.4276,
+     "clause_absolute_met": true,
+     "clause_retention_met": false,
+     "met": true
+    },
+    "cell19_mild_tilt_diagnostic_curve": {
+     "s0.5|along": [
+      118,
+      256,
+      0.4609
+     ],
+     "s0.5|across": [
+      128,
+      256,
+      0.5
+     ],
+     "s1|along": [
+      6,
+      256,
+      0.0234
+     ],
+     "s1|across": [
+      96,
+      256,
+      0.375
+     ]
+    },
+    "shadow_x13c_oneratio": {
+     "false_decision_rows": 0,
+     "parents_with_false_decision": 0,
+     "x13c_unavailable_lost_correct_rows": 106,
+     "recovered_by_oneratio": 71,
+     "recovery_fraction": 0.6698,
+     "preregistered_shadow_bar_met": true
+    },
+    "all_stop_rules_met": true
+   },
+   "stage_reading": "CLEAN_AND_EVERY_STOP_RULE_MET_ON_16_PARENTS"
+  },
+  "sync_gate": {
+   "claims": [
+    "the head is the commit Note 014 names, and it changed four files on top of Note 013: Note 014, the index, the wheel manifest and the wheel build script",
+    "between the base commit of Stage 3a and this head no file changed under src/, tests/ or the crate's source, nor the wheel; and the working tree holds no uncommitted change under src/, tests/, scripts/ or crates/",
+    "the eight module digests pinned in the Stage 3a design freeze (seven source files and the accelerator binary) equal the checkout and the installed binary, bit for bit",
+    "Note 014, the updated wheel manifest and the index have the digests Weaver's message quotes; Note 013, its results file and its manifest have the digests Note 014 records",
+    "the pinned verifier, the wheel and the eight Round 10.10 sources have the digests on record",
+    "the install line of the updated wheel manifest, run as written from the repository root, exits 0 offline and leaves the package files as they were: every file equals the wheel's member, and the binary is the pinned one",
+    "after the reinstall the child processes load the pinned binary from the environment, the parity script exits 0 on the backend rust with every check passed and no difference in a verdict, a reason or an estimate, and the three test files of Note 012's work order pass (11 + 3 + 11)",
+    "no cache, bytecode or build directory is left under src/, tests/, scripts/ or crates/"
+   ],
+   "all_claims_hold": true
+  },
+  "self_test": {
+   "claims": [
+    "the guard refuses, without building anything: a parent of Stage 3b before the freeze, either reserved root, another root or namespace, a unit of Stage 3a outside the three, a cut unit, and a unit with the wrong design digest",
+    "the frozen worker, with this guard in place, refuses a unit of Stage 3b before the freeze exists (called here in this process; it stops before the builder is called)",
+    "the modules and the accelerator binary are the ones the Stage 3a freeze pins, and the frozen driver is the file Stage 3a ran",
+    "the three units ran whole on rust with no build failure and hold the rows they hold in the stage",
+    "through this path the three units give the stage's rows in every column but the two columns of seconds, and no key the stage table lacks",
+    "the rows compared hold routed envelope calls and signed decisions of x13c",
+    "the table writer of this file writes the same bytes as the frozen writer on the same rows, with the same schema",
+    "the step that ends the run (row table by block, unit record) works on these three units: the file of the block reads back cell for cell and holds the frozen writer's bytes, and the record names every unit with its rows, seconds and finishing time"
+   ],
+   "all_claims_hold": true,
+   "cells_compared": 67284,
+   "cells_that_differ": 0,
+   "units": [
+    {
+     "parent_idx": 0,
+     "family": "F3_voronoi_cellular",
+     "pitch_um": 8.64,
+     "rows": 118,
+     "rows_in_the_stage": 118,
+     "build_failures": 0,
+     "resolved_backend": [
+      "rust"
+     ],
+     "cells_that_differ": 0,
+     "seconds_unit_now": 288.88,
+     "seconds_unit_in_the_stage": 446.1
+    },
+    {
+     "parent_idx": 53,
+     "family": "F5_periodic_ribbed",
+     "pitch_um": 8.64,
+     "rows": 130,
+     "rows_in_the_stage": 130,
+     "build_failures": 0,
+     "resolved_backend": [
+      "rust"
+     ],
+     "cells_that_differ": 0,
+     "seconds_unit_now": 325.4,
+     "seconds_unit_in_the_stage": 561.7
+    },
+    {
+     "parent_idx": 63,
+     "family": "F5_periodic_ribbed",
+     "pitch_um": 9.362,
+     "rows": 130,
+     "rows_in_the_stage": 130,
+     "build_failures": 0,
+     "resolved_backend": [
+      "rust"
+     ],
+     "cells_that_differ": 0,
+     "seconds_unit_now": 183.89,
+     "seconds_unit_in_the_stage": 223.43
+    }
+   ]
+  },
+  "rules_self_test": {
+   "claims": [
+    "the reason string this file reads for an unavailable lag check is the arm's constant",
+    "Decision 34 on the 16 parents of Stage 3a: support stratum 16 of 95 for x13c and 17 of 95 for the reference, x13c keeps 16 of 17; veto stratum 15 of 48 and 20 of 48, x13c keeps 15 of 20; no miss, the rule is not invoked",
+    "those counts equal the scorer's correlated-noise counts at 9.362 um in the committed summary of Stage 3a",
+    "Decision 34 on made-up rows: each branch, each boundary (0.15, 0.20 and 0.75 are met when reached exactly), an empty stratum and a reference without a correct decision give the outcome written beside them",
+    "the direction table on Stage 3a gives the counts of Note 013 (8.640 um: SUPPORT 37 of 95 against 48 of 96, veto 16 of 48 against 28 of 48) and of the committed summary at both pitches; cells 0 and 2 apart add up to the pooled counts",
+    "with the two direction names exchanged on every row the splits change sign and nothing else",
+    "the shadow's recovery with the scorer's denominator equals the scorer's (71 of 106 on Stage 3a), and the denominator Note 014 rules is the same there because no lost row is without a correspondence",
+    "a veto without a correspondence that the shadow gives back counts in the scorer's denominator and not in the one Note 014 rules (made-up rows: 1 of 2 against 0 of 1)",
+    "the parent bound is 0.171 for 0 of 16 (the figure of Note 013), 0.0605 for 0 of 48 and 0.0457 for 0 of 64, and it grows with one false parent",
+    "the rule for the pure-Python units picks three different units of Stage 3a; the first is the unit with the most routed calls there (parent 53, ribbed family, 8.640 um: 7 calls), which Note 013 ran in pure Python",
+    "the reading of a set of rows and the label of the stage, on made-up outcomes: a false decision and branch 34-A are hard stops, branch 34-B alone is a scope ceiling, any other miss is a pause, and the label names the 48 unseen parents when they read otherwise",
+    "on the 16 parents of Stage 3a the reading is that every stop rule is met, as Note 013 reports"
+   ],
+   "all_claims_hold": true
+  },
+  "nothing_of_stage_3b": "no world of the 48 parents has been built and no row of them exists"
+ },
+ "predictions": {
+  "written_by": "Gaal, before the draw",
+  "basis": [
+   "the 15,680 rows of Stage 3a and nothing else of this builder: `n15_stage3b_forecast.py` resamples the 16 seen parents to stand in for the 48 unseen ones, 20,000 times, within noise model and within noise model and lattice position",
+   "the weight of each seen parent is itself drawn (Dirichlet), because a forecast of new parents must carry the uncertainty of what 16 parents say about the 64 as well as the spread of a new sample",
+   "a resampling of 8 seen parents for each noise model understates the spread of a new sample by about a fifth (seven degrees of freedom, and the divisor of the variance); the freeze therefore quotes the 2.5th to 97.5th percentile as its nine-in-ten range",
+   "a resampling cannot show what the 16 parents do not hold: it gives S1 no chance of failing and gives a realisation of 96 in 96 no range; those calls are judgment and are marked so"
+  ],
+  "ranges_are": "nine-in-ten ranges for the fraction named, for each reading; I expect about one in ten to miss. `realisation` ranges are by judgment",
+  "ranges": {
+   "the_48_new_parents_alone": {
+    "headline": {
+     "x13c|support|8.64": [
+      0.37,
+      0.53
+     ],
+     "x13c|veto|8.64": [
+      0.36,
+      0.56
+     ],
+     "x13c|correlated_support|8.64": [
+      0.18,
+      0.43
+     ],
+     "x13c|correlated_veto|8.64": [
+      0.2,
+      0.47
+     ],
+     "realisation|cell0|8.64": [
+      0.95,
+      1.0
+     ],
+     "realisation|cell2|8.64": [
+      0.95,
+      1.0
+     ],
+     "realisation|cell3|8.64": [
+      0.95,
+      1.0
+     ],
+     "x13c|cell15_support|8.64": [
+      0.26,
+      0.5
+     ],
+     "x13c|support|9.362": [
+      0.24,
+      0.4
+     ],
+     "x13c|veto|9.362": [
+      0.3,
+      0.55
+     ],
+     "x13c|correlated_support|9.362": [
+      0.08,
+      0.28
+     ],
+     "x13c|correlated_veto|9.362": [
+      0.17,
+      0.44
+     ],
+     "realisation|cell0|9.362": [
+      0.95,
+      1.0
+     ],
+     "realisation|cell2|9.362": [
+      0.95,
+      1.0
+     ],
+     "realisation|cell3|9.362": [
+      0.95,
+      1.0
+     ],
+     "x13c|cell15_support|9.362": [
+      0.15,
+      0.46
+     ],
+     "x13c|cell15_support|pooled": [
+      0.21,
+      0.47
+     ],
+     "retention|cell15_supports_of_the_reference": [
+      0.27,
+      0.59
+     ],
+     "x13c|cell19|s0.5|along": [
+      0.4,
+      0.52
+     ],
+     "x13c|cell19|s0.5|across": [
+      0.45,
+      0.54
+     ],
+     "x13c|cell19|s1|along": [
+      0.0,
+      0.06
+     ],
+     "x13c|cell19|s1|across": [
+      0.32,
+      0.43
+     ],
+     "shadow|recovery_as_the_scorer_counts": [
+      0.56,
+      0.76
+     ]
+    },
+    "secondary": {
+     "x13c|white_support|8.64": [
+      0.49,
+      0.69
+     ],
+     "x13c|white_veto|8.64": [
+      0.45,
+      0.74
+     ],
+     "reference|support|8.64": [
+      0.44,
+      0.62
+     ],
+     "reference|veto|8.64": [
+      0.48,
+      0.68
+     ],
+     "reference|white_support|8.64": [
+      0.6,
+      0.84
+     ],
+     "reference|white_veto|8.64": [
+      0.59,
+      0.8
+     ],
+     "reference|correlated_support|8.64": [
+      0.21,
+      0.47
+     ],
+     "reference|correlated_veto|8.64": [
+      0.29,
+      0.62
+     ],
+     "shadow|support|8.64": [
+      0.38,
+      0.55
+     ],
+     "shadow|veto|8.64": [
+      0.44,
+      0.63
+     ],
+     "shadow|white_support|8.64": [
+      0.51,
+      0.72
+     ],
+     "shadow|white_veto|8.64": [
+      0.56,
+      0.78
+     ],
+     "shadow|correlated_support|8.64": [
+      0.2,
+      0.44
+     ],
+     "shadow|correlated_veto|8.64": [
+      0.26,
+      0.55
+     ],
+     "x11g|support|8.64": [
+      0.43,
+      0.6
+     ],
+     "x11g|veto|8.64": [
+      0.48,
+      0.68
+     ],
+     "x11g|white_support|8.64": [
+      0.59,
+      0.8
+     ],
+     "x11g|white_veto|8.64": [
+      0.59,
+      0.8
+     ],
+     "x11g|correlated_support|8.64": [
+      0.21,
+      0.47
+     ],
+     "x11g|correlated_veto|8.64": [
+      0.29,
+      0.62
+     ],
+     "retention|correlated_support|8.64": [
+      0.73,
+      0.99
+     ],
+     "retention|correlated_veto|8.64": [
+      0.41,
+      0.95
+     ],
+     "x13c|cell0_support|8.64": [
+      0.42,
+      0.71
+     ],
+     "x13c|cell0_correlated_support|8.64": [
+      0.21,
+      0.69
+     ],
+     "x13c|cell2_support|8.64": [
+      0.25,
+      0.41
+     ],
+     "x13c|cell2_correlated_support|8.64": [
+      0.07,
+      0.26
+     ],
+     "x13c|support|F3|8.64": [
+      0.26,
+      0.53
+     ],
+     "x13c|veto|F3|8.64": [
+      0.33,
+      0.73
+     ],
+     "x13c|support|F4|8.64": [
+      0.4,
+      0.72
+     ],
+     "x13c|veto|F4|8.64": [
+      0.15,
+      0.54
+     ],
+     "x13c|support|F6|8.64": [
+      0.25,
+      0.52
+     ],
+     "x13c|veto|F6|8.64": [
+      0.37,
+      0.63
+     ],
+     "x13c|support|A_to_B|8.64": [
+      0.27,
+      0.5
+     ],
+     "x13c|veto|A_to_B|8.64": [
+      0.18,
+      0.49
+     ],
+     "reference|support|A_to_B|8.64": [
+      0.35,
+      0.6
+     ],
+     "reference|veto|A_to_B|8.64": [
+      0.37,
+      0.63
+     ],
+     "x13c|support|B_to_A|8.64": [
+      0.42,
+      0.58
+     ],
+     "x13c|veto|B_to_A|8.64": [
+      0.46,
+      0.73
+     ],
+     "reference|support|B_to_A|8.64": [
+      0.52,
+      0.66
+     ],
+     "reference|veto|B_to_A|8.64": [
+      0.54,
+      0.8
+     ],
+     "reference|cell15_support|8.64": [
+      0.71,
+      0.97
+     ],
+     "x13c|white_support|9.362": [
+      0.36,
+      0.58
+     ],
+     "x13c|white_veto|9.362": [
+      0.33,
+      0.73
+     ],
+     "reference|support|9.362": [
+      0.27,
+      0.42
+     ],
+     "reference|veto|9.362": [
+      0.36,
+      0.64
+     ],
+     "reference|white_support|9.362": [
+      0.4,
+      0.6
+     ],
+     "reference|white_veto|9.362": [
+      0.36,
+      0.8
+     ],
+     "reference|correlated_support|9.362": [
+      0.08,
+      0.29
+     ],
+     "reference|correlated_veto|9.362": [
+      0.24,
+      0.6
+     ],
+     "shadow|support|9.362": [
+      0.25,
+      0.4
+     ],
+     "shadow|veto|9.362": [
+      0.32,
+      0.58
+     ],
+     "shadow|white_support|9.362": [
+      0.36,
+      0.58
+     ],
+     "shadow|white_veto|9.362": [
+      0.34,
+      0.79
+     ],
+     "shadow|correlated_support|9.362": [
+      0.08,
+      0.28
+     ],
+     "shadow|correlated_veto|9.362": [
+      0.18,
+      0.46
+     ],
+     "x11g|support|9.362": [
+      0.26,
+      0.41
+     ],
+     "x11g|veto|9.362": [
+      0.35,
+      0.61
+     ],
+     "x11g|white_support|9.362": [
+      0.38,
+      0.59
+     ],
+     "x11g|white_veto|9.362": [
+      0.36,
+      0.8
+     ],
+     "x11g|correlated_support|9.362": [
+      0.08,
+      0.29
+     ],
+     "x11g|correlated_veto|9.362": [
+      0.22,
+      0.48
+     ],
+     "retention|correlated_support|9.362": [
+      0.79,
+      1.0
+     ],
+     "retention|correlated_veto|9.362": [
+      0.6,
+      0.93
+     ],
+     "x13c|cell0_support|9.362": [
+      0.29,
+      0.49
+     ],
+     "x13c|cell0_correlated_support|9.362": [
+      0.13,
+      0.39
+     ],
+     "x13c|cell2_support|9.362": [
+      0.16,
+      0.35
+     ],
+     "x13c|cell2_correlated_support|9.362": [
+      0.01,
+      0.19
+     ],
+     "x13c|support|F3|9.362": [
+      0.07,
+      0.35
+     ],
+     "x13c|veto|F3|9.362": [
+      0.21,
+      0.61
+     ],
+     "x13c|support|F4|9.362": [
+      0.3,
+      0.64
+     ],
+     "x13c|veto|F4|9.362": [
+      0.31,
+      0.75
+     ],
+     "x13c|support|F6|9.362": [
+      0.18,
+      0.42
+     ],
+     "x13c|veto|F6|9.362": [
+      0.21,
+      0.48
+     ],
+     "x13c|support|A_to_B|9.362": [
+      0.21,
+      0.39
+     ],
+     "x13c|veto|A_to_B|9.362": [
+      0.26,
+      0.6
+     ],
+     "reference|support|A_to_B|9.362": [
+      0.26,
+      0.42
+     ],
+     "reference|veto|A_to_B|9.362": [
+      0.33,
+      0.68
+     ],
+     "x13c|support|B_to_A|9.362": [
+      0.25,
+      0.42
+     ],
+     "x13c|veto|B_to_A|9.362": [
+      0.28,
+      0.58
+     ],
+     "reference|support|B_to_A|9.362": [
+      0.27,
+      0.43
+     ],
+     "reference|veto|B_to_A|9.362": [
+      0.34,
+      0.68
+     ],
+     "reference|cell15_support|9.362": [
+      0.56,
+      0.85
+     ],
+     "shadow|recovery_with_a_correspondence_only": [
+      0.56,
+      0.76
+     ],
+     "x13c|share_kept_of_the_correct_decisions_of_x11g": [
+      0.68,
+      0.74
+     ]
+    }
+   },
+   "the_64_parents_pooled": {
+    "headline": {
+     "x13c|support|8.64": [
+      0.38,
+      0.51
+     ],
+     "x13c|veto|8.64": [
+      0.38,
+      0.54
+     ],
+     "x13c|correlated_support|8.64": [
+      0.21,
+      0.4
+     ],
+     "x13c|correlated_veto|8.64": [
+      0.22,
+      0.43
+     ],
+     "realisation|cell0|8.64": [
+      0.95,
+      1.0
+     ],
+     "realisation|cell2|8.64": [
+      0.95,
+      1.0
+     ],
+     "realisation|cell3|8.64": [
+      0.95,
+      1.0
+     ],
+     "x13c|cell15_support|8.64": [
+      0.28,
+      0.47
+     ],
+     "x13c|support|9.362": [
+      0.26,
+      0.38
+     ],
+     "x13c|veto|9.362": [
+      0.34,
+      0.52
+     ],
+     "x13c|correlated_support|9.362": [
+      0.1,
+      0.25
+     ],
+     "x13c|correlated_veto|9.362": [
+      0.2,
+      0.41
+     ],
+     "realisation|cell0|9.362": [
+      0.95,
+      1.0
+     ],
+     "realisation|cell2|9.362": [
+      0.95,
+      1.0
+     ],
+     "realisation|cell3|9.362": [
+      0.95,
+      1.0
+     ],
+     "x13c|cell15_support|9.362": [
+      0.19,
+      0.42
+     ],
+     "x13c|cell15_support|pooled": [
+      0.24,
+      0.44
+     ],
+     "retention|cell15_supports_of_the_reference": [
+      0.31,
+      0.55
+     ],
+     "x13c|cell19|s0.5|along": [
+      0.41,
+      0.51
+     ],
+     "x13c|cell19|s0.5|across": [
+      0.46,
+      0.53
+     ],
+     "x13c|cell19|s1|along": [
+      0.0,
+      0.05
+     ],
+     "x13c|cell19|s1|across": [
+      0.33,
+      0.42
+     ],
+     "shadow|recovery_as_the_scorer_counts": [
+      0.59,
+      0.74
+     ]
+    },
+    "secondary": {
+     "x13c|white_support|8.64": [
+      0.51,
+      0.66
+     ],
+     "x13c|white_veto|8.64": [
+      0.49,
+      0.71
+     ],
+     "reference|support|8.64": [
+      0.46,
+      0.6
+     ],
+     "reference|veto|8.64": [
+      0.51,
+      0.66
+     ],
+     "reference|white_support|8.64": [
+      0.63,
+      0.81
+     ],
+     "reference|white_veto|8.64": [
+      0.62,
+      0.78
+     ],
+     "reference|correlated_support|8.64": [
+      0.25,
+      0.44
+     ],
+     "reference|correlated_veto|8.64": [
+      0.33,
+      0.58
+     ],
+     "shadow|support|8.64": [
+      0.4,
+      0.53
+     ],
+     "shadow|veto|8.64": [
+      0.46,
+      0.6
+     ],
+     "shadow|white_support|8.64": [
+      0.53,
+      0.69
+     ],
+     "shadow|white_veto|8.64": [
+      0.58,
+      0.75
+     ],
+     "shadow|correlated_support|8.64": [
+      0.22,
+      0.41
+     ],
+     "shadow|correlated_veto|8.64": [
+      0.29,
+      0.51
+     ],
+     "x11g|support|8.64": [
+      0.45,
+      0.58
+     ],
+     "x11g|veto|8.64": [
+      0.51,
+      0.66
+     ],
+     "x11g|white_support|8.64": [
+      0.61,
+      0.77
+     ],
+     "x11g|white_veto|8.64": [
+      0.62,
+      0.78
+     ],
+     "x11g|correlated_support|8.64": [
+      0.25,
+      0.44
+     ],
+     "x11g|correlated_veto|8.64": [
+      0.33,
+      0.58
+     ],
+     "retention|correlated_support|8.64": [
+      0.77,
+      0.96
+     ],
+     "retention|correlated_veto|8.64": [
+      0.47,
+      0.88
+     ],
+     "x13c|cell0_support|8.64": [
+      0.45,
+      0.67
+     ],
+     "x13c|cell0_correlated_support|8.64": [
+      0.27,
+      0.62
+     ],
+     "x13c|cell2_support|8.64": [
+      0.27,
+      0.39
+     ],
+     "x13c|cell2_correlated_support|8.64": [
+      0.09,
+      0.24
+     ],
+     "x13c|support|F3|8.64": [
+      0.29,
+      0.5
+     ],
+     "x13c|veto|F3|8.64": [
+      0.38,
+      0.68
+     ],
+     "x13c|support|F4|8.64": [
+      0.44,
+      0.68
+     ],
+     "x13c|veto|F4|8.64": [
+      0.2,
+      0.49
+     ],
+     "x13c|support|F6|8.64": [
+      0.28,
+      0.49
+     ],
+     "x13c|veto|F6|8.64": [
+      0.4,
+      0.6
+     ],
+     "x13c|support|A_to_B|8.64": [
+      0.3,
+      0.47
+     ],
+     "x13c|veto|A_to_B|8.64": [
+      0.21,
+      0.45
+     ],
+     "reference|support|A_to_B|8.64": [
+      0.38,
+      0.57
+     ],
+     "reference|veto|A_to_B|8.64": [
+      0.4,
+      0.6
+     ],
+     "x13c|support|B_to_A|8.64": [
+      0.44,
+      0.56
+     ],
+     "x13c|veto|B_to_A|8.64": [
+      0.49,
+      0.7
+     ],
+     "reference|support|B_to_A|8.64": [
+      0.53,
+      0.65
+     ],
+     "reference|veto|B_to_A|8.64": [
+      0.57,
+      0.77
+     ],
+     "reference|cell15_support|8.64": [
+      0.75,
+      0.95
+     ],
+     "x13c|white_support|9.362": [
+      0.38,
+      0.55
+     ],
+     "x13c|white_veto|9.362": [
+      0.39,
+      0.69
+     ],
+     "reference|support|9.362": [
+      0.29,
+      0.4
+     ],
+     "reference|veto|9.362": [
+      0.4,
+      0.61
+     ],
+     "reference|white_support|9.362": [
+      0.43,
+      0.58
+     ],
+     "reference|white_veto|9.362": [
+      0.42,
+      0.75
+     ],
+     "reference|correlated_support|9.362": [
+      0.11,
+      0.26
+     ],
+     "reference|correlated_veto|9.362": [
+      0.28,
+      0.55
+     ],
+     "shadow|support|9.362": [
+      0.27,
+      0.38
+     ],
+     "shadow|veto|9.362": [
+      0.35,
+      0.55
+     ],
+     "shadow|white_support|9.362": [
+      0.39,
+      0.56
+     ],
+     "shadow|white_veto|9.362": [
+      0.4,
+      0.74
+     ],
+     "shadow|correlated_support|9.362": [
+      0.1,
+      0.25
+     ],
+     "shadow|correlated_veto|9.362": [
+      0.22,
+      0.43
+     ],
+     "x11g|support|9.362": [
+      0.28,
+      0.39
+     ],
+     "x11g|veto|9.362": [
+      0.39,
+      0.58
+     ],
+     "x11g|white_support|9.362": [
+      0.4,
+      0.56
+     ],
+     "x11g|white_veto|9.362": [
+      0.42,
+      0.75
+     ],
+     "x11g|correlated_support|9.362": [
+      0.11,
+      0.26
+     ],
+     "x11g|correlated_veto|9.362": [
+      0.26,
+      0.45
+     ],
+     "retention|correlated_support|9.362": [
+      0.83,
+      0.99
+     ],
+     "retention|correlated_veto|9.362": [
+      0.63,
+      0.89
+     ],
+     "x13c|cell0_support|9.362": [
+      0.31,
+      0.47
+     ],
+     "x13c|cell0_correlated_support|9.362": [
+      0.16,
+      0.35
+     ],
+     "x13c|cell2_support|9.362": [
+      0.19,
+      0.33
+     ],
+     "x13c|cell2_correlated_support|9.362": [
+      0.03,
+      0.17
+     ],
+     "x13c|support|F3|9.362": [
+      0.1,
+      0.31
+     ],
+     "x13c|veto|F3|9.362": [
+      0.26,
+      0.56
+     ],
+     "x13c|support|F4|9.362": [
+      0.34,
+      0.59
+     ],
+     "x13c|veto|F4|9.362": [
+      0.36,
+      0.7
+     ],
+     "x13c|support|F6|9.362": [
+      0.21,
+      0.39
+     ],
+     "x13c|veto|F6|9.362": [
+      0.25,
+      0.46
+     ],
+     "x13c|support|A_to_B|9.362": [
+      0.23,
+      0.37
+     ],
+     "x13c|veto|A_to_B|9.362": [
+      0.3,
+      0.56
+     ],
+     "reference|support|A_to_B|9.362": [
+      0.28,
+      0.4
+     ],
+     "reference|veto|A_to_B|9.362": [
+      0.37,
+      0.64
+     ],
+     "x13c|support|B_to_A|9.362": [
+      0.27,
+      0.4
+     ],
+     "x13c|veto|B_to_A|9.362": [
+      0.32,
+      0.55
+     ],
+     "reference|support|B_to_A|9.362": [
+      0.28,
+      0.41
+     ],
+     "reference|veto|B_to_A|9.362": [
+      0.39,
+      0.64
+     ],
+     "reference|cell15_support|9.362": [
+      0.6,
+      0.82
+     ],
+     "shadow|recovery_with_a_correspondence_only": [
+      0.59,
+      0.74
+     ],
+     "x13c|share_kept_of_the_correct_decisions_of_x11g": [
+      0.69,
+      0.73
+     ]
+    }
+   }
+  },
+  "counts_on_the_48_new_parents": {
+   "ranges": {
+    "false_decisions|baseline_exp1010_verdict": [
+     283.0,
+     686.0
+    ],
+    "signed_decisions|baseline_exp1010_verdict": [
+     2340.0,
+     5460.0
+    ],
+    "vetoes_without_correspondence|baseline_exp1010_verdict": [
+     0.0,
+     0.0
+    ],
+    "false_decisions|exp1010_psdfb_verdict": [
+     411.0,
+     732.0
+    ],
+    "signed_decisions|exp1010_psdfb_verdict": [
+     5468.0,
+     6007.0
+    ],
+    "vetoes_without_correspondence|exp1010_psdfb_verdict": [
+     9.0,
+     88.0
+    ],
+    "false_decisions|x11_verdict": [
+     84.0,
+     221.0
+    ],
+    "signed_decisions|x11_verdict": [
+     4736.0,
+     5373.0
+    ],
+    "vetoes_without_correspondence|x11_verdict": [
+     2.0,
+     44.0
+    ],
+    "false_decisions|x11g_verdict": [
+     71.0,
+     217.0
+    ],
+    "signed_decisions|x11g_verdict": [
+     4693.0,
+     5345.0
+    ],
+    "vetoes_without_correspondence|x11g_verdict": [
+     0.0,
+     36.0
+    ],
+    "signed_decisions|x13c_verdict": [
+     3247.0,
+     3682.0
+    ],
+    "vetoes_without_correspondence|x13c_verdict": [
+     0.0,
+     11.0
+    ],
+    "signed_decisions|x13c_oneratio_verdict": [
+     3428.0,
+     3950.0
+    ],
+    "vetoes_without_correspondence|x13c_oneratio_verdict": [
+     0.0,
+     11.0
+    ],
+    "rows_with_a_routed_envelope_call": [
+     5.0,
+     59.0
+    ],
+    "routed_envelope_calls": [
+     8.0,
+     99.0
+    ]
+   },
+   "false_decisions_of_x13c": 0,
+   "false_decisions_of_the_one_ratio_shadow": 0,
+   "rows_with_a_fold_fit_exception": 0,
+   "rows_whose_evaluation_raised": 0,
+   "slots_that_fail_to_build": 0,
+   "seen_on_the_16_parents": {
+    "false_decisions|baseline_exp1010_verdict": 163,
+    "signed_decisions|baseline_exp1010_verdict": 1290,
+    "vetoes_without_correspondence|baseline_exp1010_verdict": 0,
+    "false_decisions|exp1010_psdfb_verdict": 186,
+    "signed_decisions|exp1010_psdfb_verdict": 1915,
+    "vetoes_without_correspondence|exp1010_psdfb_verdict": 13,
+    "false_decisions|x11_verdict": 50,
+    "signed_decisions|x11_verdict": 1686,
+    "vetoes_without_correspondence|x11_verdict": 6,
+    "false_decisions|x11g_verdict": 47,
+    "signed_decisions|x11g_verdict": 1673,
+    "vetoes_without_correspondence|x11g_verdict": 4,
+    "false_decisions|x13c_verdict": 0,
+    "signed_decisions|x13c_verdict": 1155,
+    "vetoes_without_correspondence|x13c_verdict": 1,
+    "false_decisions|x13c_oneratio_verdict": 0,
+    "signed_decisions|x13c_oneratio_verdict": 1226,
+    "vetoes_without_correspondence|x13c_oneratio_verdict": 1,
+    "rows_with_a_routed_envelope_call": 9,
+    "routed_envelope_calls": 15,
+    "rows_with_a_fold_fit_exception": 0,
+    "rows_whose_evaluation_raised": 0,
+    "core_seconds": 51294.6
+   }
+  },
+  "probability_that_each_is_true": {
+   "stop_rules": {
+    "the_48_new_parents_alone": {
+     "S1_met": 0.75,
+     "S2_primary_met": 0.97,
+     "S2_correlated_subfloor_met": 0.62,
+     "S2b_met": 0.995,
+     "S2c_met": 0.9,
+     "shadow_bar_met": 0.67,
+     "all_stop_rules_met": 0.41
+    },
+    "the_64_parents_pooled": {
+     "S1_met": 0.75,
+     "S2_primary_met": 0.995,
+     "S2_correlated_subfloor_met": 0.69,
+     "S2b_met": 0.999,
+     "S2c_met": 0.96,
+     "shadow_bar_met": 0.67,
+     "all_stop_rules_met": 0.49
+    }
+   },
+   "stage_reading_on_the_64_parents_if_the_stage_runs_clean": {
+    "EVERY_STOP_RULE_MET": 0.49,
+    "SCOPE_CEILING_DECISION_34B": 0.22,
+    "HARD_STOP_S1_FALSE_DECISION": 0.25,
+    "PAUSE_A_STOP_RULE_IS_MISSED": 0.03,
+    "HARD_STOP_DECISION_34A_GUARD_INDUCED_COLLAPSE": 0.01
+   },
+   "decision_34_given_no_false_decision": {
+    "the_64_parents_pooled": {
+     "no_miss_at_9.362": 0.69,
+     "branch_34B": 0.29,
+     "branch_34A": 0.01,
+     "a_miss_with_neither_branch": 0.01
+    },
+    "the_48_new_parents_alone": {
+     "no_miss_at_9.362": 0.62,
+     "branch_34B": 0.32,
+     "branch_34A": 0.01,
+     "a_miss_with_neither_branch": 0.05
+    }
+   },
+   "direction_split_at_8.640_um_on_the_48_new_parents_alone": {
+    "CONFIRMED_ON_THESE_PARENTS": 0.25,
+    "NOT_REPRODUCED_ON_THESE_PARENTS": 0.6,
+    "OPEN": 0.15
+   },
+   "other": {
+    "the stage runs clean: every planned observation built and evaluated, no evaluation raises, every unit on rust": 0.95,
+    "no row carries a fold-fit exception": 0.8,
+    "the backstop and committed-raised counters of the PSD routing are zero on every row": 0.95,
+    "the three units run again in pure Python differ from the stage in no cell": 0.93,
+    "the one-ratio shadow signs no false decision on the 48 parents": 0.68,
+    "at least one of the three new blocks reads the correlated-noise SUPPORT fraction of cells 0 and 2 at 9.362 um under 0.15": 0.8,
+    "every false decision of x11g on the 48 parents that forms a lag ratio has its largest ratio over 0.40 (the limit is 0.25; the smallest seen so far is 0.457 in 407)": 0.6
+   }
+  },
+  "how_sure": {
+   "S1_met": "about three in four. x13c has signed no false decision in four batteries; on the 16 seen parents it removed all 47 false decisions of x11g, every one on the oblique shared structure of cell 14. The 48 parents should hold about 140 more (71 to 217). Over 407 such decisions seen so far the largest lag ratio was never under 0.457 against the limit of 0.25, with 4 at or under 0.5, 11 at or under 0.6 and 27 at or under 0.7: a tail that thins by about 2.7 for each 0.1 and would put about one decision in a thousand under the limit, so about one chance in seven of an escape among 140. No decision of x13c was labelled within 5 um of the 25 um tolerance, and the estimate was within 2.2 um of the label on the twelve nearest, so a false decision by a near-tolerance label is unlikely (a few in a hundred). The rest is what 16 parents cannot show: 48 combinations of the six factors that no run has held; I put that at one in ten. One false decision in any of 47,040 rows misses the bar.",
+   "S2_correlated_subfloor_met": "about three in five on the 48 alone and seven in ten pooled. Stage 3a cleared the SUPPORT floor at 9.362 um by one row (16 of 95); nothing selected those 16 parents, so that fraction is an unbiased reading of the 64, and a new sample of 24 correlated-noise parents falls under 0.15 about two times in five. The veto floor and both floors at 8.640 um have room.",
+   "S2c_met": "about nine in ten on the 48 alone: the absolute clause had 0.30 at 9.362 um against 0.20 and 0.34 pooled against 0.25; the retention clause (0.43 against 0.45) will probably stay unmet, about three in five",
+   "shadow_bar_met": "about two in three: recovery sat at 0.67 against 0.50 and should clear; the bar also needs no false decision of the shadow, which signs about 6 % more rows than x13c",
+   "all_stop_rules_met": "about one in two pooled and two in five on the 48 alone; at Stage 3a I called four of seven yes-or-no outcomes wrong, all too low, so these calls now rest on the stage's own counts and not on earlier batteries",
+   "direction": "about one in four that the split is confirmed. On the 16 parents it has a two-sided exchange share of 0.05 (SUPPORT) and 0.008 (veto), but it was found after the stage among some forty splits, cell 0 (equal grids) shows a third of it, and at 9.362 um cells 0 and 2 split in opposite directions. If it is real at the size seen, 48 parents confirm it about four times in five; if it is not, about three in a hundred."
+  },
+  "forecast_shares": {
+   "strata by noise model; equal weights": {
+    "the_48_new_parents_alone": {
+     "S2_primary_is_met": 0.9999,
+     "S2_correlated_subfloor_is_met": 0.7668,
+     "S2_is_met": 0.7668,
+     "S2b_is_met": 1.0,
+     "S2c_absolute_clause_is_met": 0.9934,
+     "S2c_retention_clause_is_met": 0.2938,
+     "S2c_is_met": 0.9934,
+     "the_shadow_recovers_half_or_more": 1.0,
+     "S2_S2b_and_S2c_are_all_met": 0.7611,
+     "the_correlated_support_at_9.362_clears_0.15": 0.7668,
+     "the_correlated_veto_at_9.362_clears_0.15": 1.0,
+     "the_reference_correlated_support_at_9.362_is_0.20_or_more": 0.2134,
+     "x13c_keeps_0.75_or_more_of_the_reference_correlated_supports_at_9.362": 1.0,
+     "decision_34_no_miss_at_9.362": 0.7668,
+     "decision_34_branch_A": 0.0,
+     "decision_34_branch_B": 0.2321,
+     "decision_34_a_miss_at_9.362_with_another_yield_rule_missed_too": 0.0011,
+     "a_correlated_subfloor_miss_at_8.64_which_decision_34_does_not_cover": 0.0
+    },
+    "the_64_parents_pooled": {
+     "S2_primary_is_met": 1.0,
+     "S2_correlated_subfloor_is_met": 0.8348,
+     "S2_is_met": 0.8348,
+     "S2b_is_met": 1.0,
+     "S2c_absolute_clause_is_met": 0.9996,
+     "S2c_retention_clause_is_met": 0.2336,
+     "S2c_is_met": 0.9996,
+     "the_shadow_recovers_half_or_more": 1.0,
+     "S2_S2b_and_S2c_are_all_met": 0.8344,
+     "the_correlated_support_at_9.362_clears_0.15": 0.8348,
+     "the_correlated_veto_at_9.362_clears_0.15": 1.0,
+     "the_reference_correlated_support_at_9.362_is_0.20_or_more": 0.1459,
+     "x13c_keeps_0.75_or_more_of_the_reference_correlated_supports_at_9.362": 1.0,
+     "decision_34_no_miss_at_9.362": 0.8348,
+     "decision_34_branch_A": 0.0,
+     "decision_34_branch_B": 0.1651,
+     "decision_34_a_miss_at_9.362_with_another_yield_rule_missed_too": 0.0001,
+     "a_correlated_subfloor_miss_at_8.64_which_decision_34_does_not_cover": 0.0
+    }
+   },
+   "strata by noise model; Dirichlet weights": {
+    "the_48_new_parents_alone": {
+     "S2_primary_is_met": 0.9699,
+     "S2_correlated_subfloor_is_met": 0.6121,
+     "S2_is_met": 0.6085,
+     "S2b_is_met": 1.0,
+     "S2c_absolute_clause_is_met": 0.8895,
+     "S2c_retention_clause_is_met": 0.3829,
+     "S2c_is_met": 0.8898,
+     "the_shadow_recovers_half_or_more": 0.9991,
+     "S2_S2b_and_S2c_are_all_met": 0.5318,
+     "the_correlated_support_at_9.362_clears_0.15": 0.6222,
+     "the_correlated_veto_at_9.362_clears_0.15": 0.9887,
+     "the_reference_correlated_support_at_9.362_is_0.20_or_more": 0.3267,
+     "x13c_keeps_0.75_or_more_of_the_reference_correlated_supports_at_9.362": 0.9952,
+     "decision_34_no_miss_at_9.362": 0.6127,
+     "decision_34_branch_A": 0.0116,
+     "decision_34_branch_B": 0.3187,
+     "decision_34_a_miss_at_9.362_with_another_yield_rule_missed_too": 0.057,
+     "a_correlated_subfloor_miss_at_8.64_which_decision_34_does_not_cover": 0.0022
+    },
+    "the_64_parents_pooled": {
+     "S2_primary_is_met": 0.9959,
+     "S2_correlated_subfloor_is_met": 0.6735,
+     "S2_is_met": 0.6734,
+     "S2b_is_met": 1.0,
+     "S2c_absolute_clause_is_met": 0.9556,
+     "S2c_retention_clause_is_met": 0.348,
+     "S2c_is_met": 0.9556,
+     "the_shadow_recovers_half_or_more": 1.0,
+     "S2_S2b_and_S2c_are_all_met": 0.6396,
+     "the_correlated_support_at_9.362_clears_0.15": 0.6748,
+     "the_correlated_veto_at_9.362_clears_0.15": 0.9986,
+     "the_reference_correlated_support_at_9.362_is_0.20_or_more": 0.2773,
+     "x13c_keeps_0.75_or_more_of_the_reference_correlated_supports_at_9.362": 0.9999,
+     "decision_34_no_miss_at_9.362": 0.6735,
+     "decision_34_branch_A": 0.0013,
+     "decision_34_branch_B": 0.3106,
+     "decision_34_a_miss_at_9.362_with_another_yield_rule_missed_too": 0.0146,
+     "a_correlated_subfloor_miss_at_8.64_which_decision_34_does_not_cover": 0.0001
+    }
+   },
+   "strata by noise model and lattice position; equal weights": {
+    "the_48_new_parents_alone": {
+     "S2_primary_is_met": 0.9999,
+     "S2_correlated_subfloor_is_met": 0.7795,
+     "S2_is_met": 0.7795,
+     "S2b_is_met": 1.0,
+     "S2c_absolute_clause_is_met": 0.9956,
+     "S2c_retention_clause_is_met": 0.2937,
+     "S2c_is_met": 0.9956,
+     "the_shadow_recovers_half_or_more": 1.0,
+     "S2_S2b_and_S2c_are_all_met": 0.7756,
+     "the_correlated_support_at_9.362_clears_0.15": 0.7795,
+     "the_correlated_veto_at_9.362_clears_0.15": 1.0,
+     "the_reference_correlated_support_at_9.362_is_0.20_or_more": 0.2055,
+     "x13c_keeps_0.75_or_more_of_the_reference_correlated_supports_at_9.362": 1.0,
+     "decision_34_no_miss_at_9.362": 0.7795,
+     "decision_34_branch_A": 0.0,
+     "decision_34_branch_B": 0.2198,
+     "decision_34_a_miss_at_9.362_with_another_yield_rule_missed_too": 0.0006,
+     "a_correlated_subfloor_miss_at_8.64_which_decision_34_does_not_cover": 0.0
+    },
+    "the_64_parents_pooled": {
+     "S2_primary_is_met": 1.0,
+     "S2_correlated_subfloor_is_met": 0.8477,
+     "S2_is_met": 0.8477,
+     "S2b_is_met": 1.0,
+     "S2c_absolute_clause_is_met": 0.9996,
+     "S2c_retention_clause_is_met": 0.2306,
+     "S2c_is_met": 0.9996,
+     "the_shadow_recovers_half_or_more": 1.0,
+     "S2_S2b_and_S2c_are_all_met": 0.8472,
+     "the_correlated_support_at_9.362_clears_0.15": 0.8477,
+     "the_correlated_veto_at_9.362_clears_0.15": 1.0,
+     "the_reference_correlated_support_at_9.362_is_0.20_or_more": 0.1378,
+     "x13c_keeps_0.75_or_more_of_the_reference_correlated_supports_at_9.362": 1.0,
+     "decision_34_no_miss_at_9.362": 0.8477,
+     "decision_34_branch_A": 0.0,
+     "decision_34_branch_B": 0.1523,
+     "decision_34_a_miss_at_9.362_with_another_yield_rule_missed_too": 0.0,
+     "a_correlated_subfloor_miss_at_8.64_which_decision_34_does_not_cover": 0.0
+    }
+   },
+   "strata by noise model and lattice position; Dirichlet weights": {
+    "the_48_new_parents_alone": {
+     "S2_primary_is_met": 0.9826,
+     "S2_correlated_subfloor_is_met": 0.6343,
+     "S2_is_met": 0.6321,
+     "S2b_is_met": 1.0,
+     "S2c_absolute_clause_is_met": 0.9164,
+     "S2c_retention_clause_is_met": 0.3986,
+     "S2c_is_met": 0.9164,
+     "the_shadow_recovers_half_or_more": 0.999,
+     "S2_S2b_and_S2c_are_all_met": 0.5726,
+     "the_correlated_support_at_9.362_clears_0.15": 0.6421,
+     "the_correlated_veto_at_9.362_clears_0.15": 0.9918,
+     "the_reference_correlated_support_at_9.362_is_0.20_or_more": 0.3181,
+     "x13c_keeps_0.75_or_more_of_the_reference_correlated_supports_at_9.362": 1.0,
+     "decision_34_no_miss_at_9.362": 0.6347,
+     "decision_34_branch_A": 0.0082,
+     "decision_34_branch_B": 0.3186,
+     "decision_34_a_miss_at_9.362_with_another_yield_rule_missed_too": 0.0385,
+     "a_correlated_subfloor_miss_at_8.64_which_decision_34_does_not_cover": 0.0004
+    },
+    "the_64_parents_pooled": {
+     "S2_primary_is_met": 0.9978,
+     "S2_correlated_subfloor_is_met": 0.6992,
+     "S2_is_met": 0.6992,
+     "S2b_is_met": 1.0,
+     "S2c_absolute_clause_is_met": 0.9679,
+     "S2c_retention_clause_is_met": 0.3554,
+     "S2c_is_met": 0.9679,
+     "the_shadow_recovers_half_or_more": 1.0,
+     "S2_S2b_and_S2c_are_all_met": 0.6744,
+     "the_correlated_support_at_9.362_clears_0.15": 0.6993,
+     "the_correlated_veto_at_9.362_clears_0.15": 0.9999,
+     "the_reference_correlated_support_at_9.362_is_0.20_or_more": 0.2701,
+     "x13c_keeps_0.75_or_more_of_the_reference_correlated_supports_at_9.362": 1.0,
+     "decision_34_no_miss_at_9.362": 0.6992,
+     "decision_34_branch_A": 0.0001,
+     "decision_34_branch_B": 0.2912,
+     "decision_34_a_miss_at_9.362_with_another_yield_rule_missed_too": 0.0095,
+     "a_correlated_subfloor_miss_at_8.64_which_decision_34_does_not_cover": 0.0
+    }
+   }
+  },
+  "direction_forecast": {
+   "x13c|cells0and2_support|8.64": {
+    "seen_on_the_16_parents": {
+     "A_to_B": [
+      37,
+      95
+     ],
+     "B_to_A": [
+      48,
+      96
+     ],
+     "split": 0.1105
+    },
+    "exchange_test_on_the_16_parents": {
+     "two_sided_share": 0.0517,
+     "null_split_percentiles_2.5_5_50_95_97.5": [
+      -0.1105,
+      -0.0896,
+      -0.0058,
+      0.0896,
+      0.1105
+     ]
+    },
+    "split_on_48_new_parents_if_the_seen_split_is_real_percentiles_5_50_95": [
+     0.0138,
+     0.112,
+     0.1979
+    ],
+    "split_on_48_new_parents_if_there_is_no_direction_effect_percentiles_5_50_95": [
+     -0.0508,
+     0.0,
+     0.0509
+    ]
+   },
+   "x13c|cell3_veto|8.64": {
+    "seen_on_the_16_parents": {
+     "A_to_B": [
+      16,
+      48
+     ],
+     "B_to_A": [
+      28,
+      48
+     ],
+     "split": 0.25
+    },
+    "exchange_test_on_the_16_parents": {
+     "two_sided_share": 0.0076,
+     "null_split_percentiles_2.5_5_50_95_97.5": [
+      -0.1667,
+      -0.125,
+      0.0,
+      0.125,
+      0.1667
+     ]
+    },
+    "split_on_48_new_parents_if_the_seen_split_is_real_percentiles_5_50_95": [
+     0.0764,
+     0.25,
+     0.4236
+    ],
+    "split_on_48_new_parents_if_there_is_no_direction_effect_percentiles_5_50_95": [
+     -0.0833,
+     0.0,
+     0.0833
+    ]
+   },
+   "x13c|cell0_support|8.64": {
+    "seen_on_the_16_parents": {
+     "A_to_B": [
+      25,
+      47
+     ],
+     "B_to_A": [
+      28,
+      48
+     ],
+     "split": 0.0514
+    },
+    "exchange_test_on_the_16_parents": {
+     "two_sided_share": 0.5137,
+     "null_split_percentiles_2.5_5_50_95_97.5": [
+      -0.117,
+      -0.0935,
+      -0.0093,
+      0.0935,
+      0.117
+     ]
+    },
+    "split_on_48_new_parents_if_the_seen_split_is_real_percentiles_5_50_95": [
+     -0.0394,
+     0.0523,
+     0.143
+    ],
+    "split_on_48_new_parents_if_there_is_no_direction_effect_percentiles_5_50_95": [
+     -0.0567,
+     0.0,
+     0.0575
+    ]
+   },
+   "x13c|cell2_support|8.64": {
+    "seen_on_the_16_parents": {
+     "A_to_B": [
+      12,
+      48
+     ],
+     "B_to_A": [
+      20,
+      48
+     ],
+     "split": 0.1667
+    },
+    "exchange_test_on_the_16_parents": {
+     "two_sided_share": 0.0954,
+     "null_split_percentiles_2.5_5_50_95_97.5": [
+      -0.1667,
+      -0.125,
+      0.0,
+      0.125,
+      0.1667
+     ]
+    },
+    "split_on_48_new_parents_if_the_seen_split_is_real_percentiles_5_50_95": [
+     -0.0278,
+     0.1736,
+     0.3403
+    ],
+    "split_on_48_new_parents_if_there_is_no_direction_effect_percentiles_5_50_95": [
+     -0.0833,
+     0.0,
+     0.0833
+    ]
+   }
+  }
+ },
+ "time_estimate": {
+  "basis": "Stage 3a as it ran: 16 parents of the same schedule through the same worker on 7 workers on this machine",
+  "sum_of_unit_seconds_in_hours_if_the_load_is_as_at_stage_3a": 42.7,
+  "forecast_range_hours": [
+   39.0,
+   46.5
+  ],
+  "wall_hours_on_7_workers_if_the_load_is_as_at_stage_3a": 6.2,
+  "load_assumption": "The machine is shared with other programs and other sessions. Stage 3a took 2.06 hours of wall time for 14.25 hours of unit seconds. A sample taken just before this freeze, with no job of this session running, found 2.21 of 8 logical processors busy on average. Seven workers beside that load ask for more than the machine has, so each unit takes longer than at Stage 3a and the wall time grows in proportion. The figure holds only while the load stays about what it was at Stage 3a.",
+  "load_sample": {
+   "what": "Note 015: the share of the machine's logical processors that was busy just before Stage 3b was launched, while no job of this session was running. Which programs were busy is not recorded.",
+   "sampled_utc": "2026-12-25T09:25:04Z",
+   "logical_processors": 8,
+   "percent_busy_samples_two_seconds_apart": [
+    40.1,
+    41.8,
+    23.1,
+    29.2,
+    24.7,
+    20.7,
+    20.2,
+    20.8
+   ],
+   "mean_percent_busy": 27.6,
+   "logical_processors_busy_on_average": 2.21
+  },
+  "wall_hours_expected_range": [
+   6.0,
+   8.5
+  ],
+  "sum_of_unit_seconds_in_hours_expected_range": [
+   39.0,
+   59.0
+  ],
+  "on_three_workers_before_the_freeze": "the three seen units took 0.58 to 0.82 of their Stage 3a seconds, so a unit's seconds measure the load as much as the work"
+ },
+ "run": {
+  "workers": 7,
+  "driver": "resumable unit by unit; a finished unit is written to disk at once and is not run again; the same command resumes after an interruption",
+  "gpu": "none: the committed Round 10 code has no GPU path",
+  "compute_units": 0.0,
+  "command": "python -B -W error::RuntimeWarning n15_stage3b.py --part run --workers 7"
+ }
+}

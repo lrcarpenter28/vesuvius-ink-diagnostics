@@ -1,0 +1,177 @@
+{
+ "what": "Note 015, after Stage 3b: three whole units of the stage once more in pure Python, compared with the stage's rows. No new entropy; not a bar of the stage.",
+ "written_utc": "2026-12-25T15:32:44Z",
+ "repository_head": "104af50739b67bc6e5a13061bc05923bc781d951",
+ "runtime": {
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "platform": "Windows",
+  "thread_env": {
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_disabled": true,
+  "runtime_warnings_are_errors": true,
+  "compute_units": 0.0,
+  "gpu_used": false
+ },
+ "script": "n15_stage3b_python_replay.py",
+ "script_sha256": "d2bb91e6def739b484a138833545d56a1f7ecd0b3ecb03652483b2e8afaa167c",
+ "module_sha256": {
+  "round10_11_v2_builder.py": "617e257cd28f86a5e6bd85c38b1f289cf2393dc684426837e083f079f199eb4d",
+  "round10_11_candidate_arm.py": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+  "round10_registration_accel.py": "6822231069ed1c7fbb92259e1381c3ac1f79e5578ffe9d2a5f6691a9f8dea430",
+  "round10_10_registration.py": "a739c82d60aa4574730e130f68b18402a4d68cd2b3cad438ef1441f6e910c965",
+  "round10_8_registration.py": "cf7b38f8d8212b7ca317a56e8e8f2f638457e97c7415750cba562c3882ccc4f8",
+  "round10_6_registration.py": "204dc279887a5cd267c059269634d0916bf4aacf3c25ec9a3acd9a7070874ac3",
+  "round10_5_registration.py": "b126ae999680eccc48f1b496cb4650ac1c77a00bc85e2c849b9da5853740b71a",
+  "accelerator_binary:vesuvius_fast.pyd": "1273808d89884f250f9971aae28a306a568f3c3689a2034b2cb58e4584975022"
+ },
+ "compute_units": 0.0,
+ "gpu_used": false,
+ "why_no_gpu": "the committed Round 10 code has no GPU path",
+ "reserved_roots_instantiated": false,
+ "frozen_stage_3a_driver": "n13_stage3a.py",
+ "frozen_stage_3a_driver_sha256": "b2ec6418aa9d3ad15cde88343c51fccae0a8315e35131bb65fc6f16a130e2bb9",
+ "stage_rows_sha256": {
+  "B1": "631cf55a65b2c27a3e27fd9c102a6ddd2832a61e3d37ffcd7fc6163292a8bcee",
+  "B2": "2ef4d218b201b55a51055bedfce4d5bb74b222306b5041affab5c9b8883dc41e",
+  "B3": "0317f2e81f8dc02e20550c445e9265f33c1a147c1c2aed66c1a74f7abc91404e"
+ },
+ "arm": {
+  "n_null": 99,
+  "noise_mode": "NX",
+  "stencil_policy": "x11g_decided",
+  "x13c_limit": 0.25,
+  "gate_voxels": 1.0,
+  "include_baseline_exp1010": true,
+  "include_pair_line_shadow": true
+ },
+ "seeds": {
+  "root": 1069700,
+  "namespace": 10697005,
+  "new_entropy": false
+ },
+ "how_the_units_were_chosen": "1. the unit with the most routed envelope calls; 2. of the others, the unit with the most signed decisions of x13c; 3. of the others, the unit with the most decisions of x11g that x13c removes. Ties: smaller parent, family order, smaller pitch.",
+ "ledger": {
+  "started_utc": "2026-12-25T15:21:55Z",
+  "ended_utc": "2026-12-25T15:32:43Z",
+  "elapsed_s_this_invocation": 648.0,
+  "units_total": 3,
+  "units_run_in_this_invocation": 3,
+  "units_reused_from_an_interrupted_invocation": 0,
+  "workers": 3
+ },
+ "claims": [
+  {
+   "claim": "the three units ran in pure Python: every row names the backend python, no slot failed to build, and each unit has the rows it has in the stage",
+   "ok": true
+  },
+  {
+   "claim": "pure Python and the accelerator give the same value in every column of the row table but the seconds and the name of the backend, and pure Python returns no key the stage table lacks",
+   "ok": true,
+   "rows": 378,
+   "columns_compared": 177,
+   "cells_compared": 66906,
+   "cells_that_differ": 0
+  },
+  {
+   "claim": "the rows compared hold signed decisions of x13c and decisions of x11g that x13c removes, and routed envelope calls if the stage holds any; the four routing counters are among the columns that are equal",
+   "ok": true,
+   "rows_with_a_routed_call": 10,
+   "routed_calls": 37,
+   "signed_decisions_of_x13c": 32,
+   "decisions_of_x11g_that_x13c_removes": 25,
+   "in_the_whole_stage": {
+    "routed_calls": 61,
+    "rows_with_a_routed_call": 22,
+    "signed_decisions_of_x13c": 3380,
+    "rows": 47040
+   }
+  }
+ ],
+ "all_expectations_met": true,
+ "units": [
+  {
+   "parent_idx": 12,
+   "block": "B3",
+   "family": "F5_periodic_ribbed",
+   "pitch_um": 8.64,
+   "chosen_for": "the most routed envelope calls",
+   "routed_calls_in_the_stage": 37,
+   "signed_by_x13c_in_the_stage": 0,
+   "x11g_decisions_x13c_removes_in_the_stage": 0,
+   "rows": 130,
+   "rows_in_the_stage": 130,
+   "build_failures": 0,
+   "resolved_backend": [
+    "python"
+   ],
+   "cells_that_differ": 0,
+   "seconds_evaluation_python": 625.25,
+   "seconds_evaluation_rust_in_the_stage": 456.95,
+   "python_over_rust": 1.37
+  },
+  {
+   "parent_idx": 13,
+   "block": "B2",
+   "family": "F6_low_snr_faint",
+   "pitch_um": 9.362,
+   "chosen_for": "the most signed decisions of x13c among the units not yet chosen",
+   "routed_calls_in_the_stage": 0,
+   "signed_by_x13c_in_the_stage": 23,
+   "x11g_decisions_x13c_removes_in_the_stage": 6,
+   "rows": 124,
+   "rows_in_the_stage": 124,
+   "build_failures": 0,
+   "resolved_backend": [
+    "python"
+   ],
+   "cells_that_differ": 0,
+   "seconds_evaluation_python": 585.63,
+   "seconds_evaluation_rust_in_the_stage": 388.07,
+   "python_over_rust": 1.51
+  },
+  {
+   "parent_idx": 57,
+   "block": "B3",
+   "family": "F6_low_snr_faint",
+   "pitch_um": 9.362,
+   "chosen_for": "the most decisions of x11g that x13c removes among the units not yet chosen",
+   "routed_calls_in_the_stage": 0,
+   "signed_by_x13c_in_the_stage": 9,
+   "x11g_decisions_x13c_removes_in_the_stage": 19,
+   "rows": 124,
+   "rows_in_the_stage": 124,
+   "build_failures": 0,
+   "resolved_backend": [
+    "python"
+   ],
+   "cells_that_differ": 0,
+   "seconds_evaluation_python": 440.21,
+   "seconds_evaluation_rust_in_the_stage": 316.0,
+   "python_over_rust": 1.39
+  }
+ ],
+ "totals": {
+  "rows": 378,
+  "cells_compared": 66906,
+  "cells_that_differ": 0,
+  "columns_that_differ": {},
+  "first_differences": [],
+  "rows_with_a_routed_call": 10,
+  "routed_calls": 37,
+  "rows_where_a_layer_signs": 71,
+  "signed_decisions_of_x13c": 32,
+  "decisions_of_x11g_that_x13c_removes": 25,
+  "keys_not_in_the_stage_table": {}
+ },
+ "columns_not_compared": [
+  "seconds_build_slot",
+  "seconds_evaluation",
+  "resolved_backend"
+ ]
+}

@@ -1,0 +1,654 @@
+{
+ "what": "Note 015, the pair-line addendum: the rule, the two computed layers and my predictions for the 48 unseen parents, written while Stage 3b ran and before any row of the stage was read. A description: no bar, no stop rule and no hold depends on it. It draws no entropy. It is not Round 10.12.",
+ "written_utc": "2026-12-25T09:53:31Z",
+ "script": "n15_stage3b_pairline.py",
+ "script_sha256": "153e6b96a9fe7503eea25b42115cc3d59edda2c97eb785fedc071ce16518c968",
+ "selftest_sha256": "aea962c986d7c0f6633994bc8310d9918f3c107b49225c29bda077497d2ab53c",
+ "rules_sha256": "bfc23ab08c1bde4c69fefe7283f062dbc77f84b3991df5816a0997d14b35a87e",
+ "design_freeze_sha256": "cd15cb6b1b20cc4aff1aec1828a47928217796da889b5ecd0e2e5d9298997504",
+ "the_stage_at_this_moment": {
+  "units_finished": 22,
+  "units_planned": 384,
+  "the_unit_record_exists": false,
+  "a_row_file_exists": false
+ },
+ "what_was_looked_at_of_the_stage": "the number of finished units; no part file was opened and no row was read",
+ "authority": "Note 014, Decision 36, names the rule (`pl_d_norm_vx >= 1.0`) and holds the launch of Round 10.12 until after Note 015. This reading launches nothing: it uses columns the stage's rows already hold.",
+ "the_rule": {
+  "limit_vx": 1.0,
+  "pair_line_gate": "the verdict of x11g where the station-pair line is defined and its zero-separation intercept (`pl_d_norm_vx`) is at least 1.0 voxel; otherwise an abstention",
+  "x13c_or_pair_line": "the verdict of x13c where it signs; otherwise the verdict of the gate",
+  "other_limits_reported_without_a_prediction": [
+   0.75,
+   1.5
+  ]
+ },
+ "what_it_can_and_cannot_show": [
+  "It can show whether the separation read after the fact on 16 parents holds on 48 parents it was not read on, in the cells Schedule B has.",
+  "It cannot stand in for Round 10.12: Schedule B has oblique shared structure at a share of 0.80 only, no real shift on top of shared structure, and its ribbed family was not built to probe the gate.",
+  "A false decision of the gate here would be a finding against the rule as it stands. No false decision here would not make the rule safe."
+ ],
+ "seen_on_the_16_parents_of_stage_3a": {
+  "layers": {
+   "x11g_verdict": {
+    "signed_decisions": 1673,
+    "supports_of_a_CORRECT_proposal": 841,
+    "vetoes_of_a_WRONG_proposal": 781,
+    "vetoes_without_correspondence": 4,
+    "false_decisions": 47,
+    "false_supports": 47,
+    "false_vetoes": 0,
+    "false_by_cell": {
+     "cell14": 47
+    },
+    "false_by_family": {
+     "F3_voronoi_cellular": 10,
+     "F4_bandpass_warped": 19,
+     "F5_periodic_ribbed": 6,
+     "F6_low_snr_faint": 12
+    },
+    "parents_with_a_false_decision": [
+     0,
+     5,
+     10,
+     19,
+     25,
+     28,
+     41,
+     44,
+     48,
+     53,
+     58
+    ],
+    "one_sided_95_upper_bound_on_the_share_of_parents_with_a_false_decision": 0.8679
+   },
+   "x13c_verdict": {
+    "signed_decisions": 1155,
+    "supports_of_a_CORRECT_proposal": 634,
+    "vetoes_of_a_WRONG_proposal": 520,
+    "vetoes_without_correspondence": 1,
+    "false_decisions": 0,
+    "false_supports": 0,
+    "false_vetoes": 0,
+    "false_by_cell": {},
+    "false_by_family": {},
+    "parents_with_a_false_decision": [],
+    "one_sided_95_upper_bound_on_the_share_of_parents_with_a_false_decision": 0.1707
+   },
+   "pair_line_gate": {
+    "signed_decisions": 1601,
+    "supports_of_a_CORRECT_proposal": 823,
+    "vetoes_of_a_WRONG_proposal": 774,
+    "vetoes_without_correspondence": 4,
+    "false_decisions": 0,
+    "false_supports": 0,
+    "false_vetoes": 0,
+    "false_by_cell": {},
+    "false_by_family": {},
+    "parents_with_a_false_decision": [],
+    "one_sided_95_upper_bound_on_the_share_of_parents_with_a_false_decision": 0.1707
+   },
+   "x13c_or_pair_line": {
+    "signed_decisions": 1610,
+    "supports_of_a_CORRECT_proposal": 831,
+    "vetoes_of_a_WRONG_proposal": 775,
+    "vetoes_without_correspondence": 4,
+    "false_decisions": 0,
+    "false_supports": 0,
+    "false_vetoes": 0,
+    "false_by_cell": {},
+    "false_by_family": {},
+    "parents_with_a_false_decision": [],
+    "one_sided_95_upper_bound_on_the_share_of_parents_with_a_false_decision": 0.1707
+   }
+  },
+  "figures": {
+   "fractions": {
+    "pair_line_gate|support|8.64": [
+     88,
+     191,
+     0.4607
+    ],
+    "pair_line_gate|veto|8.64": [
+     53,
+     96,
+     0.5521
+    ],
+    "pair_line_gate|correlated_support|8.64": [
+     31,
+     96,
+     0.3229
+    ],
+    "x13c_or_pair_line|support|8.64": [
+     92,
+     191,
+     0.4817
+    ],
+    "x13c_or_pair_line|veto|8.64": [
+     54,
+     96,
+     0.5625
+    ],
+    "x13c_or_pair_line|correlated_support|8.64": [
+     31,
+     96,
+     0.3229
+    ],
+    "pair_line_gate|support|9.362": [
+     61,
+     191,
+     0.3194
+    ],
+    "pair_line_gate|veto|9.362": [
+     47,
+     96,
+     0.4896
+    ],
+    "pair_line_gate|correlated_support|9.362": [
+     17,
+     95,
+     0.1789
+    ],
+    "x13c_or_pair_line|support|9.362": [
+     63,
+     191,
+     0.3298
+    ],
+    "x13c_or_pair_line|veto|9.362": [
+     47,
+     96,
+     0.4896
+    ],
+    "x13c_or_pair_line|correlated_support|9.362": [
+     17,
+     95,
+     0.1789
+    ],
+    "pair_line_gate|cell19|s0.5|along": [
+     138,
+     256,
+     0.5391
+    ],
+    "pair_line_gate|cell19|s1|along": [
+     108,
+     256,
+     0.4219
+    ],
+    "pair_line_gate|cell19|s0.5|across": [
+     140,
+     256,
+     0.5469
+    ],
+    "pair_line_gate|cell19|s1|across": [
+     109,
+     256,
+     0.4258
+    ],
+    "pair_line_gate|cell15_support|pooled": [
+     75,
+     192,
+     0.3906
+    ],
+    "removed_correct_with_a_line|intercept_at_or_over_one_voxel": [
+     452,
+     460,
+     0.9826
+    ],
+    "kept_by_x13c|passes_the_gate": [
+     1146,
+     1155,
+     0.9922
+    ],
+    "correct_decisions_of_x11g|kept_by_the_gate": [
+     1597,
+     1622,
+     0.9846
+    ]
+   },
+   "counts": {
+    "signed|pair_line_gate": 1601,
+    "signed|x13c_or_pair_line": 1610,
+    "signed|x13c": 1155,
+    "signed|x11g": 1673,
+    "false|pair_line_gate": 0,
+    "false|x13c_or_pair_line": 0,
+    "false|x11g": 47,
+    "false|x11g_with_a_line": 41
+   },
+   "ratio_signed_by_the_union_over_signed_by_x13c": 1.3939
+  },
+  "strata": {
+   "pair_line_gate": {
+    "8.64|all|cells0and2_support": [
+     88,
+     191,
+     0.4607
+    ],
+    "8.64|all|cell3_veto": [
+     53,
+     96,
+     0.5521
+    ],
+    "8.64|white|cells0and2_support": [
+     57,
+     95,
+     0.6
+    ],
+    "8.64|white|cell3_veto": [
+     33,
+     48,
+     0.6875
+    ],
+    "8.64|correlated|cells0and2_support": [
+     31,
+     96,
+     0.3229
+    ],
+    "8.64|correlated|cell3_veto": [
+     20,
+     48,
+     0.4167
+    ],
+    "8.64|cell15_support": [
+     40,
+     96,
+     0.4167
+    ],
+    "9.362|all|cells0and2_support": [
+     61,
+     191,
+     0.3194
+    ],
+    "9.362|all|cell3_veto": [
+     47,
+     96,
+     0.4896
+    ],
+    "9.362|white|cells0and2_support": [
+     44,
+     96,
+     0.4583
+    ],
+    "9.362|white|cell3_veto": [
+     29,
+     48,
+     0.6042
+    ],
+    "9.362|correlated|cells0and2_support": [
+     17,
+     95,
+     0.1789
+    ],
+    "9.362|correlated|cell3_veto": [
+     18,
+     48,
+     0.375
+    ],
+    "9.362|cell15_support": [
+     35,
+     96,
+     0.3646
+    ],
+    "pooled|cell15_support": [
+     75,
+     192,
+     0.3906
+    ],
+    "cell19|s0.5|along|support": [
+     138,
+     256,
+     0.5391
+    ],
+    "cell19|s0.5|across|support": [
+     140,
+     256,
+     0.5469
+    ],
+    "cell19|s1|along|support": [
+     108,
+     256,
+     0.4219
+    ],
+    "cell19|s1|across|support": [
+     109,
+     256,
+     0.4258
+    ],
+    "cell16|s2|along|support": [
+     6,
+     256,
+     0.0234
+    ],
+    "cell16|s2|across|support": [
+     10,
+     256,
+     0.0391
+    ],
+    "cell16|s3|along|support": [
+     0,
+     256,
+     0.0
+    ],
+    "cell16|s3|across|support": [
+     0,
+     256,
+     0.0
+    ]
+   },
+   "x13c_or_pair_line": {
+    "8.64|all|cells0and2_support": [
+     92,
+     191,
+     0.4817
+    ],
+    "8.64|all|cell3_veto": [
+     54,
+     96,
+     0.5625
+    ],
+    "8.64|white|cells0and2_support": [
+     61,
+     95,
+     0.6421
+    ],
+    "8.64|white|cell3_veto": [
+     33,
+     48,
+     0.6875
+    ],
+    "8.64|correlated|cells0and2_support": [
+     31,
+     96,
+     0.3229
+    ],
+    "8.64|correlated|cell3_veto": [
+     21,
+     48,
+     0.4375
+    ],
+    "8.64|cell15_support": [
+     40,
+     96,
+     0.4167
+    ],
+    "9.362|all|cells0and2_support": [
+     63,
+     191,
+     0.3298
+    ],
+    "9.362|all|cell3_veto": [
+     47,
+     96,
+     0.4896
+    ],
+    "9.362|white|cells0and2_support": [
+     46,
+     96,
+     0.4792
+    ],
+    "9.362|white|cell3_veto": [
+     29,
+     48,
+     0.6042
+    ],
+    "9.362|correlated|cells0and2_support": [
+     17,
+     95,
+     0.1789
+    ],
+    "9.362|correlated|cell3_veto": [
+     18,
+     48,
+     0.375
+    ],
+    "9.362|cell15_support": [
+     35,
+     96,
+     0.3646
+    ],
+    "pooled|cell15_support": [
+     75,
+     192,
+     0.3906
+    ],
+    "cell19|s0.5|along|support": [
+     138,
+     256,
+     0.5391
+    ],
+    "cell19|s0.5|across|support": [
+     140,
+     256,
+     0.5469
+    ],
+    "cell19|s1|along|support": [
+     108,
+     256,
+     0.4219
+    ],
+    "cell19|s1|across|support": [
+     109,
+     256,
+     0.4258
+    ],
+    "cell16|s2|along|support": [
+     6,
+     256,
+     0.0234
+    ],
+    "cell16|s2|across|support": [
+     10,
+     256,
+     0.0391
+    ],
+    "cell16|s3|along|support": [
+     0,
+     256,
+     0.0
+    ],
+    "cell16|s3|across|support": [
+     0,
+     256,
+     0.0
+    ]
+   }
+  },
+  "calls": {
+   "gate_no_false": true,
+   "union_no_false": true,
+   "no_false_x11g_at_0.75": true,
+   "removed_correct_pass": true,
+   "cell19_recovered": true,
+   "union_signs_more": true,
+   "ceiling_not_lifted": true,
+   "gate_keeps_x13c": true
+  },
+  "other_limits": {
+   "0.75": {
+    "pair_line_gate": {
+     "signed_decisions": 1607,
+     "false_decisions": 0,
+     "parents_with_a_false_decision": 0
+    },
+    "x13c_or_pair_line": {
+     "signed_decisions": 1613,
+     "false_decisions": 0,
+     "parents_with_a_false_decision": 0
+    }
+   },
+   "1.5": {
+    "pair_line_gate": {
+     "signed_decisions": 1566,
+     "false_decisions": 0,
+     "parents_with_a_false_decision": 0
+    },
+    "x13c_or_pair_line": {
+     "signed_decisions": 1600,
+     "false_decisions": 0,
+     "parents_with_a_false_decision": 0
+    }
+   }
+  },
+  "largest_intercept_on_a_false_decision_of_x11g_vx": 0.5679
+ },
+ "predictions_for_the_48_unseen_parents": {
+  "ranges": {
+   "fractions": {
+    "pair_line_gate|support|8.64": [
+     0.37,
+     0.55
+    ],
+    "pair_line_gate|veto|8.64": [
+     0.45,
+     0.64
+    ],
+    "pair_line_gate|correlated_support|8.64": [
+     0.2,
+     0.45
+    ],
+    "x13c_or_pair_line|support|8.64": [
+     0.4,
+     0.56
+    ],
+    "x13c_or_pair_line|veto|8.64": [
+     0.45,
+     0.66
+    ],
+    "x13c_or_pair_line|correlated_support|8.64": [
+     0.2,
+     0.45
+    ],
+    "pair_line_gate|support|9.362": [
+     0.25,
+     0.39
+    ],
+    "pair_line_gate|veto|9.362": [
+     0.35,
+     0.6
+    ],
+    "pair_line_gate|correlated_support|9.362": [
+     0.09,
+     0.28
+    ],
+    "x13c_or_pair_line|support|9.362": [
+     0.26,
+     0.4
+    ],
+    "x13c_or_pair_line|veto|9.362": [
+     0.35,
+     0.6
+    ],
+    "x13c_or_pair_line|correlated_support|9.362": [
+     0.09,
+     0.28
+    ],
+    "pair_line_gate|cell19|s0.5|along": [
+     0.48,
+     0.6
+    ],
+    "pair_line_gate|cell19|s1|along": [
+     0.36,
+     0.48
+    ],
+    "pair_line_gate|cell19|s0.5|across": [
+     0.5,
+     0.61
+    ],
+    "pair_line_gate|cell19|s1|across": [
+     0.37,
+     0.49
+    ],
+    "pair_line_gate|cell15_support|pooled": [
+     0.27,
+     0.51
+    ],
+    "removed_correct_with_a_line|intercept_at_or_over_one_voxel": [
+     0.97,
+     1.0
+    ],
+    "kept_by_x13c|passes_the_gate": [
+     0.98,
+     1.0
+    ],
+    "correct_decisions_of_x11g|kept_by_the_gate": [
+     0.97,
+     0.99
+    ]
+   },
+   "counts": {
+    "signed|pair_line_gate": [
+     4475.0,
+     5127.0
+    ],
+    "signed|x13c_or_pair_line": [
+     4509.0,
+     5148.0
+    ],
+    "signed|x13c": [
+     3248.0,
+     3677.0
+    ],
+    "signed|x11g": [
+     4689.0,
+     5339.0
+    ],
+    "false|x11g": [
+     72.0,
+     216.0
+    ],
+    "false|x11g_with_a_line": [
+     64.0,
+     194.0
+    ]
+   },
+   "ratio_signed_by_the_union_over_signed_by_x13c": [
+    1.35,
+    1.44
+   ]
+  },
+  "ranges_are": "the 2.5 to 97.5 % span of 20,000 stand-in draws (each noise model's 8 seen parents stand in for 24 new ones, Dirichlet weights), used as nine-in-ten ranges",
+  "probability_that_each_is_true": [
+   {
+    "key": "gate_no_false",
+    "statement": "`pair_line_gate` makes no false decision",
+    "probability": 0.65
+   },
+   {
+    "key": "union_no_false",
+    "statement": "`x13c_or_pair_line` makes no false decision",
+    "probability": 0.55
+   },
+   {
+    "key": "no_false_x11g_at_0.75",
+    "statement": "no false decision of `x11g` that has a line has an intercept of 0.75 voxel or more",
+    "probability": 0.58
+   },
+   {
+    "key": "removed_correct_pass",
+    "statement": "of the correct decisions of `x11g` that the lag test removed and that have a line, 0.96 or more have an intercept of one voxel or more",
+    "probability": 0.9
+   },
+   {
+    "key": "cell19_recovered",
+    "statement": "at cell 19, 1.0 um a voxel along the shift, `pair_line_gate` supports 0.30 or more of the true proposals",
+    "probability": 0.95
+   },
+   {
+    "key": "union_signs_more",
+    "statement": "`x13c_or_pair_line` signs at least 1.25 times as many decisions as `x13c`",
+    "probability": 0.96
+   },
+   {
+    "key": "ceiling_not_lifted",
+    "statement": "under correlated noise at 9.362 um the cells 0+2 SUPPORT fraction of `x13c_or_pair_line` is under 0.20",
+    "probability": 0.6
+   },
+   {
+    "key": "gate_keeps_x13c",
+    "statement": "0.97 or more of the decisions `x13c` keeps pass the gate",
+    "probability": 0.93
+   }
+  ],
+  "how_sure": "Least sure about the first three. On Stage 3a every false decision of x11g sat in cell 14, where the displacement comes from shared structure and vanishes at zero separation, so a small intercept is what the mechanism gives (41 lines, the largest intercept 0.57 voxel). Three things could put a false decision through the gate on 48 more parents, and I put them at about one in twelve, one in seven and one in ten: a cell 14 line that is badly estimated; a ribbed unit whose alias lag falls inside the search window (on Stage 3a the six false ribbed decisions had no line, because the lag sat one rib period out on the edge of the window; an interior alias would give a line with an intercept of a rib period); and a false decision of x11g outside cell 14, which carries no reason for a small intercept. Together that is about two chances in three of a clean sheet for the gate, where the 16 seen parents alone would suggest much more. The union can also fail through x13c alone, to which the design freeze gives one chance in four on these parents; the two failures share causes, so the union gets 0.55 and not the product."
+ }
+}
