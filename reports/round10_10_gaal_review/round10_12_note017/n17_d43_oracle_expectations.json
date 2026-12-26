@@ -1,0 +1,290 @@
+{
+ "what": "Note 017, step 2, an addition to the audit of Decision 43: expectations Y1 to Y6 for a run of every layer of the arm on the audit's sample with the covariance of the law of the noise put in (`n17_d43_audit.py run --mode oracle`; seen worlds of 1069700|10697005 only, nothing drawn). Written before that run. 0.00 CU.",
+ "written_utc": "2026-12-25T21:46:37Z",
+ "why_this_run": "The counterfactual of the audit is itself miscalibrated (expectation X6, part a): too wide at the lattice half way under white noise and too narrow under correlated noise. The layers under a covariance that is right show what load a calibrated profile gate puts on the guards, which is the stress arm I propose for Part H. No evaluator has this covariance on real data; it is a yardstick.",
+ "what_i_knew_when_writing": {
+  "the audit of this note": "its run under the counterfactual and its reading (`n17_d43_analysis.json`), with the Stage 6 statistics of every main call under all three covariances",
+  "stage_6_exits_of_the_main_calls_of_the_sample_by_combination": {
+   "code": {
+    "EVEN_PROFILE": [
+     813,
+     1068,
+     1215,
+     657
+    ],
+    "ODD_COLLAPSE": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "ODD_PROFILE": [
+     86,
+     186,
+     243,
+     129
+    ],
+    "PASS": [
+     1165,
+     810,
+     606,
+     1277
+    ]
+   },
+   "smoothed": {
+    "COMMON_TEXTURE_ONLY": [
+     0,
+     0,
+     10,
+     10
+    ],
+    "EVEN_PROFILE": [
+     171,
+     149,
+     49,
+     44
+    ],
+    "ODD_COLLAPSE": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "ODD_PROFILE": [
+     16,
+     22,
+     0,
+     0
+    ],
+    "PASS": [
+     1877,
+     1893,
+     2005,
+     2009
+    ]
+   },
+   "oracle": {
+    "COMMON_TEXTURE_ONLY": [
+     36,
+     38,
+     30,
+     30
+    ],
+    "EVEN_PROFILE": [
+     102,
+     85,
+     111,
+     84
+    ],
+    "ODD_COLLAPSE": [
+     11,
+     9,
+     14,
+     14
+    ],
+    "ODD_PROFILE": [
+     14,
+     14,
+     8,
+     12
+    ],
+    "PASS": [
+     1901,
+     1918,
+     1901,
+     1924
+    ]
+   }
+  },
+  "what_those_exits_imply_if_only_stage_6_uses_the_covariance_[by combination]": {
+   "reference_signed_under_the_counterfactual": [
+    596,
+    586,
+    569,
+    573
+   ],
+   "of_them_passing_stage_6_under_the_law_of_the_noise": [
+    584,
+    579,
+    521,
+    528
+   ],
+   "main_calls_passing_stage_6_under_the_law_of_the_noise_and_not_under_the_counterfactual": [
+    101,
+    95,
+    44,
+    40
+   ],
+   "x11g_false_SUPPORT_on_cell_14_under_the_counterfactual": [
+    36,
+    25,
+    11,
+    19
+   ],
+   "of_those_x11g_rows_passing_stage_6_under_the_law_of_the_noise": [
+    33,
+    24,
+    10,
+    16
+   ],
+   "x13c_SUPPORT_of_CORRECT_in_the_other_cells_under_the_counterfactual": [
+    152,
+    137,
+    137,
+    129
+   ],
+   "of_those_x13c_rows_passing_stage_6_under_the_law_of_the_noise": [
+    151,
+    137,
+    135,
+    126
+   ],
+   "CORRECT_rows_of_the_other_cells_passing_stage_6_[counterfactual, law of the noise]": [
+    [
+     366,
+     372,
+     407,
+     407
+    ],
+    [
+     385,
+     388,
+     380,
+     386
+    ]
+   ]
+  },
+  "cell_14_of_the_sample": {
+   "white": {
+    "main_calls": 2304,
+    "exit_under_the_counterfactual": {
+     "PASS": 2244,
+     "EVEN_PROFILE": 30,
+     "ODD_PROFILE": 12,
+     "COMMON_TEXTURE_ONLY": 18
+    },
+    "exit_under_the_law_of_the_noise": {
+     "PASS": 2196,
+     "EVEN_PROFILE": 96,
+     "ODD_PROFILE": 12
+    },
+    "false_SUPPORTs_of_the_reference_under_the_counterfactual_by_combination": [
+     54,
+     54,
+     47,
+     56
+    ],
+    "of_them_passing_stage_6_under_the_law_of_the_noise": [
+     51,
+     53,
+     45,
+     53
+    ],
+    "calls_passing_under_the_law_of_the_noise_and_not_under_the_counterfactual": [
+     0,
+     0,
+     9,
+     9
+    ]
+   },
+   "correlated_gaussian_sigma_0p6_vx": {
+    "main_calls": 2304,
+    "exit_under_the_counterfactual": {
+     "PASS": 2239,
+     "EVEN_PROFILE": 65
+    },
+    "exit_under_the_law_of_the_noise": {
+     "PASS": 2187,
+     "COMMON_TEXTURE_ONLY": 117
+    },
+    "false_SUPPORTs_of_the_reference_under_the_counterfactual_by_combination": [
+     33,
+     27,
+     8,
+     17
+    ],
+    "of_them_passing_stage_6_under_the_law_of_the_noise": [
+     33,
+     27,
+     8,
+     17
+    ],
+    "calls_passing_under_the_law_of_the_noise_and_not_under_the_counterfactual": [
+     31,
+     34,
+     0,
+     0
+    ]
+   }
+  },
+  "reference_signed_under_the_counterfactual_by_combination": [
+   596,
+   586,
+   569,
+   573
+  ],
+  "reference_false_support_on_cell_14_[as committed, counterfactual]": [
+   165,
+   296
+  ],
+  "x13c_support_of_correct_in_cells_2_3_10_16_19_[as committed, counterfactual]": [
+   402,
+   555
+  ],
+  "nothing_of": "the run under the law of the noise; any row of Part D (its run was going on and no table of it had been gathered)"
+ },
+ "assumption_the_run_tests": "that the covariance enters the reference only at Stage 6, so that a main call which passes Stage 6 under two covariances ends the same way under both",
+ "expectations": [
+  {
+   "id": "Y1",
+   "about": "the reference by combination",
+   "expectation": "On the 8,256 rows of the sample the reference signs 520 to 630 rows in each of the four combinations of lattice position and direction. The two directions agree within 5 % at each lattice position. The largest over the smallest is between 1.05 and 1.20 (2.200 as committed, 1.047 under the counterfactual), with more rows signed on voxel centres than half way: the counterfactual is too wide at half way under white noise and lets through 45 to 48 signed rows there which a calibrated gate stops.",
+   "would_count_against": "a combination outside 520 to 630, directions more than 5 % apart at a lattice position, a ratio outside 1.05 to 1.20, or more rows signed half way than on centres",
+   "confidence": "medium"
+  },
+  {
+   "id": "Y2",
+   "about": "cell 14, the reference",
+   "expectation": "The reference's false SUPPORTs on cell 14 of the sample (4,608 rows) number 275 to 310 (165 as committed, 296 under the counterfactual): 195 to 215 under white noise and 80 to 98 under correlated noise. A calibrated gate puts about the same load on the guards as the counterfactual does. The four combinations stay unequal, by a factor of 1.35 to 1.80, because under correlated noise the lattice half way holds far fewer of them (8 and 17 against 33 and 27 under the counterfactual) for a reason that is not in Stage 6.",
+   "would_count_against": "a total outside 275 to 310, a noise model outside its interval, or a ratio outside 1.35 to 1.80",
+   "confidence": "medium"
+  },
+  {
+   "id": "Y3",
+   "about": "cell 14, the guarded layers",
+   "expectation": "`x13c` signs no false SUPPORT on cell 14 of the sample (at most one row), and neither does the one-ratio shadow. `x11g` signs 78 to 95 (41 as committed, 91 under the counterfactual).",
+   "would_count_against": "two or more false SUPPORTs of `x13c` or of the shadow on cell 14 of the sample, or `x11g` outside 78 to 95",
+   "confidence": "medium"
+  },
+  {
+   "id": "Y4",
+   "about": "the other cells (2, 3, 10, 16, 19)",
+   "expectation": "`x13c` signs 540 to 585 CORRECT proposals (402 as committed, 555 under the counterfactual), and no layer makes more than two false decisions in these cells.",
+   "would_count_against": "a count outside 540 to 585, or three or more false decisions of one layer",
+   "confidence": "medium"
+  },
+  {
+   "id": "Y5",
+   "about": "the two regression slots of Decision 40",
+   "expectation": "`x13c` signs false SUPPORTs on the same three rows of parent 43 (observations 29, 40 and 41, `B_to_A`) and on no other row of the two slots; the rows of parent 4 stay refused.",
+   "would_count_against": "another set of rows",
+   "confidence": "medium to high"
+  },
+  {
+   "id": "Y6",
+   "about": "my copy of the Stage 6 arithmetic under another covariance",
+   "expectation": "The rows of the sample that the reference ends with the even-profile reason number within two of 102, 85, 111 and 84 in the four combinations, which is what my copy of Stage 6 computed for the main calls under the law of the noise; with the odd-profile reason within two of 14, 14, 8 and 12, and with the reason of common texture only within two of 36, 38, 30 and 30.",
+   "would_count_against": "a combination off by more than two",
+   "confidence": "high"
+  }
+ ],
+ "inputs": {
+  "n17_d43_analysis.json": "73fd6b845420cdea39e65c8df807a3ba9a838723ada5bf14a64747c7a2f1ec39",
+  "n17_d43_stage6.csv": "35805c20f8f54f06049774bab074d9627ec6d7732ae75970687ebfbcb0d3a4fc",
+  "n17_d43_rows.csv": "e9334232ff5370adc6072778550f48c111e7bf7e4507853b9143a1c941bdaae8",
+  "n17_d43_audit.py": "ec07ef303d503403140fcedcf1840ecc7c42d31a09c6ea740535de584f68825b",
+  "n17_d43_validate.json": "e8311d93cc481bf0b9e0cc71ddc97a79b63dbf6c9545c71d70474320c760dec0",
+  "n17_d43_expectations.json": "37d57b90b03a61f4dc33f1a5f88ebb2a2f92dd2e0e32ed1cd07a20679e46e0ee"
+ },
+ "script_sha256": "1e668c309abc684a79c05a0ca608ec0225e2d1bbffcc723ff614a380cd771943"
+}

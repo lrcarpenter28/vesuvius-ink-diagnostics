@@ -1,0 +1,272 @@
+{
+ "what": "Note 017, step 2: expectations for the zero-entropy audit of Decision 43, written before any world is replayed and before the committed tables are tabulated for it. No world built, no random number drawn. 0.00 CU.",
+ "written_utc": "2026-12-25T18:32:06Z",
+ "what_i_knew_when_writing": [
+  "the text of Note 016, its counts in section 1.5 included",
+  "the source of `_joint_multistation_pair_cov`, of Stage 6 of the base evaluator, of the two noise estimators and of the builder",
+  "my own Notes 013 and 015; I had not tabulated their row tables by lattice position and direction for the reasons of the reference, and had replayed nothing for this audit"
+ ],
+ "model": {
+  "what": "one station, in the plane of the chart, flat parallel sheets, white voxel noise, the target disc of 95 micrometres on the source chart as the mask, the evaluator's smoothing (sigma 1.35 chart pixels, truncated at 4 sigma, divided by the smoothed mask). `variance_factor_the_code_assumes` is (per-pixel stencil variance of the source sample + that of the destination value interpolated at the source pixel) times the kernel energy, with the code's correlation multiplier and tap-pair terms when the lateral length the estimator would return exceeds its thresholds. `true_variance_factor_white_noise` is the exact variance of the smoothed field. The weights along the normal are left out: they multiply both alike.",
+  "rows": [
+   {
+    "pitch_um": 8.64,
+    "lattice": "on_centres",
+    "direction": "A_to_B",
+    "pixels_in_the_disc": 384,
+    "kernel_energy_of_the_code": 0.052335,
+    "lateral_lag1_correlation_source_chart": 0.0,
+    "lateral_lag1_correlation_destination_chart": 0.1887,
+    "lambda_parallel_the_estimator_would_return_vx": 0.0,
+    "kernel_energy_after_the_code_s_correlation_multiplier": 0.052335,
+    "per_pixel_factor_source": 1.0,
+    "per_pixel_factor_destination": 0.29586,
+    "variance_factor_the_code_assumes": 0.067818,
+    "true_factor_source": 0.052335,
+    "true_factor_destination": 0.042597,
+    "true_variance_factor_white_noise": 0.094931,
+    "true_over_code": 1.3998,
+    "true_over_code_if_lambda_were_zero": 1.3998
+   },
+   {
+    "pitch_um": 8.64,
+    "lattice": "on_centres",
+    "direction": "B_to_A",
+    "pixels_in_the_disc": 325,
+    "kernel_energy_of_the_code": 0.053243,
+    "lateral_lag1_correlation_source_chart": 0.1887,
+    "lateral_lag1_correlation_destination_chart": 0.0,
+    "lambda_parallel_the_estimator_would_return_vx": 0.0,
+    "kernel_energy_after_the_code_s_correlation_multiplier": 0.053243,
+    "per_pixel_factor_source": 0.48196,
+    "per_pixel_factor_destination": 0.48196,
+    "variance_factor_the_code_assumes": 0.051322,
+    "true_factor_source": 0.041642,
+    "true_factor_destination": 0.041642,
+    "true_variance_factor_white_noise": 0.083283,
+    "true_over_code": 1.6228,
+    "true_over_code_if_lambda_were_zero": 1.6228
+   },
+   {
+    "pitch_um": 8.64,
+    "lattice": "half_way",
+    "direction": "A_to_B",
+    "pixels_in_the_disc": 384,
+    "kernel_energy_of_the_code": 0.052335,
+    "lateral_lag1_correlation_source_chart": 0.5,
+    "lateral_lag1_correlation_destination_chart": 0.1978,
+    "lambda_parallel_the_estimator_would_return_vx": 0.4873,
+    "kernel_energy_after_the_code_s_correlation_multiplier": 0.069076,
+    "per_pixel_factor_source": 0.32795,
+    "per_pixel_factor_destination": 0.28777,
+    "variance_factor_the_code_assumes": 0.042531,
+    "true_factor_source": 0.043476,
+    "true_factor_destination": 0.040962,
+    "true_variance_factor_white_noise": 0.084438,
+    "true_over_code": 1.9853,
+    "true_over_code_if_lambda_were_zero": 3.4528
+   },
+   {
+    "pitch_um": 8.64,
+    "lattice": "half_way",
+    "direction": "B_to_A",
+    "pixels_in_the_disc": 325,
+    "kernel_energy_of_the_code": 0.053243,
+    "lateral_lag1_correlation_source_chart": 0.1978,
+    "lateral_lag1_correlation_destination_chart": 0.5,
+    "lambda_parallel_the_estimator_would_return_vx": 0.4873,
+    "kernel_energy_after_the_code_s_correlation_multiplier": 0.070274,
+    "per_pixel_factor_source": 0.47943,
+    "per_pixel_factor_destination": 0.24921,
+    "variance_factor_the_code_assumes": 0.051205,
+    "true_factor_source": 0.040408,
+    "true_factor_destination": 0.035997,
+    "true_variance_factor_white_noise": 0.076405,
+    "true_over_code": 1.4921,
+    "true_over_code_if_lambda_were_zero": 2.4228
+   },
+   {
+    "pitch_um": 9.362,
+    "lattice": "on_centres",
+    "direction": "A_to_B",
+    "pixels_in_the_disc": 332,
+    "kernel_energy_of_the_code": 0.052901,
+    "lateral_lag1_correlation_source_chart": 0.0,
+    "lateral_lag1_correlation_destination_chart": 0.1852,
+    "lambda_parallel_the_estimator_would_return_vx": 0.0,
+    "kernel_energy_after_the_code_s_correlation_multiplier": 0.052901,
+    "per_pixel_factor_source": 1.0,
+    "per_pixel_factor_destination": 0.23431,
+    "variance_factor_the_code_assumes": 0.065296,
+    "true_factor_source": 0.052901,
+    "true_factor_destination": 0.04045,
+    "true_variance_factor_white_noise": 0.093351,
+    "true_over_code": 1.4297,
+    "true_over_code_if_lambda_were_zero": 1.4297
+   },
+   {
+    "pitch_um": 9.362,
+    "lattice": "on_centres",
+    "direction": "B_to_A",
+    "pixels_in_the_disc": 276,
+    "kernel_energy_of_the_code": 0.053863,
+    "lateral_lag1_correlation_source_chart": 0.1852,
+    "lateral_lag1_correlation_destination_chart": 0.0,
+    "lambda_parallel_the_estimator_would_return_vx": 0.0,
+    "kernel_energy_after_the_code_s_correlation_multiplier": 0.053863,
+    "per_pixel_factor_source": 0.40794,
+    "per_pixel_factor_destination": 0.40794,
+    "variance_factor_the_code_assumes": 0.043946,
+    "true_factor_source": 0.040456,
+    "true_factor_destination": 0.040456,
+    "true_variance_factor_white_noise": 0.080911,
+    "true_over_code": 1.8411,
+    "true_over_code_if_lambda_were_zero": 1.8411
+   },
+   {
+    "pitch_um": 9.362,
+    "lattice": "half_way",
+    "direction": "A_to_B",
+    "pixels_in_the_disc": 332,
+    "kernel_energy_of_the_code": 0.052901,
+    "lateral_lag1_correlation_source_chart": 0.5,
+    "lateral_lag1_correlation_destination_chart": 0.2076,
+    "lambda_parallel_the_estimator_would_return_vx": 0.4905,
+    "kernel_energy_after_the_code_s_correlation_multiplier": 0.070646,
+    "per_pixel_factor_source": 0.32909,
+    "per_pixel_factor_destination": 0.2866,
+    "variance_factor_the_code_assumes": 0.043496,
+    "true_factor_source": 0.043834,
+    "true_factor_destination": 0.041608,
+    "true_variance_factor_white_noise": 0.085442,
+    "true_over_code": 1.9644,
+    "true_over_code_if_lambda_were_zero": 3.4706
+   },
+   {
+    "pitch_um": 9.362,
+    "lattice": "half_way",
+    "direction": "B_to_A",
+    "pixels_in_the_disc": 276,
+    "kernel_energy_of_the_code": 0.053863,
+    "lateral_lag1_correlation_source_chart": 0.2076,
+    "lateral_lag1_correlation_destination_chart": 0.5,
+    "lambda_parallel_the_estimator_would_return_vx": 0.4905,
+    "kernel_energy_after_the_code_s_correlation_multiplier": 0.071931,
+    "per_pixel_factor_source": 0.5444,
+    "per_pixel_factor_destination": 0.23758,
+    "variance_factor_the_code_assumes": 0.056249,
+    "true_factor_source": 0.042595,
+    "true_factor_destination": 0.035389,
+    "true_variance_factor_white_noise": 0.077984,
+    "true_over_code": 1.3864,
+    "true_over_code_if_lambda_were_zero": 2.2207
+   }
+  ]
+ },
+ "expectations": [
+  {
+   "id": "X1",
+   "about": "the committed row tables (64 parents of 1069700|10697005)",
+   "expectation": "Weaver's counts of Note 016 section 1.5 reproduce from my tables for the reference layer (`exp1010_psdfb`) on the 33,024 positive-family rows at the unequal chart pitch, in the order on centres A_to_B, on centres B_to_A, half way A_to_B, half way B_to_A: 1,710 / 1,256 / 768 / 1,810 signed; 2,905 / 3,985 / 5,076 / 2,550 with the even-profile reason; 424 / 774 / 905 / 423 with the odd-profile reason; cell 14: 253 / 139 / 79 / 283 signed, of which 253 / 139 / 79 / 280 are false SUPPORTs (the difference of three in the last combination being vetoes).",
+   "would_count_against": "any count differing; or the counts belonging to another layer than the reference",
+   "confidence": "high for the counts, medium for the layer"
+  },
+  {
+   "id": "X2",
+   "about": "the mechanism under white noise",
+   "expectation": "The code's diagonal of Sigma_E and Sigma_O is below the variance the smoothed station fields really have in ALL four combinations, not only in the two that sign less. The size follows the model in this file (`true_over_code`): larger in on centres B_to_A than in on centres A_to_B, and larger in half way A_to_B than in half way B_to_A. I expect the measured ratio (realised noise of the seen world, pushed through the evaluator's own stencils and smoothing, over the code's diagonal with the true voxel variance put in) to lie within 20 % of the model's figure in each combination and pitch.",
+   "would_count_against": "a measured ratio outside 20 % of the model in a combination; or a ratio at or below 1.1 in any combination",
+   "confidence": "medium"
+  },
+  {
+   "id": "X3",
+   "about": "the lateral correlation switch",
+   "expectation": "In white-noise worlds the evaluator's `lambda_parallel_vx` is 0 at the lattice on centres and above 0.25 at the lattice half way, in both directions, because the half-way chart's own interpolation looks like laterally correlated noise to the estimator. That switches on the code's correlation multiplier and tap-pair terms and raises its Sigma at half way by a factor between 1.3 and 2.2, which is why half way B_to_A is not suppressed although it is interpolated more than on centres B_to_A. So the four-way pattern is the product of two things: the missing interpolation term (Weaver's suspect) and this switch.",
+   "would_count_against": "lambda_parallel_vx equal to 0 in most white half-way calls, or above 0.25 in most white on-centres calls",
+   "confidence": "medium"
+  },
+  {
+   "id": "X4",
+   "about": "what moves and what does not",
+   "expectation": "Of the Stage 6 quantities, the ones that move with (lattice, direction) are the diagonals of Sigma_E and Sigma_O as the code computes them; the numerators do not: the mean square of the even residual `e_res` and of the odd residual `res_o` (both free of Sigma when the stations are weighted equally) differ between the four combinations by less than 25 % in cells 2, 3 and 10, whose textures do not change with depth. `gof_even_joint` and `gof_odd_joint` then move as the inverse of the code's Sigma.",
+   "would_count_against": "a residual mean square in cells 2, 3, 10 differing by more than 25 % between combinations",
+   "confidence": "medium-low: I have not measured any of this"
+  },
+  {
+   "id": "X5",
+   "about": "correlated-noise worlds",
+   "expectation": "I have no reliable figure. The code's multiplier uses a length estimated from a chart, in voxels, against a smoothing width in chart pixels, and my arithmetic gives a true variance two to four times the code's even on an uninterpolated chart. I expect the measured ratio to be above 1.5 in all four combinations and the ordering within a lattice to be the same as under white noise.",
+   "would_count_against": "a ratio below 1.5 in a combination, or the opposite ordering within a lattice",
+   "confidence": "low"
+  },
+  {
+   "id": "X6",
+   "about": "Sigma computed from the smoothed fields (same noise model as the code: white, or the separable exponential with the estimated lengths)",
+   "expectation": "(a) White worlds: the noise-only statistic (realised noise alone, same formula as `gof_even_joint`) has a median between 0.85 and 1.15 in every combination, against the model's `true_over_code` under the code's Sigma. (b) All spb = 1.08 worlds of the 16 parents: the share of main calls with `gof_even_joint > 2.5` falls to less than half of its share under the code's Sigma in every combination, and the difference between the highest and the lowest of the four shares falls to less than half. (c) Correlated worlds: the exponential model is not the law the noise was drawn from, so the noise-only median stays off 1 (I expect between 0.6 and 1.8).",
+   "would_count_against": "(a) a median outside 0.85 to 1.15; (b) a share not halved, or the spread not halved",
+   "confidence": "(a) high, (b) medium, (c) low"
+  },
+  {
+   "id": "X7",
+   "about": "cell 14 under the changed Sigma, 16 parents of Stage 3a, all layers re-run",
+   "expectation": "The reference's false SUPPORTs rise in the two suppressed combinations (on centres B_to_A, half way A_to_B) by at least half of their present count each; the ratio of the largest to the smallest of the four counts falls below 2.0 (it is about 3.5 on 64 parents); the total over the four rises by between 20 % and 120 %. The rise is smaller than the fall in profile rejections, because a larger Sigma also lowers `z_odd` (more rows end as common texture only) and widens the admissible width set. The candidate `x13c` signs at most five more false SUPPORTs on cell 14 than it does now on these parents: its guards take most of the added load.",
+   "would_count_against": "no rise in a suppressed combination; a total rise outside 20 % to 120 %; `x13c` signing more than five additional false SUPPORTs",
+   "confidence": "low to medium: this is the part that has to be measured"
+  },
+  {
+   "id": "X8",
+   "about": "the other spb = 1.08 cells under the changed Sigma (2, 3, 10, 16, 19)",
+   "expectation": "The candidate's SUPPORTs of CORRECT proposals rise (cell 2 and the `res0` proposals of cells 16 and 19 that are CORRECT) by between 10 % and 80 %; its false decisions in these cells rise by no more than three in total.",
+   "would_count_against": "no rise in yield, or more than three additional false decisions",
+   "confidence": "low"
+  },
+  {
+   "id": "X9",
+   "about": "the committed row tables, cells at equal chart pitch (spb = 1.0)",
+   "expectation": "If the mechanism is what I think, it does not need unequal pitches: at equal pitch the two charts coincide, the direction does not matter, and the lattice does. The share of positive-family rows of the reference ending with the even-profile reason is higher at the lattice half way than on centres, in both directions, and the two directions differ from one another by less than 15 % of their mean at each lattice.",
+   "would_count_against": "no excess at half way, or a direction difference above 15 %",
+   "confidence": "medium"
+  }
+ ],
+ "sample_fixed_here": {
+  "parents": [
+   0,
+   5,
+   10,
+   15,
+   19,
+   22,
+   25,
+   28,
+   35,
+   38,
+   41,
+   44,
+   48,
+   53,
+   58,
+   63
+  ],
+  "why_these": "the 16 parents of Stage 3a: a resolution IV fraction of the 64 fixed in Note 013 before any of their outcomes existed; lattice position, noise model and faint corner are fully crossed in it, twice",
+  "families": [
+   "F3_voronoi_cellular",
+   "F4_bandpass_warped",
+   "F6_low_snr_faint"
+  ],
+  "pitches_um": [
+   8.64,
+   9.362
+  ],
+  "cells": [
+   2,
+   3,
+   10,
+   14,
+   16,
+   19
+  ],
+  "observations": 8256,
+  "two_further_slots_reported_apart": "parent 43, band-pass, cell 14, 9.362 (the slot that failed S1) and parent 4, band-pass, cell 14, 8.640: the two regression slots of Decision 40"
+ },
+ "script_sha256": "a81cab91b8970b64e856335a25f7fb498b9ad37697c7ff492e113e9b5d3df4ab"
+}

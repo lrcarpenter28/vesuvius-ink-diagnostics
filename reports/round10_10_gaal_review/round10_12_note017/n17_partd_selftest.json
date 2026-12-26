@@ -1,0 +1,780 @@
+{
+ "what": "Note 017, step 3: self-test of the Part D script on seen worlds (slots of 1069700|10697005 with committed rows, also without their noise and rearranged; the world of Weaver's unit test of the helper under 1069600|10696199). No world of 1069600|10696123 is built. 0.00 CU.",
+ "started_utc": "2026-12-25T20:42:13Z",
+ "claims": [
+  {
+   "claim": "1a. my composition gives the builder's volume on every seen scene tried (digest of the committed row)",
+   "holds": true,
+   "detail": {
+    "scene_directions": 56,
+    "equal": 56
+   }
+  },
+  {
+   "claim": "1b. surfaces, masks and the direct proposal as I make them give the committed observation digest",
+   "holds": true,
+   "detail": {
+    "observations": 56,
+    "equal": 56
+   }
+  },
+  {
+   "claim": "1c. the arm with two surrogates and the anchor-stage policy returns the committed statistics wherever the committed row holds one",
+   "holds": true,
+   "detail": {
+    "values_compared": 673,
+    "equal": 673,
+    "rows_with_a_committed_first_ratio": 15
+   }
+  },
+  {
+   "claim": "1d. the four-pair line from my own stations and peak finder equals the arm's committed line to four decimals",
+   "holds": true,
+   "detail": {
+    "lines_compared": 56,
+    "equal": 56
+   }
+  },
+  {
+   "claim": "1e. my copy of the arm's peak finder returns the arm's lag, correlation, edge flag and second peak exactly",
+   "holds": true,
+   "detail": {
+    "peaks_compared": 1220,
+    "equal": 1220
+   }
+  },
+  {
+   "claim": "1f. the stack: my reading of the spline equals scipy's own to 1e-9; the spline is off from the computed correlations by under 0.05 at its maxima, which is why the three reported values are computed correlations",
+   "holds": true,
+   "detail": {
+    "scene_directions": 20,
+    "largest_mine_minus_scipy": 4.440892098500626e-16,
+    "largest_spline_minus_computed": 0.029517973975104916,
+    "median_spline_minus_computed": 0.011019358141818869,
+    "reported_minus_spline_[static,oblique,free]_median": [
+     0.009875424383347431,
+     0.009374913534937745,
+     0.010894957066968913
+    ]
+   }
+  },
+  {
+   "claim": "1g. the stack's three maxima are converged: a second, longer polish from each reported solution gains under 0.0002",
+   "holds": true,
+   "detail": {
+    "scene_directions": 20,
+    "largest_gain_[static,oblique,free]": [
+     2.5224841104787288e-09,
+     2.7574061922663873e-09,
+     4.38398428670439e-10
+    ],
+    "median_gain_[static,oblique,free]": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "claim": "2a. the oblique structure by itself, without sheet textures and without noise: the 25-pair plane gives the built slope within 5 % and leaves under 0.1 voxel at zero separation",
+   "holds": true,
+   "detail": [
+    {
+     "plane_slope_along_drift_um_per_vx": 2.0142,
+     "plane_intercept_um": 0.1115,
+     "plane_rms_um": 0.046,
+     "zero_separation_share": 0.0003
+    },
+    {
+     "plane_slope_along_drift_um_per_vx": 1.9946,
+     "plane_intercept_um": 0.1393,
+     "plane_rms_um": 0.0256,
+     "zero_separation_share": 0.0103
+    }
+   ]
+  },
+  {
+   "claim": "2b. oblique structure at a share of 0.50 beside unrelated sheet textures, without noise: the differenced fields give the lag of the moving part at the middle separation within 5 %, although the plane of the plain lags is bent by the sheet textures",
+   "holds": true,
+   "detail": [
+    {
+     "differenced_lag_outermost_along_drift_um": 12.4958,
+     "differenced_corr_outermost": 0.9872,
+     "plane_slope_along_drift_um_per_vx": 1.6917,
+     "plane_intercept_um": 3.1883,
+     "dilution": 0.5177
+    },
+    {
+     "differenced_lag_outermost_along_drift_um": 12.599,
+     "differenced_corr_outermost": 0.9827,
+     "plane_slope_along_drift_um_per_vx": 1.8921,
+     "plane_intercept_um": 2.2313,
+     "dilution": 0.466
+    }
+   ]
+  },
+  {
+   "claim": "2c. planted real shift without noise: every cross-sheet lag within 1 um of the shift, a zero-separation share of 0.9 to 1.1, and under 0.5 um of lag within a side",
+   "holds": true,
+   "detail": [
+    {
+     "largest_distance_of_a_cross_lag_from_18_along_shift_um": 0.269,
+     "zero_separation_share": 0.9908,
+     "within_a_lag_at_3p75_along_drift_um": -0.1567,
+     "within_b_lag_at_3p75_along_drift_um": 0.1355
+    },
+    {
+     "largest_distance_of_a_cross_lag_from_18_along_shift_um": 0.1839,
+     "zero_separation_share": 0.9907,
+     "within_a_lag_at_3p75_along_drift_um": -0.1355,
+     "within_b_lag_at_3p75_along_drift_um": 0.1567
+    }
+   ]
+  },
+  {
+   "claim": "2d. planted tilted shift without noise: plane slope within 15 % of the tilt, intercept along the shift within 2 um of 18, within-side lags of -3.75 and +3.75 um within 0.6 um, dilution 0.85 to 1.15",
+   "holds": true,
+   "detail": [
+    {
+     "plane_slope_along_drift_um_per_vx": 1.0517,
+     "plane_intercept_along_shift_um": 17.7183,
+     "within_a_lag_at_3p75_along_drift_um": -3.9448,
+     "within_b_lag_at_3p75_along_drift_um": 3.9451,
+     "dilution": 1.0089
+    },
+    {
+     "plane_slope_along_drift_um_per_vx": 1.0268,
+     "plane_intercept_along_shift_um": 17.849,
+     "within_a_lag_at_3p75_along_drift_um": -3.9451,
+     "within_b_lag_at_3p75_along_drift_um": 3.9448,
+     "dilution": 1.0332
+    }
+   ]
+  },
+  {
+   "claim": "2e. the stack on planted scenes without noise: the real shift is found by the static model within 1 um and beats the oblique model; the oblique structure by itself is found by the oblique model within 5 % of its slope and beats the static model; the tilted shift is found by the free model within 2 um and 15 %, which beats both",
+   "holds": true,
+   "detail": {
+    "shift": [
+     [
+      0.991271,
+      0.876757,
+      0.991283
+     ],
+     [
+      0.987562,
+      0.873502,
+      0.987574
+     ]
+    ],
+    "oblique_only": [
+     [
+      0.955073,
+      0.994832,
+      0.994836
+     ],
+     [
+      0.956374,
+      0.991364,
+      0.991369
+     ]
+    ],
+    "oblique_share50": [
+     [
+      0.622214,
+      0.640618,
+      0.642442
+     ],
+     [
+      0.593204,
+      0.610994,
+      0.611686
+     ]
+    ],
+    "tilted": [
+     [
+      0.97404,
+      0.880293,
+      0.991633
+     ],
+     [
+      0.972959,
+      0.879632,
+      0.989479
+     ]
+    ],
+    "shift_on_oblique_across": [
+     [
+      0.661446,
+      0.651786,
+      0.66735
+     ],
+     [
+      0.648147,
+      0.638476,
+      0.654107
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3. the helper's seen test world builds with the tuple of Weaver's unit test, its true proposal is 18 um along the jump direction as I read it from the parent block, and it passes through both tiers",
+   "holds": true,
+   "detail": {
+    "observations": 12,
+    "measured": 4
+   }
+  },
+  {
+   "claim": "4. 86 scenes x 3 families x 2 pitches have 516 distinct stream codes, none of them a code of the builder's cells or parent blocks, none reserved; helper offsets lie in 200 to 989",
+   "holds": true,
+   "detail": {
+    "codes": 516,
+    "smallest": 200,
+    "largest": 22093,
+    "parents": [
+     [
+      0,
+      "H1"
+     ],
+     [
+      1,
+      "H1"
+     ],
+     [
+      2,
+      "H1"
+     ],
+     [
+      3,
+      "H1"
+     ],
+     [
+      12,
+      "H1"
+     ],
+     [
+      13,
+      "H1"
+     ],
+     [
+      14,
+      "H1"
+     ],
+     [
+      15,
+      "H1"
+     ],
+     [
+      20,
+      "H2"
+     ],
+     [
+      21,
+      "H2"
+     ],
+     [
+      22,
+      "H2"
+     ],
+     [
+      23,
+      "H2"
+     ],
+     [
+      24,
+      "H2"
+     ],
+     [
+      25,
+      "H2"
+     ],
+     [
+      26,
+      "H2"
+     ],
+     [
+      27,
+      "H2"
+     ],
+     [
+      32,
+      "H1"
+     ],
+     [
+      33,
+      "H1"
+     ],
+     [
+      34,
+      "H1"
+     ],
+     [
+      35,
+      "H1"
+     ],
+     [
+      44,
+      "H1"
+     ],
+     [
+      45,
+      "H1"
+     ],
+     [
+      46,
+      "H1"
+     ],
+     [
+      47,
+      "H1"
+     ],
+     [
+      52,
+      "H2"
+     ],
+     [
+      53,
+      "H2"
+     ],
+     [
+      54,
+      "H2"
+     ],
+     [
+      55,
+      "H2"
+     ],
+     [
+      56,
+      "H2"
+     ],
+     [
+      57,
+      "H2"
+     ],
+     [
+      58,
+      "H2"
+     ],
+     [
+      59,
+      "H2"
+     ]
+    ]
+   }
+  }
+ ],
+ "all_claims_hold": true,
+ "detail": {
+  "first_mismatches": [],
+  "seconds_per_scene_direction_seen_slots": {
+   "build_and_proposal": 0.203,
+   "station_lags_and_stacks": 1.324,
+   "arm": 1.032,
+   "measured": 56
+  },
+  "planted_without_noise": {
+   "oblique_structure_only_slope2_along_A_to_B": {
+    "plane_slope_along_drift_um_per_vx": 2.0142,
+    "plane_intercept_um": 0.1115,
+    "plane_intercept_along_shift_um": 0.0018,
+    "plane_rms_um": 0.046,
+    "zero_separation_share": 0.0003,
+    "largest_distance_of_a_cross_lag_from_18_along_shift_um": 12.9687,
+    "within_a_lag_at_3p75_along_drift_um": -7.4914,
+    "within_b_lag_at_3p75_along_drift_um": 7.469,
+    "within_coherence_3p75": 0.9991,
+    "dilution": 0.9952,
+    "differenced_lag_outermost_along_drift_um": 12.5144,
+    "differenced_lag_outermost_along_shift_um": 12.5144,
+    "differenced_corr_outermost": 0.9892,
+    "stack_static_p": 0.955073,
+    "stack_oblique_p": 0.994832,
+    "stack_free_p": 0.994836,
+    "stack_static_lag_um": [
+     -2.492,
+     -11.929
+    ],
+    "stack_static_lag_distance_from_18_along_shift_um": 5.8174,
+    "stack_oblique_slope_along_drift_um_per_vx": 2.0144,
+    "stack_free_intercept_distance_from_18_along_shift_um": 17.9972,
+    "stack_free_intercept_um": 0.1094,
+    "stack_free_slope_along_drift_um_per_vx": 2.014,
+    "stack5_static_p": 0.916561,
+    "stack5_oblique_p": 0.994851,
+    "stack5_free_p": 0.994858,
+    "sep_00_vx": 2.5,
+    "built_drift_um_per_vx": 2.0
+   },
+   "oblique_structure_only_slope2_along_B_to_A": {
+    "plane_slope_along_drift_um_per_vx": 1.9946,
+    "plane_intercept_um": 0.1393,
+    "plane_intercept_along_shift_um": 0.1288,
+    "plane_rms_um": 0.0256,
+    "zero_separation_share": 0.0103,
+    "largest_distance_of_a_cross_lag_from_18_along_shift_um": 12.9193,
+    "within_a_lag_at_3p75_along_drift_um": -7.469,
+    "within_b_lag_at_3p75_along_drift_um": 7.4914,
+    "within_coherence_3p75": 0.9991,
+    "dilution": 1.005,
+    "differenced_lag_outermost_along_drift_um": 12.5914,
+    "differenced_lag_outermost_along_shift_um": 12.5914,
+    "differenced_corr_outermost": 0.9849,
+    "stack_static_p": 0.956374,
+    "stack_oblique_p": 0.991364,
+    "stack_free_p": 0.991369,
+    "stack_static_lag_um": [
+     2.608,
+     12.114
+    ],
+    "stack_static_lag_distance_from_18_along_shift_um": 5.6098,
+    "stack_oblique_slope_along_drift_um_per_vx": 2.0143,
+    "stack_free_intercept_distance_from_18_along_shift_um": 17.8736,
+    "stack_free_intercept_um": 0.1371,
+    "stack_free_slope_along_drift_um_per_vx": 1.9956,
+    "stack5_static_p": 0.922407,
+    "stack5_oblique_p": 0.991379,
+    "stack5_free_p": 0.991386,
+    "sep_00_vx": 2.5,
+    "built_drift_um_per_vx": 2.0
+   },
+   "oblique_alone_share50_slope2_along_A_to_B": {
+    "plane_slope_along_drift_um_per_vx": 1.6917,
+    "plane_intercept_um": 3.1883,
+    "plane_intercept_along_shift_um": 3.1875,
+    "plane_rms_um": 0.15,
+    "zero_separation_share": 0.2313,
+    "largest_distance_of_a_cross_lag_from_18_along_shift_um": 10.8256,
+    "within_a_lag_at_3p75_along_drift_um": -3.2536,
+    "within_b_lag_at_3p75_along_drift_um": 3.2534,
+    "within_coherence_3p75": 0.948,
+    "dilution": 0.5177,
+    "differenced_lag_outermost_along_drift_um": 12.4958,
+    "differenced_lag_outermost_along_shift_um": 12.4958,
+    "differenced_corr_outermost": 0.9872,
+    "stack_static_p": 0.622214,
+    "stack_oblique_p": 0.640618,
+    "stack_free_p": 0.642442,
+    "stack_static_lag_um": [
+     -2.239,
+     -13.313
+    ],
+    "stack_static_lag_distance_from_18_along_shift_um": 4.5774,
+    "stack_oblique_slope_along_drift_um_per_vx": 2.1647,
+    "stack_free_intercept_distance_from_18_along_shift_um": 14.8056,
+    "stack_free_intercept_um": 3.1959,
+    "stack_free_slope_along_drift_um_per_vx": 1.6899,
+    "stack5_static_p": 0.600758,
+    "stack5_oblique_p": 0.637332,
+    "stack5_free_p": 0.640659,
+    "sep_00_vx": 2.5,
+    "built_drift_um_per_vx": 2.0
+   },
+   "oblique_alone_share50_slope2_along_B_to_A": {
+    "plane_slope_along_drift_um_per_vx": 1.8921,
+    "plane_intercept_um": 2.2313,
+    "plane_intercept_along_shift_um": 2.0549,
+    "plane_rms_um": 0.1731,
+    "zero_separation_share": 0.1496,
+    "largest_distance_of_a_cross_lag_from_18_along_shift_um": 11.3743,
+    "within_a_lag_at_3p75_along_drift_um": -3.2534,
+    "within_b_lag_at_3p75_along_drift_um": 3.2536,
+    "within_coherence_3p75": 0.948,
+    "dilution": 0.466,
+    "differenced_lag_outermost_along_drift_um": 12.599,
+    "differenced_lag_outermost_along_shift_um": 12.599,
+    "differenced_corr_outermost": 0.9827,
+    "stack_static_p": 0.593204,
+    "stack_oblique_p": 0.610994,
+    "stack_free_p": 0.611686,
+    "stack_static_lag_um": [
+     2.588,
+     13.457
+    ],
+    "stack_static_lag_distance_from_18_along_shift_um": 4.3229,
+    "stack_oblique_slope_along_drift_um_per_vx": 2.2021,
+    "stack_free_intercept_distance_from_18_along_shift_um": 15.9734,
+    "stack_free_intercept_um": 2.2306,
+    "stack_free_slope_along_drift_um_per_vx": 1.8935,
+    "stack5_static_p": 0.575448,
+    "stack5_oblique_p": 0.61041,
+    "stack5_free_p": 0.611747,
+    "sep_00_vx": 2.5,
+    "built_drift_um_per_vx": 2.0
+   },
+   "shift_alone_18_A_to_B": {
+    "plane_slope_along_drift_um_per_vx": 0.0268,
+    "plane_intercept_um": 17.9851,
+    "plane_intercept_along_shift_um": 17.9841,
+    "plane_rms_um": 0.0534,
+    "zero_separation_share": 0.9908,
+    "largest_distance_of_a_cross_lag_from_18_along_shift_um": 0.269,
+    "within_a_lag_at_3p75_along_drift_um": -0.1567,
+    "within_b_lag_at_3p75_along_drift_um": 0.1355,
+    "within_coherence_3p75": 0.9995,
+    "dilution": null,
+    "differenced_lag_outermost_along_drift_um": 0.0205,
+    "differenced_lag_outermost_along_shift_um": 0.0205,
+    "differenced_corr_outermost": 0.9899,
+    "stack_static_p": 0.991271,
+    "stack_oblique_p": 0.876757,
+    "stack_free_p": 0.991283,
+    "stack_static_lag_um": [
+     -3.792,
+     -17.749
+    ],
+    "stack_static_lag_distance_from_18_along_shift_um": 0.2335,
+    "stack_oblique_slope_along_drift_um_per_vx": 2.6846,
+    "stack_free_intercept_distance_from_18_along_shift_um": 0.1912,
+    "stack_free_intercept_um": 17.9864,
+    "stack_free_slope_along_drift_um_per_vx": 0.0269,
+    "stack5_static_p": 0.991281,
+    "stack5_oblique_p": 0.795972,
+    "stack5_free_p": 0.991306,
+    "sep_00_vx": 2.5,
+    "built_drift_um_per_vx": 0.0
+   },
+   "shift_alone_18_B_to_A": {
+    "plane_slope_along_drift_um_per_vx": 0.0269,
+    "plane_intercept_um": 17.9205,
+    "plane_intercept_along_shift_um": 17.92,
+    "plane_rms_um": 0.0539,
+    "zero_separation_share": 0.9907,
+    "largest_distance_of_a_cross_lag_from_18_along_shift_um": 0.1839,
+    "within_a_lag_at_3p75_along_drift_um": -0.1355,
+    "within_b_lag_at_3p75_along_drift_um": 0.1567,
+    "within_coherence_3p75": 0.9995,
+    "dilution": null,
+    "differenced_lag_outermost_along_drift_um": 0.0326,
+    "differenced_lag_outermost_along_shift_um": 0.0326,
+    "differenced_corr_outermost": 0.9797,
+    "stack_static_p": 0.987562,
+    "stack_oblique_p": 0.873502,
+    "stack_free_p": 0.987574,
+    "stack_static_lag_um": [
+     3.837,
+     17.674
+    ],
+    "stack_static_lag_distance_from_18_along_shift_um": 0.1471,
+    "stack_oblique_slope_along_drift_um_per_vx": 2.7014,
+    "stack_free_intercept_distance_from_18_along_shift_um": 0.1431,
+    "stack_free_intercept_um": 17.9227,
+    "stack_free_slope_along_drift_um_per_vx": 0.0267,
+    "stack5_static_p": 0.987571,
+    "stack5_oblique_p": 0.791547,
+    "stack5_free_p": 0.987595,
+    "sep_00_vx": 2.5,
+    "built_drift_um_per_vx": 0.0
+   },
+   "tilted_shift_slope1_along_A_to_B": {
+    "plane_slope_along_drift_um_per_vx": 1.0517,
+    "plane_intercept_um": 17.7187,
+    "plane_intercept_along_shift_um": 17.7183,
+    "plane_rms_um": 0.0301,
+    "zero_separation_share": 0.7294,
+    "largest_distance_of_a_cross_lag_from_18_along_shift_um": 10.201,
+    "within_a_lag_at_3p75_along_drift_um": -3.9448,
+    "within_b_lag_at_3p75_along_drift_um": 3.9451,
+    "within_coherence_3p75": 0.9969,
+    "dilution": 1.0089,
+    "differenced_lag_outermost_along_drift_um": 23.7089,
+    "differenced_lag_outermost_along_shift_um": 23.7089,
+    "differenced_corr_outermost": 0.9706,
+    "stack_static_p": 0.97404,
+    "stack_oblique_p": 0.880293,
+    "stack_free_p": 0.991633,
+    "stack_static_lag_um": [
+     -5.07,
+     -23.593
+    ],
+    "stack_static_lag_distance_from_18_along_shift_um": 6.1343,
+    "stack_oblique_slope_along_drift_um_per_vx": 3.6785,
+    "stack_free_intercept_distance_from_18_along_shift_um": 0.3039,
+    "stack_free_intercept_um": 17.7203,
+    "stack_free_slope_along_drift_um_per_vx": 1.0511,
+    "stack5_static_p": 0.957122,
+    "stack5_oblique_p": 0.800872,
+    "stack5_free_p": 0.991867,
+    "sep_00_vx": 2.5,
+    "built_drift_um_per_vx": 1.0
+   },
+   "tilted_shift_slope1_along_B_to_A": {
+    "plane_slope_along_drift_um_per_vx": 1.0268,
+    "plane_intercept_um": 17.8494,
+    "plane_intercept_along_shift_um": 17.849,
+    "plane_rms_um": 0.0266,
+    "zero_separation_share": 0.7355,
+    "largest_distance_of_a_cross_lag_from_18_along_shift_um": 10.1341,
+    "within_a_lag_at_3p75_along_drift_um": -3.9451,
+    "within_b_lag_at_3p75_along_drift_um": 3.9448,
+    "within_coherence_3p75": 0.9969,
+    "dilution": 1.0332,
+    "differenced_lag_outermost_along_drift_um": 23.8206,
+    "differenced_lag_outermost_along_shift_um": 23.8206,
+    "differenced_corr_outermost": 0.968,
+    "stack_static_p": 0.972959,
+    "stack_oblique_p": 0.879632,
+    "stack_free_p": 0.989479,
+    "stack_static_lag_um": [
+     5.045,
+     23.585
+    ],
+    "stack_static_lag_distance_from_18_along_shift_um": 6.1219,
+    "stack_oblique_slope_along_drift_um_per_vx": 3.7084,
+    "stack_free_intercept_distance_from_18_along_shift_um": 0.1895,
+    "stack_free_intercept_um": 17.8508,
+    "stack_free_slope_along_drift_um_per_vx": 1.0265,
+    "stack5_static_p": 0.956406,
+    "stack5_oblique_p": 0.799549,
+    "stack5_free_p": 0.9892,
+    "sep_00_vx": 2.5,
+    "built_drift_um_per_vx": 1.0
+   },
+   "shift_on_oblique_share50_slope2_across_A_to_B": {
+    "plane_slope_along_drift_um_per_vx": 1.8108,
+    "plane_intercept_um": 17.1317,
+    "plane_intercept_along_shift_um": 16.1163,
+    "plane_rms_um": 4.7685,
+    "zero_separation_share": 0.9695,
+    "largest_distance_of_a_cross_lag_from_18_along_shift_um": 26.0862,
+    "within_a_lag_at_3p75_along_drift_um": -3.224,
+    "within_b_lag_at_3p75_along_drift_um": 3.4703,
+    "within_coherence_3p75": 0.9402,
+    "dilution": 0.3924,
+    "differenced_lag_outermost_along_drift_um": 12.0219,
+    "differenced_lag_outermost_along_shift_um": -0.3707,
+    "differenced_corr_outermost": 0.9826,
+    "stack_static_p": 0.661446,
+    "stack_oblique_p": 0.651786,
+    "stack_free_p": 0.66735,
+    "stack_static_lag_um": [
+     -6.122,
+     -11.589
+    ],
+    "stack_static_lag_distance_from_18_along_shift_um": 6.3631,
+    "stack_oblique_slope_along_drift_um_per_vx": 0.5602,
+    "stack_free_intercept_distance_from_18_along_shift_um": 9.5859,
+    "stack_free_intercept_um": 8.7347,
+    "stack_free_slope_along_drift_um_per_vx": 0.2942,
+    "stack5_static_p": 0.654309,
+    "stack5_oblique_p": 0.63856,
+    "stack5_free_p": 0.665672,
+    "sep_00_vx": 2.5,
+    "built_drift_um_per_vx": 2.0
+   },
+   "shift_on_oblique_share50_slope2_across_B_to_A": {
+    "plane_slope_along_drift_um_per_vx": 0.9845,
+    "plane_intercept_um": 13.6029,
+    "plane_intercept_along_shift_um": 13.4826,
+    "plane_rms_um": 3.7471,
+    "zero_separation_share": 0.8887,
+    "largest_distance_of_a_cross_lag_from_18_along_shift_um": 25.9056,
+    "within_a_lag_at_3p75_along_drift_um": -3.4703,
+    "within_b_lag_at_3p75_along_drift_um": 3.224,
+    "within_coherence_3p75": 0.9402,
+    "dilution": 0.9104,
+    "differenced_lag_outermost_along_drift_um": 12.2451,
+    "differenced_lag_outermost_along_shift_um": -0.2694,
+    "differenced_corr_outermost": 0.9657,
+    "stack_static_p": 0.648147,
+    "stack_oblique_p": 0.638476,
+    "stack_free_p": 0.654107,
+    "stack_static_lag_um": [
+     6.427,
+     12.8
+    ],
+    "stack_static_lag_distance_from_18_along_shift_um": 5.3768,
+    "stack_oblique_slope_along_drift_um_per_vx": 0.6222,
+    "stack_free_intercept_distance_from_18_along_shift_um": 8.1823,
+    "stack_free_intercept_um": 9.9792,
+    "stack_free_slope_along_drift_um_per_vx": 0.3989,
+    "stack5_static_p": 0.639348,
+    "stack5_oblique_p": 0.622789,
+    "stack5_free_p": 0.65042,
+    "sep_00_vx": 2.5,
+    "built_drift_um_per_vx": 2.0
+   }
+  },
+  "helper_seen_test_world": {
+   "seconds_to_build_two_scenes": 0.54,
+   "rows": [
+    {
+     "label": "sh50_s1_along_res0",
+     "direction": "A_to_B",
+     "seconds_station_lags": 1.192,
+     "seconds_arm": 1.997,
+     "arm_reason": "ABSTAIN_OUTWARD_NULL_NOT_REJECTED",
+     "anchor_stage": true,
+     "first_ratio": 0.54943,
+     "second_ratio": 0.55795,
+     "plane_intercept_vx": 0.595,
+     "plane_slope": 0.9947,
+     "zero_separation_share": 0.4505,
+     "stack": [
+      0.749096,
+      0.750867,
+      0.756329
+     ]
+    },
+    {
+     "label": "sh50_s1_along_res0",
+     "direction": "B_to_A",
+     "seconds_station_lags": 1.121,
+     "seconds_arm": 1.936,
+     "arm_reason": "ABSTAIN_OUTWARD_NULL_NOT_REJECTED",
+     "anchor_stage": true,
+     "first_ratio": 0.60384,
+     "second_ratio": 0.59255,
+     "plane_intercept_vx": 0.5562,
+     "plane_slope": 1.037,
+     "zero_separation_share": 0.4208,
+     "stack": [
+      0.757254,
+      0.760193,
+      0.765351
+     ]
+    },
+    {
+     "label": "sh50_s1_across_res0",
+     "direction": "A_to_B",
+     "seconds_station_lags": 1.176,
+     "seconds_arm": 2.067,
+     "arm_reason": "ABSTAIN_OUTWARD_NULL_NOT_REJECTED",
+     "anchor_stage": true,
+     "first_ratio": 0.78728,
+     "second_ratio": 0.86272,
+     "plane_intercept_vx": 0.4178,
+     "plane_slope": 0.8428,
+     "zero_separation_share": 0.3041,
+     "stack": [
+      0.597707,
+      0.604478,
+      0.606327
+     ]
+    },
+    {
+     "label": "sh50_s1_across_res0",
+     "direction": "B_to_A",
+     "seconds_station_lags": 1.176,
+     "seconds_arm": 1.905,
+     "arm_reason": "ABSTAIN_OUTWARD_NULL_NOT_REJECTED",
+     "anchor_stage": true,
+     "first_ratio": 0.85922,
+     "second_ratio": 0.95531,
+     "plane_intercept_vx": 0.3909,
+     "plane_slope": 0.8385,
+     "zero_separation_share": 0.2893,
+     "stack": [
+      0.610059,
+      0.616753,
+      0.618748
+     ]
+    }
+   ]
+  }
+ },
+ "script_sha256": "75903c8fd0954244a5a6bd369d1dd3f487fb91963111d0b745e63a2f4c80b46e",
+ "derive_sha256": "071d99903babeb9820b9abc5ae80ea1e0957097d0fe16fdbf09fbc1d6f45bd28",
+ "written_utc": "2026-12-25T20:45:06Z"
+}

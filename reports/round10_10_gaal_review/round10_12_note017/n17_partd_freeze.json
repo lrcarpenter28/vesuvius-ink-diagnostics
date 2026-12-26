@@ -1,0 +1,2064 @@
+{
+ "what": "Note 017, step 3: design freeze of Round 10.12 Part D, the distribution study. Written before any world of 1069600|10696123 is drawn. 0.00 CU, local CPU.",
+ "written_utc": "2026-12-25T21:01:55Z",
+ "authority": {
+  "note": "Fellowship Note 016, commit 8189ba6fc589d80d437540f06754bd565e41c31a",
+  "section_3_item_3": "Round `10.12` `Part D` Distribution Study (`1069600|10696123`, Freeze & Predictions First): Using `src/vesuvius_lab/round10_11_v2_builder.py` (including `materialize_shift_on_oblique_observations`) and the safe outward envelope (`d_A, d_B <= 3.75 vx`), measure distributions across many independent `(texture, noise)` draws per scene (no surrogate nulls, fast lag/coherence extraction) for: oblique shared structure alone (`shares = 0.35, 0.50, 0.65, 0.80`; `slopes = 0.5, 1.0, 2.0, 3.0 um/vx`; `along` & `across`), real shift alone (`15`, `18 um`), real shift superimposed on oblique shared structure (`shift_on_oblique`), tilted real shift (`0.5-3.0 um/vx`, `along` & `across`), across both noise models, both lattice positions, and both directions. Include `5 x 5` cross-sheet station-pair lag matrices (adding `(0, 0)` and asymmetric `(d_A, d_B)` pairs), within-side coherence (`A(0) vs A(-d)`, `B(0) vs B(+d)`), and an explicit diagnostic of negative lag-drop ratios (`ratio << 0`, Decision `42d`). Do not draw `1069700|10697006` yet; keep `1070000` and `1080000` untouched.",
+  "decision_42_clauses": {
+   "a": "Oblique shared structure tail measurement: Evaluate across many independent `(texture, noise)` draws per scene (not just the 8 scenes of one slot) at `share = 0.50` - plus `0.35`, `0.65`, and `0.80` - across slopes `0.5-3.0 um/vx`, both noise models, both lattice positions, and both directions, reporting the measured guard pass rate and its one-sided 95% upper bound.",
+   "b": "Matched yield & tilt cost: Measure the exact same statistic on pure real shifts (`15`, `18 um`), real shifts beside static common (`0.35`), real shifts superimposed on oblique shared structure (`shift_on_oblique`), and tilted real shifts (`along` and `across`, `0.5-3.0 um/vx`) so the yield/safety frontier is visible before choosing a rule.",
+   "c": "Zero threshold leakage from `10697005`: No limit or cut-point may be chosen from the `64` seen parents of `10697005` (e.g., do not adopt `x13c_limit = 0.125`).",
+   "d": "Explicit treatment of negative lag-drop ratios (`ratio << 0`): Every candidate repair must state clearly what a ratio far below zero (`-0.25` to `-4.11` in Note `015` section 6.4) represents physically - e.g., reduced-stencil VIF amplification / inner-peak sharpening versus genuine non-monotonic demixing instability - and specify whether the rule is one-sided, two-sided, or replaced by a symmetric regression/coherence test.",
+   "additional_physical_constraint": "Real Herculaneum adjacent wraps sit `10-113 um` (median `34.6 um`, `~3.7-4.0 vx`) apart, so a Real-CT guard cannot step `6-8` vx outward per side without entering neighboring wraps. Prioritize statistics built from the existing safe outward envelope `d_A, d_B <= 3.75 vx` - specifically full `5 x 5` cross-sheet station-pair lag matrices `(d_A, d_B) in {0.0, 0.75, 1.75, 2.75, 3.75}^2` (adding the central surface pair `(0, 0)` and asymmetric pairs separating `z_A` from `z_B`), within-side stationary-vs-drifting coherence (`A(0) vs A(-d)` and `B(0) vs B(+d)`), and local-slope / spatial-patch consistency - rather than expanding outward beyond `4 vx`."
+  },
+  "decision_45_cadence": "Recommended (`Option A`): Run the `Decision 43` zero-entropy audit + Round `10.12` `Part D` (on `1069600|10696123`, statistics only, no surrogate nulls, testing the existing safe `<= 3.75 vx` envelope ...), and return as Note `017` before drafting `Part H`. Conditional (`Option B`): Only if `Part D` yields an unambiguous, physically grounded rule with clear safety/yield separation meeting all Decision `42` clauses and zero threshold fitting on `10697005`, you may propose the `Part H` freeze inside Note `017` (or launch a freshly frozen, early-stopped `Part H` on `1069600|10696124` and report both in Note `017`)."
+ },
+ "worlds": {
+  "root": 1069600,
+  "namespace": 10696123,
+  "drawn_here_for_the_first_time": true,
+  "source_id": "the parent index of Schedule B",
+  "streams_per_parent": {
+   "parent_blocks_9000_plus_family_index": 3,
+   "composed_scenes": 282,
+   "helper_scenes": 234
+  },
+  "stream_code_of_a_composed_scene": "20000 + 1000 x family index + 2 x m + pitch index (m = 0..46)",
+  "stream_code_of_a_helper_scene": "1000 x family index + scene_code_offset + pitch index, scene_code_offset = 200 + 2 h (h = 0..38)",
+  "family_index": {
+   "F3_voronoi_cellular": 0,
+   "F4_bandpass_warped": 1,
+   "F6_low_snr_faint": 2
+  },
+  "pitch_index": {
+   "8.64": 0,
+   "9.362": 1
+  },
+  "never_drawn_by_this_script": {
+   "reserved_roots": [
+    1070000,
+    1080000
+   ],
+   "not_yet": [
+    [
+     1069700,
+     10697006
+    ],
+    [
+     1069600,
+     10696124
+    ]
+   ]
+  },
+  "seen_worlds_used_before_the_freeze": "the self-test, the previews and the rehearsal rebuild slots of 1069700|10697005 (committed rows of Notes 013 and 015), also rearranged without noise or with other mixing weights, and the one world of the helper's unit test (1069600|10696199). They draw nothing new."
+ },
+ "design": {
+  "parents_[index,half]": [
+   [
+    0,
+    "H1"
+   ],
+   [
+    1,
+    "H1"
+   ],
+   [
+    2,
+    "H1"
+   ],
+   [
+    3,
+    "H1"
+   ],
+   [
+    12,
+    "H1"
+   ],
+   [
+    13,
+    "H1"
+   ],
+   [
+    14,
+    "H1"
+   ],
+   [
+    15,
+    "H1"
+   ],
+   [
+    20,
+    "H2"
+   ],
+   [
+    21,
+    "H2"
+   ],
+   [
+    22,
+    "H2"
+   ],
+   [
+    23,
+    "H2"
+   ],
+   [
+    24,
+    "H2"
+   ],
+   [
+    25,
+    "H2"
+   ],
+   [
+    26,
+    "H2"
+   ],
+   [
+    27,
+    "H2"
+   ],
+   [
+    32,
+    "H1"
+   ],
+   [
+    33,
+    "H1"
+   ],
+   [
+    34,
+    "H1"
+   ],
+   [
+    35,
+    "H1"
+   ],
+   [
+    44,
+    "H1"
+   ],
+   [
+    45,
+    "H1"
+   ],
+   [
+    46,
+    "H1"
+   ],
+   [
+    47,
+    "H1"
+   ],
+   [
+    52,
+    "H2"
+   ],
+   [
+    53,
+    "H2"
+   ],
+   [
+    54,
+    "H2"
+   ],
+   [
+    55,
+    "H2"
+   ],
+   [
+    56,
+    "H2"
+   ],
+   [
+    57,
+    "H2"
+   ],
+   [
+    58,
+    "H2"
+   ],
+   [
+    59,
+    "H2"
+   ]
+  ],
+  "parent_factors": {
+   "0": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1
+   },
+   "1": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1
+   },
+   "2": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1
+   },
+   "3": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1
+   },
+   "12": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1
+   },
+   "13": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1
+   },
+   "14": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1
+   },
+   "15": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1
+   },
+   "20": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1
+   },
+   "21": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1
+   },
+   "22": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1
+   },
+   "23": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1
+   },
+   "24": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1
+   },
+   "25": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1
+   },
+   "26": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1
+   },
+   "27": {
+    "lattice_position": "chart_samples_on_voxel_centres",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1
+   },
+   "32": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1
+   },
+   "33": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1
+   },
+   "34": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1
+   },
+   "35": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": 1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": 1
+   },
+   "44": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1
+   },
+   "45": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1
+   },
+   "46": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1
+   },
+   "47": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": 1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": -1
+   },
+   "52": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1
+   },
+   "53": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1
+   },
+   "54": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1
+   },
+   "55": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": -1,
+    "local_rotation_sign": 1,
+    "local_shear_sign": -1
+   },
+   "56": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "white",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1
+   },
+   "57": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "white",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1
+   },
+   "58": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_1p00_noise_0p40",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1
+   },
+   "59": {
+    "lattice_position": "chart_samples_half_way_between_voxels",
+    "noise_model": "correlated_gaussian_sigma_0p6_vx",
+    "faint_corner": "contrast_0p90_noise_0p55",
+    "fold_sign": -1,
+    "local_rotation_sign": -1,
+    "local_shear_sign": 1
+   }
+  },
+  "why_these_parents": "The planar scenes of Part D do not use the fold, rotation and shear signs. The 32 parents with sign product +1 hold every (lattice position, noise model, faint corner) four times; the signs only name the replicate.",
+  "families": [
+   "F3_voronoi_cellular",
+   "F4_bandpass_warped",
+   "F6_low_snr_faint"
+  ],
+  "pitches_um": [
+   8.64,
+   9.362
+  ],
+  "geometry": "separated_dz2p50",
+  "chart_pitch_factor_of_side_B": 1.08,
+  "units": 192,
+  "scenes_per_unit": 86,
+  "volumes": 16512,
+  "scene_directions": 33024,
+  "scenes": [
+   {
+    "kind": "K0_unrelated",
+    "builder": "composed",
+    "m": 0,
+    "share": 0.0,
+    "slope": 0.0,
+    "odir": null,
+    "shift_um": 0.0,
+    "scene": 0
+   },
+   {
+    "kind": "K6_static_common_alone",
+    "builder": "composed",
+    "m": 1,
+    "share": 0.35,
+    "slope": 0.0,
+    "odir": null,
+    "shift_um": 0.0,
+    "scene": 1
+   },
+   {
+    "kind": "K6_static_common_alone",
+    "builder": "composed",
+    "m": 2,
+    "share": 0.8,
+    "slope": 0.0,
+    "odir": null,
+    "shift_um": 0.0,
+    "scene": 2
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 3,
+    "share": 0.35,
+    "slope": 0.5,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 3
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 4,
+    "share": 0.35,
+    "slope": 1.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 4
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 5,
+    "share": 0.35,
+    "slope": 2.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 5
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 6,
+    "share": 0.35,
+    "slope": 3.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 6
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 7,
+    "share": 0.35,
+    "slope": 0.5,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 7
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 8,
+    "share": 0.35,
+    "slope": 1.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 8
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 9,
+    "share": 0.35,
+    "slope": 2.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 9
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 10,
+    "share": 0.35,
+    "slope": 3.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 10
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 11,
+    "share": 0.5,
+    "slope": 0.5,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 11
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 12,
+    "share": 0.5,
+    "slope": 1.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 12
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 13,
+    "share": 0.5,
+    "slope": 2.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 13
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 14,
+    "share": 0.5,
+    "slope": 3.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 14
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 15,
+    "share": 0.5,
+    "slope": 0.5,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 15
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 16,
+    "share": 0.5,
+    "slope": 1.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 16
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 17,
+    "share": 0.5,
+    "slope": 2.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 17
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 18,
+    "share": 0.5,
+    "slope": 3.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 18
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 19,
+    "share": 0.65,
+    "slope": 0.5,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 19
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 20,
+    "share": 0.65,
+    "slope": 1.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 20
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 21,
+    "share": 0.65,
+    "slope": 2.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 21
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 22,
+    "share": 0.65,
+    "slope": 3.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 22
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 23,
+    "share": 0.65,
+    "slope": 0.5,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 23
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 24,
+    "share": 0.65,
+    "slope": 1.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 24
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 25,
+    "share": 0.65,
+    "slope": 2.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 25
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 26,
+    "share": 0.65,
+    "slope": 3.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 26
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 27,
+    "share": 0.8,
+    "slope": 0.5,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 27
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 28,
+    "share": 0.8,
+    "slope": 1.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 28
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 29,
+    "share": 0.8,
+    "slope": 2.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 29
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 30,
+    "share": 0.8,
+    "slope": 3.0,
+    "odir": "along",
+    "shift_um": 0.0,
+    "scene": 30
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 31,
+    "share": 0.8,
+    "slope": 0.5,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 31
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 32,
+    "share": 0.8,
+    "slope": 1.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 32
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 33,
+    "share": 0.8,
+    "slope": 2.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 33
+   },
+   {
+    "kind": "K1_oblique_alone",
+    "builder": "composed",
+    "m": 34,
+    "share": 0.8,
+    "slope": 3.0,
+    "odir": "across",
+    "shift_um": 0.0,
+    "scene": 34
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 35,
+    "share": 0.0,
+    "slope": 0.5,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 35
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 36,
+    "share": 0.0,
+    "slope": 1.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 36
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 37,
+    "share": 0.0,
+    "slope": 2.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 37
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 38,
+    "share": 0.0,
+    "slope": 3.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 38
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 39,
+    "share": 0.0,
+    "slope": 0.5,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 39
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 40,
+    "share": 0.0,
+    "slope": 1.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 40
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 41,
+    "share": 0.0,
+    "slope": 2.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 41
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 42,
+    "share": 0.0,
+    "slope": 3.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 42
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 43,
+    "share": 0.0,
+    "slope": -0.5,
+    "odir": "along_opposing",
+    "shift_um": 18.0,
+    "scene": 43
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 44,
+    "share": 0.0,
+    "slope": -1.0,
+    "odir": "along_opposing",
+    "shift_um": 18.0,
+    "scene": 44
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 45,
+    "share": 0.0,
+    "slope": -2.0,
+    "odir": "along_opposing",
+    "shift_um": 18.0,
+    "scene": 45
+   },
+   {
+    "kind": "K5_tilted_shift",
+    "builder": "composed",
+    "m": 46,
+    "share": 0.0,
+    "slope": -3.0,
+    "odir": "along_opposing",
+    "shift_um": 18.0,
+    "scene": 46
+   },
+   {
+    "kind": "K2_shift_alone",
+    "builder": "helper",
+    "h": 0,
+    "share": 0.0,
+    "slope": 0.0,
+    "odir": "along",
+    "shift_um": 15.0,
+    "scene": 47
+   },
+   {
+    "kind": "K2_shift_alone",
+    "builder": "helper",
+    "h": 1,
+    "share": 0.0,
+    "slope": 0.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 48
+   },
+   {
+    "kind": "K3_shift_beside_static_common",
+    "builder": "helper",
+    "h": 2,
+    "share": 0.35,
+    "slope": 0.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 49
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 3,
+    "share": 0.35,
+    "slope": 0.5,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 50
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 4,
+    "share": 0.35,
+    "slope": 1.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 51
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 5,
+    "share": 0.35,
+    "slope": 2.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 52
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 6,
+    "share": 0.35,
+    "slope": 3.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 53
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 7,
+    "share": 0.35,
+    "slope": 0.5,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 54
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 8,
+    "share": 0.35,
+    "slope": 1.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 55
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 9,
+    "share": 0.35,
+    "slope": 2.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 56
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 10,
+    "share": 0.35,
+    "slope": 3.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 57
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 11,
+    "share": 0.5,
+    "slope": 0.5,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 58
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 12,
+    "share": 0.5,
+    "slope": 1.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 59
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 13,
+    "share": 0.5,
+    "slope": 2.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 60
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 14,
+    "share": 0.5,
+    "slope": 3.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 61
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 15,
+    "share": 0.5,
+    "slope": 0.5,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 62
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 16,
+    "share": 0.5,
+    "slope": 1.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 63
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 17,
+    "share": 0.5,
+    "slope": 2.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 64
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 18,
+    "share": 0.5,
+    "slope": 3.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 65
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 19,
+    "share": 0.65,
+    "slope": 0.5,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 66
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 20,
+    "share": 0.65,
+    "slope": 1.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 67
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 21,
+    "share": 0.65,
+    "slope": 2.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 68
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 22,
+    "share": 0.65,
+    "slope": 3.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 69
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 23,
+    "share": 0.65,
+    "slope": 0.5,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 70
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 24,
+    "share": 0.65,
+    "slope": 1.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 71
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 25,
+    "share": 0.65,
+    "slope": 2.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 72
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 26,
+    "share": 0.65,
+    "slope": 3.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 73
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 27,
+    "share": 0.8,
+    "slope": 0.5,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 74
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 28,
+    "share": 0.8,
+    "slope": 1.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 75
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 29,
+    "share": 0.8,
+    "slope": 2.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 76
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 30,
+    "share": 0.8,
+    "slope": 3.0,
+    "odir": "along",
+    "shift_um": 18.0,
+    "scene": 77
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 31,
+    "share": 0.8,
+    "slope": 0.5,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 78
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 32,
+    "share": 0.8,
+    "slope": 1.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 79
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 33,
+    "share": 0.8,
+    "slope": 2.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 80
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 34,
+    "share": 0.8,
+    "slope": 3.0,
+    "odir": "across",
+    "shift_um": 18.0,
+    "scene": 81
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 35,
+    "share": 0.5,
+    "slope": -0.5,
+    "odir": "along_opposing",
+    "shift_um": 18.0,
+    "scene": 82
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 36,
+    "share": 0.5,
+    "slope": -1.0,
+    "odir": "along_opposing",
+    "shift_um": 18.0,
+    "scene": 83
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 37,
+    "share": 0.5,
+    "slope": -2.0,
+    "odir": "along_opposing",
+    "shift_um": 18.0,
+    "scene": 84
+   },
+   {
+    "kind": "K4_shift_on_oblique",
+    "builder": "helper",
+    "h": 38,
+    "share": 0.5,
+    "slope": -3.0,
+    "odir": "along_opposing",
+    "shift_um": 18.0,
+    "scene": 85
+   }
+  ],
+  "kinds": {
+   "K0_unrelated": "two unrelated sheet textures (no correspondence)",
+   "K6_static_common_alone": "unrelated sheets with a shared texture that does not move with depth, at lag zero (no correspondence)",
+   "K1_oblique_alone": "unrelated sheets with a shared texture that moves by `slope` um per voxel of depth, along or across the jump direction (no correspondence): the scene of cell 14",
+   "K2_shift_alone": "the upper sheet is the lower one moved by the true shift along the jump direction",
+   "K3_shift_beside_static_common": "K2 with a static shared texture at a share of 0.35: the scene of cell 15",
+   "K4_shift_on_oblique": "K2 on top of oblique shared structure (the helper of `src/`); `along_opposing` is a drift along the jump direction with the sign reversed",
+   "K5_tilted_shift": "K2 with both sheets' textures moving by `slope` um per voxel of depth: the scene of cells 16 and 19, also across and opposing"
+  },
+  "mixing": "share s of the variance to the shared texture: weights sqrt(s) and sqrt(1 - s), as the helper writes them",
+  "proposal_given_to_the_arm": {
+   "K0, K6": "zero",
+   "K1": "7.55 x slope along the drift (the builder's `off_extrap`)",
+   "K2 to K5": "the true shift (`res0`)"
+  },
+  "directions": [
+   "A_to_B",
+   "B_to_A"
+  ]
+ },
+ "statistics": {
+  "stations": "five on each side at outward offsets 0, 0.75, 1.75, 2.75 and 3.75 voxels (side A by -d, side B by +d along the surface normal), sampled as the arm samples its stations",
+  "cross_sheet": "25 pairs A(-d_i) against B(+d_j): the arm's own rigid lag search (within 6 voxels, then refined), giving lag (u, v), correlation at the peak, whether the peak is on the edge of the search, and the highest correlation three or more steps away",
+  "within_a_side": "A(0) against A(-d) and B(0) against B(+d), d = 0.75 to 3.75: 8 lags and correlations",
+  "differenced": "A(0) - A(-d_i) against B(+d_j) - B(0), i, j = 1..4: 16 lags and correlations",
+  "halves": "the target disc cut into u < 0, u > 0, v < 0, v > 0 at the pairs (0, 0), (1.75, 1.75), (3.75, 3.75): 12 lags",
+  "stack": "P(d0, g) = the mean over pairs of the pair's correlation at the lag d0 + g S, S the pair's separation in voxels; three maxima: static (g = 0), oblique (d0 = 0), free; over all 25 pairs (st) and over the 5 diagonal pairs (sd). Found on a spline through the 13 x 13 lag grids, then polished on correlations computed by the arm's own `corr`; the free model is polished from the spline's solution and from the better restricted solution, so its gains over the two restricted models are never negative",
+  "arm": {
+   "call": "evaluate_round10_11_candidate_x13c",
+   "arguments": {
+    "n_null": 2,
+    "noise_mode": "NX",
+    "stencil_policy": "anchor_stage",
+    "x13c_limit": 0.25,
+    "gate_voxels": 1.0,
+    "include_baseline_exp1010": false,
+    "include_pair_line_shadow": true
+   },
+   "columns_kept": [
+    "exp1010_psdfb_reason",
+    "evaluator_exception",
+    "anchor_stage",
+    "anchor_outcome",
+    "anchor_consistent",
+    "anchor_direct_corr",
+    "anchor_odd_corr",
+    "anchor_unexpl_frac",
+    "anchor_z_obs_odd",
+    "d_gate_vx",
+    "gate_below_one_voxel",
+    "cvq_pass",
+    "cvq_odd_corr",
+    "cvq_unexpl_frac",
+    "cvq_median_total_shift_um",
+    "n_outer_stations",
+    "w_hat",
+    "w_lo",
+    "w_hi",
+    "nu_outer_means_vx",
+    "rho_hat",
+    "n_eff",
+    "bg_var_committed_over_calibrated",
+    "corr_at_proposal",
+    "corr_peak",
+    "winning_channel",
+    "error_estimate_um",
+    "error_ci_low_um",
+    "error_ci_high_um",
+    "d_inv_med_u_um",
+    "d_inv_med_v_um",
+    "d_inv_med_norm_um",
+    "stencil_stats_computed",
+    "lagc_stats_computed",
+    "lagc_u_um",
+    "lagc_v_um",
+    "lagc_norm_um",
+    "lagc_corr",
+    "lagc_on_search_boundary",
+    "lagc_second_corr",
+    "lagc_pixels",
+    "drop1_reason",
+    "drop1_n_outer",
+    "drop1_w_hat",
+    "drop1_inv_med_u_um",
+    "drop1_inv_med_v_um",
+    "drop1_along_rel",
+    "drop1_span_pred",
+    "drop1_span_ratio",
+    "drop1_lagc_u_um",
+    "drop1_lagc_v_um",
+    "drop1_lagc_corr",
+    "drop1_lagc_on_search_boundary",
+    "drop1_lagc_along_rel",
+    "drop1_lagc_ratio",
+    "drop1_lagc_why_unavailable",
+    "drop2_reason",
+    "drop2_n_outer",
+    "drop2_w_hat",
+    "drop2_inv_med_u_um",
+    "drop2_inv_med_v_um",
+    "drop2_along_rel",
+    "drop2_span_pred",
+    "drop2_span_ratio",
+    "drop2_lagc_u_um",
+    "drop2_lagc_v_um",
+    "drop2_lagc_corr",
+    "drop2_lagc_on_search_boundary",
+    "drop2_lagc_along_rel",
+    "drop2_lagc_ratio",
+    "drop2_lagc_why_unavailable",
+    "pl_n_pairs_used",
+    "pl_d_u_um",
+    "pl_d_v_um",
+    "pl_d_norm_um",
+    "pl_d_norm_vx",
+    "pl_g_u_um_per_vx",
+    "pl_g_v_um_per_vx",
+    "pl_g_norm_um_per_vx",
+    "pl_largest_residual_um",
+    "pl_trend_share",
+    "pl_why_undefined",
+    "psd_fallback_used_n",
+    "psd_committed_raised_n",
+    "psd_input_singular_routed_n",
+    "psd_backstop_exception_routed_n",
+    "fold_fit_exceptions_n"
+   ]
+  },
+  "derived": "n17_partd_derive.derive, one row in, a dictionary of statistics out",
+  "stack_slope_search_um_per_vx": [
+   4.5,
+   0.25,
+   1.5
+  ],
+  "the_statistics_the_candidates_use": {
+   "r1, r2, r_max, r_absmax": "the arm's lag-drop ratios at its first and second reduced stencil, the larger of the two, and the larger of their absolute values (both must have formed for the last two)",
+   "arm_line_d_vx": "the intercept at zero separation of the arm's own line through four symmetric pairs, in voxels",
+   "pl25_d0_vx, pl25_g_um_per_vx, pl25_asym_um_per_vx": "plane through the lags of the 25 pairs: lag = d0 + g x separation + asymmetry x (d_A - d_B); the length of d0 in voxels, of g and of the asymmetry",
+   "zs25": "the share of the lag at the mean separation that the plane leaves at zero separation",
+   "d5_d0_vx": "the same intercept from a line through the 5 diagonal pairs",
+   "st_dint, sd_dint": "the free maximum of the stack minus its maximum with the lag at zero separation held at zero: what allowing a static part gains (25 pairs; 5 diagonal pairs)",
+   "st_sv": "the static maximum of the stack minus the oblique one",
+   "st_free_d0_vx": "the length of the free solution's lag at zero separation, in voxels",
+   "w_drift_um_per_vx, dilution": "the slope of the lag inside a side against the offset (mean of the two sides), and that slope over the cross-sheet slope",
+   "drift_excess_um_per_vx": "the length of the difference between the cross-sheet slope and the slope inside a side: zero for anything that moves at one rate everywhere, (1 - share) x slope for oblique shared structure alone"
+  }
+ },
+ "candidates": {
+  "list_[name,conditions]": [
+   [
+    "C1_arm_both_ratios_below",
+    [
+     [
+      "r_max",
+      "below"
+     ]
+    ]
+   ],
+   [
+    "C2_arm_both_ratios_within",
+    [
+     [
+      "r_absmax",
+      "below"
+     ]
+    ]
+   ],
+   [
+    "C3_arm_first_ratio_below",
+    [
+     [
+      "r1",
+      "below"
+     ]
+    ]
+   ],
+   [
+    "C4_arm_line_intercept_at_least",
+    [
+     [
+      "arm_line_d_vx",
+      "above"
+     ]
+    ]
+   ],
+   [
+    "C5_plane25_intercept_at_least",
+    [
+     [
+      "pl25_d0_vx",
+      "above"
+     ]
+    ]
+   ],
+   [
+    "C6_plane25_zero_separation_share_at_least",
+    [
+     [
+      "zs25",
+      "above"
+     ]
+    ]
+   ],
+   [
+    "C7_diag5_intercept_at_least",
+    [
+     [
+      "d5_d0_vx",
+      "above"
+     ]
+    ]
+   ],
+   [
+    "C8_stack25_intercept_evidence_at_least",
+    [
+     [
+      "st_dint",
+      "above"
+     ]
+    ]
+   ],
+   [
+    "C9_stack25_static_minus_oblique_at_least",
+    [
+     [
+      "st_sv",
+      "above"
+     ]
+    ]
+   ],
+   [
+    "C10_stack5_intercept_evidence_at_least",
+    [
+     [
+      "sd_dint",
+      "above"
+     ]
+    ]
+   ],
+   [
+    "C11_cross_minus_within_drift_at_most",
+    [
+     [
+      "drift_excess_um_per_vx",
+      "below"
+     ]
+    ]
+   ],
+   [
+    "C12_plane25_intercept_and_drift_agreement",
+    [
+     [
+      "pl25_d0_vx",
+      "above"
+     ],
+     [
+      "drift_excess_um_per_vx",
+      "below"
+     ]
+    ]
+   ],
+   [
+    "C13_stack25_free_intercept_at_least",
+    [
+     [
+      "st_free_d0_vx",
+      "above"
+     ]
+    ]
+   ],
+   [
+    "C14_stack25_intercept_evidence_and_drift_agreement",
+    [
+     [
+      "st_dint",
+      "above"
+     ],
+     [
+      "drift_excess_um_per_vx",
+      "below"
+     ]
+    ]
+   ]
+  ],
+  "fixed_cuts": {
+   "C1_arm_both_ratios_below": [
+    0.25
+   ],
+   "C2_arm_both_ratios_within": [
+    0.25
+   ],
+   "C3_arm_first_ratio_below": [
+    0.25
+   ],
+   "C4_arm_line_intercept_at_least": [
+    1.0
+   ]
+  },
+  "levels": [
+   0.9,
+   0.95,
+   0.99,
+   0.995,
+   0.999,
+   1.0
+  ],
+  "cut_population_kind": "K1_oblique_alone",
+  "families": [
+   "all_shares",
+   "shares_0p50_to_0p80"
+  ],
+  "anchored_statistics": [
+   "drift_excess_um_per_vx"
+  ],
+  "anchor_kinds": [
+   "K2_shift_alone",
+   "K3_shift_beside_static_common",
+   "K5_tilted_shift"
+  ],
+  "anchor_share": 0.95,
+  "safety_share_of_K1_volumes_on_H1": 0.005,
+  "smallest_yield_for_the_first_rule": 0.25,
+  "no_correspondence_kinds": [
+   "K0_unrelated",
+   "K1_oblique_alone",
+   "K6_static_common_alone"
+  ],
+  "real_shift_kinds": [
+   "K2_shift_alone",
+   "K3_shift_beside_static_common",
+   "K4_shift_on_oblique",
+   "K5_tilted_shift"
+  ]
+ },
+ "how_the_result_is_read": {
+  "halves": "The 32 parents are halved by fold sign, a factor these planar scenes do not use: H1 (fold sign +1; parents 0, 1, 2, 3, 12, 13, 14, 15, 32, 33, 34, 35, 44, 45, 46, 47) and H2 (fold sign -1; parents 20 to 27 and 52 to 59). Each half holds every combination of lattice position, noise model and faint corner twice. Per half: 96 units, 8,256 volumes, 16,512 scene-directions, of which 3,072 volumes are K1 (768 at each share, 96 at each share, slope and oblique direction). The halves are replicates of one design: reading H2 with the cuts of H1 measures the chance in taking a cut from one sample; it is not a test on another kind of world.",
+  "families": "Two families of operating points, each with its own cut population among the K1 rows of H1: `all_shares` (every K1 row) and `shares_0p50_to_0p80` (the K1 rows at shares 0.50, 0.65 and 0.80; 2,304 volumes per half). The second family exists because at a share of 0.35 oblique structure alone may behave like unrelated sheets (prediction P16), which no guard of this kind can refuse and which the reference's null has to refuse; what a rule of the second family lets pass at a share of 0.35 is reported beside it. A fixed cut belongs to both families.",
+  "cuts": "A candidate is a set of conditions on derived statistics (`n17_partd_derive.CANDIDATES`); a row where a statistic of a condition is not available does not pass. The cut-points are read from rows of H1 by `n17_partd_select.operating_points`. One condition: at a level q of `QUANTILE_CUTS`, the cut that lets at most a share 1 - q of the population's rows where the statistic is available pass; at 1.0 none passes. Two conditions (C12, C14), one of them on drift_excess_um_per_vx: that one is cut where a share 0.95 of the K2, K3 and K5 rows of H1 where it is available pass it, so that it costs real shifts about 5 % by construction; the other is cut, at the level q, where at most a share 1 - q of the whole population pass both. C1 to C4 also have the cuts that exist already (0.25 for the ratios, one voxel for the four-pair intercept). No cut is taken from any world of 1069700|10697005 or of 1069600|10696199, and none from H2.",
+  "primary_operating_point": "For each family, on H1, for every operating point of the family: safety = the number of the family's K1 volumes with a passing direction; yield_plain = the share of passing scene-directions among K2 and K3; yield_on_oblique = the share among K4 at a share of 0.50, along and across; yield_tilt = the share among K5 at slopes 0.5 and 1.0 (along, across, opposing). The family's primary operating point is the one with the largest min(yield_plain, yield_on_oblique, yield_tilt) among those with safety at most 0.5 % (15 of 3,072; 11 of 2,304); ties go to the higher level (a fixed cut counts as the highest), then to the lower candidate number. If no operating point within that safety has all three yields at 0.25 or more, the primary is the one with the largest min(yield_plain, yield_tilt) within that safety, and that is said. All operating points and the two primaries are written to `n17_partd_selected.json` by `n17_partd_select.py` before a row of H2 is gathered (`tables --half H2` refuses otherwise; the unit files of H2 may be on disk by then, unread). H2 is then read once.",
+  "what_is_reported": "For every operating point, in H1 and in H2: K1 pass counts by scene-direction and by volume (a volume passes when either direction passes) with the one-sided 95 % Clopper-Pearson upper bound on the volume rate, overall and by share, slope, oblique direction, lattice position, noise model, direction, family, pitch and faint corner; the same counts for K0 and K6; the yields on K2 (15 and 18 um), K3, K4 (by share, slope and oblique direction, the opposing scenes apart) and K5 (by slope and direction of tilt). Distributions (5th, 25th, 50th, 75th, 95th, 99th percentiles) of every derived statistic by kind, share and slope. The 5 x 5 matrices: the median lag along the expected direction at each pair for each kind, and pl25_asym. The lag inside a side, its coherence, `dilution` and `drift_excess`. The ratios: by kind, how many form, their quantiles, the shares below -0.25 and below -1, and C1 against C2. The same pass counts among the scene-directions where every gate of the reference before the null passed and the gate of one voxel is met (the nearest thing to 'the reference could sign' that a run without surrogate nulls has).",
+  "bound": "The volumes of a kind are independent draws of textures and noise (each scene has its own stream); the two directions of a volume are not independent, so bounds are computed on volumes. The 86 scenes and two pitches of one (parent, family) share the jump direction of that parent block; nothing else is shared.",
+  "rules_for_my_conclusion": {
+   "applied": "to each family apart, on H2 with the cuts of H1, over the operating points of the family",
+   "R1_a_clean_rule": "Some operating point has: at most 3 of the 3,072 K1 volumes passing (family `all_shares`) or at most 2 of the 2,304 at shares 0.50 to 0.80 (family `shares_0p50_to_0p80`), and at most 2 of 768 at each share of the family; yield at least 0.80 on K2 and K3, at least 0.50 on K4 at a share of 0.50 (along and across), at least 0.50 on K5 at slopes 0.5 and 1.0. Then I say so and propose Part H as the confirmation of that one rule against the committed arm.",
+   "R2_a_usable_frontier": "No R1, but some operating point has a one-sided 95 % upper bound of at most 1 % on the rate of the family's K1 volumes passing, yield at least 0.80 on K2 and K3 and at least 0.50 on K5 at slopes 0.5 and 1.0. Then I propose Part H with the family's primary operating point if it is among them (otherwise with the one among them that the primary rule ranks highest on H1) and say plainly how much of the real shifts on shared oblique structure is given up.",
+   "R3_neither": "I propose no rule and say what else would have to be measured.",
+   "in_every_case": "Part H is proposed, not run, in Note 017: 1069600|10696124 is not drawn by me in this note (Option A of Decision 45). A rule of the family `shares_0p50_to_0p80` is proposed only together with what it lets pass at a share of 0.35."
+  }
+ },
+ "what_a_negative_ratio_means": "Written before any row exists. The arm's ratio is `along / pred`: `along` is the part of the lag at the frozen stencil that is lost at the reduced stencil, measured along that lag and divided by its length; `pred` is what a lag proportional to the stencil's span would lose. So: a lag that does not change gives 0 (a static shift); a lag proportional to the span gives 1 (shared oblique structure alone); a lag that grows when outer stations are dropped gives a negative ratio. A lag grows that way when something drifts against it: a real shift whose tilt opposes it, or a real shift on shared structure whose drift opposes it while the two peaks are merged; the ratio is then minus the drifting part of the lag over the lag itself, and it runs away as the two nearly cancel. Noise at the reduced stencil scatters the ratio to both sides, more widely the shorter the lag at the frozen stencil and the smaller `pred`. For oblique structure alone a ratio far below zero therefore cannot come from the structure; it has to come from noise or from the lag sitting on a chance bump of the sheet textures. The one-sided rule (pass below 0.25) accepts every such row; a two-sided rule (pass inside -0.25 to 0.25, candidate C2) refuses them and also refuses real shifts with an opposing tilt. Part D measures both sides of that trade: the opposing scenes are in the scene list for this purpose. The candidates C5 to C14 do not use the ratio at all: they replace it by a regression over the pairs (C5 to C7, C12), by a stack over the pairs (C8 to C10, C13, C14) or by the agreement of the drift across sheets with the drift inside a side (C11, C12, C14), all of which are symmetric in the sign of the drift.",
+ "predictions": [
+  {
+   "id": "P1",
+   "about": "a real shift alone, read by the 25 pairs",
+   "statement": "K2: the median of pl25_d0_um is within 1.0 um of the built shift, for the 15 um scene and for the 18 um scene; the median of pl25_g_um_per_vx is below 0.25; at least 0.95 of the scene-directions have pl25_d0_vx >= 1.0 (a scene-direction where the plane does not form counts against).",
+   "basis": "theory (a static shift has the same lag at every separation); preview: 1.75 to 2.27 voxels in 16 scene-directions at 18 um, slope 0.05 to 0.19; rehearsal: 15.2 and 18.1 um",
+   "confidence": "high"
+  },
+  {
+   "id": "P2",
+   "about": "oblique structure alone at a share of 0.80",
+   "statement": "K1, share 0.80, slopes 2 and 3, along and across pooled: the median of pl25_g_um_per_vx over the built slope lies in [0.90, 1.10]; at most 0.02 of the scene-directions have pl25_d0_vx >= 0.5.",
+   "basis": "theory (the shared structure dominates the cross-sheet correlation, so the lags lie on a line through zero); preview: slopes 1.95 and 2.92, largest intercept 0.38 voxel in 48 scene-directions; rehearsal (one world, along and across): ratio 0.99, largest intercept 0.15 voxel",
+   "confidence": "medium: I have not seen the tail"
+  },
+  {
+   "id": "P3",
+   "about": "oblique structure alone at a share of 0.50: lag intercepts are not a clean guard at one voxel",
+   "statement": "K1, share 0.50, all slopes and both oblique directions pooled: the share of scene-directions with pl25_d0_vx >= 1.0 lies in [0.005, 0.10]; the share with arm_line_d_vx >= 1.0 (C4 at its fixed cut) lies in [0.01, 0.15]; the number with d5_d0_vx >= 1.0 is not larger than the number with pl25_d0_vx >= 1.0. A scene-direction where a statistic is not available counts as below one voxel.",
+   "basis": "Note 015 (the four-lag intercept passed the false SUPPORTs); preview: 2 of 48 above one voxel for the 25-pair plane (both with a plane residual near 10 um: some pairs pick another peak), largest values of the arm's line 0.79, 1.20 and 5.14 voxels at slopes 1, 2, 3, largest of the five diagonal pairs 0.68; rehearsal (one world): none of 16 for any of the three",
+   "confidence": "medium"
+  },
+  {
+   "id": "P4",
+   "about": "the asymmetric pairs",
+   "statement": "The cross-sheet lag depends on the two offsets through their sum: for K2, for K5 and for K1 at a share of 0.80 the median of pl25_asym_um_per_vx is below 0.35. The 25 pairs are no better than the 5 diagonal ones at telling a real shift on shared oblique structure from oblique structure alone: at the level 0.99 (cuts on all shares), in the second half, the yield of C7 (the 5 diagonal pairs, line) on K4 at a share of 0.50 is at least that of C5 (25 pairs, plane) minus 0.02, and the yields of C8 (25 pairs, stack) and C10 (5 diagonal pairs, stack) differ by less than 0.15.",
+   "basis": "theory: in these planar scenes every component of the cross-sheet correlation depends on the two offsets through their sum, and the five diagonal pairs already use all ten stations; what the 20 further pairs add is averaging of station noise, and they add pairs that can pick another peak (preview at a share of 0.50: intercepts of the 25-pair plane up to 1.56 voxel where the five diagonal pairs stayed at or below 0.68). Rehearsal: median asymmetry 0.06 (K2), 0.17 (K5), 0.21 (K1 at 0.80); it grows with the slope for drifts across (0.6 to 0.8 at slope 3)",
+   "confidence": "medium"
+  },
+  {
+   "id": "P5",
+   "about": "the lag inside a side is the drift diluted by the share",
+   "statement": "Median of `dilution` (the drift inside a side over the cross-sheet slope), slopes 1 to 3 pooled: K1 at shares 0.35, 0.50, 0.65, 0.80 in [0.28, 0.60], [0.45, 0.72], [0.58, 0.86], [0.74, 0.95], and rising with the share; K5 in [0.90, 1.10] at each of the slopes 1, 2 and 3 (along, across and opposing pooled); K4 along at a share of 0.50 in [0.90, 1.20].",
+   "basis": "theory: inside a side the sheet's own texture stays put and only the shared part moves, so the lag of the summed field moves at about share times slope, while across sheets only the shared part correlates and the lag moves at the full slope; a real shift, tilted or on shared structure, moves at the same rate inside a side and across. Preview: 0.48 to 0.60 at 0.50, 0.81 to 0.85 at 0.80, 0.99 to 1.06 for the tilted shift, 1.03 to 1.12 for the shift on oblique structure along. Rehearsal (one world): 0.43, 0.67, 0.80, 0.92 at the four shares, higher than the preview where both exist; 0.98 to 1.04 for the tilted shift; 0.99 for the shift on oblique structure",
+   "confidence": "medium"
+  },
+  {
+   "id": "P6",
+   "about": "the drift beyond what the sides show",
+   "statement": "K1, at each share and at each of the slopes 2 and 3 (along and across pooled): the median of drift_excess_um_per_vx lies in [0.50, 1.15] x (1 - share) x slope at shares 0.50, 0.65 and 0.80 and in [0.50, 1.60] x (1 - share) x slope at 0.35. K2, K3 and K5 pooled (all slopes and directions): median below 0.20 and 90th percentile below 0.45.",
+   "basis": "the same theory; preview: 0.83 and 0.91 of the built value at a share of 0.50, 0.90 and 0.92 at 0.80; rehearsal (one world): 0.61 and 0.78 at 0.50, 0.58 and 0.71 at 0.65, 0.55 and 0.59 at 0.80, 1.04 and 1.42 at 0.35, where some lags sit on chance bumps. Real shifts: preview at most 0.34 in 16 scene-directions of each kind; rehearsal median 0.08, 90th percentile 0.13",
+   "confidence": "medium"
+  },
+  {
+   "id": "P7",
+   "about": "a real shift on oblique shared structure is read between the two peaks",
+   "statement": "K4 along (drift with the shift), all slopes pooled: the median of pl25_d0_um lies in [10.5, 15.5], [5.0, 11.0], [2.0, 6.5], [0.8, 4.0] um at shares 0.35, 0.50, 0.65, 0.80 and falls as the share rises; at slopes 2 and 3 the median of pl25_g_um_per_vx over the built slope lies in [0.40, 0.70] at a share of 0.50 and rises with the share.",
+   "basis": "theory: two peaks, one static at the shift and one moving with the separation; where they are closer than the width of the texture's correlation they merge into one near the weighted mean ((1 - share) x 18 um: 11.7, 9.0, 6.3, 3.6), and where one is the taller the peak sits nearer to it. Preview at a share of 0.50: about 9 um (0.98 to 1.01 voxel in the median, 0.58 to 1.44 over 48 scene-directions), slope ratio 0.50. Rehearsal (one world): 12.3, 6.3, 2.9, 1.3 um and slope ratios 0.34, 0.57, 0.77, 0.91: below the weighted mean from 0.50 on. The intervals span both",
+   "confidence": "medium at 0.35 and 0.50; low to medium at 0.65 and 0.80"
+  },
+  {
+   "id": "P8",
+   "about": "the stack: how much allowing a lag at zero separation raises the stacked correlation",
+   "statement": "st_dint. K1: the 99th percentile lies in [0.0010, 0.0050] at a share of 0.80, [0.0020, 0.0080] at 0.65, [0.0030, 0.0100] at 0.50 and [0.0100, 0.0500] at 0.35. K2: median above 0.06. K5: median above 0.05 at every slope and direction of tilt. K3: median in [0.015, 0.045]. K4 at a share of 0.50, along and across pooled: median in [0.004, 0.025].",
+   "basis": "preview: K1 at most 0.0047 at a share of 0.50 (the five largest of 48 all from the slot of Note 015's false SUPPORTs) and 0.0024 at 0.80; K2 0.060 to 0.132; K5 0.056 to 0.126; K3 0.011 to 0.053; K4 at 0.50 0.005 to 0.039 with medians 0.009 to 0.023. Rehearsal (one world each): K1 at most 0.0006, 0.0011, 0.0020 at 0.80, 0.65, 0.50 and 0.0133 at 0.35 (one scene-direction of 16; the next 0.0039); static shared structure at 0.35 (K6): one of two at 0.0185. At a share of 0.35 a chance bump of the two unrelated sheet textures competes with the shared peak. K4 at 0.50 in the rehearsal world: median 0.002, far below the preview's, because there the shared structure's peak was the taller one",
+   "confidence": "medium for the ordering by share, low for the numbers"
+  },
+  {
+   "id": "P9",
+   "about": "real shifts on shared oblique structure are only partly recoverable at 1 % of the oblique-alone volumes",
+   "statement": "In the second half, among the operating points of a family at which at most 1 % of the family's K1 volumes pass (in either direction), the highest yield on K4 at a share of 0.50 (along and across) lies in [0.25, 0.70] for the family cut on all shares and in [0.40, 0.85] for the family cut on shares 0.50 to 0.80.",
+   "basis": "a real shift on 50 % shared oblique structure leaves about half the shift, one voxel, at zero separation; oblique structure alone can reach that by chance, more often the lower the share. Preview: every K4 value of st_dint (at least 0.0049) lay above every K1 value at 0.50 (at most 0.0047); rehearsal world: only a quarter to a half of the K4 scene-directions lay above K1's largest value",
+   "confidence": "low"
+  },
+  {
+   "id": "P10",
+   "about": "plain and tilted real shifts are separable from oblique structure alone inside the envelope",
+   "statement": "C8 (st_dint) at the level 1.0 cut on the K1 rows of H1 at shares 0.50 to 0.80 (the largest value oblique structure alone reached there): in the second half at least 0.85 of the K2 scene-directions and at least 0.85 of the K5 scene-directions (all slopes; along, across and opposing) pass, and at most 8 of the 2,304 K1 volumes at shares 0.50 to 0.80 pass in either direction.",
+   "basis": "preview: K2 and K5 at least 0.056, K1 at shares 0.50 and 0.80 at most 0.0047; rehearsal: the same order of magnitude apart. The extreme of 4,608 scene-directions is not known to me",
+   "confidence": "medium"
+  },
+  {
+   "id": "P11",
+   "about": "the arm's lag-drop ratios (Decision 42d)",
+   "statement": "Where the first ratio forms: (a) K1 at shares 0.50 to 0.80, all slopes: median in [0.75, 1.25]. (b) K2: median of |r1| below 0.10 and fewer than 0.03 of the values below -0.25. (c) K5 along at slope 1: median in [0.25, 0.45]; K5 across at slope 1: median in [0.10, 0.30]. (d) K5 opposing (the tilt runs against the shift): median in [-0.60, -0.20] at slope 0.5 and in [-2.0, -0.7] at slope 1. (e) K4 along at a share of 0.50, all slopes: median in [0.35, 0.65]; K4 opposing at a share of 0.50, all slopes: fewer than 0.25 of the first ratios lie within 0.25 of zero. (f) K1, both ratios formed: the share of scene-directions with the smaller ratio below -0.25 is under 0.05 at shares 0.65 and 0.80 pooled and under 0.15 at shares 0.35 and 0.50 pooled. A part whose rows form no ratio counts as failed.",
+   "basis": "the ratio is the part of the lag that goes away when outer stations are dropped, over what a lag proportional to the span would lose. Committed rows of cell 14: median 0.91 over 93 rows. Preview: K1 medians 0.77 to 1.08 (single values 0.15 to 2.05), static shared structure alone -1.16 to 1.65 (with a lag near zero the ratio is all noise), K2 -0.08 to 0.10, K5 along at slope 1 0.22 to 0.38, across 0.04 to 0.26, K4 along 0.42 to 0.49. Rehearsal: K2 -0.07 to -0.03; K4 along at 0.50 0.53 to 0.89; K4 opposing 0.96 to 3.05: there the peak sat on the shared structure, so the lag was short and moved with the span, and the ratio came out large and positive, not negative as a merged peak would give. With a span near 10 voxels a tilt of t against an 18 um shift gives -10 t / (18 - 10 t): -0.38 at 0.5 and -1.25 at 1. I have seen no opposing tilted scene with a ratio formed and no negative ratio on a K1 scene",
+   "confidence": "medium for (a) to (c) and (e); low to medium for (d) and (f)"
+  },
+  {
+   "id": "P12",
+   "about": "lattice position and direction",
+   "statement": "K2: the share of scene-directions with pl25_d0_vx >= 1.0 differs by less than 0.05 between the four combinations of lattice position and direction, and the median of x_corr00 by less than 0.05; the share for which every gate before the null passed differs by a factor of more than 1.5 between the best and the worst combination.",
+   "basis": "the station lags are peaks of normalised correlations and do not use the covariance that Decision 43 is about; the committed rows show the swing in the reference's gates (signed 1,710 / 1,256 / 768 / 1,810), and the audit of this note (step 2) traced it to that covariance",
+   "confidence": "medium"
+  },
+  {
+   "id": "P13",
+   "about": "fields differenced inside a side",
+   "statement": "K1 and K4 along at slope 3 and shares 0.50 to 0.80: the median of dx_corr_44 is above 0.50 and the median of dx_h_um_per_vx within 0.6 of 3. K5 at slope 3, along and across: the median of dx_e_um lies in [14, 21]. K2: the median of dx_corr_44 is below 0.30.",
+   "basis": "differencing inside a side removes what does not move with depth; preview: 0.66 to 0.75 and 2.95 to 3.19; 16.6 and 17.5; 0.19. Rehearsal: 0.78, 2.95, 15.9, 0.17",
+   "confidence": "medium to high"
+  },
+  {
+   "id": "P14",
+   "about": "coherence inside a side does not tell the kinds apart",
+   "statement": "The median of w_coherence_375 of K1 (all shares and slopes pooled) and of K2 differ by less than 0.12.",
+   "basis": "preview: 0.75 to 0.90 for every kind; rehearsal: 0.88 against 0.91",
+   "confidence": "medium to high"
+  },
+  {
+   "id": "P15",
+   "about": "unrelated sheets and static shared structure",
+   "statement": "K0: where the 25-pair plane forms, at least 0.60 of the scene-directions have pl25_d0_vx >= 1.0, and the median of st_dint is above 0.03: the intercept and stack rules pass unrelated sheets, which are the business of the reference's null, not of this guard. K6 at a share of 0.80: at least 0.95 of the scene-directions have pl25_d0_vx < 0.5 (not formed counts against), and the 99th percentile of st_dint is below 0.005.",
+   "basis": "preview: K0 2.1 to 14.0 voxels and 0.006 to 0.174; K6 at a share of 0.50 at most 0.50 voxel and 0.0028. Rehearsal: K0 0.109 and 0.156; K6 at 0.80 at most 0.08 voxel and 0.0002",
+   "confidence": "medium"
+  },
+  {
+   "id": "P16",
+   "about": "at a share of 0.35 oblique structure alone falls back towards unrelated sheets",
+   "statement": "The share of K1 scene-directions with st_dint >= 0.01 is, at a share of 0.35, more than zero and at least four times that at a share of 0.50; and of the K1 scene-directions of the second half that pass C8 at the level 0.99 (cut on all shares), at least 0.70 are at a share of 0.35.",
+   "basis": "the shared peak has a height of about the share times the texture's peak, a chance bump of the two unrelated sheet textures about (1 - share) times a chance correlation of up to 0.3: at 0.35 the two are comparable. Rehearsal: 1 of 16 at 0.35 and 1 of 2 for static shared structure at 0.35, none of 16 at 0.50; preview: none of 48 at 0.50. This is why the cuts are also taken on shares 0.50 to 0.80 alone",
+   "confidence": "medium"
+  },
+  {
+   "id": "P17",
+   "about": "the conclusion",
+   "statement": "The rule R1 (a clean rule) is met in neither family.",
+   "basis": "P9: the yield on real shifts over 50 % shared oblique structure that R1 asks for (0.50, with at most 3 of 3,072 or 2 of 2,304 oblique-alone volumes passing) is more than I expect the envelope to give",
+   "confidence": "about two chances in three"
+  }
+ ],
+ "prediction_numbers": {
+  "P1": {
+   "median_intercept_within_um": 1.0,
+   "median_slope_below_um_per_vx": 0.25,
+   "share_at_or_above_one_voxel_at_least": 0.95
+  },
+  "P2": {
+   "median_slope_over_built_slope": [
+    0.9,
+    1.1
+   ],
+   "share_with_intercept_at_or_above_half_a_voxel_at_most": 0.02
+  },
+  "P3": {
+   "share_plane25_intercept_at_or_above_one_voxel": [
+    0.005,
+    0.1
+   ],
+   "share_arm_line_intercept_at_or_above_one_voxel": [
+    0.01,
+    0.15
+   ]
+  },
+  "P4": {
+   "median_asymmetry_below_um_per_vx": 0.35,
+   "C7_yield_at_least_C5_yield_minus": 0.02,
+   "C8_and_C10_yields_within": 0.15,
+   "level": 0.99
+  },
+  "P5": {
+   "K1_median_dilution_by_share": {
+    "0.35": [
+     0.28,
+     0.6
+    ],
+    "0.50": [
+     0.45,
+     0.72
+    ],
+    "0.65": [
+     0.58,
+     0.86
+    ],
+    "0.80": [
+     0.74,
+     0.95
+    ]
+   },
+   "K5_median_dilution": [
+    0.9,
+    1.1
+   ],
+   "K4_along_share_0p50_median_dilution": [
+    0.9,
+    1.2
+   ]
+  },
+  "P6": {
+   "K1_median_excess_over_built_by_share": {
+    "0.35": [
+     0.5,
+     1.6
+    ],
+    "0.50": [
+     0.5,
+     1.15
+    ],
+    "0.65": [
+     0.5,
+     1.15
+    ],
+    "0.80": [
+     0.5,
+     1.15
+    ]
+   },
+   "real_shift_median_below": 0.2,
+   "real_shift_p90_below": 0.45
+  },
+  "P7": {
+   "K4_along_median_intercept_um_by_share": {
+    "0.35": [
+     10.5,
+     15.5
+    ],
+    "0.50": [
+     5.0,
+     11.0
+    ],
+    "0.65": [
+     2.0,
+     6.5
+    ],
+    "0.80": [
+     0.8,
+     4.0
+    ]
+   },
+   "slope_over_built_slope_at_share_0p50": [
+    0.4,
+    0.7
+   ]
+  },
+  "P8": {
+   "K1_p99_stack_evidence_by_share": {
+    "0.80": [
+     0.001,
+     0.005
+    ],
+    "0.65": [
+     0.002,
+     0.008
+    ],
+    "0.50": [
+     0.003,
+     0.01
+    ],
+    "0.35": [
+     0.01,
+     0.05
+    ]
+   },
+   "K2_median_above": 0.06,
+   "K5_median_above_everywhere": 0.05,
+   "K3_median": [
+    0.015,
+    0.045
+   ],
+   "K4_share_0p50_median": [
+    0.004,
+    0.025
+   ]
+  },
+  "P9": {
+   "K1_volume_share_at_most": 0.01,
+   "best_yield_on_K4_share_0p50": {
+    "all_shares": [
+     0.25,
+     0.7
+    ],
+    "shares_0p50_to_0p80": [
+     0.4,
+     0.85
+    ]
+   }
+  },
+  "P10": {
+   "K2_yield_at_least": 0.85,
+   "K5_yield_at_least": 0.85,
+   "K1_volumes_at_shares_0p50_and_more_passing_in_H2_at_most": 8
+  },
+  "P11": {
+   "a_K1_median": [
+    0.75,
+    1.25
+   ],
+   "b_K2_median_abs_below": 0.1,
+   "b_K2_share_below_minus_0p25_under": 0.03,
+   "c_K5_along_slope_1": [
+    0.25,
+    0.45
+   ],
+   "c_K5_across_slope_1": [
+    0.1,
+    0.3
+   ],
+   "d_K5_opposing": {
+    "0.5": [
+     -0.6,
+     -0.2
+    ],
+    "1": [
+     -2.0,
+     -0.7
+    ]
+   },
+   "e_K4_along_share_0p50": [
+    0.35,
+    0.65
+   ],
+   "e_K4_opposing_share_within_0p25_of_zero_under": 0.25,
+   "f_K1_smaller_ratio_below_minus_0p25_under": {
+    "0.65_0.80": 0.05,
+    "0.35_0.50": 0.15
+   }
+  },
+  "P12": {
+   "intercept_share_spread_below": 0.05,
+   "median_corr_spread_below": 0.05,
+   "gates_share_factor_above": 1.5
+  },
+  "P13": {
+   "K1_K4_along_slope_3_median_corr_above": 0.5,
+   "K1_K4_along_slope_3_median_drift_within_of_3": 0.6,
+   "K5_slope_3_median_shift_um": [
+    14.0,
+    21.0
+   ],
+   "K2_median_corr_below": 0.3
+  },
+  "P14": {
+   "medians_within": 0.12
+  },
+  "P15": {
+   "K0_share_at_or_above_one_voxel_at_least": 0.6,
+   "K0_median_stack_evidence_above": 0.03,
+   "K6_share_0p80_below_half_a_voxel_at_least": 0.95,
+   "K6_share_0p80_p99_stack_evidence_below": 0.005
+  },
+  "P16": {
+   "marker": 0.01,
+   "ratio_at_least": 4.0,
+   "share_of_the_top_rows_at_share_0p35_at_least": 0.7,
+   "level": 0.99
+  },
+  "P17": {
+   "R1_met_in_neither_family": true
+  }
+ },
+ "what_i_knew": "The theory in the predictions; Note 015 (the dissection of the false SUPPORTs and the four-lag intercept); the committed rows of 1069700|10697005; the audit of step 2 of this note (its run and analysis ended before this freeze); the self-test of this folder; the preview on eight seen slots (`n17_partd_seen_preview.json`, 320 scene-directions; one slot's scenes share textures and noise; made with the run script as it was before the rehearsal part was added and the statistics module before C14, digests below) and an earlier, smaller one; the rehearsal (`n17_partd_rehearsal.json`: all 86 scenes on two seen worlds, 172 scene-directions) and the dry run of the selection and reading code on its rows. Nothing of 1069600|10696123.",
+ "backend": {
+  "accelerator": "auto",
+  "must_resolve_to": "rust",
+  "psd_routing": "the committed input-conditioned routing of the arm, active as committed",
+  "texture_backend": "python",
+  "blas": "single-threaded (OPENBLAS, MKL, OMP, NUMEXPR at 1), Python with -B -W error::RuntimeWarning"
+ },
+ "cost_estimate": {
+  "seconds_per_scene_direction_measured_on_seen_worlds": {
+   "build_and_proposal": 0.203,
+   "station_lags_and_stacks": 1.324,
+   "arm": 1.032,
+   "measured": 56
+  },
+  "seconds_per_scene_direction_in_the_rehearsal": 2.155,
+  "scene_directions": 33024,
+  "core_hours_estimate_[if nothing else runs, with seven workers busy]": [
+   23.5,
+   33.0
+  ],
+  "assumption": "the second figure uses 3.6 s per scene-direction, measured earlier with six other processes of mine busy on this eight-core machine, which is shared: about 4.7 hours on seven workers if nothing else heavy runs; at most seven worker processes of mine at any time",
+  "gpu": "none: no part of this code has a GPU path"
+ },
+ "limits": [
+  "Statistics only. No verdict of any arm is read. The committed arm is called with two surrogates, the smallest number its base evaluator accepts here, and with the stencil policy that forms the lag statistics whenever the anchor stage is reached; with two surrogates the null can never reject, so the reason field is used for one thing only: whether every gate before the null passed.",
+  "A pass rate of a guard statistic over all draws of a kind is not the rate of false SUPPORT: that is the rate at which the reference signs and the guard passes. The unconditional pass rate bounds it from above; the rate among signed rows can be higher than the unconditional one, and only a run with the full arm (Part H) measures it.",
+  "The scenes are planar sheets with a constant drift, at the unequal chart pitch (1.08) and the separated geometry only; the true shift is 15 or 18 um along the jump direction of the parent block. Oblique structure across the jump direction, and the opposing scenes, are compositions of mine from the builder's parts; my composition reproduces the builder's own volumes digest for digest where the builder has the scene (the self-test). K2, K3 and K4 come from the helper of `src/`. The two surfaces are 2.5 voxels apart, so the 25 pairs span separations of 2.5 to 10 voxels.",
+  "The cross-sheet lags are searched within 6 voxels; the stack is read on correlations computed at the lags of its three solutions, not on an interpolation.",
+  "Added after I had looked at seen worlds (the two previews and the rehearsal): the candidates C11 to C14, the statistic drift_excess_um_per_vx, the nested polish of the stack, the cut of the two-condition candidates anchored on real shifts, the second family of cuts (shares 0.50 to 0.80), and prediction P16. No cut-point was taken from a seen world: every cut of every level is read from rows of H1 of the fresh worlds. The intervals of the predictions were set with the seen numbers in view, as their bases say.",
+  "The selection and the reading code were run once on the rehearsal rows (seen worlds, each half a copy of the same 172 rows) as a test of the code; I saw the cut-points that gave, and none of them is used.",
+  "The reading script `n17_partd_analyse.py` is not fixed by digest (its digest at the freeze is recorded); the run script, the statistics module and the selection script are.",
+  "Seventeen predictions and fourteen candidates at six levels in two families are many comparisons; each family's primary operating point is fixed by rule on H1 and read once on H2, everything else is description."
+ ],
+ "afterwards": "Run the 192 units (resumable; the units of H1 first). Gather H1, write the operating points and the two primaries (`n17_partd_select.py`), then gather H2 and read it once (`n17_partd_analyse.py`). Mark every prediction held or failed. Return as Note 017 with a proposal for Part H. 1069600|10696124 and 1069700|10697006 are not drawn; 1070000 and 1080000 are never instantiated.",
+ "digests": {
+  "script_sha256": "75903c8fd0954244a5a6bd369d1dd3f487fb91963111d0b745e63a2f4c80b46e",
+  "derive_sha256": "071d99903babeb9820b9abc5ae80ea1e0957097d0fe16fdbf09fbc1d6f45bd28",
+  "select_script_sha256": "c868ff52322d69e94791b0a0e1b435fa7a3d4e41531fc77e2f12abda57266884",
+  "analyse_script_sha256_at_the_freeze": "237296af29af1fbe51c74e4747703c77bf1b18eb911d888481f8d43b1345f50f",
+  "freeze_script_sha256": "03741d0d95625cec5d06ab614c0c8b8a99af06aa296644aecb2215ad86e28548",
+  "selftest_sha256": "cb7c41923a3726c30c661ee14d2f4f474b866e897918187d10d766ca5445e0ba",
+  "rehearsal_sha256": "959bd84e847f9b54767059f9442e13bda8ec2e5bb9818c365cf0b6406eee779e",
+  "seen_preview_sha256": "1d6eae100f37db7e916d6cdd41c054d2ba802dde41533ec095a7bd232e2b9743",
+  "seen_preview_script_sha256": "0a70bd3796c41fa62f6bdec1a1448284a1f33677d176f2024ad330c119308da5",
+  "seen_preview_derive_sha256": "301c6854c1be069c84302fa7ff6fcde02c82478a68b96b5c7833aa96346710d4",
+  "builder_sha256": "3a1477f8dd16b420b5b4307af5786c3fcfabc6de6bb61076514ea71292ee0d79",
+  "candidate_arm_sha256": "66f34df891bdf9e0d32dbd6c55a81294cbfd86022bc7acff1bb12cdac0d08e82",
+  "repository_head": "8189ba6fc589d80d437540f06754bd565e41c31a"
+ },
+ "script_sha256": "75903c8fd0954244a5a6bd369d1dd3f487fb91963111d0b745e63a2f4c80b46e",
+ "derive_sha256": "071d99903babeb9820b9abc5ae80ea1e0957097d0fe16fdbf09fbc1d6f45bd28"
+}

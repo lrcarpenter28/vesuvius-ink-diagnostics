@@ -1,0 +1,945 @@
+{
+ "what": "Note 017, step 2, POST HOC, after the reading of the third run of the audit: the span of the admissible widths of the profile (`w_hi` minus `w_lo`, voxels) of each observation under three covariances, and the change of three counts from the counterfactual, and from the covariance as committed, to the law of the noise, split into the part through the profile statistics and the part among rows that pass them under both. Seen worlds of 1069700|10697005 only (the 16 parents of Stage 3a, cells 2, 3, 10, 14, 16, 19); nothing is built or drawn. No bar, no expectation written before it. 0.00 CU.",
+ "what_i_had_seen": "every reading of this note, the reading of the third run included (its expectations Y2 and Y4 had failed)",
+ "observations": 8256,
+ "three_covariances": [
+  "as_committed",
+  "counterfactual",
+  "law_of_the_noise"
+ ],
+ "reasons_counted_as_the_profile_statistics": [
+  "ABSTAIN_COMMON_TEXTURE_ONLY_SHIFT_UNIDENTIFIABLE",
+  "ABSTAIN_PROFILE_COMMON_SIGNAL_ODD_COLLAPSE",
+  "ABSTAIN_PROFILE_ASYMMETRIC_OR_BORROWED_LAYER",
+  "ABSTAIN_PROFILE_NONLOGISTIC_INTERFERENCE"
+ ],
+ "the_two_reasons_of_the_admissible_widths": [
+  "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED",
+  "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE"
+ ],
+ "where_the_evaluator_uses_the_covariance_again": "`round10_10_registration.py` lines 768 to 790 (the chi-square of every width of the profile grid is formed with the inverse of the odd covariance; the tolerance `tol_chi2` does not depend on it; `w_adm_all` is every width within the tolerance) and lines 909 to 1018 (every admissible width other than the best is given a fit of its own; one that cannot be excluded withholds the decision, and the bounds are the envelope over all of them)",
+ "span_of_the_admissible_widths_by_noise_model_and_lattice_position": {
+  "white noise, on centres": {
+   "rows": 2064,
+   "median_span_vx": {
+    "as_committed": 0.35,
+    "counterfactual": 0.55,
+    "law_of_the_noise": 0.55
+   },
+   "mean_span_vx": {
+    "as_committed": 0.7097,
+    "counterfactual": 1.0131,
+    "law_of_the_noise": 0.9893
+   },
+   "law_of_the_noise_against_the_counterfactual_[narrower,equal,wider]": [
+    119,
+    1929,
+    16
+   ],
+   "law_of_the_noise_against_as_committed_[narrower,equal,wider]": [
+    0,
+    666,
+    1398
+   ]
+  },
+  "white noise, half way": {
+   "rows": 2064,
+   "median_span_vx": {
+    "as_committed": 0.35,
+    "counterfactual": 0.8,
+    "law_of_the_noise": 0.55
+   },
+   "mean_span_vx": {
+    "as_committed": 0.582,
+    "counterfactual": 1.465,
+    "law_of_the_noise": 0.907
+   },
+   "law_of_the_noise_against_the_counterfactual_[narrower,equal,wider]": [
+    1768,
+    296,
+    0
+   ],
+   "law_of_the_noise_against_as_committed_[narrower,equal,wider]": [
+    0,
+    542,
+    1522
+   ]
+  },
+  "correlated noise, on centres": {
+   "rows": 2064,
+   "median_span_vx": {
+    "as_committed": 0.55,
+    "counterfactual": 0.8,
+    "law_of_the_noise": 1.15
+   },
+   "mean_span_vx": {
+    "as_committed": 1.298,
+    "counterfactual": 1.7888,
+    "law_of_the_noise": 2.6413
+   },
+   "law_of_the_noise_against_the_counterfactual_[narrower,equal,wider]": [
+    215,
+    832,
+    1017
+   ],
+   "law_of_the_noise_against_as_committed_[narrower,equal,wider]": [
+    43,
+    486,
+    1535
+   ]
+  },
+  "correlated noise, half way": {
+   "rows": 2064,
+   "median_span_vx": {
+    "as_committed": 0.7,
+    "counterfactual": 1.15,
+    "law_of_the_noise": 1.6
+   },
+   "mean_span_vx": {
+    "as_committed": 1.3231,
+    "counterfactual": 2.2346,
+    "law_of_the_noise": 2.7908
+   },
+   "law_of_the_noise_against_the_counterfactual_[narrower,equal,wider]": [
+    382,
+    897,
+    785
+   ],
+   "law_of_the_noise_against_as_committed_[narrower,equal,wider]": [
+    72,
+    375,
+    1617
+   ]
+  }
+ },
+ "span_under_the_law_of_the_noise_against_each_other_covariance_all_rows_[narrower,equal,wider]": {
+  "the_counterfactual": [
+   2484,
+   3954,
+   1818
+  ],
+  "as_committed": [
+   115,
+   2069,
+   6072
+  ]
+ },
+ "from_the_counterfactual_to_the_law_of_the_noise": {
+  "both_noise_models": {
+   "Y2": {
+    "counted_[first, law of the noise]": [
+     296,
+     299
+    ],
+    "through_the_profile_statistics_[gained, lost]": [
+     5,
+     9
+    ],
+    "past_the_profile_statistics_under_both_[gained, lost]": [
+     55,
+     48
+    ],
+    "rows_past_the_profile_statistics_under_both": 4300,
+    "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+     1301,
+     2122,
+     877
+    ],
+    "gained_by_span_[narrower,equal,wider]": [
+     54,
+     1,
+     0
+    ],
+    "lost_by_span_[narrower,equal,wider]": [
+     0,
+     0,
+     48
+    ],
+    "changed_among_rows_of_equal_span": 1,
+    "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 48
+   },
+   "Y4": {
+    "counted_[first, law of the noise]": [
+     555,
+     517
+    ],
+    "through_the_profile_statistics_[gained, lost]": [
+     0,
+     6
+    ],
+    "past_the_profile_statistics_under_both_[gained, lost]": [
+     10,
+     42
+    ],
+    "rows_past_the_profile_statistics_under_both": 1440,
+    "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+     451,
+     642,
+     347
+    ],
+    "gained_by_span_[narrower,equal,wider]": [
+     10,
+     0,
+     0
+    ],
+    "lost_by_span_[narrower,equal,wider]": [
+     0,
+     0,
+     42
+    ],
+    "changed_among_rows_of_equal_span": 0,
+    "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 42
+   },
+   "all_rows": {
+    "counted_[first, law of the noise]": [
+     2324,
+     2210
+    ],
+    "through_the_profile_statistics_[gained, lost]": [
+     79,
+     112
+    ],
+    "past_the_profile_statistics_under_both_[gained, lost]": [
+     118,
+     199
+    ],
+    "rows_past_the_profile_statistics_under_both": 7364,
+    "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+     2229,
+     3554,
+     1581
+    ],
+    "gained_by_span_[narrower,equal,wider]": [
+     117,
+     1,
+     0
+    ],
+    "lost_by_span_[narrower,equal,wider]": [
+     0,
+     0,
+     199
+    ],
+    "changed_among_rows_of_equal_span": 1,
+    "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 199
+   }
+  },
+  "by_noise_model": {
+   "Y2": {
+    "what": "the reference's false SUPPORTs on cell 14",
+    "white": {
+     "rows": 2304,
+     "counted_[first, law of the noise]": [
+      211,
+      259
+     ],
+     "change": 48,
+     "through_the_profile_statistics_[gained, lost]": [
+      3,
+      9
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      54,
+      0
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      18,
+      66,
+      42
+     ],
+     "rows_past_the_profile_statistics_under_both": 2178,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      978,
+      1188,
+      12
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      54,
+      0,
+      0
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      0
+     ],
+     "changed_among_rows_of_equal_span": 0,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 0,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {},
+     "reasons_under_the_first_of_the_rows_gained": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 35,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 19
+     }
+    },
+    "correlated": {
+     "rows": 2304,
+     "counted_[first, law of the noise]": [
+      85,
+      40
+     ],
+     "change": -45,
+     "through_the_profile_statistics_[gained, lost]": [
+      2,
+      0
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      1,
+      48
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      65,
+      117,
+      0
+     ],
+     "rows_past_the_profile_statistics_under_both": 2122,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      323,
+      934,
+      865
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      0,
+      1,
+      0
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      48
+     ],
+     "changed_among_rows_of_equal_span": 1,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 48,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 31,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 17
+     },
+     "reasons_under_the_first_of_the_rows_gained": {
+      "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 1
+     }
+    }
+   },
+   "Y4": {
+    "what": "SUPPORT of a CORRECT proposal by x13c, cells 2, 3, 10, 16, 19",
+    "white": {
+     "rows": 864,
+     "counted_[first, law of the noise]": [
+      329,
+      336
+     ],
+     "change": 7,
+     "through_the_profile_statistics_[gained, lost]": [
+      0,
+      0
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      7,
+      0
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      1,
+      87,
+      73
+     ],
+     "rows_past_the_profile_statistics_under_both": 703,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      326,
+      375,
+      2
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      7,
+      0,
+      0
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      0
+     ],
+     "changed_among_rows_of_equal_span": 0,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 0,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {},
+     "reasons_under_the_first_of_the_rows_gained": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 6,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 1
+     }
+    },
+    "correlated": {
+     "rows": 863,
+     "counted_[first, law of the noise]": [
+      226,
+      181
+     ],
+     "change": -45,
+     "through_the_profile_statistics_[gained, lost]": [
+      0,
+      6
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      3,
+      42
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      98,
+      25,
+      3
+     ],
+     "rows_past_the_profile_statistics_under_both": 737,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      125,
+      267,
+      345
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      3,
+      0,
+      0
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      42
+     ],
+     "changed_among_rows_of_equal_span": 0,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 42,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 32,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 10
+     },
+     "reasons_under_the_first_of_the_rows_gained": {
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 2,
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 1
+     }
+    }
+   },
+   "all_rows": {
+    "what": "rows signed by the reference",
+    "white": {
+     "rows": 4128,
+     "counted_[first, law of the noise]": [
+      1405,
+      1410
+     ],
+     "change": 5,
+     "through_the_profile_statistics_[gained, lost]": [
+      3,
+      98
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      100,
+      0
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      19,
+      240,
+      187
+     ],
+     "rows_past_the_profile_statistics_under_both": 3682,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      1655,
+      2011,
+      16
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      100,
+      0,
+      0
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      0
+     ],
+     "changed_among_rows_of_equal_span": 0,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 0,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {},
+     "reasons_under_the_first_of_the_rows_gained": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 68,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 32
+     }
+    },
+    "correlated": {
+     "rows": 4128,
+     "counted_[first, law of the noise]": [
+      919,
+      800
+     ],
+     "change": -119,
+     "through_the_profile_statistics_[gained, lost]": [
+      76,
+      14
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      18,
+      199
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      261,
+      180,
+      5
+     ],
+     "rows_past_the_profile_statistics_under_both": 3682,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      574,
+      1543,
+      1565
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      17,
+      1,
+      0
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      199
+     ],
+     "changed_among_rows_of_equal_span": 1,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 199,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 157,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 42
+     },
+     "reasons_under_the_first_of_the_rows_gained": {
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 13,
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 4,
+      "ABSTAIN_WEAK_AXIS_OR_COMPETING_MODES_UNIDENTIFIABLE": 1
+     }
+    }
+   }
+  }
+ },
+ "from_as_committed_to_the_law_of_the_noise": {
+  "both_noise_models": {
+   "Y2": {
+    "counted_[first, law of the noise]": [
+     165,
+     299
+    ],
+    "through_the_profile_statistics_[gained, lost]": [
+     160,
+     0
+    ],
+    "past_the_profile_statistics_under_both_[gained, lost]": [
+     0,
+     26
+    ],
+    "rows_past_the_profile_statistics_under_both": 2174,
+    "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+     15,
+     666,
+     1493
+    ],
+    "gained_by_span_[narrower,equal,wider]": [
+     0,
+     0,
+     0
+    ],
+    "lost_by_span_[narrower,equal,wider]": [
+     0,
+     0,
+     26
+    ],
+    "changed_among_rows_of_equal_span": 0,
+    "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 26
+   },
+   "Y4": {
+    "counted_[first, law of the noise]": [
+     402,
+     517
+    ],
+    "through_the_profile_statistics_[gained, lost]": [
+     130,
+     5
+    ],
+    "past_the_profile_statistics_under_both_[gained, lost]": [
+     28,
+     38
+    ],
+    "rows_past_the_profile_statistics_under_both": 733,
+    "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+     13,
+     195,
+     525
+    ],
+    "gained_by_span_[narrower,equal,wider]": [
+     0,
+     6,
+     22
+    ],
+    "lost_by_span_[narrower,equal,wider]": [
+     0,
+     0,
+     38
+    ],
+    "changed_among_rows_of_equal_span": 6,
+    "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 38
+   },
+   "all_rows": {
+    "counted_[first, law of the noise]": [
+     1382,
+     2210
+    ],
+    "through_the_profile_statistics_[gained, lost]": [
+     1002,
+     11
+    ],
+    "past_the_profile_statistics_under_both_[gained, lost]": [
+     0,
+     163
+    ],
+    "rows_past_the_profile_statistics_under_both": 3774,
+    "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+     41,
+     1124,
+     2609
+    ],
+    "gained_by_span_[narrower,equal,wider]": [
+     0,
+     0,
+     0
+    ],
+    "lost_by_span_[narrower,equal,wider]": [
+     0,
+     0,
+     163
+    ],
+    "changed_among_rows_of_equal_span": 0,
+    "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 162
+   }
+  },
+  "by_noise_model": {
+   "Y2": {
+    "what": "the reference's false SUPPORTs on cell 14",
+    "white": {
+     "rows": 2304,
+     "counted_[first, law of the noise]": [
+      141,
+      259
+     ],
+     "change": 118,
+     "through_the_profile_statistics_[gained, lost]": [
+      128,
+      0
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      0,
+      10
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      754,
+      0,
+      108
+     ],
+     "rows_past_the_profile_statistics_under_both": 1442,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      0,
+      442,
+      1000
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      0
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      10
+     ],
+     "changed_among_rows_of_equal_span": 0,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 10,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 6,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 4
+     },
+     "reasons_under_the_first_of_the_rows_gained": {}
+    },
+    "correlated": {
+     "rows": 2304,
+     "counted_[first, law of the noise]": [
+      24,
+      40
+     ],
+     "change": 16,
+     "through_the_profile_statistics_[gained, lost]": [
+      32,
+      0
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      0,
+      16
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      1455,
+      45,
+      72
+     ],
+     "rows_past_the_profile_statistics_under_both": 732,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      15,
+      224,
+      493
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      0
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      16
+     ],
+     "changed_among_rows_of_equal_span": 0,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 16,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 12,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 4
+     },
+     "reasons_under_the_first_of_the_rows_gained": {}
+    }
+   },
+   "Y4": {
+    "what": "SUPPORT of a CORRECT proposal by x13c, cells 2, 3, 10, 16, 19",
+    "white": {
+     "rows": 864,
+     "counted_[first, law of the noise]": [
+      286,
+      336
+     ],
+     "change": 50,
+     "through_the_profile_statistics_[gained, lost]": [
+      35,
+      0
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      15,
+      0
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      235,
+      0,
+      160
+     ],
+     "rows_past_the_profile_statistics_under_both": 469,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      0,
+      150,
+      319
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      0,
+      3,
+      12
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      0
+     ],
+     "changed_among_rows_of_equal_span": 3,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 0,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {},
+     "reasons_under_the_first_of_the_rows_gained": {
+      "ABSTAIN_OUTER_STATION_CHART_LAG_CHECK_UNAVAILABLE": 15
+     }
+    },
+    "correlated": {
+     "rows": 863,
+     "counted_[first, law of the noise]": [
+      116,
+      181
+     ],
+     "change": 65,
+     "through_the_profile_statistics_[gained, lost]": [
+      95,
+      5
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      13,
+      38
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      571,
+      14,
+      14
+     ],
+     "rows_past_the_profile_statistics_under_both": 264,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      13,
+      45,
+      206
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      0,
+      3,
+      10
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      38
+     ],
+     "changed_among_rows_of_equal_span": 3,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 38,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 28,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 10
+     },
+     "reasons_under_the_first_of_the_rows_gained": {
+      "ABSTAIN_OUTER_STATION_CHART_LAG_CHECK_UNAVAILABLE": 13
+     }
+    }
+   },
+   "all_rows": {
+    "what": "rows signed by the reference",
+    "white": {
+     "rows": 4128,
+     "counted_[first, law of the noise]": [
+      977,
+      1410
+     ],
+     "change": 433,
+     "through_the_profile_statistics_[gained, lost]": [
+      455,
+      0
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      0,
+      22
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      1239,
+      0,
+      427
+     ],
+     "rows_past_the_profile_statistics_under_both": 2462,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      0,
+      792,
+      1670
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      0
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      22
+     ],
+     "changed_among_rows_of_equal_span": 0,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 21,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 11,
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 10,
+      "ABSTAIN_NONRIGID_MISSING_LANDMARK_MEDIAN_STRADDLES_25UM": 1
+     },
+     "reasons_under_the_first_of_the_rows_gained": {}
+    },
+    "correlated": {
+     "rows": 4128,
+     "counted_[first, law of the noise]": [
+      405,
+      800
+     ],
+     "change": 395,
+     "through_the_profile_statistics_[gained, lost]": [
+      547,
+      11
+     ],
+     "past_the_profile_statistics_under_both_[gained, lost]": [
+      0,
+      141
+     ],
+     "the_four_add_up_to_the_change": true,
+     "counted_rows_that_are_stopped_at_the_profile_statistics": 0,
+     "rows_stopped_at_the_profile_statistics_[first only, law of the noise only, both]": [
+      2631,
+      84,
+      101
+     ],
+     "rows_past_the_profile_statistics_under_both": 1312,
+     "of_them_span_under_the_law_of_the_noise_[narrower,equal,wider]": [
+      41,
+      332,
+      939
+     ],
+     "gained_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      0
+     ],
+     "lost_by_span_[narrower,equal,wider]": [
+      0,
+      0,
+      141
+     ],
+     "changed_among_rows_of_equal_span": 0,
+     "lost_with_one_of_the_two_reasons_of_the_admissible_widths": 141,
+     "reasons_under_the_law_of_the_noise_of_the_rows_lost": {
+      "ABSTAIN_ADMISSIBLE_SHARED_MIXING_NOT_EXCLUDED": 117,
+      "ABSTAIN_OUTWARD_CI_STRADDLES_TOLERANCE": 24
+     },
+     "reasons_under_the_first_of_the_rows_gained": {}
+    }
+   }
+  }
+ },
+ "the_counts_agree_with_the_reading_of_the_run": {
+  "Y2_[as committed, counterfactual, law of the noise]": [
+   165,
+   296,
+   299
+  ],
+  "Y2_in_the_reading": [
+   165,
+   296,
+   299
+  ],
+  "Y4_[as committed, counterfactual, law of the noise]": [
+   402,
+   555,
+   517
+  ],
+  "Y4_in_the_reading": [
+   402,
+   555,
+   517
+  ],
+  "signed_by_the_reference_under_the_law_of_the_noise": 2210,
+  "signed_in_the_reading": 2210
+ },
+ "reading_of_the_third_run_written_utc": "2026-12-26T04:08:51Z",
+ "inputs": {
+  "n17_d43_rows.csv": "e9334232ff5370adc6072778550f48c111e7bf7e4507853b9143a1c941bdaae8",
+  "n17_d43_oracle_rows.csv": "b64191dc0c6a5c747e1379ccab959ef06c61185f25b1d9f0c6b21cfb7bd55cf8",
+  "n17_d43_oracle_analysis.json": "15da4144468f35c26dcb3dacdfd10370687de29b96f329808df106792280ac69"
+ },
+ "audit_script_sha256": "ec07ef303d503403140fcedcf1840ecc7c42d31a09c6ea740535de584f68825b",
+ "script_sha256": "2fa9402519bf344c8a0093e669c8c38acf045e0d234c9f0259d95bdfa9194c37",
+ "written_utc": "2026-12-26T04:19:24Z"
+}

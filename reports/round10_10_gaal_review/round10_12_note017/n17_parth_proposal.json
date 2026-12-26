@@ -1,0 +1,832 @@
+{
+ "what": "Note 017, the Part H proposal: its arithmetic. Sizes and costs of the two stages from measured seconds and counts; builds no world and draws nothing; 1069600|10696124 is named in the proposal and not instantiated. Descriptive: no bar and no selection.",
+ "tables_read": {
+  "n13_stage3a_rows.csv": "c57190fc46c86adf6910e1d1386eb343512beb4c92eb615d7267e011886b6523",
+  "n15_stage3b_rows_B1.csv": "631cf55a65b2c27a3e27fd9c102a6ddd2832a61e3d37ffcd7fc6163292a8bcee",
+  "n15_stage3b_rows_B2.csv": "2ef4d218b201b55a51055bedfce4d5bb74b222306b5041affab5c9b8883dc41e",
+  "n15_stage3b_rows_B3.csv": "0317f2e81f8dc02e20550c445e9265f33c1a147c1c2aed66c1a74f7abc91404e"
+ },
+ "rows": 62720,
+ "parents_in_the_rows": 64,
+ "inputs_sha256": {
+  "n17_parth_basis.json": "99acd5e4635391f12a4d06ec820fb623b32ae2b5c5d596d3097cf449f2958a38",
+  "n17_seen_cell14.json": "661b73d93cf99e66531c6fc8349ec4513ad03922fe366b2df8e4305f74a50aed",
+  "n17_partd_run_ledger_H1.json": "5bcb5a139aca24096d5d4a6ed024c4a613a31d36698efbf444f2862ca5a50233",
+  "n17_partd_run_ledger_H2.json": "bcde623ed2a413f5b77bc6e51e68706d4da6ef7303df504371940b4958265320",
+  "n17_partd_runlog.json": "8cd1b001928bbb0c8745e35745d3b1f07fccbf5623a256bde88ac7c61c120784",
+  "n17_partd_analysis.json": "b37282d53b98d990eb574993c6d3940effd924b2a405fd9ac5a2a735e608ce98",
+  "n17_followup.json": "eb2073b46ade6467a2322011ef96bf05de14212bb911b0ed180b5518b1f1129b"
+ },
+ "measured": {
+  "seconds_of_the_station_lags_of_a_volume_direction_[Part D, both halves]": 1.4772,
+  "seconds_of_the_station_lags_of_a_volume_[two directions]": 2.9545,
+  "seconds_of_building_a_volume_[Part D]": 0.5078,
+  "seconds_of_the_full_arm_on_a_volume_of_cell_14_[six rows]": 15.9,
+  "seconds_of_an_evaluation_by_cell": {
+   "0": 4.208,
+   "1": 3.462,
+   "2": 3.516,
+   "3": 3.604,
+   "4": 4.122,
+   "5": 4.302,
+   "6": 3.546,
+   "7": 3.549,
+   "8": 3.459,
+   "9": 3.547,
+   "10": 3.019,
+   "11": 3.464,
+   "12": 3.644,
+   "13": 3.612,
+   "14": 2.65,
+   "15": 3.896,
+   "16": 1.738,
+   "17": 3.77,
+   "18": 0.691,
+   "19": 3.74
+  },
+  "workers_worth_of_work_seven_workers_did_[Part D: core seconds of the units over wall seconds]": 6.9143,
+  "correlation_peaks_of_a_volume_direction_[all, those the primaries use]": [
+   61,
+   33
+  ]
+ },
+ "a_parent_of_schedule_b_[by cell: rows, volumes, seconds]": {
+  "0": {
+   "rows": 16.0,
+   "volumes": 8.0,
+   "seconds_of_the_arm": 67.328,
+   "seconds_of_the_station_lags": 23.6356
+  },
+  "2": {
+   "rows": 16.0,
+   "volumes": 8.0,
+   "seconds_of_the_arm": 56.256,
+   "seconds_of_the_station_lags": 23.6356
+  },
+  "3": {
+   "rows": 16.0,
+   "volumes": 8.0,
+   "seconds_of_the_arm": 57.664,
+   "seconds_of_the_station_lags": 23.6356
+  },
+  "15": {
+   "rows": 32.0,
+   "volumes": 8.0,
+   "seconds_of_the_arm": 124.672,
+   "seconds_of_the_station_lags": 23.6356
+  },
+  "4": {
+   "rows": 16.0,
+   "volumes": 8.0,
+   "seconds_of_the_arm": 65.952,
+   "seconds_of_the_station_lags": 23.6356
+  },
+  "5": {
+   "rows": 16.0,
+   "volumes": 8.0,
+   "seconds_of_the_arm": 68.832,
+   "seconds_of_the_station_lags": 23.6356
+  },
+  "16": {
+   "rows": 128.0,
+   "volumes": 32.0,
+   "seconds_of_the_arm": 222.464,
+   "seconds_of_the_station_lags": 94.5424
+  },
+  "19": {
+   "rows": 128.0,
+   "volumes": 32.0,
+   "seconds_of_the_arm": 478.72,
+   "seconds_of_the_station_lags": 94.5424
+  },
+  "14": {
+   "rows": 384.0,
+   "volumes": 64.0,
+   "seconds_of_the_arm": 1017.6,
+   "seconds_of_the_station_lags": 189.0849
+  }
+ },
+ "stage_Y": {
+  "cells_the_yield_rules_are_read_on": [
+   0,
+   2,
+   3,
+   15
+  ],
+  "further_cells_[folds; real shifts on tilted sheets]": [
+   4,
+   5,
+   16,
+   19
+  ],
+  "yield_cells_alone": [
+   {
+    "parents": 16,
+    "rows": 1280,
+    "volumes": 512,
+    "core_hours_of_the_arm": 1.36,
+    "core_hours_of_the_station_lags": 0.42,
+    "core_hours": 1.78,
+    "hours_on_seven_workers": 0.26
+   },
+   {
+    "parents": 32,
+    "rows": 2560,
+    "volumes": 1024,
+    "core_hours_of_the_arm": 2.72,
+    "core_hours_of_the_station_lags": 0.84,
+    "core_hours": 3.56,
+    "hours_on_seven_workers": 0.51
+   },
+   {
+    "parents": 64,
+    "rows": 5120,
+    "volumes": 2048,
+    "core_hours_of_the_arm": 5.44,
+    "core_hours_of_the_station_lags": 1.68,
+    "core_hours": 7.12,
+    "hours_on_seven_workers": 1.03
+   }
+  ],
+  "with_the_further_cells": [
+   {
+    "parents": 16,
+    "rows": 5888,
+    "volumes": 1792,
+    "core_hours_of_the_arm": 5.08,
+    "core_hours_of_the_station_lags": 1.47,
+    "core_hours": 6.55,
+    "hours_on_seven_workers": 0.95
+   },
+   {
+    "parents": 32,
+    "rows": 11776,
+    "volumes": 3584,
+    "core_hours_of_the_arm": 10.15,
+    "core_hours_of_the_station_lags": 2.94,
+    "core_hours": 13.09,
+    "hours_on_seven_workers": 1.89
+   },
+   {
+    "parents": 64,
+    "rows": 23552,
+    "volumes": 7168,
+    "core_hours_of_the_arm": 20.3,
+    "core_hours_of_the_station_lags": 5.88,
+    "core_hours": 26.18,
+    "hours_on_seven_workers": 3.79
+   }
+  ]
+ },
+ "stage_K": {
+  "population": "oblique shared structure alone as cell 14 of Schedule B holds it: slots of eight volumes from one draw of textures and noise, shares 0.50 and 0.80, slopes 0.5 to 3 um per voxel",
+  "volumes_in_a_slot": 8,
+  "slots_in_a_rehearsal_of_64_parents": 512,
+  "slots_in_24_parents": 192,
+  "seconds_of_building_a_slot_[Stage 3]": 3.0258,
+  "seconds_of_a_slot_guard_first": 29.4089,
+  "seconds_of_a_slot_with_the_full_arm": 153.8614,
+  "how_often_the_primaries_of_part_d_let_oblique_structure_pass": {
+   "all_shares": {
+    "name": "C14_stack25_intercept_evidence_and_drift_agreement@0.999",
+    "K1_volumes_at_shares_0p50_to_0p80_in_which_a_direction_passes_[both halves]": [
+     2,
+     4608,
+     0.0004
+    ],
+    "upper95": 0.0014,
+    "K1_volumes_at_share_0p35_in_which_a_direction_passes_[both halves]": [
+     12,
+     1536,
+     0.0078
+    ]
+   },
+   "shares_0p50_to_0p80": {
+    "name": "C14_stack25_intercept_evidence_and_drift_agreement@0.999|cut on shares 0.50 to 0.80",
+    "K1_volumes_at_shares_0p50_to_0p80_in_which_a_direction_passes_[both halves]": [
+     9,
+     4608,
+     0.002
+    ],
+    "upper95": 0.0034,
+    "K1_volumes_at_share_0p35_in_which_a_direction_passes_[both halves]": [
+     22,
+     1536,
+     0.0143
+    ]
+   }
+  },
+  "how_often_the_light_intercept_guard_lets_oblique_structure_pass": {
+   "K1_volumes_at_shares_0p50_to_0p80_in_which_a_direction_passes_[both halves]": [
+    74,
+    4608,
+    0.0161
+   ],
+   "upper95": 0.0195,
+   "K1_volumes_at_share_0p35_in_which_a_direction_passes_[both halves]": [
+    375,
+    1536,
+    0.2441
+   ]
+  },
+  "share_of_volumes_given_the_full_arm_in_the_cost_[95 % bound on: a direction passes the light intercept guard or the wider primary]": 0.0216,
+  "what_a_target_asks_for": [
+   {
+    "for": "a rehearsal of 64 parents",
+    "slots_of_oblique_structure_in_it": 512,
+    "chance_of_no_false_slot": 0.5,
+    "rate_per_slot_at_most": 0.001353,
+    "rate_per_10000_slots": 13.53,
+    "slots_without_a_false_SUPPORT_that_bound_the_rate_there_at_95": 2213,
+    "volumes": 17704,
+    "core_hours_guard_first": 18.1,
+    "hours_on_seven_workers_guard_first": 2.6,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 11.4,
+    "core_hours_with_the_full_arm_on_every_volume": 94.6
+   },
+   {
+    "for": "a rehearsal of 64 parents",
+    "slots_of_oblique_structure_in_it": 512,
+    "chance_of_no_false_slot": 0.8,
+    "rate_per_slot_at_most": 0.0004357,
+    "rate_per_10000_slots": 4.36,
+    "slots_without_a_false_SUPPORT_that_bound_the_rate_there_at_95": 6874,
+    "volumes": 54992,
+    "core_hours_guard_first": 56.2,
+    "hours_on_seven_workers_guard_first": 8.1,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 35.4,
+    "core_hours_with_the_full_arm_on_every_volume": 293.8
+   },
+   {
+    "for": "a rehearsal of 64 parents",
+    "slots_of_oblique_structure_in_it": 512,
+    "chance_of_no_false_slot": 0.9,
+    "rate_per_slot_at_most": 0.0002058,
+    "rate_per_10000_slots": 2.06,
+    "slots_without_a_false_SUPPORT_that_bound_the_rate_there_at_95": 14558,
+    "volumes": 116464,
+    "core_hours_guard_first": 118.9,
+    "hours_on_seven_workers_guard_first": 17.2,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 75.1,
+    "core_hours_with_the_full_arm_on_every_volume": 622.2
+   },
+   {
+    "for": "24 parents of Schedule B",
+    "slots_of_oblique_structure_in_it": 192,
+    "chance_of_no_false_slot": 0.5,
+    "rate_per_slot_at_most": 0.003604,
+    "rate_per_10000_slots": 36.04,
+    "slots_without_a_false_SUPPORT_that_bound_the_rate_there_at_95": 830,
+    "volumes": 6640,
+    "core_hours_guard_first": 6.8,
+    "hours_on_seven_workers_guard_first": 1.0,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 4.3,
+    "core_hours_with_the_full_arm_on_every_volume": 35.5
+   },
+   {
+    "for": "24 parents of Schedule B",
+    "slots_of_oblique_structure_in_it": 192,
+    "chance_of_no_false_slot": 0.8,
+    "rate_per_slot_at_most": 0.001162,
+    "rate_per_10000_slots": 11.62,
+    "slots_without_a_false_SUPPORT_that_bound_the_rate_there_at_95": 2578,
+    "volumes": 20624,
+    "core_hours_guard_first": 21.1,
+    "hours_on_seven_workers_guard_first": 3.0,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 13.3,
+    "core_hours_with_the_full_arm_on_every_volume": 110.2
+   },
+   {
+    "for": "24 parents of Schedule B",
+    "slots_of_oblique_structure_in_it": 192,
+    "chance_of_no_false_slot": 0.9,
+    "rate_per_slot_at_most": 0.0005486,
+    "rate_per_10000_slots": 5.49,
+    "slots_without_a_false_SUPPORT_that_bound_the_rate_there_at_95": 5460,
+    "volumes": 43680,
+    "core_hours_guard_first": 44.6,
+    "hours_on_seven_workers_guard_first": 6.5,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 28.1,
+    "core_hours_with_the_full_arm_on_every_volume": 233.4
+   }
+  ],
+  "block_of_slots": 1024,
+  "what_a_count_shows": [
+   {
+    "blocks": 1,
+    "slots": 1024,
+    "volumes": 8192,
+    "false_slots_found": 0,
+    "rate_per_10000_slots_point": 0.0,
+    "rate_per_10000_slots_upper95": 29.21,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 1.0,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.2236,
+    "chance_of_24_clean_parents_at_the_bound": 0.5702,
+    "core_hours_guard_first": 8.4,
+    "hours_on_seven_workers_guard_first": 1.2,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 5.3,
+    "core_hours_with_the_full_arm_on_every_volume": 43.8
+   },
+   {
+    "blocks": 1,
+    "slots": 1024,
+    "volumes": 8192,
+    "false_slots_found": 1,
+    "rate_per_10000_slots_point": 9.77,
+    "rate_per_10000_slots_upper95": 46.24,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 0.6064,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.0932,
+    "chance_of_24_clean_parents_at_the_bound": 0.4107
+   },
+   {
+    "blocks": 1,
+    "slots": 1024,
+    "volumes": 8192,
+    "false_slots_found": 2,
+    "rate_per_10000_slots_point": 19.53,
+    "rate_per_10000_slots_upper95": 61.35,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 0.3675,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.0428,
+    "chance_of_24_clean_parents_at_the_bound": 0.3068
+   },
+   {
+    "blocks": 2,
+    "slots": 2048,
+    "volumes": 16384,
+    "false_slots_found": 0,
+    "rate_per_10000_slots_point": 0.0,
+    "rate_per_10000_slots_upper95": 14.62,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 1.0,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.4729,
+    "chance_of_24_clean_parents_at_the_bound": 0.7551,
+    "core_hours_guard_first": 16.7,
+    "hours_on_seven_workers_guard_first": 2.4,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 10.6,
+    "core_hours_with_the_full_arm_on_every_volume": 87.5
+   },
+   {
+    "blocks": 2,
+    "slots": 2048,
+    "volumes": 16384,
+    "false_slots_found": 1,
+    "rate_per_10000_slots_point": 4.88,
+    "rate_per_10000_slots_upper95": 23.14,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 0.7788,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.3054,
+    "chance_of_24_clean_parents_at_the_bound": 0.6409
+   },
+   {
+    "blocks": 2,
+    "slots": 2048,
+    "volumes": 16384,
+    "false_slots_found": 2,
+    "rate_per_10000_slots_point": 9.77,
+    "rate_per_10000_slots_upper95": 30.71,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 0.6064,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.2071,
+    "chance_of_24_clean_parents_at_the_bound": 0.554
+   },
+   {
+    "blocks": 4,
+    "slots": 4096,
+    "volumes": 32768,
+    "false_slots_found": 0,
+    "rate_per_10000_slots_point": 0.0,
+    "rate_per_10000_slots_upper95": 7.31,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 1.0,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.6877,
+    "chance_of_24_clean_parents_at_the_bound": 0.869,
+    "core_hours_guard_first": 33.5,
+    "hours_on_seven_workers_guard_first": 4.8,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 21.1,
+    "core_hours_with_the_full_arm_on_every_volume": 175.1
+   },
+   {
+    "blocks": 4,
+    "slots": 4096,
+    "volumes": 32768,
+    "false_slots_found": 1,
+    "rate_per_10000_slots_point": 2.44,
+    "rate_per_10000_slots_upper95": 11.58,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 0.8825,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.5526,
+    "chance_of_24_clean_parents_at_the_bound": 0.8006
+   },
+   {
+    "blocks": 4,
+    "slots": 4096,
+    "volumes": 32768,
+    "false_slots_found": 2,
+    "rate_per_10000_slots_point": 4.88,
+    "rate_per_10000_slots_upper95": 15.36,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 0.7788,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.4551,
+    "chance_of_24_clean_parents_at_the_bound": 0.7444
+   },
+   {
+    "blocks": 7,
+    "slots": 7168,
+    "volumes": 57344,
+    "false_slots_found": 0,
+    "rate_per_10000_slots_point": 0.0,
+    "rate_per_10000_slots_upper95": 4.18,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 1.0,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.8074,
+    "chance_of_24_clean_parents_at_the_bound": 0.9229,
+    "core_hours_guard_first": 58.6,
+    "hours_on_seven_workers_guard_first": 8.5,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 37.0,
+    "core_hours_with_the_full_arm_on_every_volume": 306.4
+   },
+   {
+    "blocks": 7,
+    "slots": 7168,
+    "volumes": 57344,
+    "false_slots_found": 1,
+    "rate_per_10000_slots_point": 1.4,
+    "rate_per_10000_slots_upper95": 6.62,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 0.9311,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.7126,
+    "chance_of_24_clean_parents_at_the_bound": 0.8807
+   },
+   {
+    "blocks": 7,
+    "slots": 7168,
+    "volumes": 57344,
+    "false_slots_found": 2,
+    "rate_per_10000_slots_point": 2.79,
+    "rate_per_10000_slots_upper95": 8.78,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 0.8669,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.6378,
+    "chance_of_24_clean_parents_at_the_bound": 0.8448
+   },
+   {
+    "blocks": 14,
+    "slots": 14336,
+    "volumes": 114688,
+    "false_slots_found": 0,
+    "rate_per_10000_slots_point": 0.0,
+    "rate_per_10000_slots_upper95": 2.09,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 1.0,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.8985,
+    "chance_of_24_clean_parents_at_the_bound": 0.9607,
+    "core_hours_guard_first": 117.1,
+    "hours_on_seven_workers_guard_first": 16.9,
+    "core_hours_guard_first_with_a_lean_extraction_[an estimate by the count of peaks, not measured]": 73.9,
+    "core_hours_with_the_full_arm_on_every_volume": 612.7
+   },
+   {
+    "blocks": 14,
+    "slots": 14336,
+    "volumes": 114688,
+    "false_slots_found": 1,
+    "rate_per_10000_slots_point": 0.7,
+    "rate_per_10000_slots_upper95": 3.31,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 0.9649,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.8441,
+    "chance_of_24_clean_parents_at_the_bound": 0.9384
+   },
+   {
+    "blocks": 14,
+    "slots": 14336,
+    "volumes": 114688,
+    "false_slots_found": 2,
+    "rate_per_10000_slots_point": 1.4,
+    "rate_per_10000_slots_upper95": 4.39,
+    "chance_of_a_clean_rehearsal_at_the_point_rate": 0.9311,
+    "chance_of_a_clean_rehearsal_at_the_bound": 0.7986,
+    "chance_of_24_clean_parents_at_the_bound": 0.9191
+   }
+  ],
+  "what_a_true_rate_gives_[early stop at the second false slot]": [
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.5,
+    "rate_per_10000_slots": 13.53,
+    "blocks": 1,
+    "slots": 1024,
+    "expected_false_slots": 1.39,
+    "chance_of_no_false_slot": 0.25,
+    "chance_of_exactly_one": 0.3468,
+    "chance_of_two_or_more": 0.4032
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.5,
+    "rate_per_10000_slots": 13.53,
+    "blocks": 2,
+    "slots": 2048,
+    "expected_false_slots": 2.77,
+    "chance_of_no_false_slot": 0.0625,
+    "chance_of_exactly_one": 0.1734,
+    "chance_of_two_or_more": 0.7641
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.5,
+    "rate_per_10000_slots": 13.53,
+    "blocks": 4,
+    "slots": 4096,
+    "expected_false_slots": 5.54,
+    "chance_of_no_false_slot": 0.0039,
+    "chance_of_exactly_one": 0.0217,
+    "chance_of_two_or_more": 0.9744
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.5,
+    "rate_per_10000_slots": 13.53,
+    "blocks": 7,
+    "slots": 7168,
+    "expected_false_slots": 9.7,
+    "chance_of_no_false_slot": 0.0001,
+    "chance_of_exactly_one": 0.0006,
+    "chance_of_two_or_more": 0.9993
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.5,
+    "rate_per_10000_slots": 13.53,
+    "blocks": 14,
+    "slots": 14336,
+    "expected_false_slots": 19.39,
+    "chance_of_no_false_slot": 0.0,
+    "chance_of_exactly_one": 0.0,
+    "chance_of_two_or_more": 1.0
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.8,
+    "rate_per_10000_slots": 4.36,
+    "blocks": 1,
+    "slots": 1024,
+    "expected_false_slots": 0.45,
+    "chance_of_no_false_slot": 0.64,
+    "chance_of_exactly_one": 0.2857,
+    "chance_of_two_or_more": 0.0743
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.8,
+    "rate_per_10000_slots": 4.36,
+    "blocks": 2,
+    "slots": 2048,
+    "expected_false_slots": 0.89,
+    "chance_of_no_false_slot": 0.4096,
+    "chance_of_exactly_one": 0.3657,
+    "chance_of_two_or_more": 0.2247
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.8,
+    "rate_per_10000_slots": 4.36,
+    "blocks": 4,
+    "slots": 4096,
+    "expected_false_slots": 1.78,
+    "chance_of_no_false_slot": 0.1678,
+    "chance_of_exactly_one": 0.2996,
+    "chance_of_two_or_more": 0.5327
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.8,
+    "rate_per_10000_slots": 4.36,
+    "blocks": 7,
+    "slots": 7168,
+    "expected_false_slots": 3.12,
+    "chance_of_no_false_slot": 0.044,
+    "chance_of_exactly_one": 0.1374,
+    "chance_of_two_or_more": 0.8186
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.8,
+    "rate_per_10000_slots": 4.36,
+    "blocks": 14,
+    "slots": 14336,
+    "expected_false_slots": 6.25,
+    "chance_of_no_false_slot": 0.0019,
+    "chance_of_exactly_one": 0.0121,
+    "chance_of_two_or_more": 0.986
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.9,
+    "rate_per_10000_slots": 2.06,
+    "blocks": 1,
+    "slots": 1024,
+    "expected_false_slots": 0.21,
+    "chance_of_no_false_slot": 0.81,
+    "chance_of_exactly_one": 0.1707,
+    "chance_of_two_or_more": 0.0193
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.9,
+    "rate_per_10000_slots": 2.06,
+    "blocks": 2,
+    "slots": 2048,
+    "expected_false_slots": 0.42,
+    "chance_of_no_false_slot": 0.6561,
+    "chance_of_exactly_one": 0.2765,
+    "chance_of_two_or_more": 0.0674
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.9,
+    "rate_per_10000_slots": 2.06,
+    "blocks": 4,
+    "slots": 4096,
+    "expected_false_slots": 0.84,
+    "chance_of_no_false_slot": 0.4305,
+    "chance_of_exactly_one": 0.3629,
+    "chance_of_two_or_more": 0.2067
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.9,
+    "rate_per_10000_slots": 2.06,
+    "blocks": 7,
+    "slots": 7168,
+    "expected_false_slots": 1.47,
+    "chance_of_no_false_slot": 0.2288,
+    "chance_of_exactly_one": 0.3375,
+    "chance_of_two_or_more": 0.4338
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.9,
+    "rate_per_10000_slots": 2.06,
+    "blocks": 14,
+    "slots": 14336,
+    "expected_false_slots": 2.95,
+    "chance_of_no_false_slot": 0.0523,
+    "chance_of_exactly_one": 0.1544,
+    "chance_of_two_or_more": 0.7933
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.95,
+    "rate_per_10000_slots": 1.0,
+    "blocks": 1,
+    "slots": 1024,
+    "expected_false_slots": 0.1,
+    "chance_of_no_false_slot": 0.9025,
+    "chance_of_exactly_one": 0.0926,
+    "chance_of_two_or_more": 0.0049
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.95,
+    "rate_per_10000_slots": 1.0,
+    "blocks": 2,
+    "slots": 2048,
+    "expected_false_slots": 0.21,
+    "chance_of_no_false_slot": 0.8145,
+    "chance_of_exactly_one": 0.1671,
+    "chance_of_two_or_more": 0.0184
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.95,
+    "rate_per_10000_slots": 1.0,
+    "blocks": 4,
+    "slots": 4096,
+    "expected_false_slots": 0.41,
+    "chance_of_no_false_slot": 0.6634,
+    "chance_of_exactly_one": 0.2722,
+    "chance_of_two_or_more": 0.0643
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.95,
+    "rate_per_10000_slots": 1.0,
+    "blocks": 7,
+    "slots": 7168,
+    "expected_false_slots": 0.72,
+    "chance_of_no_false_slot": 0.4877,
+    "chance_of_exactly_one": 0.3502,
+    "chance_of_two_or_more": 0.1621
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.95,
+    "rate_per_10000_slots": 1.0,
+    "blocks": 14,
+    "slots": 14336,
+    "expected_false_slots": 1.44,
+    "chance_of_no_false_slot": 0.2378,
+    "chance_of_exactly_one": 0.3416,
+    "chance_of_two_or_more": 0.4206
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.99,
+    "rate_per_10000_slots": 0.2,
+    "blocks": 1,
+    "slots": 1024,
+    "expected_false_slots": 0.02,
+    "chance_of_no_false_slot": 0.9801,
+    "chance_of_exactly_one": 0.0197,
+    "chance_of_two_or_more": 0.0002
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.99,
+    "rate_per_10000_slots": 0.2,
+    "blocks": 2,
+    "slots": 2048,
+    "expected_false_slots": 0.04,
+    "chance_of_no_false_slot": 0.9606,
+    "chance_of_exactly_one": 0.0386,
+    "chance_of_two_or_more": 0.0008
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.99,
+    "rate_per_10000_slots": 0.2,
+    "blocks": 4,
+    "slots": 4096,
+    "expected_false_slots": 0.08,
+    "chance_of_no_false_slot": 0.9227,
+    "chance_of_exactly_one": 0.0742,
+    "chance_of_two_or_more": 0.0031
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.99,
+    "rate_per_10000_slots": 0.2,
+    "blocks": 7,
+    "slots": 7168,
+    "expected_false_slots": 0.14,
+    "chance_of_no_false_slot": 0.8687,
+    "chance_of_exactly_one": 0.1222,
+    "chance_of_two_or_more": 0.009
+   },
+   {
+    "true_rate_leaves_a_rehearsal_clean_with_chance": 0.99,
+    "rate_per_10000_slots": 0.2,
+    "blocks": 14,
+    "slots": 14336,
+    "expected_false_slots": 0.28,
+    "chance_of_no_false_slot": 0.7547,
+    "chance_of_exactly_one": 0.2124,
+    "chance_of_two_or_more": 0.0329
+   }
+  ],
+  "calibration_stratum": {
+   "slots": 256,
+   "volumes": 2048,
+   "core_hours_with_the_full_arm_on_every_volume": 10.9,
+   "hours_on_seven_workers": 1.6,
+   "seen_rows_of_stage_3_[volumes of cell 14 with a false SUPPORT, of all]": {
+    "exp1010_psdfb": [
+     285,
+     4096
+    ],
+    "x11g": [
+     87,
+     4096
+    ],
+    "x13c": [
+     2,
+     4096
+    ]
+   },
+   "volumes_with_a_false_SUPPORT_expected_in_the_stratum_at_the_seen_rates": {
+    "exp1010_psdfb": 142.5,
+    "x11g": 43.5,
+    "x13c": 1.0
+   }
+  },
+  "side_stratum": {
+   "slots": 1024,
+   "volumes": 8192,
+   "shares_[half of the volumes at each]": [
+    0.35,
+    0.65
+   ],
+   "share_of_volumes_given_the_full_arm_at_a_share_of_0p35_[95 % bound on: a direction passes the light intercept guard or the wider primary]": 0.2775,
+   "share_of_volumes_given_the_full_arm_at_a_share_of_0p65_[the bound for the shares 0.50 to 0.80]": 0.0216,
+   "seconds_of_a_slot_guard_first": 45.6842,
+   "core_hours_guard_first": 13.0,
+   "hours_on_seven_workers": 1.9
+  }
+ },
+ "options": [
+  {
+   "blocks_of_stage_K": 4,
+   "slots_of_stage_K": 4096,
+   "of_them_in_the_calibration_stratum": 256,
+   "core_hours_stage_Y_[64 parents, the yield cells and the further cells]": 26.2,
+   "core_hours_calibration_stratum": 10.9,
+   "core_hours_rest_of_stage_K_guard_first": 31.4,
+   "core_hours": 68.5,
+   "hours_on_seven_workers": 9.9,
+   "chance_of_a_clean_rehearsal_at_the_bound_if_no_false_slot": 0.6877,
+   "chance_of_a_clean_rehearsal_at_the_bound_if_one_false_slot": 0.5526
+  },
+  {
+   "blocks_of_stage_K": 7,
+   "slots_of_stage_K": 7168,
+   "of_them_in_the_calibration_stratum": 256,
+   "core_hours_stage_Y_[64 parents, the yield cells and the further cells]": 26.2,
+   "core_hours_calibration_stratum": 10.9,
+   "core_hours_rest_of_stage_K_guard_first": 56.5,
+   "core_hours": 93.6,
+   "hours_on_seven_workers": 13.5,
+   "chance_of_a_clean_rehearsal_at_the_bound_if_no_false_slot": 0.8074,
+   "chance_of_a_clean_rehearsal_at_the_bound_if_one_false_slot": 0.7126
+  },
+  {
+   "blocks_of_stage_K": 14,
+   "slots_of_stage_K": 14336,
+   "of_them_in_the_calibration_stratum": 256,
+   "core_hours_stage_Y_[64 parents, the yield cells and the further cells]": 26.2,
+   "core_hours_calibration_stratum": 10.9,
+   "core_hours_rest_of_stage_K_guard_first": 115.0,
+   "core_hours": 152.1,
+   "hours_on_seven_workers": 22.0,
+   "chance_of_a_clean_rehearsal_at_the_bound_if_no_false_slot": 0.8985,
+   "chance_of_a_clean_rehearsal_at_the_bound_if_one_false_slot": 0.8441
+  }
+ ],
+ "script_sha256": "d4c7eb582b1d1a81ebec6fe2af8e661c4df4c93fb4dbb9db3c376aa412a20936",
+ "written_utc": "2026-12-26T02:49:13Z"
+}

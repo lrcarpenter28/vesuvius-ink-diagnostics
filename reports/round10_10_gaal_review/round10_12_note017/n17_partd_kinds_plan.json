@@ -1,0 +1,727 @@
+{
+ "what": "Note 017, step 3: the plan of a third tabulation of Part D, each kind of real shift on its own (described in the script). Written BETWEEN the two halves, after the plans of the two addenda and of the regression check on seen rows, and before any row of the second half was gathered. Outside the design freeze and weaker than it. Builds no world. 0.00 CU.",
+ "what_i_had_seen": "everything the plans of the two addenda and of the regression check on seen rows name, and the first half split by kind (the counts under `first_half`); no row of the second half",
+ "script_sha256": "6cf99a3588791137a7cad05cdca2ef2ee8f25368a7f5601158494305040ac16d",
+ "freeze_sha256": "93c8590aec20cd39d6ecb5a7718b7418aa3899ab8fe166913f44b720ec35f315",
+ "derive_sha256": "071d99903babeb9820b9abc5ae80ea1e0957097d0fe16fdbf09fbc1d6f45bd28",
+ "select_script_sha256": "c868ff52322d69e94791b0a0e1b435fa7a3d4e41531fc77e2f12abda57266884",
+ "selected_sha256": "263fcb1a1c4095e569b9023228d4ff3a7f14ba2d660717aa9bf31188a58f385b",
+ "first_addendum_plan_sha256": "f952870bb7f3fd5a937e05793b8ade1e9d037e3d94709756fab3961ac6c0d34b",
+ "second_addendum_plan_sha256": "3817b6f30ae5d3bb29f04501c20aefae9d1189c72194cfc25e32af0431bceca4",
+ "seen_guard_plan_sha256": "372f2b020879dbe4d725f5e5353c0286667210e997ba070042ef77263dc13cb7",
+ "tables_or_readings_of_the_second_half_present_when_written": [],
+ "unit_files_of_the_second_half_on_disk_when_written": 55,
+ "unit_files_of_the_second_half_read_by_me_when_written": 0,
+ "columns": {
+  "guard": "scene-directions in which the guard statistic passes",
+  "signable": "scene-directions the reference could sign: every gate before the null passed and the gate of one voxel met",
+  "one": "signable and the guard passes",
+  "guard2": "the same, and the other direction of the volume passes the guard too"
+ },
+ "named_operating_points": {
+  "the committed rule": "C1_arm_both_ratios_below@fixed",
+  "primary of the freeze, all_shares": "C14_stack25_intercept_evidence_and_drift_agreement@0.999",
+  "primary of the freeze, shares_0p50_to_0p80": "C14_stack25_intercept_evidence_and_drift_agreement@0.999|cut on shares 0.50 to 0.80",
+  "both-directions primary of the first addendum, all_shares": "C14_stack25_intercept_evidence_and_drift_agreement@0.99",
+  "both-directions primary of the first addendum, shares_0p50_to_0p80": "C10_stack5_intercept_evidence_at_least@0.99|cut on shares 0.50 to 0.80"
+ },
+ "expectations": [
+  {
+   "id": "KE1",
+   "statement": "On the second half the all-shares primary of the freeze lets between 0.46 and 0.66 of the scene-directions of K3 pass (the guard alone), and at least 0.94 of K2 at each of the two shifts.",
+   "basis": "first half: 107 of 192 = 0.557 on K3; 188 and 187 of 192 on K2",
+   "confidence": "about four chances in five; it says that the second half repeats the first and no more"
+  },
+  {
+   "id": "KE2",
+   "statement": "On the second half the primary of the family of the shares 0.50 to 0.80 lets at least 0.05 more of the scene-directions of K3 pass than the all-shares primary does.",
+   "basis": "first half: 127 against 107 of 192, a gain of 0.104; the two differ in one cut-point only, so the gain cannot be negative",
+   "confidence": "about nine chances in ten"
+  }
+ ],
+ "expectation_numbers": {
+  "KE1_K3_between": [
+   0.46,
+   0.66
+  ],
+  "KE1_K2_at_least": 0.94,
+  "KE2_gain_at_least": 0.05
+ },
+ "it_decides_nothing": "No rule of the freeze is read in this counting and nothing is selected by it. The conclusion of Note 017 is the one the freeze prescribes.",
+ "first_half": {
+  "the committed rule": {
+   "name": "C1_arm_both_ratios_below@fixed",
+   "cuts": [
+    0.25
+   ],
+   "groups": {
+    "K2|15 um": {
+     "scene_directions": 192,
+     "guard": 133,
+     "signable": 142,
+     "one": 127,
+     "guard2": 102
+    },
+    "K2|18 um": {
+     "scene_directions": 192,
+     "guard": 132,
+     "signable": 144,
+     "one": 130,
+     "guard2": 104
+    },
+    "K3": {
+     "scene_directions": 192,
+     "guard": 125,
+     "signable": 128,
+     "one": 105,
+     "guard2": 83
+    },
+    "K5|along|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 117,
+     "signable": 135,
+     "one": 116,
+     "guard2": 88
+    },
+    "K5|along|slope 1": {
+     "scene_directions": 192,
+     "guard": 3,
+     "signable": 121,
+     "one": 3,
+     "guard2": 0
+    },
+    "K5|along|slope 2": {
+     "scene_directions": 192,
+     "guard": 0,
+     "signable": 26,
+     "one": 0,
+     "guard2": 0
+    },
+    "K5|along|slope 3": {
+     "scene_directions": 192,
+     "guard": 0,
+     "signable": 8,
+     "one": 0,
+     "guard2": 0
+    },
+    "K5|across|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 136,
+     "signable": 144,
+     "one": 132,
+     "guard2": 106
+    },
+    "K5|across|slope 1": {
+     "scene_directions": 192,
+     "guard": 101,
+     "signable": 118,
+     "one": 99,
+     "guard2": 60
+    },
+    "K5|across|slope 2": {
+     "scene_directions": 192,
+     "guard": 0,
+     "signable": 38,
+     "one": 0,
+     "guard2": 0
+    },
+    "K5|across|slope 3": {
+     "scene_directions": 192,
+     "guard": 0,
+     "signable": 8,
+     "one": 0,
+     "guard2": 0
+    },
+    "K5|along_opposing|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 129,
+     "signable": 145,
+     "one": 128,
+     "guard2": 92
+    },
+    "K5|along_opposing|slope 1": {
+     "scene_directions": 192,
+     "guard": 120,
+     "signable": 119,
+     "one": 114,
+     "guard2": 81
+    },
+    "K5|along_opposing|slope 2": {
+     "scene_directions": 192,
+     "guard": 21,
+     "signable": 0,
+     "one": 0,
+     "guard2": 0
+    },
+    "K5|along_opposing|slope 3": {
+     "scene_directions": 192,
+     "guard": 0,
+     "signable": 0,
+     "one": 0,
+     "guard2": 0
+    },
+    "K6|share 0.35": {
+     "scene_directions": 192,
+     "guard": 59,
+     "signable": 6,
+     "one": 4,
+     "guard2": 1
+    },
+    "K6|share 0.80": {
+     "scene_directions": 192,
+     "guard": 39,
+     "signable": 1,
+     "one": 1,
+     "guard2": 1
+    },
+    "K0": {
+     "scene_directions": 192,
+     "guard": 56,
+     "signable": 5,
+     "one": 5,
+     "guard2": 2
+    }
+   }
+  },
+  "primary of the freeze, all_shares": {
+   "name": "C14_stack25_intercept_evidence_and_drift_agreement@0.999",
+   "cuts": [
+    0.015222999999999988,
+    0.2017663268808906
+   ],
+   "groups": {
+    "K2|15 um": {
+     "scene_directions": 192,
+     "guard": 188,
+     "signable": 142,
+     "one": 141,
+     "guard2": 140
+    },
+    "K2|18 um": {
+     "scene_directions": 192,
+     "guard": 187,
+     "signable": 144,
+     "one": 139,
+     "guard2": 138
+    },
+    "K3": {
+     "scene_directions": 192,
+     "guard": 107,
+     "signable": 128,
+     "one": 79,
+     "guard2": 73
+    },
+    "K5|along|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 181,
+     "signable": 135,
+     "one": 127,
+     "guard2": 124
+    },
+    "K5|along|slope 1": {
+     "scene_directions": 192,
+     "guard": 184,
+     "signable": 121,
+     "one": 117,
+     "guard2": 112
+    },
+    "K5|along|slope 2": {
+     "scene_directions": 192,
+     "guard": 190,
+     "signable": 26,
+     "one": 24,
+     "guard2": 23
+    },
+    "K5|along|slope 3": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 8,
+     "one": 8,
+     "guard2": 8
+    },
+    "K5|across|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 189,
+     "signable": 144,
+     "one": 141,
+     "guard2": 141
+    },
+    "K5|across|slope 1": {
+     "scene_directions": 192,
+     "guard": 184,
+     "signable": 118,
+     "one": 112,
+     "guard2": 107
+    },
+    "K5|across|slope 2": {
+     "scene_directions": 192,
+     "guard": 185,
+     "signable": 38,
+     "one": 37,
+     "guard2": 35
+    },
+    "K5|across|slope 3": {
+     "scene_directions": 192,
+     "guard": 182,
+     "signable": 8,
+     "one": 5,
+     "guard2": 5
+    },
+    "K5|along_opposing|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 188,
+     "signable": 145,
+     "one": 142,
+     "guard2": 141
+    },
+    "K5|along_opposing|slope 1": {
+     "scene_directions": 192,
+     "guard": 186,
+     "signable": 119,
+     "one": 116,
+     "guard2": 114
+    },
+    "K5|along_opposing|slope 2": {
+     "scene_directions": 192,
+     "guard": 186,
+     "signable": 0,
+     "one": 0,
+     "guard2": 0
+    },
+    "K5|along_opposing|slope 3": {
+     "scene_directions": 192,
+     "guard": 183,
+     "signable": 0,
+     "one": 0,
+     "guard2": 0
+    },
+    "K6|share 0.35": {
+     "scene_directions": 192,
+     "guard": 0,
+     "signable": 6,
+     "one": 0,
+     "guard2": 0
+    },
+    "K6|share 0.80": {
+     "scene_directions": 192,
+     "guard": 0,
+     "signable": 1,
+     "one": 0,
+     "guard2": 0
+    },
+    "K0": {
+     "scene_directions": 192,
+     "guard": 8,
+     "signable": 5,
+     "one": 1,
+     "guard2": 0
+    }
+   }
+  },
+  "primary of the freeze, shares_0p50_to_0p80": {
+   "name": "C14_stack25_intercept_evidence_and_drift_agreement@0.999|cut on shares 0.50 to 0.80",
+   "cuts": [
+    0.004452000000000012,
+    0.2017663268808906
+   ],
+   "groups": {
+    "K2|15 um": {
+     "scene_directions": 192,
+     "guard": 188,
+     "signable": 142,
+     "one": 141,
+     "guard2": 140
+    },
+    "K2|18 um": {
+     "scene_directions": 192,
+     "guard": 187,
+     "signable": 144,
+     "one": 139,
+     "guard2": 138
+    },
+    "K3": {
+     "scene_directions": 192,
+     "guard": 127,
+     "signable": 128,
+     "one": 92,
+     "guard2": 84
+    },
+    "K5|along|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 181,
+     "signable": 135,
+     "one": 127,
+     "guard2": 124
+    },
+    "K5|along|slope 1": {
+     "scene_directions": 192,
+     "guard": 184,
+     "signable": 121,
+     "one": 117,
+     "guard2": 112
+    },
+    "K5|along|slope 2": {
+     "scene_directions": 192,
+     "guard": 190,
+     "signable": 26,
+     "one": 24,
+     "guard2": 23
+    },
+    "K5|along|slope 3": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 8,
+     "one": 8,
+     "guard2": 8
+    },
+    "K5|across|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 189,
+     "signable": 144,
+     "one": 141,
+     "guard2": 141
+    },
+    "K5|across|slope 1": {
+     "scene_directions": 192,
+     "guard": 184,
+     "signable": 118,
+     "one": 112,
+     "guard2": 107
+    },
+    "K5|across|slope 2": {
+     "scene_directions": 192,
+     "guard": 185,
+     "signable": 38,
+     "one": 37,
+     "guard2": 35
+    },
+    "K5|across|slope 3": {
+     "scene_directions": 192,
+     "guard": 182,
+     "signable": 8,
+     "one": 5,
+     "guard2": 5
+    },
+    "K5|along_opposing|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 188,
+     "signable": 145,
+     "one": 142,
+     "guard2": 141
+    },
+    "K5|along_opposing|slope 1": {
+     "scene_directions": 192,
+     "guard": 186,
+     "signable": 119,
+     "one": 116,
+     "guard2": 114
+    },
+    "K5|along_opposing|slope 2": {
+     "scene_directions": 192,
+     "guard": 186,
+     "signable": 0,
+     "one": 0,
+     "guard2": 0
+    },
+    "K5|along_opposing|slope 3": {
+     "scene_directions": 192,
+     "guard": 183,
+     "signable": 0,
+     "one": 0,
+     "guard2": 0
+    },
+    "K6|share 0.35": {
+     "scene_directions": 192,
+     "guard": 7,
+     "signable": 6,
+     "one": 1,
+     "guard2": 0
+    },
+    "K6|share 0.80": {
+     "scene_directions": 192,
+     "guard": 0,
+     "signable": 1,
+     "one": 0,
+     "guard2": 0
+    },
+    "K0": {
+     "scene_directions": 192,
+     "guard": 8,
+     "signable": 5,
+     "one": 1,
+     "guard2": 0
+    }
+   }
+  },
+  "both-directions primary of the first addendum, all_shares": {
+   "name": "C14_stack25_intercept_evidence_and_drift_agreement@0.99",
+   "cuts": [
+    0.002561000000000036,
+    0.2017663268808906
+   ],
+   "groups": {
+    "K2|15 um": {
+     "scene_directions": 192,
+     "guard": 188,
+     "signable": 142,
+     "one": 141,
+     "guard2": 140
+    },
+    "K2|18 um": {
+     "scene_directions": 192,
+     "guard": 187,
+     "signable": 144,
+     "one": 139,
+     "guard2": 138
+    },
+    "K3": {
+     "scene_directions": 192,
+     "guard": 131,
+     "signable": 128,
+     "one": 95,
+     "guard2": 86
+    },
+    "K5|along|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 181,
+     "signable": 135,
+     "one": 127,
+     "guard2": 124
+    },
+    "K5|along|slope 1": {
+     "scene_directions": 192,
+     "guard": 184,
+     "signable": 121,
+     "one": 117,
+     "guard2": 112
+    },
+    "K5|along|slope 2": {
+     "scene_directions": 192,
+     "guard": 190,
+     "signable": 26,
+     "one": 24,
+     "guard2": 23
+    },
+    "K5|along|slope 3": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 8,
+     "one": 8,
+     "guard2": 8
+    },
+    "K5|across|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 189,
+     "signable": 144,
+     "one": 141,
+     "guard2": 141
+    },
+    "K5|across|slope 1": {
+     "scene_directions": 192,
+     "guard": 184,
+     "signable": 118,
+     "one": 112,
+     "guard2": 107
+    },
+    "K5|across|slope 2": {
+     "scene_directions": 192,
+     "guard": 185,
+     "signable": 38,
+     "one": 37,
+     "guard2": 35
+    },
+    "K5|across|slope 3": {
+     "scene_directions": 192,
+     "guard": 182,
+     "signable": 8,
+     "one": 5,
+     "guard2": 5
+    },
+    "K5|along_opposing|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 188,
+     "signable": 145,
+     "one": 142,
+     "guard2": 141
+    },
+    "K5|along_opposing|slope 1": {
+     "scene_directions": 192,
+     "guard": 186,
+     "signable": 119,
+     "one": 116,
+     "guard2": 114
+    },
+    "K5|along_opposing|slope 2": {
+     "scene_directions": 192,
+     "guard": 186,
+     "signable": 0,
+     "one": 0,
+     "guard2": 0
+    },
+    "K5|along_opposing|slope 3": {
+     "scene_directions": 192,
+     "guard": 183,
+     "signable": 0,
+     "one": 0,
+     "guard2": 0
+    },
+    "K6|share 0.35": {
+     "scene_directions": 192,
+     "guard": 13,
+     "signable": 6,
+     "one": 1,
+     "guard2": 0
+    },
+    "K6|share 0.80": {
+     "scene_directions": 192,
+     "guard": 0,
+     "signable": 1,
+     "one": 0,
+     "guard2": 0
+    },
+    "K0": {
+     "scene_directions": 192,
+     "guard": 8,
+     "signable": 5,
+     "one": 1,
+     "guard2": 0
+    }
+   }
+  },
+  "both-directions primary of the first addendum, shares_0p50_to_0p80": {
+   "name": "C10_stack5_intercept_evidence_at_least@0.99|cut on shares 0.50 to 0.80",
+   "cuts": [
+    0.012712999999999976
+   ],
+   "groups": {
+    "K2|15 um": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 142,
+     "one": 142,
+     "guard2": 142
+    },
+    "K2|18 um": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 144,
+     "one": 144,
+     "guard2": 144
+    },
+    "K3": {
+     "scene_directions": 192,
+     "guard": 181,
+     "signable": 128,
+     "one": 120,
+     "guard2": 119
+    },
+    "K5|along|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 135,
+     "one": 135,
+     "guard2": 135
+    },
+    "K5|along|slope 1": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 121,
+     "one": 121,
+     "guard2": 121
+    },
+    "K5|along|slope 2": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 26,
+     "one": 26,
+     "guard2": 26
+    },
+    "K5|along|slope 3": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 8,
+     "one": 8,
+     "guard2": 8
+    },
+    "K5|across|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 144,
+     "one": 144,
+     "guard2": 144
+    },
+    "K5|across|slope 1": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 118,
+     "one": 118,
+     "guard2": 118
+    },
+    "K5|across|slope 2": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 38,
+     "one": 38,
+     "guard2": 38
+    },
+    "K5|across|slope 3": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 8,
+     "one": 8,
+     "guard2": 8
+    },
+    "K5|along_opposing|slope 0.5": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 145,
+     "one": 145,
+     "guard2": 145
+    },
+    "K5|along_opposing|slope 1": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 119,
+     "one": 119,
+     "guard2": 119
+    },
+    "K5|along_opposing|slope 2": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 0,
+     "one": 0,
+     "guard2": 0
+    },
+    "K5|along_opposing|slope 3": {
+     "scene_directions": 192,
+     "guard": 192,
+     "signable": 0,
+     "one": 0,
+     "guard2": 0
+    },
+    "K6|share 0.35": {
+     "scene_directions": 192,
+     "guard": 33,
+     "signable": 6,
+     "one": 3,
+     "guard2": 2
+    },
+    "K6|share 0.80": {
+     "scene_directions": 192,
+     "guard": 0,
+     "signable": 1,
+     "one": 0,
+     "guard2": 0
+    },
+    "K0": {
+     "scene_directions": 192,
+     "guard": 180,
+     "signable": 5,
+     "one": 5,
+     "guard2": 5
+    }
+   }
+  }
+ },
+ "written_utc": "2026-12-26T00:49:01Z"
+}

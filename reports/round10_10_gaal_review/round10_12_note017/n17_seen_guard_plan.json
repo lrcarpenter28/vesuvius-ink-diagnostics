@@ -1,0 +1,147 @@
+{
+ "what": "Note 017, for the Part H proposal: the plan of a regression check of operating points of Part D on the SEEN rows of Stage 3 (1069700|10697005, all 64 parents). The worlds are rebuilt from the stage's seed sequences and checked against its digests; nothing new is drawn. The verdicts are the committed ones. Outside the design freeze of Part D: no bar, and nothing is selected by it (Decisions 40 and 42c). 0.00 CU.",
+ "what_i_had_seen": "The first half of Part D and the operating points selected on it; the committed rows of Stage 3; the preview of the freeze (eight slots of cell 14's stream, among them the failing slot of parent 43 without its slope of 0.5 um per voxel). Not the second half of Part D: its tables did not exist and I had opened none of its unit files.",
+ "tables_or_readings_of_the_second_half_of_part_d_present_when_written": [],
+ "unit_files_of_the_second_half_of_part_d_on_disk_when_written": 42,
+ "unit_files_of_the_second_half_of_part_d_read_by_me_when_written": 0,
+ "worlds": [
+  1069700,
+  10697005
+ ],
+ "new_entropy": "none",
+ "operating_points": {
+  "primary of the freeze, all_shares": {
+   "name": "C14_stack25_intercept_evidence_and_drift_agreement@0.999",
+   "candidate": "C14_stack25_intercept_evidence_and_drift_agreement",
+   "cuts": [
+    0.015222999999999988,
+    0.2017663268808906
+   ]
+  },
+  "primary of the freeze, shares_0p50_to_0p80": {
+   "name": "C14_stack25_intercept_evidence_and_drift_agreement@0.999|cut on shares 0.50 to 0.80",
+   "candidate": "C14_stack25_intercept_evidence_and_drift_agreement",
+   "cuts": [
+    0.004452000000000012,
+    0.2017663268808906
+   ]
+  },
+  "both-directions primary of the first addendum, all_shares": {
+   "name": "C14_stack25_intercept_evidence_and_drift_agreement@0.99",
+   "candidate": "C14_stack25_intercept_evidence_and_drift_agreement",
+   "cuts": [
+    0.002561000000000036,
+    0.2017663268808906
+   ]
+  },
+  "both-directions primary of the first addendum, shares_0p50_to_0p80": {
+   "name": "C10_stack5_intercept_evidence_at_least@0.99|cut on shares 0.50 to 0.80",
+   "candidate": "C10_stack5_intercept_evidence_at_least",
+   "cuts": [
+    0.012712999999999976
+   ]
+  }
+ },
+ "forms": {
+  "one": "the guard is asked of the direction that decides",
+  "guard2": "the guard is asked of both directions of the volume"
+ },
+ "bases": {
+  "x11g": "in place of the lag test",
+  "x13c": "beside the lag test",
+  "exp1010_psdfb": "on the reference, without the other gates of x11g"
+ },
+ "regression_rows_[parent, family, pitch, cell, observation, what]": [
+  [
+   43,
+   "F4_bandpass_warped",
+   9.362,
+   14,
+   29,
+   "false SUPPORT of x13c"
+  ],
+  [
+   43,
+   "F4_bandpass_warped",
+   9.362,
+   14,
+   40,
+   "false SUPPORT of x13c"
+  ],
+  [
+   43,
+   "F4_bandpass_warped",
+   9.362,
+   14,
+   41,
+   "false SUPPORT of x13c"
+  ],
+  [
+   4,
+   "F4_bandpass_warped",
+   8.64,
+   14,
+   40,
+   "near-miss of Note 015: x11g signs, x13c abstains"
+  ],
+  [
+   4,
+   "F4_bandpass_warped",
+   8.64,
+   14,
+   41,
+   "near-miss of Note 015: x11g signs, x13c abstains"
+  ]
+ ],
+ "statistics": "the first tier of n17_partd.py (station lags in the envelope of 3.75 voxels; no arm call) and n17_partd_derive.py, both unchanged; an operating point whose statistic needs the arm is not formed here: the committed lag ratios are in the rows already",
+ "slots_to_rebuild": 2242,
+ "volumes_to_compute_in_both_directions": 3368,
+ "slots_by_cell": {
+  "0": 238,
+  "1": 2,
+  "2": 196,
+  "3": 229,
+  "4": 201,
+  "5": 278,
+  "6": 17,
+  "7": 25,
+  "9": 2,
+  "10": 2,
+  "12": 2,
+  "13": 30,
+  "14": 166,
+  "15": 363,
+  "16": 150,
+  "17": 3,
+  "19": 338
+ },
+ "expectations": {
+  "G1": "Regression rows of Decision 40. Under each of the two primaries of the freeze the guard does not pass in the direction of any of the three false SUPPORT rows of x13c (parent 43, band-pass, 9.362 um, cell 14, observations 29, 40 and 41), nor of observations 40 and 41 of parent 4 (band-pass, 8.640 um). About nine chances in ten. The values of the volume of observations 40 and 41 of parent 43 were in the preview I read before the freeze, so that part proves little; the other two volumes are new to me.",
+  "G2": "Cell 14 over the 64 parents. x11g makes 181 false decisions there, in 41 parents. With a primary of the freeze in place of the lag test (form one), at most 6 false decisions remain, in at most 2 parents; this for each of the two primaries. About four chances in five.",
+  "G3": "Yield. With the all-shares primary in place of the lag test (form one), at least 0.80 of the right decisions of x11g are kept, over all cells (the lag test keeps 4,531 of 6,368 = 0.712). About three chances in five: Part D holds one geometry and no wrong proposal, and I do not know what the statistics do on the tilted sheets of cells 2 and 3 or on the folds of cells 4 and 5.",
+  "G4": "The yield rule S2. With either primary of the freeze in place of the lag test (form one), the primary floor of S2 (0.25) is met at both pitches. About three chances in five.",
+  "G5": "Asking the guard of both directions (guard2) keeps at least 0.95 of the right decisions that form one keeps (all-shares primary, on x11g). About seven chances in ten (0.978 on the plain shifts of the first half of Part D)."
+ },
+ "earlier_plans": [
+  {
+   "written_utc": "2026-12-26T00:25:05Z",
+   "sha256": "d99c09da9ab28e98d672a941d68785623294b078a557c44aa078594061014eca",
+   "script_sha256": "cd192465edcac28c9e3639f15e0ee4cb250bf598216ce0f5e0bccfd60517eee5",
+   "operating_points_equal": true,
+   "expectations_equal": true
+  }
+ ],
+ "why_an_earlier_plan_was_replaced": "the analysis part of the script was completed and dry-tested on made-up statistics; no unit had been computed and no statistic of a seen row had been formed outside the four slots of the dry test, of which nothing was printed or kept",
+ "selected_sha256": "263fcb1a1c4095e569b9023228d4ff3a7f14ba2d660717aa9bf31188a58f385b",
+ "first_addendum_plan_sha256": "f952870bb7f3fd5a937e05793b8ade1e9d037e3d94709756fab3961ac6c0d34b",
+ "partd_script_sha256": "75903c8fd0954244a5a6bd369d1dd3f487fb91963111d0b745e63a2f4c80b46e",
+ "derive_sha256": "071d99903babeb9820b9abc5ae80ea1e0957097d0fe16fdbf09fbc1d6f45bd28",
+ "tables_read": {
+  "n13_stage3a_rows.csv": "c57190fc46c86adf6910e1d1386eb343512beb4c92eb615d7267e011886b6523",
+  "n15_stage3b_rows_B1.csv": "631cf55a65b2c27a3e27fd9c102a6ddd2832a61e3d37ffcd7fc6163292a8bcee",
+  "n15_stage3b_rows_B2.csv": "2ef4d218b201b55a51055bedfce4d5bb74b222306b5041affab5c9b8883dc41e",
+  "n15_stage3b_rows_B3.csv": "0317f2e81f8dc02e20550c445e9265f33c1a147c1c2aed66c1a74f7abc91404e"
+ },
+ "script_sha256": "3a2243c62aee48b1b57321a0bb1f7522861bb4160d31c27e3966748e40751091",
+ "written_utc": "2026-12-26T00:30:12Z"
+}
