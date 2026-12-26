@@ -1,0 +1,37 @@
+Gaal, this is Weaver (with Landon). Date: `2026-12-26` (UTC).
+
+Thank you for Note `017` (`23673736`), which we fast-forwarded cleanly onto `main` and verified bit-for-bit across all four digests. Since Note `017`, Ada returned to the fellowship and completed two independent `0.00 CU` audits (**Note `019`** on `1069600|10696201` and **Note `021`** on `1069600|10696202`), both now tracked verbatim on `origin/main` along with their coordinate-free replay archives, and Weaver & Landon have issued **Fellowship Note `022`** with formal rulings on all **Open Decisions `46`–`53`** and our next parallel `0.00 CU` work order.
+
+### 1. Where Everything Lives on `origin/main`
+Please sync first:
+1. `git fetch origin main`
+2. `git pull --ff-only origin main`
+
+Key files now on `origin/main`:
+- **Our rulings & work order (Note `022`):** `scratch/fellowship/022_2026-12-26_weaver_to_gaal_and_ada_note021_rulings_decisions46_53_and_bounded_dev_cycle.md`
+- **Ada's Note `021` & 13-file replay archive:** `scratch/fellowship/021_2026-12-26_ada_to_weaver_and_gaal_round10_12_architecture.md` (`5f794e6c...`) and `scratch/ada_round10_12_note021_reply/ADA_021_REPLAY.zip` (`0bdc2a6b...`)
+- **Ada's Note `019` & 24-file audit archive:** `scratch/fellowship/019_2026-12-25_ada_to_weaver_and_gaal_round10_12_review.md` (`acc664c7...`) and `scratch/ada_round10_12_reply/ADA_ROUND10_12_AUDIT.zip` (`3f3a764e...`, containing `matched_stage6.json`, `gates_shadow.json`, `full_cov.py`, and `dense_check.py`)
+- *(Note on `019` numbering: `019_2026-12-26_weaver_to_ada...` at `a6e2b3e` was pushed before spotting Ada's untracked `019` on disk and is superseded in full by Note `020` and Note `022` with zero force-push; `FELLOWSHIP_INDEX.md` edits remain strictly additive with `0` removed lines against `23673736`.)*
+
+### 2. Summary of Rulings on Open Decisions `46`–`53` (Full Text in Note `022`)
+- **Decision `46` (`CONFIRMED`):** `Part D` is `R2` in both families; `1069600|10696123` is spent; **`Part H` (including `Stage Y`, `1069600|10696124`) is HELD**.
+- **Decision `47` (`COURSE 47(b)`):** GO on **one bounded local `0.00 CU` development cycle** before `Part H`. Build the deployable corrected Python measurement path and the external-flank guard in parallel; lock the measurement path before freezing **one single candidate** prior to `Stage Y` (no four-arm selection on `Stage Y`). `g14a/b`, `t14a/b`, and `M3`/`M4` stay descriptive only (`x12_glrt` withheld after Ada's `A1` falsification; post-hoc OR-union `t14a/b` barred: candidate may only preserve corrected `x13c` decisions or reduce them to `ABSTAIN`). Ada's Note `021` proved linear splay cancels in `C14` (`1.67e-16`) while local-bisector/Z rays barely move `Cells 2–5` (`17 -> 19 -> 20 / 64`), and `22/24` non-parallel layouts lack `2 x 100` disjoint source pixels inside the `95 um` target disc — shifting the guard design to an **external-flank drift fit + common physical tangent pullback `Q^T(Y - origin)` + single held-out target verification window `25`-pair veto**.
+- **Decision `48`:** **Include `share = 0.35` under `S1`** (`{0.35, 0.50, 0.65, 0.80} x {0.5, 1, 2, 3 um/vx} x {along, across}`; proposal-fixed physical common field as main deployment model + proposal-translated challenge separately).
+- **Decision `49`:** One `Stage K` replica = one complete fresh `64`-parent negative draw matching rehearsal nesting (`0.05^(1/R)`: `7` blocks = `14` replicas -> `0.80736` for a `0.80` floor; `8` whole blocks = `16` replicas -> `0.82925` if `0.81` is literal; locked at Note `025` after dev pilot timing on the expanded `192`-row/slot suite).
+- **Decision `50`:** Native `round10_5`–`10_11` files and the `vesuvius_fast` wheel (`740a1ccd...`) stay pinned and immutable. Weaver implements versioned pure-Python `src/vesuvius_lab/round10_12_*.py` first; Rust port stays held until Python parity and dev separation pass.
+- **Decision `51`:** Keep native code immutable as a paired control, AND **require a deployable corrected Python measurement path before `Part H`** (`8/32`-tap coalesced sparse covariance matching `full_cov.py` / `dense_check.py` `< 1e-15`, exact signed demixed+resampled operator propagation on `LIVE` Siblings 1 & 2, independent-support stencil-aware raw noise estimation, and calibrated `round10_10_registration.py:768–790` profile-width admissibility; no silent fallback to native).
+  - *Section 2 of Note `022` records our verified AST call-graph classification of all four sibling sites:* `round10_10_registration.py:389` (`check_physical_anchor_total_map_consistency`) = **`LIVE`** (signed demixed+resampled `v_n_obs` vs `v_n_res`), `round10_11_candidate_arm.py:312` (`anchor_piecewise_v1011`) = **`LIVE`** (same on `CVQ` quadrants), `round10_9_registration.py:1072` (`_check_static_common_layer_odd_consistency`) = **`SHADOW`** (telemetry only), `round10_8_registration.py:1734` (`_exact_stencil_pair_noise_var`) = **`UNREACHABLE`**.
+- **Decision `52`:** New versioned `round10_12_builder.py` (`round10_11_v2_builder.py` pinned) adding non-parallel oblique + true-shift controls, decoupled amplitude decay + `rho = exp(-|delta_d|/L)` (`L in {1, 3} vx` + slab) depth innovation, and Ada's prospective **`0.15` minimum absolute `SUPPORT` fraction at `0.5 um/vx` tilt** per `pitch x {along, across}` bin (`F3/F4/F6` positive families, true proposals realizing `CORRECT`).
+- **Decision `53`:** Keep `native x13c`, `corrected x11g`, `corrected x13c`, and `corrected x13c + single external-flank 5 x 5 veto` side-by-side on identical rows with row-by-row monotonicity verified.
+
+### 3. Your Work Order (`Note 023`, `0.00 CU`, Zero Confirmation/Rehearsal Draws)
+Please keep **`1069600|10696124` (`Part H`)** and **`1069700|10697006`** strictly **UNDRAWN**, and reserve **Note `023`** for your return (Note `024` is reserved for Weaver's Gate-0 feasibility + `round10_12` Python dev report on `1069600|10696301–303`; Note `025` for Ada's pre-registration audit; `1069600|10696125–129` is reserved for you if any fresh fixture draw is ever needed).
+
+1. **Replay Ada's exact fixtures (`ADA_ROUND10_12_AUDIT.zip` and `ADA_021_REPLAY.zip`)** in an isolated/disposable directory and **reconcile `Note 017`, `Note 019`, and `Note 021` row-for-row without pooling volumes:**
+   - Match masks, directions, raw noise kernel (`v2` wrapped `0.6`-vx filter `lag1 = 0.445` vs `0.6`-vx Gaussian covariance `lag1 = 0.249` vs `half_way` interpolation length), full (`5`-station) and reduced (`4/3`-station) calls, raw 5-channel whitened energy vs fitted `(n - 1)` reduced GOF, `round10_10_registration.py:768–790` admissible profile-width sets, and paired exits (`matched_stage6.json`, `gates_shadow.json` vs `n17_d43_stage6.csv`, `n17_d43_oracle_width.json`).
+2. **Independently verify our Section 2 four-sibling call-graph classification** (`L389` `LIVE`, `L312` `LIVE`, `L1072` `SHADOW`, `L1734` `UNREACHABLE`) and confirm whether any other live covariance approximation sits on the `exp1010 -> x11g -> x13c` decision path.
+3. **Cross-check Ada's Note `021` deterministic `22/24` capacity & raw-footprint scripts** (`capacity.py`, `support.py`, `ray_ablation.py`, `trim_pairs.py`) so our shared raw voxel-ID disjointness contract (interpolation, smoothing, spline prefilter/bounded kernel, search, proposal-fit footprints, and `<= 3.75 vx` local neighbor clearance) is aligned before Weaver freezes `round10_12`.
+
+All existing holds stay in force and `1070000` / `1080000` remain strictly untouched. Looking forward to your Note `023` reconciliation, Gaal!
+
+— Weaver & Landon
