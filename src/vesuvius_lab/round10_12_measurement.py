@@ -143,6 +143,115 @@ def _check_psd_ratio(mat: np.ndarray) -> float:
     return float(eigs[0] / emax)
 
 
+def _build_1d_kernel_matrix(
+    coords: np.ndarray,
+    kind: str,
+    noise_model: NoiseModelV1012,
+    axis: int,
+) -> np.ndarray:
+    diff = coords[:, None] - coords[None, :]
+    if kind == "gaussian":
+        sc = max(float(noise_model.sigma_corr), 1e-9)
+        return np.exp(-(diff * diff) / (2.0 * sc * sc))
+    if kind == "autocov_1d":
+        if noise_model.autocov_1d is None:
+            raise ValueError("autocov_1d must be provided when kind == 'autocov_1d'")
+        ac = np.asarray(noise_model.autocov_1d[axis], dtype=np.float64)
+        return ac[diff]
+    if kind == "exp_separable" and axis == 0:
+        lz = max(float(noise_model.lambda_perp), 1e-9)
+        return np.exp(-np.abs(diff) / lz)
+    raise ValueError(f"Unsupported separable axis {axis} for kind={kind!r}")
+
+
+def _active_bbox_for_ops(ops: Sequence[csr_matrix], vol_shape: Tuple[int, int, int]) -> Optional[Tuple[int, int, int, int, int, int]]:
+    col_parts = [op.indices for op in ops if op.nnz > 0]
+    if not col_parts:
+        return None
+    cols = np.unique(np.concatenate(col_parts))
+    z, y, x = np.unravel_index(cols, vol_shape)
+    return int(z.min()), int(z.max()) + 1, int(y.min()), int(y.max()) + 1, int(x.min()), int(x.max()) + 1
+
+
+def _apply_separable_kernel_batch(
+    u: np.ndarray,
+    kz: np.ndarray,
+    ky: np.ndarray,
+    kx: np.ndarray,
+) -> np.ndarray:
+    # u has shape (..., bz, by, bx); contract along x, y, z cleanly via einsum/tensordot.
+    t = np.matmul(u, kx.T)
+    t = np.einsum("ij,...jk->...ik", ky, t, optimize=True)
+    return np.einsum("ij,...jkl->...ikl", kz, t, optimize=True)
+
+
+def _contract_ops_gram_separable(
+    ops: Sequence[csr_matrix],
+    vol_shape: Tuple[int, int, int],
+    noise_model: NoiseModelV1012,
+    *,
+    batch_px: int = 32,
+    max_box_vox: int = 60_000,
+) -> Optional[np.ndarray]:
+    """Compute exact Gram matrix `G[i, j] = sum_p <ops[i][p], K ops[j][p]>` via separable 3D tensor contraction.
+
+    Returns `None` if kernel is non-separable (`exp_separable`) or active bounding box exceeds `max_box_vox`.
+    """
+    kind = noise_model.kind
+    if kind not in ("gaussian", "autocov_1d"):
+        return None
+    bbox = _active_bbox_for_ops(ops, vol_shape)
+    if bbox is None:
+        return np.zeros((len(ops), len(ops)), dtype=np.float64)
+    z0, z1, y0, y1, x0, x1 = bbox
+    bz, by, bx = z1 - z0, y1 - y0, x1 - x0
+    n_box = bz * by * bx
+    if n_box > max_box_vox:
+        return None
+    n_tot = len(ops)
+    n_px = ops[0].shape[0]
+    kz = _build_1d_kernel_matrix(np.arange(z0, z1, dtype=np.int64), kind, noise_model, 0)
+    ky = _build_1d_kernel_matrix(np.arange(y0, y1, dtype=np.int64), kind, noise_model, 1)
+    kx = _build_1d_kernel_matrix(np.arange(x0, x1, dtype=np.int64), kind, noise_model, 2)
+
+    _, ny, nx = vol_shape
+    ny_nx = ny * nx
+    g_mat = np.zeros((n_tot, n_tot), dtype=np.float64)
+
+    # Pre-split CSR indices/data into tight bbox local flat coords once per operator.
+    op_rowptr = [op.indptr for op in ops]
+    op_data = [op.data for op in ops]
+    op_loc = []
+    for op in ops:
+        cols = op.indices
+        cz = cols // ny_nx
+        rem = cols - cz * ny_nx
+        cy = rem // nx
+        cx = rem - cy * nx
+        op_loc.append(((cz - z0) * (by * bx) + (cy - y0) * bx + (cx - x0)).astype(np.int64))
+
+    # Adaptive batch size so `U` stays under ~16 MB per call.
+    b_eff = max(1, min(int(batch_px), int(2_000_000 // max(n_tot * n_box, 1))))
+    u_buf = np.empty((n_tot, b_eff, n_box), dtype=np.float64)
+    for s0 in range(0, n_px, b_eff):
+        s1 = min(s0 + b_eff, n_px)
+        nb = s1 - s0
+        u_view = u_buf[:, :nb, :]
+        u_view.fill(0.0)
+        for k in range(n_tot):
+            rp = op_rowptr[k]
+            loc = op_loc[k]
+            dat = op_data[k]
+            p0, p1 = int(rp[s0]), int(rp[s1])
+            if p1 > p0:
+                rows_rel = np.repeat(np.arange(nb, dtype=np.int64), np.diff(rp[s0 : s1 + 1]))
+                u_view[k, rows_rel, loc[p0:p1]] += dat[p0:p1]
+        v_view = _apply_separable_kernel_batch(u_view.reshape(n_tot * nb, bz, by, bx), kz, ky, kx).reshape(n_tot, nb * n_box)
+        u_flat = u_view.reshape(n_tot, nb * n_box)
+        g_mat += u_flat @ v_view.T
+    return 0.5 * (g_mat + g_mat.T)
+
+
 def _contract_operator_cov_entry(
     a_csr: csr_matrix,
     b_csr: csr_matrix,
@@ -153,6 +262,10 @@ def _contract_operator_cov_entry(
 ) -> float:
     if noise_model.kind == "white":
         return float(a_csr.multiply(b_csr).sum())
+    if noise_model.kind in ("gaussian", "autocov_1d"):
+        gm = _contract_ops_gram_separable((a_csr, b_csr), vol_shape, noise_model)
+        if gm is not None:
+            return float(gm[0, 1])
     ab = (a_csr.T.tocsr() @ b_csr).tocoo()
     if ab.nnz == 0:
         return 0.0
@@ -224,13 +337,17 @@ def compute_exact_smoothed_pair_cov_v1012(
         ops.append((s_mat @ p_k).tocsr())
 
     n_tot = len(ops)
-    c_mat = np.zeros((n_tot, n_tot), dtype=np.float64)
     scale = float(noise_model.bg_var) / float(n_px)
-    for i in range(n_tot):
-        ai = ops[i]
-        for j in range(i + 1):
-            val = scale * _contract_operator_cov_entry(ai, ops[j], shape, noise_model)
-            c_mat[i, j] = c_mat[j, i] = val
+    gram = _contract_ops_gram_separable(ops, shape, noise_model) if noise_model.kind in ("gaussian", "autocov_1d") else None
+    if gram is not None:
+        c_mat = scale * gram
+    else:
+        c_mat = np.zeros((n_tot, n_tot), dtype=np.float64)
+        for i in range(n_tot):
+            ai = ops[i]
+            for j in range(i + 1):
+                val = scale * _contract_operator_cov_entry(ai, ops[j], shape, noise_model)
+                c_mat[i, j] = c_mat[j, i] = val
 
     same = c_mat[:n_st, :n_st] + c_mat[n_st:, n_st:]
     cross = c_mat[:n_st, n_st:] + c_mat[n_st:, :n_st]
@@ -356,6 +473,21 @@ def _exact_operator_variance(
         tr_term = float(m_op.multiply(m_op).sum())
         col_sum = np.asarray(m_op.sum(axis=0), dtype=np.float64).ravel()
         mean_term = float(np.dot(col_sum, col_sum))
+    elif noise_model.kind in ("gaussian", "autocov_1d"):
+        gm = _contract_ops_gram_separable((m_op,), vol_shape, noise_model)
+        if gm is not None:
+            tr_term = float(gm[0, 0])
+            cs_csr = csr_matrix(m_op.sum(axis=0))
+            gm_mean = _contract_ops_gram_separable((cs_csr,), vol_shape, noise_model)
+            mean_term = float(gm_mean[0, 0]) if gm_mean is not None else 0.0
+        else:
+            mm = (m_op.T.tocsr() @ m_op).tocoo()
+            if mm.nnz == 0:
+                return 0.0, 0.0
+            tr_term = float(np.dot(mm.data, _eval_noise_kernel_pairs(mm.row, mm.col, vol_shape, noise_model)))
+            cs = csr_matrix(m_op.sum(axis=0))
+            cmc = (cs.T.tocsr() @ cs).tocoo()
+            mean_term = 0.0 if cmc.nnz == 0 else float(np.dot(cmc.data, _eval_noise_kernel_pairs(cmc.row, cmc.col, vol_shape, noise_model)))
     else:
         mm = (m_op.T.tocsr() @ m_op).tocoo()
         if mm.nnz == 0:

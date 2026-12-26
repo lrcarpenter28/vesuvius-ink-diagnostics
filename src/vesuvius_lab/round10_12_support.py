@@ -99,7 +99,7 @@ def keys_cubic_sample_2d(
             ok[ok] = False
             return out, ok
         ok_idx = np.flatnonzero(ok)
-        ok[ok_idx[~all_ok]] = False
+        ok.ravel()[ok_idx[~all_ok]] = False
         ro, co = ro[all_ok], co[all_ok]
         wr, wc = wr[all_ok], wc[all_ok]
 
